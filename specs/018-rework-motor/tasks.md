@@ -38,7 +38,7 @@ Salen de contrastar el plan con el código. Prevalecen sobre el texto de `resear
 - [X] T001 [P] Crear el job independiente `rendimiento-motor` (Node 22, sin `needs`) con `pnpm --filter @fbd/engine bench` y `pnpm --filter @fbd/balance umbral-motor`, y retirar esos dos pasos del job `ci` en `.github/workflows/ci.yml` (R9)
 - [X] T002 [P] Añadir a `tools/balance/src/umbralMotor.ts` el caso de partido con fotogramas y `MAX_FOTOGRAMAS_MS`, solo informativo hasta T068; mantener por ahora los máximos actuales de los otros tres casos
 - [X] T003 [P] Crear `tools/balance/src/lineaBase.ts`, su script `linea-base` en `tools/balance/package.json` y una prueba de reproducibilidad con pocos partidos en `tools/balance/tests/lineaBase.test.ts`. Debe funcionar con la 8.0.0 y la 9.0.0 y medir, por táctica frente a un rival neutro, goles a favor y en contra, victorias, energía por rol al 45', 75' y 90' y coste por partido, registrando commit, Node, semillas y número de partidos
-- [ ] T004 **Persona:** publicar la rama y abrir un PR en borrador para que `.github/workflows/ci.yml` ejecute `rendimiento-motor`, y comprobar que corre aunque falle el job `ci`
+- [X] T004 **Persona:** publicar la rama y abrir un PR en borrador para que `.github/workflows/ci.yml` ejecute `rendimiento-motor`, y comprobar que corre aunque falle el job `ci` *(PR #12, 2026-11-27: el job corre en paralelo y sin `needs`; en esa ejecución `ci` salió en verde, así que no se vio con `ci` fallando)*
 
 **Checkpoint (puerta de la etapa 0)**: el job de rendimiento se ejecuta de forma independiente.
 
@@ -197,8 +197,8 @@ Salen de contrastar el plan con el código. Prevalecen sobre el texto de `resear
 - [X] T066 [US3] Optimizar los puntos calientes medidos en `packages/engine/src/espacio/movimiento.ts`, `packages/engine/src/espacio/objetivos.ts` y `packages/engine/src/espacio/paso.ts`, comprobando `pnpm test:equivalence` idéntico tras **cada** cambio; si una mejora altera la huella, se descarta (FR-045)
 - [X] T067 (no: `@fbd/ai` depende de `@fbd/engine`; `resolverResto` queda en `umbral-motor`) [P] [US3] Añadir a `packages/engine/bench/partido.bench.ts` el caso de `resolverResto` si `@fbd/ai` se importa sin ciclo; si no, queda solo en `umbral-motor`
 - [X] T068 [US3] Activar como máximos por defecto 60, 80, 60 y 60 ms en `tools/balance/src/umbralMotor.ts`, con bloqueo también del caso con fotogramas (FR-039, FR-040)
-- [ ] T069 [US3] **Persona:** publicar la rama y confirmar en verde el job `rendimiento-motor` de `.github/workflows/ci.yml` con Node 22 (SC-008)
-- [ ] T070 [US3] Actualizar al nuevo objetivo y marcar la T086 de la spec 002 en `specs/002-mejoras-mvp/tasks.md` cuando T069 pase (FR-053)
+- [X] T069 [US3] **Persona:** publicar la rama y confirmar en verde el job `rendimiento-motor` de `.github/workflows/ci.yml` con Node 22 (SC-008) *(PR #12, 2026-11-27: 43,2 / 49,0 / 37,6 / 45,7 ms)*
+- [X] T070 [US3] Actualizar al nuevo objetivo y marcar la T086 de la spec 002 en `specs/002-mejoras-mvp/tasks.md` cuando T069 pase (FR-053)
 - [ ] T071 [US3] **Persona:** reproducir un partido completo en `apps/web/src/pantallas/Partido2D.tsx` en el equipo de referencia y confirmar 60 fps, sin tirones ni desajustes entre balón y receptor (FR-044, SC-010)
 
 **Checkpoint (puerta de la etapa 5)**: SC-008 y SC-009 cumplidos.

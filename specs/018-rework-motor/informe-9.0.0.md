@@ -229,6 +229,17 @@ Desde T066, `umbral-motor` renumera los dos equipos desde 1 y desde 101 (`clonar
 
 T068 activa los cuatro máximos por defecto, y el caso con fotogramas también bloquea. El margen en local es de unos 5 ms sobre 60. En T055 el CI y este equipo midieron casi lo mismo (80,7 frente a unos 80 ms), pero el resultado oficial es el del job `rendimiento-motor` (T069).
 
+**Medida oficial en el CI (T069, PR #12, 2026-11-27, Node 22, job `rendimiento-motor`)**: todo en verde y más rápido que en local.
+
+| Caso | CI | Máximo |
+|---|---:|---:|
+| Partido sin fotogramas | **43,2 ms** | 60 ms |
+| `resolverResto` desde el minuto 0 | 49,0 ms | 60 ms |
+| Partido con métricas | 37,6 ms | 60 ms |
+| Partido con fotogramas | 45,7 ms | 80 ms |
+
+Frente a los 80,7 ms de T055, el partido sin fotogramas cuesta un 46 % menos. FR-039 y SC-008 se cumplen.
+
 `pnpm --filter @fbd/engine bench` solo informa: dentro de vitest cada partido cuesta unos 20 ms más que fuera (los mismos equipos: 76 frente a 54 ms). `resolverResto` no está en el bench porque `@fbd/ai` depende de `@fbd/engine`, y traerlo crearía un ciclo entre paquetes (T067).
 
 ## Comprobación final (T085)

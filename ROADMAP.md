@@ -35,7 +35,7 @@ a la suya, y las que aún no tienen spec DEBEN tenerla antes de implementarse (c
 | [INI-03](#ini-03-identidad-visual-y-accesibilidad) | Identidad visual y accesibilidad | 004 | P1 | Implementada, sin validar | INI-02 |
 | [INI-04](#ini-04-virtudes-defectos-y-modo-duelo) | Virtudes, defectos y modo Duelo | 005 | P1 | Implementada, sin validar | INI-01 |
 | [INI-05](#ini-05-calibración-del-motor-y-de-los-npc) | Calibración del motor y de los NPC | 003, 005, 014, 015 | P0 | Hecho | INI-04 |
-| [INI-06](#ini-06-rendimiento-del-motor) | Rendimiento del motor (se resuelve en INI-16) | 001, 002 | P1 | Parcial | INI-05 |
+| [INI-06](#ini-06-rendimiento-del-motor) | Rendimiento del motor (se resuelve en INI-16) | 001, 002, 018 | P1 | Hecho | INI-05 |
 | [INI-07](#ini-07-carga-y-escalabilidad-de-la-beta) | Carga y escalabilidad de la beta | 001, 002, 003, 009, 010 | P0 | Parcial | INI-06, INI-16 |
 | [INI-08](#ini-08-colecciones-fragmentos-y-tienda) | Colecciones, fragmentos y tienda | 006 | P1 | Hecho | INI-01 |
 | [INI-09](#ini-09-gobernanza-y-documentación-al-día) | Gobernanza y documentación al día | — | P0 | Hecho | — |
@@ -233,11 +233,12 @@ cuesta simular los partidos.
   muchos NPC. Sustituye desde el 2026-11-26 al objetivo de 25 / 40 ms de este roadmap y a los 120 ms de 002/FR-028a.
 - **Alcance**: optimización de `packages/engine` sin cambiar resultados (la equivalencia y las semillas deben seguir idénticas).
 - **Specs**: [002](specs/002-mejoras-mvp/spec.md) FR-028a, T086; [018](specs/018-rework-motor/spec.md) FR-039 a FR-045.
-- **Prioridad / estado**: P1 · **Parcial**. Medido: 82,9 ms (002), 103 ms (004) y 107 ms (005) sin fotogramas. El
+- **Prioridad / estado**: P1 · **Hecho** (2026-11-27). Medido: 82,9 ms (002), 103 ms (004) y 107 ms (005) sin fotogramas. El
   umbral bloqueante del CI se subió a 120 ms (commit `e850c11`) para que no falle, lo que no cumple el requisito.
   Con la 9.0.0 y los objetivos cada 8 ticks, 80,7 ms en el CI antes de optimizar (018/T055). Tras optimizar sin cambiar
-  la huella (018/T066 a T068), 53–54 ms en local con ids como los del catálogo y los máximos de FR-039 ya bloquean;
-  falta confirmarlo en el CI (018/T069).
+  la huella (018/T066 a T068), 53–54 ms en local con ids como los del catálogo y los máximos de FR-039 ya bloquean.
+  En el CI (018/T069, 2026-11-27): 43,2 ms sin fotogramas, 49,0 con `resolverResto`, 37,6 con métricas y 45,7 con
+  fotogramas; los cuatro criterios de cierre se cumplen.
 - **Dependencia**: tras INI-05, porque calibrar cambia el coste por partido y optimizar antes obliga a medir dos veces.
 - **2026-11-21**: el trabajo de esta iniciativa se hace dentro de la spec de [INI-16](#ini-16-rework-del-motor-fatiga-tácticas-y-rendimiento)
   (una sola spec para todos los cambios del motor). Sus criterios de cierre no cambian y se comprueban allí.
@@ -533,8 +534,8 @@ cuesta simular los partidos.
 - **Prioridad / estado**: P0 · **Parcial**. Está en el camino crítico: el límite de INI-07 es el coste del motor.
   A 2026-11-26: motor 9.0.0 con fatiga y tácticas nuevas, calibrado con los umbrales aprobados (`pnpm balance`, 79 de
   79), huella 018 congelada, cierre de partidas al desplegar y efecto documentado en
-  [enfrentamientos.md](docs/juego/enfrentamientos.md). Optimización hecha en local (T066 a T068: 53–54 ms por
-  partido); falta confirmarla en el CI (T069), la fluidez de la 2D (T071) y la carga (T084).
+  [enfrentamientos.md](docs/juego/enfrentamientos.md). Optimización confirmada en el CI (T069: 43,2 ms por
+  partido sin fotogramas; INI-06 hecha); falta la fluidez de la 2D (T071) y la carga (T084).
 - **Riesgo**: cambiar fatiga y tácticas puede romper la calibración de INI-05 (76 de 76 en `pnpm balance`). Los
   umbrales nuevos los decide la persona responsable a partir de las mediciones.
 - **Dependencias**: INI-05 (hecha). Desbloquea la medición final de INI-07.
