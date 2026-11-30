@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-21
 
-**Status**: Draft
+**Status**: Implementada (cerrada el 2026-11-30) — tareas y criterios de éxito comprobados en el [informe](informe-9.0.0.md) ([ROADMAP](../../ROADMAP.md) INI-16)
 
 **Input**: User description: "Spec 018 (INI-16): rework del motor con fatiga, tácticas y rendimiento. Absorbe INI-06 y el trabajo futuro de motor de INI-07." Las decisiones y los valores de la persona responsable están en los requisitos; sus valores son puntos de partida y los umbrales finales los decide ella en la calibración.
 

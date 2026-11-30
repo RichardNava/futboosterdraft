@@ -1,6 +1,6 @@
 # Roadmap de Fútboosterdraft
 
-**Estado**: propuesta, pendiente de aprobación · **Fecha**: 2026-10-29 (actualizado el 2026-11-21) · **Constitución**: 1.6.0
+**Estado**: propuesta, pendiente de aprobación · **Fecha**: 2026-10-29 (actualizado el 2026-11-30) · **Constitución**: 1.6.0
 
 Este documento es la *spec de specs* del proyecto: agrupa las especificaciones de `specs/` en iniciativas de
 producto, fija su orden y dice cuándo se da por cerrada cada una. No sustituye a las specs: cada iniciativa remite
@@ -45,7 +45,7 @@ a la suya, y las que aún no tienen spec DEBEN tenerla antes de implementarse (c
 | [INI-13](#ini-13-modos-de-juego-adicionales) | Modos de juego adicionales: Modo Ruleta | sin spec | P2 | Pendiente | INI-05, INI-09 |
 | [INI-14](#ini-14-cosméticos-y-versiones-premium) | Cosméticos y versiones premium de cartas | 011 | P2 | Implementada | INI-08 |
 | [INI-15](#ini-15-retoques-visuales-y-sonoros) | Retoques visuales y sonoros | 007, 012, 013 | P1 | Hecho | INI-03, INI-04, INI-08 |
-| [INI-16](#ini-16-rework-del-motor-fatiga-tácticas-y-rendimiento) | Rework del motor: fatiga, tácticas y rendimiento | 018 | P0 | Parcial | INI-05 |
+| [INI-16](#ini-16-rework-del-motor-fatiga-tácticas-y-rendimiento) | Rework del motor: fatiga, tácticas y rendimiento | 018 | P0 | Hecho | INI-05 |
 | [INI-17](#ini-17-auditoría-de-seguridad-y-roles) | Auditoría de seguridad y roles (RBAC) | 017 | P0 | Implementada, sin validar | — |
 | [INI-18](#ini-18-multijugador-emparejamiento-y-recompensas) | Multijugador: emparejamiento y recompensas | sin spec | P2 | Pendiente | INI-07, INI-17 |
 | [INI-19](#ini-19-cosméticos-de-carta-y-de-campo) | Cosméticos de carta y de campo: dorsos, marcos y césped | sin spec | P2 | Pendiente | INI-14 |
@@ -85,8 +85,8 @@ graph LR
 **Camino crítico a la beta**: INI-16 → INI-07 → INI-10 → INI-12, con INI-17 en paralelo (también bloquea INI-10). La beta
 no se abre al público hasta cerrar INI-12 ([spec 017](specs/017-auditoria-seguridad-roles/spec.md), D-1). INI-05 e INI-09 están hechas; la carga de INI-07 ya no la limita el
 motor (spec 009), sino la apertura de partidos y la entrega de sobres ([spec 010](specs/010-latencia-apertura-sobres/spec.md),
-implementada, sin validar en tres máquinas). Con 100 partidas en un equipo de 8 núcleos, el límite medido es la CPU que
-cuesta simular los partidos.
+implementada, sin validar en tres máquinas). INI-16 está hecha (2026-11-30): con 100 partidas en un equipo de 8 núcleos
+la CPU ya no se satura (~81 %) y la espera pasa a la base de datos ([informe](specs/018-rework-motor/informe-9.0.0.md)).
 
 ---
 
@@ -538,12 +538,12 @@ cuesta simular los partidos.
   punto 3: calibrar antes que optimizar). La fatiga y las tácticas cambian los resultados, así que la equivalencia
   y las semillas se regeneran una vez, y la optimización posterior no debe volver a cambiarlos.
 - **Specs**: [018](specs/018-rework-motor/spec.md).
-- **Prioridad / estado**: P0 · **Parcial**. Está en el camino crítico: el límite de INI-07 es el coste del motor.
+- **Prioridad / estado**: P0 · **Hecho** (2026-11-30). Estaba en el camino crítico: el límite de INI-07 era el coste del motor.
   A 2026-11-26: motor 9.0.0 con fatiga y tácticas nuevas, calibrado con los umbrales aprobados (`pnpm balance`, 79 de
   79), huella 018 congelada, cierre de partidas al desplegar y efecto documentado en
   [enfrentamientos.md](docs/juego/enfrentamientos.md). Optimización confirmada en el CI (T069: 43,2 ms por
-  partido sin fotogramas; INI-06 hecha), fluidez de la 2D (T071, 2026-11-28) y carga (T084, 2026-11-30: SC-012 cumplido). Todas las
-  tareas hechas; falta que Richard cierre la iniciativa.
+  partido sin fotogramas; INI-06 hecha), fluidez de la 2D (T071, 2026-11-28) y carga
+  (T084, 2026-11-30: SC-012 cumplido). Cerrada por Richard.
 - **Riesgo**: cambiar fatiga y tácticas puede romper la calibración de INI-05 (76 de 76 en `pnpm balance`). Los
   umbrales nuevos los decide la persona responsable a partir de las mediciones.
 - **Dependencias**: INI-05 (hecha). Desbloquea la medición final de INI-07.

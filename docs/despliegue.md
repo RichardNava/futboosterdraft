@@ -91,6 +91,36 @@ partidos jugados con los parámetros 2.x** (research R2): se rechazan con `Versi
    - `0008_identidad`: nombre y equipaciones por defecto en `perfiles_usuario`, equipaciones convertidas a v2 (lisas) y
      nombre de equipo único por partida sin distinguir mayúsculas (los duplicados existentes reciben « 2», « 3»…).
 
+### Desplegar la versión con los parámetros 9.0.0 (spec 018)
+
+El motor 9.0.0 no puede continuar partidos 8.x. **El primer arranque cierra todas las partidas en draft o en torneo**
+([contrato](../specs/018-rework-motor/contracts/cierre-partidas.md)). Es automático, ocurre una sola vez y **solo se
+deshace restaurando una copia de la base de datos**.
+
+1. **Para todas las instancias de la versión anterior** y no las vuelvas a arrancar: una que siga en marcha podría crear
+   partidas 8.x después del cierre, que ya no se repite.
+2. **Copia la base de datos** con todo parado, y comprueba que la copia se puede leer:
+
+   ```bash
+   pg_dump -Fc -f antes-de-9.0.0.dump "$DATABASE_URL"
+   pg_restore --list antes-de-9.0.0.dump
+   ```
+
+3. Arranca la versión nueva. Antes de aceptar tráfico aplica las migraciones y ejecuta el cierre. Con
+   `MIGRAR_AL_ARRANCAR=false`, aplica antes las migraciones: el cierre se ejecuta igualmente y necesita `0018_spec017`.
+   El cierre:
+   - pasa a `abandonada` las partidas en draft o en torneo; las que están buscando jugadores no se tocan;
+   - devuelve los fragmentos cobrados por el nivel de rareza;
+   - deja un aviso en la bandeja de cada participante con cuenta o invitado (sin correo);
+   - conserva el resumen de los partidos terminados, que ya no se pueden reproducir.
+4. Comprueba en el registro la línea `Cierre de partidas del motor 9.0.0`, con el número de partidas, avisos y
+   devoluciones. El resultado queda en la tabla `ajustes`, clave `cierre_motor_9`: **no la borres**, o el siguiente
+   arranque cerrará las partidas que haya en ese momento.
+
+Si el cierre falla, el proceso termina sin aceptar tráfico y no queda ningún cambio suyo (las migraciones sí): corrige la
+causa y vuelve a arrancar. Para **volver a la versión anterior**, para el servidor y restaura la copia; se pierde lo
+ocurrido desde entonces.
+
 ### Rendimiento del motor
 
 `pnpm --filter @fbd/engine bench` mide el coste por partido (con y sin fotogramas). Úsalo para dimensionar

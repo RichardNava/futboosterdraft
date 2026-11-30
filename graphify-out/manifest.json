@@ -2046,9 +2046,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795730128.675587,
-    "seen": 1795731485.9708054,
-    "ast_hash": "129bb8c36074bc5fc28df26585459145",
+    "mtime": 1796075858.629397,
+    "seen": 1796077417.8993635,
+    "ast_hash": "346f36a91094351af478e98460682348",
     "semantic_hash": ""
   },
   "README.md": {
@@ -2070,9 +2070,9 @@
     "semantic_hash": "5d9adb618448c82498a1711504f10c9e"
   },
   "docs/despliegue.md": {
-    "mtime": 1795730115.8930397,
-    "seen": 1795731485.971307,
-    "ast_hash": "9b3ee524727bab863579622f36e05483",
+    "mtime": 1796075858.5913436,
+    "seen": 1796077417.8999312,
+    "ast_hash": "920f3888e2f94c71e60b65ae560b0bce",
     "semantic_hash": ""
   },
   "pnpm-workspace.yaml": {
@@ -2220,9 +2220,9 @@
     "semantic_hash": ""
   },
   "specs/002-mejoras-mvp/tasks.md": {
-    "mtime": 1795712483.342375,
-    "seen": 1795713618.9924612,
-    "ast_hash": "03e2a24c5e8495298c6f6b94fe722d91",
+    "mtime": 1795819307.7097557,
+    "seen": 1796077417.9041765,
+    "ast_hash": "b37dd73490f5971009dc45128cb39ea4",
     "semantic_hash": ""
   },
   "tools/load/README.md": {
@@ -4920,9 +4920,9 @@
     "semantic_hash": ""
   },
   "ROADMAP.md": {
-    "mtime": 1795730128.6851947,
-    "seen": 1795731485.9709291,
-    "ast_hash": "325184bde92ba9ba1db5970945c76f68",
+    "mtime": 1796075858.6283474,
+    "seen": 1796077417.899503,
+    "ast_hash": "e2c806aa654efb8452361e3b179d4453",
     "semantic_hash": ""
   },
   "specs/008-datos-reales-core/checklists/requirements.md": {
@@ -5250,9 +5250,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/desglose.test.ts": {
-    "mtime": 1795260649.8696508,
-    "seen": 1795294561.3122396,
-    "ast_hash": "6281d97bbbb6930a301c30b4b9d13a13",
+    "mtime": 1796077114.1407917,
+    "seen": 1796077417.8012402,
+    "ast_hash": "92541dd4f0b0364bf862dea252da845e",
     "semantic_hash": ""
   },
   "apps/server/tests/unit/desglose.test.ts": {
@@ -13230,15 +13230,15 @@
     "semantic_hash": ""
   },
   "specs/018-rework-motor/spec.md": {
-    "mtime": 1795262222.5953596,
-    "seen": 1795294561.313782,
-    "ast_hash": "bb2fc59327a3940ba646a6c59098bf24",
+    "mtime": 1796075858.593221,
+    "seen": 1796077417.9296966,
+    "ast_hash": "842f49b553feea88bfc2a50340f21716",
     "semantic_hash": ""
   },
   "specs/018-rework-motor/tasks.md": {
-    "mtime": 1795719857.4949844,
-    "seen": 1795731486.0022976,
-    "ast_hash": "2ff67fb7606cc847bd4b8b63bff94eb8",
+    "mtime": 1796074997.2044213,
+    "seen": 1796077417.9296992,
+    "ast_hash": "a007cc72ea0e6635095d7ffa065033e9",
     "semantic_hash": ""
   },
   "packages/engine/src/modificadores/marcajeEstrella.ts": {
@@ -13290,9 +13290,9 @@
     "semantic_hash": ""
   },
   "specs/018-rework-motor/informe-9.0.0.md": {
-    "mtime": 1795719857.57895,
-    "seen": 1795731486.001522,
-    "ast_hash": "4252a64a06c9d9c500dd90b16b21c1c0",
+    "mtime": 1796077114.1415908,
+    "seen": 1796077417.9290867,
+    "ast_hash": "766e73fb45a69c2740d2de64698f1de2",
     "semantic_hash": ""
   },
   "tools/balance/src/calibrarFatiga.ts": {
