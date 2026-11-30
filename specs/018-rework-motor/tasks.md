@@ -199,7 +199,7 @@ Salen de contrastar el plan con el código. Prevalecen sobre el texto de `resear
 - [X] T068 [US3] Activar como máximos por defecto 60, 80, 60 y 60 ms en `tools/balance/src/umbralMotor.ts`, con bloqueo también del caso con fotogramas (FR-039, FR-040)
 - [X] T069 [US3] **Persona:** publicar la rama y confirmar en verde el job `rendimiento-motor` de `.github/workflows/ci.yml` con Node 22 (SC-008) *(PR #12, 2026-11-27: 43,2 / 49,0 / 37,6 / 45,7 ms)*
 - [X] T070 [US3] Actualizar al nuevo objetivo y marcar la T086 de la spec 002 en `specs/002-mejoras-mvp/tasks.md` cuando T069 pase (FR-053)
-- [ ] T071 [US3] **Persona:** reproducir un partido completo en `apps/web/src/pantallas/Partido2D.tsx` en el equipo de referencia y confirmar 60 fps, sin tirones ni desajustes entre balón y receptor (FR-044, SC-010)
+- [X] T071 [US3] **Persona:** reproducir un partido completo en `apps/web/src/pantallas/Partido2D.tsx` en el equipo de referencia y confirmar 60 fps, sin tirones ni desajustes entre balón y receptor (FR-044, SC-010) *(2026-11-28: fluida, sin fallos y a velocidad adecuada. Las decisiones de juego y de draft observadas pasan a INI-20)*
 
 **Checkpoint (puerta de la etapa 5)**: SC-008 y SC-009 cumplidos.
 

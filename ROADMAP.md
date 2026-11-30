@@ -49,6 +49,7 @@ a la suya, y las que aún no tienen spec DEBEN tenerla antes de implementarse (c
 | [INI-17](#ini-17-auditoría-de-seguridad-y-roles) | Auditoría de seguridad y roles (RBAC) | 017 | P0 | Implementada, sin validar | — |
 | [INI-18](#ini-18-multijugador-emparejamiento-y-recompensas) | Multijugador: emparejamiento y recompensas | sin spec | P2 | Pendiente | INI-07, INI-17 |
 | [INI-19](#ini-19-cosméticos-de-carta-y-de-campo) | Cosméticos de carta y de campo: dorsos, marcos y césped | sin spec | P2 | Pendiente | INI-14 |
+| [INI-20](#ini-20-decisiones-de-juego-y-draft-de-los-npc) | Decisiones de juego y draft de los NPC | sin spec | P1 | Pendiente | INI-16 |
 
 Los ids siguen el orden en que se registran, no el de prioridad: INI-15 se añadió al aparecer la spec 007.
 
@@ -78,6 +79,7 @@ graph LR
   INI07 --> INI18[INI-18 Multijugador]
   INI17 --> INI18
   INI14 --> INI19[INI-19 Cosméticos de carta y campo]
+  INI16 --> INI20[INI-20 Decisiones de juego y draft]
 ```
 
 **Camino crítico a la beta**: INI-16 → INI-07 → INI-10 → INI-12, con INI-17 en paralelo (también bloquea INI-10). La beta
@@ -346,7 +348,10 @@ cuesta simular los partidos.
 - **Alcance propuesto** (a concretar en su spec): despliegue según [docs/despliegue.md](docs/despliegue.md); SMTP
   real; copias de seguridad y restauración probadas; registros y métricas mínimos para diagnosticar partidas
   bloqueadas; textos legales (privacidad, condiciones). La revisión de seguridad (autenticación, tienda y el resto)
-  pasa a [INI-17](#ini-17-auditoría-de-seguridad-y-roles) desde el 2026-11-21.
+  pasa a [INI-17](#ini-17-auditoría-de-seguridad-y-roles) desde el 2026-11-21. Antes de abrir: pasar
+  `acceso_niveles_rareza` a `restringido` (`pnpm --filter @fbd/server ajuste acceso_niveles_rareza restringido`); hoy
+  vale `libre` por defecto (013/FR-019) y cualquier cuenta nueva elige el nivel de rareza gratis (observado en la
+  prueba de 018/T071, 2026-11-28).
 - **Specs**: ninguna. **Requiere spec nueva** (la 010 se reserva para la latencia de INI-07).
 - **Prioridad / estado**: P0 · **Pendiente**.
 - **Dependencias**: INI-07 (la carga debe aguantar), INI-09 e INI-17 (auditoría de seguridad hecha). Desde el 2026-11-20 no depende de INI-08: los escudos
@@ -594,6 +599,31 @@ cuesta simular los partidos.
   cosmético: no cambia el partido (Principio VII).
 - **Prioridad / estado**: P2 · **Pendiente**.
 - **Dependencias**: INI-14 (catálogo de cosméticos y tienda). Le afecta el riesgo de la economía de fragmentos (INI-18).
+- **Criterios de cierre**: los de su spec.
+
+## INI-20 Decisiones de juego y draft de los NPC
+
+- **Objetivo**: que los jugadores en el partido y los NPC en el draft tomen decisiones que tengan sentido futbolístico.
+- **Origen**: la prueba de la simulación 2D de 018/T071 (2026-11-28). La 2D va fluida; estos fallos son del motor y de
+  la IA del draft, no de la animación.
+- **Alcance propuesto**:
+  - Polémico: que su efecto empiece a partir del minuto 60.
+  - Resumen del partido: informar de las faltas peligrosas (las que dan falta directa cerca del área). Hoy el evento
+    `falta` no es relevante y no lleva la zona, así que no llega al resumen.
+  - Posesión estancada: un mismo jugador retiene el balón 3–4 minutos de juego sin avanzar, sin pasar y sin regatear.
+    Debe resolver (pase, conducción o pérdida) en un tiempo realista.
+  - Decisiones erráticas en ataque: un delantero que llega al área sin nadie delante, con el defensa sin estar
+    encima, pasa hacia atrás. Con vía libre a portería debe conducir o tirar.
+  - Draft de los NPC: subir la calidad de los picks en **todos** los niveles de dificultad. Ejemplo observado: en
+    Extrema, una carta de la segunda media más alta del juego llega como 3.ª–4.ª elección del tercer sobre. Una carta
+    de élite no debe pasar aunque la posición esté cubierta.
+- **A concretar en la spec**: cómo medir la posesión estancada y el pase atrás con vía libre (métricas de
+  `pnpm balance`); la diferencia entre niveles de dificultad del draft; los umbrales nuevos los decide la persona
+  responsable a partir de las mediciones.
+- **Specs**: ninguna. **Requiere spec nueva**. Cambia los resultados: huella nueva (la 018 queda congelada), versión
+  nueva del motor y recalibración con `pnpm balance`.
+- **Prioridad / estado**: P1 · **Pendiente**.
+- **Dependencias**: INI-16 (motor 9.0.0 cerrado).
 - **Criterios de cierre**: los de su spec.
 
 ---
