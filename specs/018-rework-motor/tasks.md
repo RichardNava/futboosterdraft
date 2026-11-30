@@ -238,7 +238,7 @@ Salen de contrastar el plan con el código. Prevalecen sobre el texto de `resear
 - [X] T081 [P] Anotar como sustituidos 001/FR-036 y 014/SC-006, revisar en la 014 FR-014, FR-015, FR-018, FR-019, los escenarios 1 y 2 de la US4, los casos límite y la asunción de energía, y anotar la ampliación de 013/FR-033, en `specs/001-draft-manager-mvp/spec.md`, `specs/014-mejoras-motor-navegacion-refactor/spec.md` y `specs/013-mejora-cartas-rareza-draft/spec.md` (FR-023, FR-048)
 - [X] T082 [P] Sustituir los objetivos de rendimiento y actualizar el estado de INI-06, INI-07 e INI-16 en `ROADMAP.md`, y actualizar FR-028a en `specs/002-mejoras-mvp/spec.md` (FR-039)
 - [X] T083 [P] Actualizar en `CLAUDE.md` la especificación en curso y añadir los comandos `linea-base` y `calibrar-fatiga`
-- [ ] T084 **Persona:** ejecutar `k6 run tools/load/beta-100.js` en el equipo B de 8 núcleos y registrar en `specs/018-rework-motor/informe-9.0.0.md` la CPU y la apertura p95 frente a la referencia de 94 % y unos 15 s (FR-052, SC-012)
+- [X] T084 **Richard:** ejecutar `k6 run tools/load/beta-100.js` en el equipo B de 8 núcleos y registrar en `specs/018-rework-motor/informe-9.0.0.md` la CPU y la apertura p95 frente a la referencia de 94 % y unos 15 s (FR-052, SC-012) *(2026-11-30, dos ejecuciones: CPU 82,1 % y 80,2 %, apertura p95 13,67 y 12,96 s; SC-012 cumplido)*
 - [X] T085 Ejecutar la comprobación final de `specs/018-rework-motor/quickstart.md`: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:integration`, `pnpm test:equivalence`, `umbral-motor` y `pnpm balance --n 1000`
 - [X] T086 Ejecutar `graphify update .` para actualizar `graphify-out/` con el código final
 

@@ -1,6 +1,6 @@
 # Informe del motor 9.0.0
 
-Medidas y umbrales aprobados de la spec 018 (plan, etapa 3). La sección de carga (T084) se añade en su tarea.
+Medidas y umbrales aprobados de la spec 018 (plan, etapa 3). La carga (T084) está al final.
 
 ## Rendimiento antes de calibrar (T054, T055; FR-003)
 
@@ -252,3 +252,38 @@ A 2026-11-26, en local con los cambios de T066 a T068:
 - `pnpm test:equivalence`: 134 de 134.
 - `umbral-motor`: dentro de los cuatro máximos (ver «Optimización»).
 - `pnpm balance --n 1000`: **79 de 79** en 6260 s (7755 s en T063, antes de optimizar).
+
+## Carga de 100 partidas (T084; FR-052, SC-012)
+
+Medido por Richard el 2026-11-30 en el equipo B (8 núcleos lógicos, por cable, PostgreSQL 16 nativo en Windows, sin Docker Desktop), commit `d4500c4`, Node 24.12.0, k6 2.3.0, 7 hilos de simulación y sin `SMTP_URL`. Servidor con `tsx`, sin watch y con `LIMITES_DESACTIVADOS=1`, reiniciado antes de cada ejecución. Base `fbd_carga`, creada para la prueba; la segunda ejecución reutiliza la de la primera. Comando: `k6 run -e PARTIDAS=100 -e APERTURA_MAX_S=0 -e METRICAS_URL=http://localhost:3000/metrics tools/load/beta-100.js`.
+
+La CPU se muestrea cada ~2,7 s con las mismas clases de Windows que la referencia y se promedia el tramo con carga: de 22:02:47 a 22:05:46 (66 muestras) y de 22:14:36 a 22:17:24 (62). La referencia son las dos ejecuciones del 2026-11-03: [referencia-100-grupo](../010-latencia-apertura-sobres/mediciones/referencia-100-grupo.md) (Ref. 1) y [referencia-100-cpu](../010-latencia-apertura-sobres/mediciones/referencia-100-cpu.md) (Ref. 2, la única con CPU).
+
+| Medida | Ref. 1 | Ref. 2 | Ejecución 1 | Ejecución 2 |
+|---|---:|---:|---:|---:|
+| **CPU total, media** | — | 94 % | **82,1 %** | **80,2 %** |
+| CPU de `node`, núcleos | — | 5,6 | 4,6 | 5,0 |
+| CPU de `postgres`, núcleos | — | 0,6 | 0,7 | 0,7 |
+| CPU de `k6`, núcleos | — | 0,6 | 0,7 | 0,6 |
+| **`apertura_ms` p95** | 14,43 s | 15,93 s | **13,67 s** | **12,96 s** |
+| `entrega_sobre_ms` p95 | 1,67 s | 1,49 s | 1,79 s | 1,58 s |
+| `final_ms` p95 | 3,63 s | 3,44 s | 2,67 s | 2,70 s |
+| Terminadas / bloqueadas / `errores_ws` | 100 / 0 / 0 | 100 / 0 / 0 | 100 / 0 / 0 | 100 / 0 / 0 |
+| Peticiones fallidas | 10 | 10 | 0 | 0 |
+| Duración | 3 min 57 s | 4 min 8 s | 3 min 50 s | 3 min 40 s |
+
+Fases de la apertura en el servidor (mediana / p95, ms):
+
+| Fase | Ref. 1 | Ref. 2 | Ejecución 1 | Ejecución 2 |
+|---|---:|---:|---:|---:|
+| cola | 4766 / 6575 | 5165 / 6087 | 2759 / 4992 | 2638 / 4304 |
+| cálculo | 3966 / 6480 | 4509 / 6057 | 368 / 4131 | 356 / 3547 |
+| bd | 2362 / 8838 | 2015 / 10 441 | 8237 / 9492 | 7828 / 8951 |
+| total | 12 135 / 13 840 | 12 473 / 15 394 | 11 392 / 12 971 | 10 855 / 12 279 |
+
+**SC-012: cumplido.** Ni la CPU ni la apertura p95 empeoran en ninguna de las dos ejecuciones.
+
+- La mediana de la fase de cálculo, que incluye la espera de un hilo, baja más de un 90 %. Es coherente con un motor más barato, pero desde la referencia también ha cambiado el servidor (specs 011 a 017): la mejora no se puede atribuir solo al motor.
+- La apertura mejora poco porque la espera pasa a la fase bd, que incluye esperar una conexión del pool: su mediana sube de ~2 s a ~8 s. Lo más probable es que el límite vuelva a ser el pool; no se ha comprobado.
+- La entrega de sobre no mejora: la ejecución 1 supera las dos de referencia y la 2 queda entre ambas.
+- `apertura_ms` (< 3 s) y `entrega_sobre_ms` (< 1 s) siguen sin cumplir sus umbrales, que no se cambian (010/FR-016). `final_ms` pasa a cumplir.

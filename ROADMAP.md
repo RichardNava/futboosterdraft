@@ -291,8 +291,10 @@ cuesta simular los partidos.
   (`pnpm test:equivalence`) o, si cambian, justificarse con calibración (INI-05). **2026-11-21**: ese trabajo pasa a
   [INI-16](#ini-16-rework-del-motor-fatiga-tácticas-y-rendimiento); la medición en tres máquinas sigue aquí y se
   hace después de INI-16 para no medir dos veces. **2026-11-26**: la spec 018 repite la carga de 100 partidas con
-  el motor 9.0.0 ya optimizado (018/T084, FR-052) frente a la referencia del 94 % de CPU y ~15 s de apertura; sigue
-  **Parcial** hasta esa medida.
+  el motor 9.0.0 ya optimizado (018/T084, FR-052) frente a la referencia del 94 % de CPU y ~15 s de apertura.
+  **2026-11-30**: hecha ([informe](specs/018-rework-motor/informe-9.0.0.md)). CPU 82,1 % y 80,2 %, apertura p95 13,67 y
+  12,96 s, 0 errores: no empeoran. La espera pasa del cálculo a la base de datos (fase bd, mediana de ~2 a ~8 s) y
+  apertura y entrega siguen sin cumplir sus umbrales. Sigue **Parcial**: falta la medida en tres máquinas.
 - **Criterios de cierre**:
   1. Guion actualizado al protocolo vigente (T153 y T128 marcadas; son la misma tarea).
   2. 001/SC-017 cumplido, con servidor, base de datos y generador de carga en máquinas separadas, y resultado registrado.
@@ -540,7 +542,8 @@ cuesta simular los partidos.
   A 2026-11-26: motor 9.0.0 con fatiga y tácticas nuevas, calibrado con los umbrales aprobados (`pnpm balance`, 79 de
   79), huella 018 congelada, cierre de partidas al desplegar y efecto documentado en
   [enfrentamientos.md](docs/juego/enfrentamientos.md). Optimización confirmada en el CI (T069: 43,2 ms por
-  partido sin fotogramas; INI-06 hecha); falta la fluidez de la 2D (T071) y la carga (T084).
+  partido sin fotogramas; INI-06 hecha), fluidez de la 2D (T071, 2026-11-28) y carga (T084, 2026-11-30: SC-012 cumplido). Todas las
+  tareas hechas; falta que Richard cierre la iniciativa.
 - **Riesgo**: cambiar fatiga y tácticas puede romper la calibración de INI-05 (76 de 76 en `pnpm balance`). Los
   umbrales nuevos los decide la persona responsable a partir de las mediciones.
 - **Dependencias**: INI-05 (hecha). Desbloquea la medición final de INI-07.
