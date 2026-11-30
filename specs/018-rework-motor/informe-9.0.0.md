@@ -287,3 +287,11 @@ Fases de la apertura en el servidor (mediana / p95, ms):
 - La apertura mejora poco porque la espera pasa a la fase bd, que incluye esperar una conexión del pool: su mediana sube de ~2 s a ~8 s. Lo más probable es que el límite vuelva a ser el pool; no se ha comprobado.
 - La entrega de sobre no mejora: la ejecución 1 supera las dos de referencia y la 2 queda entre ambas.
 - `apertura_ms` (< 3 s) y `entrega_sobre_ms` (< 1 s) siguen sin cumplir sus umbrales, que no se cambian (010/FR-016). `final_ms` pasa a cumplir.
+
+## Cierre de la spec (2026-11-30)
+
+- Partido 8.x terminado en la aplicación (quickstart, sección 6): Richard confirma que se hizo y que todo es correcto.
+- El mismo equipo B de la 010 en la prueba de carga (FR-052): confirmado por Richard.
+- Nota de despliegue de la 9.0.0 en `docs/despliegue.md`.
+- **Excepción a 010/FR-016, aprobada por Richard**: en `desglose.test.ts`, el `resto` de la apertura sin carga pasa del 10 % al 20 % del total. El CI falló con un 12,5 % (21,5 de 172 ms, una sola muestra) con el mismo código que había pasado horas antes. En 30 aperturas en local, `resto` va de 6,1 a 21,6 ms (mediana 9,5); con los ~20 ms de base de datos del CI, se estima que 7 de las 30 superarían el 10 %. 010/FR-001 (10 %) no cambia y se cumple con carga: 0,3 % en la mediana y 0,4 % en el p95 (T084).
+- Richard da por cerrada la spec.
