@@ -4,6 +4,7 @@
  */
 import { sql } from 'drizzle-orm';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import WebSocket from 'ws';
 import { FallosLogin, Limitador } from '../../src/http/limitador';
 import { iniciarBdPruebas, type BdPruebas } from '../helpers/bd';
 import { crearInvitado, crearRegistrado, iniciarServidorAtaque, peticion, smtpDePruebas, tokenRecuperacion, type ServidorAtaque } from './ayudas';
@@ -249,6 +250,30 @@ describe('límites de uso', () => {
     }
     expect(estados.slice(0, 20).every((e) => e === 200)).toBe(true);
     expect(estados.slice(20).every((e) => e === 429)).toBe(true);
+  });
+
+  it('SEG-041: un invitado agota la memoria con pings sin leer las respuestas', async () => {
+    const s = await conLimites();
+    const u = await crearInvitado(s.url);
+    const { cuerpo } = await peticion(s.url, '/api/partidas', { cookie: u.cookie, cuerpo: PARTIDA });
+    const cliente = new WebSocket(`${s.urlWs}/ws?partidaId=${cuerpo.id}`, { headers: { cookie: u.cookie } });
+    cliente.on('error', () => undefined);
+    await new Promise((resolve) => cliente.once('message', resolve));
+    const conexiones = s.app.websocketServer.clients;
+    expect(conexiones.size).toBe(1);
+
+    cliente.pause();
+    const datos = Buffer.alloc(125);
+    let pendiente = 0;
+    // 40 MB en pings, o hasta que el servidor corte; la espera final de cada tanda le deja leerlos.
+    for (let tanda = 0; tanda < 320 && conexiones.size > 0; tanda++) {
+      for (let i = 0; i < 999; i++) cliente.ping(datos, undefined, () => undefined);
+      await new Promise((resolve) => cliente.ping(datos, undefined, resolve));
+      for (const c of conexiones) pendiente = Math.max(pendiente, c.bufferedAmount);
+    }
+    cliente.terminate();
+    expect(pendiente).toBeLessThan(1024 * 1024);
+    await vi.waitFor(() => expect(conexiones.size).toBe(0));
   });
 
   it('SEG-016: un invitado crea más de 3 partidas', async () => {

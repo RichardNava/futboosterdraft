@@ -1,19 +1,19 @@
 # Informe de auditoría de seguridad
 
-**Spec**: [017-auditoria-seguridad-roles](spec.md) | **Fecha**: 2026-11-22 | **Estado**: auditoría repetida: 40 hallazgos corregidos, informe aprobado por Richard el 2026-12-01 (T110)
+**Spec**: [017-auditoria-seguridad-roles](spec.md) | **Fecha**: 2026-11-22 | **Estado**: auditoría repetida: 43 hallazgos corregidos (3 por avisos del 2026-12-01), informe aprobado por Richard el 2026-12-01 (T110)
 
 ## Resumen
 
-**La beta no puede abrirse todavía.** Los 40 hallazgos están corregidos y `pnpm seguridad` bloquea 190 ataques. Richard aprobó
+**La beta no puede abrirse todavía.** Los 43 hallazgos están corregidos y `pnpm seguridad` bloquea 194 ataques. Richard aprobó
 el informe el 2026-12-01 (T110). Falta repetir la revisión sobre lo integrado por INI-16 y tener pagos reales (INI-12).
 
-| Severidad | Primera pasada | SEG-032 | Segunda pasada | Total | Abiertos |
-|---|---|---|---|---|---|
-| Crítica | 1 | 0 | 0 | 1 | 0 |
-| Alta | 7 | 0 | 0 | 7 | 0 |
-| Media | 13 | 1 | 3 | 17 | 0 |
-| Baja | 10 | 0 | 5 | 15 | 0 |
-| **Total** | **31** | **1** | **8** | **40** | **0** |
+| Severidad | Primera pasada | SEG-032 | Segunda pasada | Avisos 2026-12-01 | Total | Abiertos |
+|---|---|---|---|---|---|---|
+| Crítica | 1 | 0 | 0 | 1 | 2 | 0 |
+| Alta | 7 | 0 | 0 | 0 | 7 | 0 |
+| Media | 13 | 1 | 3 | 0 | 17 | 0 |
+| Baja | 10 | 0 | 5 | 2 | 17 | 0 |
+| **Total** | **31** | **1** | **8** | **3** | **43** | **0** |
 
 Hallazgos de la primera pasada:
 
@@ -540,6 +540,39 @@ Se mantienen y constan ya en [contracts/http-admin.md](contracts/http-admin.md):
 - **Estado**: corregido
 - **Cierre**: ataque `SEG-040` de `tests/seguridad/` (repaso-admin). Un id fuera de rango responde `400 ID_INVALIDO`.
 
+### SEG-041. Un invitado puede agotar la memoria del servidor con pings
+
+- **Área**: canal en tiempo real y dependencias
+- **Severidad**: crítica. Con el criterio de FR-002, puede dejar el servicio inutilizable con un esfuerzo mínimo y sin cuenta:
+  basta un invitado con una partida. El aviso de `ws` (GHSA-37g9-w4hg-h9qr, publicado el 2026-12-01) lo clasifica como alto.
+- **Evidencia**: con `ws` 8.22.0 y los límites reales, un invitado que envía unos 40 MB de pings sin leer las respuestas
+  deja 35 MB retenidos en el servidor. `LIMITE_WS` cuenta mensajes, no pings del protocolo, y `LIMITE_IP` solo cubre `/api/`.
+  No se ha llevado el proceso hasta agotar la memoria.
+- **Riesgo**: una sola conexión puede tirar el servidor y, con él, todas las partidas en curso.
+- **Estado**: corregido
+- **Cierre**: ataques `SEG-041` de `tests/seguridad/` (limites y dependencias). `ws` sube a la 8.23.1, que corta la conexión al
+  llegar a 60 respuestas pendientes.
+
+### SEG-042. `react-router` con avisos altos que no afectan al modo en que se usa
+
+- **Área**: dependencias
+- **Severidad**: baja. Los avisos (GHSA-2rq8-3rm6-2w8f y GHSA-qhgm-jj2j-75wj, altos) afectan a los modos Framework y RSC; la web usa
+  `createBrowserRouter` en el navegador, sin renderizado en el servidor.
+- **Evidencia**: `pnpm audit --prod` señala `react-router` 7.18.4.
+- **Riesgo**: bajo, pero impide cumplir SC-011.
+- **Estado**: corregido
+- **Cierre**: ataque `SEG-042` de `tests/seguridad/` (dependencias). Sube a la 7.18.7.
+
+### SEG-043. `cross-spawn` con un aviso crítico en desarrollo
+
+- **Área**: dependencias
+- **Severidad**: baja. El aviso (GHSA-ghv9-86vm-4v8m, crítico) solo afecta a Windows; el paquete llega por herramientas de
+  desarrollo, como ESLint.
+- **Evidencia**: `pnpm audit` señala `cross-spawn` 7.0.6. El CI no lo ve, porque audita solo producción.
+- **Riesgo**: bajo, pero impide cumplir SC-011.
+- **Estado**: corregido
+- **Cierre**: ataque `SEG-043` de `tests/seguridad/` (dependencias). Sube a la 7.1.2.
+
 ## Dependencias
 
 `pnpm audit --prod`: 3 críticos, 8 altos, 36 moderados y 6 bajos. `pnpm audit` completo: 3 críticos, 14 altos, 49
@@ -564,6 +597,10 @@ la versión con los avisos críticos.
 
 **Segunda pasada (2026-11-22)**: `pnpm audit` completo, 0 críticos, 0 altos, 10 moderados y 5 bajos; `pnpm audit --prod`, 0
 críticos, 0 altos, 4 moderados y 4 bajos. `apps/server` declara ya `vitest` 4.1.12, que antes heredaba de la raíz.
+
+**Avisos del 2026-12-01**: `main` falló en la auditoría tras fusionar la 018 sin que cambiara ninguna dependencia, porque ese día se
+publicaron los avisos de SEG-041 a SEG-043. Tras corregirlos: `pnpm audit` completo, 0 críticos, 0 altos, 12 moderados y 5 bajos;
+`pnpm audit --prod`, 0 críticos, 0 altos, 4 moderados y 4 bajos (todos de `fast-uri`).
 
 ## Escaneo externo (OWASP ZAP)
 

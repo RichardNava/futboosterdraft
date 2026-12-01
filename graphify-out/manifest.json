@@ -2484,9 +2484,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/gestion-equipo.spec.ts": {
-    "mtime": 1795317295.5128982,
-    "seen": 1795321858.6128829,
-    "ast_hash": "a5d4dcf6ff91eb6b8b9b4df3e734b4be",
+    "mtime": 1796161521.3091652,
+    "seen": 1796161620.2515073,
+    "ast_hash": "bc8e86244d694bf41c223ece48f9664e",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/identidad.spec.ts": {
@@ -4920,9 +4920,9 @@
     "semantic_hash": ""
   },
   "ROADMAP.md": {
-    "mtime": 1796145612.357275,
-    "seen": 1796145664.1810212,
-    "ast_hash": "fa63f7a2c8a097fce4a2cdc17f068eea",
+    "mtime": 1796157558.3747947,
+    "seen": 1796160631.525785,
+    "ast_hash": "4df6c23ab0742fc4b449cff8ee5a1d03",
     "semantic_hash": ""
   },
   "specs/008-datos-reales-core/checklists/requirements.md": {
@@ -12984,9 +12984,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/dependencias.test.ts": {
-    "mtime": 1795286459.9379663,
-    "seen": 1795294561.312306,
-    "ast_hash": "074e91f26cc2b8a05be2b2d4057b848d",
+    "mtime": 1796157418.6097212,
+    "seen": 1796160631.440221,
+    "ast_hash": "9e5133a8e78e5fd8e9ae49d270741a60",
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/economia.test.ts": {
@@ -13020,9 +13020,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/limites.test.ts": {
-    "mtime": 1795286459.938967,
-    "seen": 1795294561.3123145,
-    "ast_hash": "035af3d1a857e5333d289f42d7349109",
+    "mtime": 1796157418.6107304,
+    "seen": 1796160631.4408221,
+    "ast_hash": "7ad3ddaff02ee65cc7403cf31d57ca01",
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/resumen.ts": {
@@ -13068,9 +13068,9 @@
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/inventario.json": {
-    "mtime": 1795730115.9000392,
-    "seen": 1795731485.9444678,
-    "ast_hash": "b9ea15fa14325ab58751474921861b69",
+    "mtime": 1796157558.3620043,
+    "seen": 1796160631.501368,
+    "ast_hash": "eb61ddb6f98b8505b9cb545fd5296bc8",
     "semantic_hash": ""
   },
   "tools/balance/src/lineaBase.ts": {
@@ -13098,9 +13098,9 @@
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/auditoria.md": {
-    "mtime": 1796145612.356128,
-    "seen": 1796145664.2091494,
-    "ast_hash": "e1c7d58815be884f648fd46f660d3080",
+    "mtime": 1796157558.3378491,
+    "seen": 1796160631.551493,
+    "ast_hash": "7668408c8153ced0d40b0e3070ee647f",
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/checklists/requirements.md": {
@@ -13170,9 +13170,9 @@
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/verificacion.md": {
-    "mtime": 1795731435.4922953,
-    "seen": 1795731486.0008638,
-    "ast_hash": "c713a1975350d466b112f78b973b0414",
+    "mtime": 1796159432.6620104,
+    "seen": 1796160631.5528245,
+    "ast_hash": "24503174db8277951b63724749b49daf",
     "semantic_hash": ""
   },
   "specs/018-rework-motor/checklists/requirements.md": {

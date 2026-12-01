@@ -2046,9 +2046,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796075858.629397,
-    "seen": 1796077417.8993635,
-    "ast_hash": "346f36a91094351af478e98460682348",
+    "mtime": 1796145612.3581302,
+    "seen": 1796145664.180901,
+    "ast_hash": "33de4e1a4376119627d2bc079339e8cd",
     "semantic_hash": ""
   },
   "README.md": {
@@ -4920,9 +4920,9 @@
     "semantic_hash": ""
   },
   "ROADMAP.md": {
-    "mtime": 1796075858.6283474,
-    "seen": 1796077417.899503,
-    "ast_hash": "e2c806aa654efb8452361e3b179d4453",
+    "mtime": 1796145612.357275,
+    "seen": 1796145664.1810212,
+    "ast_hash": "fa63f7a2c8a097fce4a2cdc17f068eea",
     "semantic_hash": ""
   },
   "specs/008-datos-reales-core/checklists/requirements.md": {
@@ -13098,9 +13098,9 @@
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/auditoria.md": {
-    "mtime": 1795730115.8990402,
-    "seen": 1795731485.999954,
-    "ast_hash": "d8049f4afbe2e6377dadfeaaf18b20a3",
+    "mtime": 1796145612.356128,
+    "seen": 1796145664.2091494,
+    "ast_hash": "e1c7d58815be884f648fd46f660d3080",
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/checklists/requirements.md": {
@@ -13110,9 +13110,9 @@
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/checklists/validacion.md": {
-    "mtime": 1795730115.8990402,
-    "seen": 1795731486.000113,
-    "ast_hash": "7387895030f44a614d12bb061ca6be04",
+    "mtime": 1796145612.3571298,
+    "seen": 1796145664.2092817,
+    "ast_hash": "afebe0e5b1df037922280593472be976",
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/contracts/http-admin.md": {
@@ -13158,15 +13158,15 @@
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/spec.md": {
-    "mtime": 1795286459.9507172,
-    "seen": 1795294561.313765,
-    "ast_hash": "472c68b1d712a10daec1f84073f6874f",
+    "mtime": 1796145612.355119,
+    "seen": 1796145664.2101445,
+    "ast_hash": "f3490589c02e40da95739e288f0716e6",
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/tasks.md": {
-    "mtime": 1795730115.9000392,
-    "seen": 1795731486.0008612,
-    "ast_hash": "627da24234bfeef863d0860cf4927c55",
+    "mtime": 1796145612.3546133,
+    "seen": 1796145664.2101474,
+    "ast_hash": "ec95e25c5973f859a377270e264ffa60",
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/verificacion.md": {

@@ -35,7 +35,8 @@
     ],
     "comprobacion": "origen permitido; sesion; participante de la partida",
     "hallazgos": [
-      "SEG-006"
+      "SEG-006",
+      "SEG-041"
     ]
   },
   {
