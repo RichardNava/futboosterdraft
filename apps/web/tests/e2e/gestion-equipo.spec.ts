@@ -170,6 +170,6 @@ test('energía en la gestión (spec 018, FR-020): en el descanso la penalizació
   await expect(gestion.locator('.ficha-equipo[data-casilla="DC"] .indicador-energia')).toHaveCount(0);
   await page.getByRole('button', { name: 'Ayuda: energía de los jugadores' }).click();
   const ayuda = page.getByRole('dialog', { name: 'Energía de los jugadores' });
-  await expect(ayuda).toContainText('Desde el minuto 65 (55 con Presión alta) los jugadores se cansan y rinden menos');
+  await expect(ayuda).toContainText('Los jugadores se cansan desde el minuto 30 y desde el 55, cada uno a su ritmo');
   await expect(ayuda.locator('tbody tr')).toHaveCount(5);
 });
