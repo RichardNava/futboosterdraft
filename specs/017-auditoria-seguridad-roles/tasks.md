@@ -260,7 +260,7 @@ directamente.
 - [X] T107 [P] Añadir `pnpm seguridad` y `pnpm audit --prod --audit-level=high` a `.github/workflows/ci.yml`
 - [X] T108 Ejecutar `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:integration`, `pnpm test:equivalence`, `pnpm e2e`, `pnpm seguridad` y `pnpm audit --audit-level=high`, y anotar el resultado en `specs/017-auditoria-seguridad-roles/checklists/validacion.md` (SC-011, SC-012)
 - [X] T109 Recorrer los escenarios A a H de `specs/017-auditoria-seguridad-roles/quickstart.md` y registrar cada SC en `checklists/validacion.md`
-- [ ] T110 (persona responsable) Cronometrar en el panel cambiar un ajuste y conceder premium de cortesía, menos de 1 minuto cada uno (SC-008), y aprobar el informe final en `specs/017-auditoria-seguridad-roles/checklists/validacion.md`
+- [X] T110 (persona responsable) Cronometrar en el panel cambiar un ajuste y conceder premium de cortesía, menos de 1 minuto cada uno (SC-008), y aprobar el informe final en `specs/017-auditoria-seguridad-roles/checklists/validacion.md`
 - [X] T111 Actualizar `ROADMAP.md` (INI-17), `CLAUDE.md` (órdenes `admin` y `pnpm seguridad`) y ejecutar `graphify update .`
 
 ---

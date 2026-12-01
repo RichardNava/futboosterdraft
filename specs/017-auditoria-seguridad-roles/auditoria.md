@@ -1,11 +1,11 @@
 # Informe de auditoría de seguridad
 
-**Spec**: [017-auditoria-seguridad-roles](spec.md) | **Fecha**: 2026-11-22 | **Estado**: auditoría repetida: 40 hallazgos corregidos, pendiente de la aprobación de la persona responsable (T110)
+**Spec**: [017-auditoria-seguridad-roles](spec.md) | **Fecha**: 2026-11-22 | **Estado**: auditoría repetida: 40 hallazgos corregidos, informe aprobado por Richard el 2026-12-01 (T110)
 
 ## Resumen
 
-**La beta no puede abrirse todavía.** Los 40 hallazgos están corregidos y `pnpm seguridad` bloquea 190 ataques. Falta la
-aprobación de la persona responsable (T110), repetir la revisión al integrar INI-16 y tener pagos reales (INI-12).
+**La beta no puede abrirse todavía.** Los 40 hallazgos están corregidos y `pnpm seguridad` bloquea 190 ataques. Richard aprobó
+el informe el 2026-12-01 (T110). Falta repetir la revisión sobre lo integrado por INI-16 y tener pagos reales (INI-12).
 
 | Severidad | Primera pasada | SEG-032 | Segunda pasada | Total | Abiertos |
 |---|---|---|---|---|---|

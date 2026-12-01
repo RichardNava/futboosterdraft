@@ -59,11 +59,24 @@ y E se hicieron por la API y la consola reales, y su recorrido por el navegador 
 | A. Informe e inventario | Correcto: 16 áreas, 40 hallazgos cerrados, inventario igual a las rutas reales (SC-001, SC-002) |
 | B. Ataques | Correcto: 190 de 190 (SC-003, SC-005, SC-006) |
 | C. Producción | Correcto: salud mínima, `/metrics` y `/api/dev` con 404, secreto corto rechazado sin mostrarlo, euros cerrados |
-| D. Roles y panel | Correcto (SC-004, SC-009). **SC-008 queda para el cronometraje de T110** |
+| D. Roles y panel | Correcto (SC-004, SC-009). SC-008, cronometrado en T110 (ver abajo) |
 | E. Suspensión y cierre | Correcto: conexión cortada en 1,9 s (SC-007) |
 | F. robots.txt | Correcto contra la imagen; reglas validadas por `robots.test.ts` (SC-010) |
 | G. Escaneo externo | Correcto |
 | H. Calidad | Correcto (SC-011, SC-012) |
+
+### Cronometraje y aprobación (T110, 2026-12-01)
+
+Richard hizo las dos tareas a mano en el panel, desde la portada y con la sesión iniciada, con `main` (`e9d4794`), la web de
+desarrollo y una base de datos desechable. Las dos acciones constan en el registro del panel.
+
+| Tarea | Tiempo | Límite (SC-008) |
+|---|---|---|
+| Cambiar el ajuste «Acceso a los niveles de rareza» | 13,28 s | 60 s |
+| Conceder premium de cortesía | 11,01 s | 60 s |
+
+SC-008 se cumple y **Richard aprueba el informe** (2026-12-01). La aprobación cubre la 017 antes de integrar la 018: repetir la
+revisión sobre lo integrado por INI-16 sigue pendiente.
 
 ### Pruebas intermitentes
 
