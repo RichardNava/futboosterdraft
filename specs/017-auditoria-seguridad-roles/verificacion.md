@@ -2,7 +2,7 @@
 
 Generado por `pnpm seguridad`. Cada fila es un ataque que se repite contra el sistema.
 
-**190 de 190 ataques bloqueados.**
+**194 de 194 ataques bloqueados.**
 
 | Ataque | Hallazgo | Resultado |
 |---|---|---|
@@ -49,6 +49,9 @@ Generado por `pnpm seguridad`. Cada fila es un ataque que se repite contra el si
 | desplegar nodemailer con una versión vulnerable | SEG-008 | Bloqueado |
 | desplegar @fastify/static con una versión vulnerable | SEG-008 | Bloqueado |
 | desplegar zod con una versión vulnerable | SEG-008 | Bloqueado |
+| desplegar ws con una versión vulnerable | SEG-041 | Bloqueado |
+| desplegar react-router con una versión vulnerable | SEG-042 | Bloqueado |
+| usar cross-spawn con una versión vulnerable en desarrollo | SEG-043 | Bloqueado |
 | incluir herramientas de pruebas en las dependencias de producción | SEG-009 | Bloqueado |
 | usar undici con una versión vulnerable en desarrollo | SEG-031 | Bloqueado |
 | usar @fastify/busboy con una versión vulnerable en desarrollo | SEG-031 | Bloqueado |
@@ -126,6 +129,7 @@ Generado por `pnpm seguridad`. Cada fila es un ataque que se repite contra el si
 | pedir muchos enlaces para un mismo correo desde varias direcciones | SEG-014 | Bloqueado |
 | crear cuentas en bucle desde el mismo cliente | SEG-015 | Bloqueado |
 | crear invitados en bucle desde el mismo cliente | SEG-015 | Bloqueado |
+| un invitado agota la memoria con pings sin leer las respuestas | SEG-041 | Bloqueado |
 | un invitado crea más de 3 partidas | SEG-016 | Bloqueado |
 | una cuenta lanza 15 creaciones simultáneas | SEG-016 | Bloqueado |
 | colgar el servidor con más creaciones simultáneas que conexiones a la base de datos | SEG-016 | Bloqueado |

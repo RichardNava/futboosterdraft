@@ -16,6 +16,12 @@ const versiones = (nombre: string) =>
 const alMenos = (v: readonly [number, number, number], m: readonly [number, number, number]) =>
   v[0] !== m[0] ? v[0] > m[0] : v[1] !== m[1] ? v[1] > m[1] : v[2] >= m[2];
 
+function comprobarMinima(nombre: string, minima: readonly [number, number, number]): void {
+  const v = versiones(nombre);
+  expect(v.length).toBeGreaterThan(0);
+  for (const x of v) expect(alMenos(x, minima), `${nombre}@${x.join('.')}`).toBe(true);
+}
+
 /** Nombres de todos los paquetes de producción del servidor. */
 function paquetesProduccion(): Set<string> {
   const salida = execSync('pnpm --filter @fbd/server list --prod --depth Infinity --json', { cwd: RAIZ, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
@@ -36,11 +42,11 @@ describe('dependencias', () => {
     ['nodemailer', [10, 0, 6]],
     ['@fastify/static', [10, 1, 1]],
     ['zod', [4, 6, 6]],
-  ] as const)('SEG-008: desplegar %s con una versión vulnerable', (nombre, minima) => {
-    const v = versiones(nombre);
-    expect(v.length).toBeGreaterThan(0);
-    for (const x of v) expect(alMenos(x, minima), `${nombre}@${x.join('.')}`).toBe(true);
-  });
+  ] as const)('SEG-008: desplegar %s con una versión vulnerable', comprobarMinima);
+
+  it('SEG-041: desplegar ws con una versión vulnerable', () => comprobarMinima('ws', [8, 23, 0]));
+  it('SEG-042: desplegar react-router con una versión vulnerable', () => comprobarMinima('react-router', [7, 18, 5]));
+  it('SEG-043: usar cross-spawn con una versión vulnerable en desarrollo', () => comprobarMinima('cross-spawn', [7, 1, 0]));
 
   it('SEG-009: incluir herramientas de pruebas en las dependencias de producción', () => {
     const produccion = paquetesProduccion();

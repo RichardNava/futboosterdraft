@@ -562,7 +562,7 @@ la CPU ya no se satura (~81 %) y la espera pasa a la base de datos ([informe](sp
   - Gestión de roles (RBAC). Hoy no hay roles: la administración se hace por CLI (`ajuste`, `premium`).
   - Crear `robots.txt` (no existe en `apps/web/public/`).
 - **Specs**: [017](specs/017-auditoria-seguridad-roles/spec.md), con su [informe](specs/017-auditoria-seguridad-roles/auditoria.md).
-- **Prioridad / estado**: P0 · **Parcial** (2026-12-01): 40 hallazgos corregidos, 190 ataques bloqueados, roles,
+- **Prioridad / estado**: P0 · **Parcial** (2026-12-01): 43 hallazgos corregidos, 194 ataques bloqueados, roles,
   panel y `robots.txt`. Richard aprobó el informe el 2026-12-01 (T110). Para cerrarla falta
   repetir la revisión sobre lo que ha integrado INI-16. Recoge la revisión de seguridad que antes estaba en INI-10.
 - **Dependencias**: ninguna. Puede ir en paralelo a INI-16. Bloquea INI-10 y debe repetirse en lo que añada INI-18.
