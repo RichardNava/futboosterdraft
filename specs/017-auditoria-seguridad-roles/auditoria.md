@@ -1,19 +1,20 @@
 # Informe de auditoría de seguridad
 
-**Spec**: [017-auditoria-seguridad-roles](spec.md) | **Fecha**: 2026-11-22 | **Estado**: auditoría repetida: 43 hallazgos corregidos (3 por avisos del 2026-12-01), informe aprobado por Richard el 2026-12-01 (T110)
+**Spec**: [017-auditoria-seguridad-roles](spec.md) | **Fecha**: 2026-11-22, tercera pasada el 2026-12-02 | **Estado**: auditoría repetida tres veces, la última sobre la 018: 45 hallazgos corregidos, informe aprobado por Richard el 2026-12-01 (T110)
 
 ## Resumen
 
-**La beta no puede abrirse todavía.** Los 43 hallazgos están corregidos y `pnpm seguridad` bloquea 194 ataques. Richard aprobó
-el informe el 2026-12-01 (T110). Falta repetir la revisión sobre lo integrado por INI-16 y tener pagos reales (INI-12).
+**La beta no puede abrirse todavía**: faltan los pagos reales (INI-12). Los 45 hallazgos están corregidos y `pnpm seguridad`
+bloquea 199 ataques. Richard aprobó el informe el 2026-12-01 (T110). La tercera pasada revisó lo integrado por INI-16
+después de esa aprobación y encontró SEG-044 y SEG-045.
 
-| Severidad | Primera pasada | SEG-032 | Segunda pasada | Avisos 2026-12-01 | Total | Abiertos |
-|---|---|---|---|---|---|---|
-| Crítica | 1 | 0 | 0 | 1 | 2 | 0 |
-| Alta | 7 | 0 | 0 | 0 | 7 | 0 |
-| Media | 13 | 1 | 3 | 0 | 17 | 0 |
-| Baja | 10 | 0 | 5 | 2 | 17 | 0 |
-| **Total** | **31** | **1** | **8** | **3** | **43** | **0** |
+| Severidad | Primera pasada | SEG-032 | Segunda pasada | Avisos 2026-12-01 | Tercera pasada | Total | Abiertos |
+|---|---|---|---|---|---|---|---|
+| Crítica | 1 | 0 | 0 | 1 | 1 | 3 | 0 |
+| Alta | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
+| Media | 13 | 1 | 3 | 0 | 0 | 17 | 0 |
+| Baja | 10 | 0 | 5 | 2 | 1 | 18 | 0 |
+| **Total** | **31** | **1** | **8** | **3** | **2** | **45** | **0** |
 
 Hallazgos de la primera pasada:
 
@@ -33,12 +34,16 @@ Lo que **ha resistido** los ataques:
 - El enlace de recuperación es de un solo uso y caduca en una hora.
 - No se ha encontrado inyección SQL, XSS ni inyección en correos.
 
-### Decisiones de la persona responsable (2026-11-21)
+### Decisiones de la persona responsable (2026-11-21 y 2026-12-02)
 
 1. **SEG-016**: 10 partidas en curso por cuenta registrada y 3 por invitado (FR-032a).
 2. **SEG-031**: `testcontainers` sube a la 11.14, sin cambiar la versión mínima de Node (FR-038, SC-011).
 3. **ZAP**: se añaden `Cross-Origin-Opener-Policy` y `Cross-Origin-Resource-Policy`, sin `Cross-Origin-Embedder-Policy`
    (FR-029). Ver [Escaneo externo](#escaneo-externo-owasp-zap).
+
+Y el 2026-12-02, en la tercera pasada:
+
+4. **SEG-044**: como máximo 100 decisiones por participante y partido.
 
 ## Criterios de severidad (FR-002)
 
@@ -123,9 +128,56 @@ Se mantienen y constan ya en [contracts/http-admin.md](contracts/http-admin.md):
 
 ### Límites de esta pasada
 
-- **INI-16 no está en `main`**: la rama `018-rework-motor` sigue sin integrar y no se ha auditado. Hay que repetir
-  esta revisión sobre lo que cambie al fusionarla (T103).
 - Las pruebas con identificador `SEG-000` demuestran un control que no procede de ningún hallazgo.
+
+## Tercera pasada (T112 a T116, FR-007)
+
+Repite la auditoría sobre lo que integró la 018 (INI-16), de `1efbec8` al merge `48a1e44`: el cierre único de las partidas
+al desplegar el motor 9.0.0, el motor con tácticas y fatiga, y los cambios de `torneo.ts`, `partidoRapido.ts` y la
+economía. La 018 no añade rutas HTTP ni mensajes WebSocket: el inventario sigue igual y su prueba pasa. Encontró **2
+hallazgos nuevos** (SEG-044 y SEG-045), 1 crítico y 1 bajo, los dos corregidos. Los dos ataques fallaron contra el código
+anterior y pasan con la corrección. Ninguno lo introduce la 018: los dos estaban en las decisiones del partido desde la spec
+003, y han salido al revisar las tácticas, que ahora pesan más.
+
+| Área | Qué se revisó | Resultado | Hallazgos |
+|---|---|---|---|
+| Cierre del motor 9.0.0 | Repetición, dos arranques a la vez, devolución, marca `cierre_motor_9`, cierre del panel, partidas ya cerradas | Una sola ejecución y una sola devolución. La marca no está entre las claves del panel ni de la consola | Ninguno |
+| Integridad del juego | Abrir o seguir partidos de una partida cerrada, comandos en cola, premios | `JORNADA_NO_ABIERTA`, la partida sigue `abandonada` y no hay premios ni fragmentos | Ninguno |
+| Tiempo real y entradas | Forma y valores de `partido.decision` y `partido.decisiones`; volumen de decisiones por partido | Sin tope de decisiones; datos mal formados acababan en un error interno | SEG-044, SEG-045 |
+| Coste del motor | Las 70 tácticas válidas, en los dos equipos | La más cara cuesta un 8 % a 17 % más que la neutra (69 ms por partido). No hay táctica que dispare el coste | Ninguno |
+| Visibilidad (FR-024) | Lo que ve cada cuenta de la alineación y la táctica rival antes del partido | Sin cambios de la 018 en la preparación ni en los mensajes. `visibilidad.test.ts` sigue en verde | Ninguno |
+| Web | `IndicadorEnergia`, `GestionEquipo` y `Torneo` | Solo textos y presentación, sin datos nuevos ni HTML sin escapar | Ninguno |
+
+### El cierre del motor 9.0.0 y el registro de administración
+
+El cierre **no es una acción de administración** y no se anota en `registro_admin`:
+
+- Ninguna persona lo pide ni elige sobre qué partidas actúa. Lo ejecuta el código al arrancar, una sola vez, antes de
+  aceptar tráfico. No se puede lanzar desde el panel ni desde la consola, y FR-047 se refiere a esas acciones.
+- El registro necesita un actor (una cuenta administradora o la consola) y el cierre no tiene ninguno. Inventar un actor
+  «sistema» cambiaría el modelo de datos de la 017 para un suceso que no se repite.
+- Ya queda rastro de todo, y no se puede alterar desde la aplicación:
+  - la marca `cierre_motor_9`, con la fecha y el recuento;
+  - un movimiento `devolucion_nivel_rareza` por cada devolución, con la partida como referencia;
+  - un aviso para cada participante;
+  - la línea del registro del servidor al arrancar.
+
+La marca vive en `ajustes`, que no tiene el *trigger* de `registro_admin`. Desde la aplicación no se puede tocar: no está en
+`AJUSTES_CONOCIDOS`, así que el panel responde `404 AJUSTE_NO_ENCONTRADO` y `pnpm ... ajuste` la rechaza (ataque `SEG-000`).
+Quien tenga acceso directo a la base de datos sí podría borrarla, y el siguiente arranque cerraría las partidas de ese
+momento. `docs/despliegue.md` ya lo advierte, y ese acceso equivale a controlar todo el sistema.
+
+El cierre y el cierre del panel no se cruzan. El del motor solo corre al arrancar, antes que el panel, y solo selecciona
+partidas en draft o en torneo. Una partida que el panel ya cerró está `abandonada` y no se vuelve a tocar. El índice
+`movimientos_devolucion_rareza_uq` impide una segunda devolución aunque las dos vías coincidieran. El despliegue exige
+parar antes la versión anterior (`docs/despliegue.md`), así que no hay otra instancia jugando esas partidas.
+
+### Límites de esta pasada
+
+- SEG-044 se midió en el motor, con el ritmo que permite el límite del WebSocket: no se ha llevado un servidor completo
+  hasta dejar de responder.
+- El coste por táctica se midió con equipos sintéticos de media 80 y 30 partidos por táctica, y se repitió la más cara con
+  100. Es orientativo: la medida oficial del coste sigue siendo el job `rendimiento-motor`.
 
 ## Hallazgos
 
@@ -573,6 +625,36 @@ Se mantienen y constan ya en [contracts/http-admin.md](contracts/http-admin.md):
 - **Estado**: corregido
 - **Cierre**: ataque `SEG-043` de `tests/seguridad/` (dependencias). Sube a la 7.1.2.
 
+### SEG-044. Un invitado puede bloquear el servidor con cambios de táctica
+
+- **Área**: canal en tiempo real y límites de uso
+- **Severidad**: crítica. Con el criterio de FR-002, puede dejar el servicio inutilizable con un esfuerzo mínimo y sin
+  cuenta: basta un invitado con un partido 2D contra un NPC.
+- **Evidencia**: en la 2D las decisiones se aplican en la siguiente interrupción, y sin informes de reproducción el partido
+  no avanza. Las decisiones pendientes no tenían tope, y cada lote copia y reaplica todas. Medido en el motor, cada lote
+  cuesta unos 3,6 µs por decisión pendiente: 44 ms con 12.000. Al ritmo que permite el límite (10 mensajes por segundo con
+  20 decisiones cada uno), el partido ocupa todo el hilo principal en unos 2 o 3 minutos, y la cola de comandos y la memoria
+  siguen creciendo.
+- **Riesgo**: una sola conexión deja sin servicio a todas las partidas en curso. Al reanudar, miles de decisiones se
+  guardarían en el partido y se repetirían al reconstruirlo.
+- **Estado**: corregido
+- **Cierre**: ataque `SEG-044` de `tests/seguridad/` (repaso-motor). Como máximo 100 decisiones por participante y partido,
+  entre aplicadas y pendientes (valor decidido por Richard el 2026-12-02). Al superarlo, el lote se rechaza entero con
+  `DEMASIADAS_DECISIONES`. Un humano usa unas decenas y cada confirmación de la web envía unas 8 como mucho. El tope está en
+  el servidor (`loteDecisiones.ts`): el motor no cambia.
+
+### SEG-045. Una decisión mal formada provocaba un error interno
+
+- **Área**: validación de entradas y límites de uso
+- **Severidad**: baja. No cambia el partido ni revela datos: el lote se valida sobre una copia del estado.
+- **Evidencia**: el esquema de `partido.decision` y `partido.decisiones` no comprobaba la forma de `datos`. Con
+  `{ "tipo": "tactica", "datos": {} }`, el motor fallaba al leer la táctica y el servidor respondía `ERROR_INTERNO` y lo
+  anotaba como error. Lo mismo ocurría con lanzadores, formación, recolocación y sustitución mal formados.
+- **Riesgo**: cualquiera con un partido podía llenar el registro de errores y ocultar fallos reales.
+- **Estado**: corregido
+- **Cierre**: ataque `SEG-045` de `tests/seguridad/` (repaso-motor). El servidor comprueba la forma de cada tipo, con los
+  esquemas de la alineación de `@fbd/protocol`, y responde `DECISION_INVALIDA` con el índice de la decisión.
+
 ## Dependencias
 
 `pnpm audit --prod`: 3 críticos, 8 altos, 36 moderados y 6 bajos. `pnpm audit` completo: 3 críticos, 14 altos, 49
@@ -637,6 +719,20 @@ servicio siguió respondiendo.
 | Avisos informativos (caché, aplicación moderna, errores 4xx, sesión identificada) | Informativo | Sin acción: describen el funcionamiento normal |
 
 ZAP usó identificadores de ejemplo y los límites reales de uso, así que en las rutas con `:id` probó sobre todo la validación.
+
+### Tercera pasada (T118, 2026-12-02)
+
+Igual que T105, contra la imagen final con las correcciones de SEG-044 y SEG-045: HTTPS, red y base de datos desechables,
+sesión de administrador y las mismas 72 operaciones, generadas desde `inventario.json`. Resultado: `FAIL: 0` en las dos
+pasadas, ningún error 500 en el registro del servidor y el servicio siguió respondiendo.
+
+| Alerta | Riesgo | Resolución |
+|---|---|---|
+| Inyección SQL en `motivo` (4 rutas: `alineacion/previsualizar`, `partidos/:id/abrir`, `tienda/pase-premium` y `equipaciones`) | Alto, confianza media | **Falso positivo**, el mismo de T105: ninguna de esas rutas lee `motivo` |
+| Falta `Cross-Origin-Embedder-Policy` | Bajo | No se añade, por decisión de la persona responsable (2026-11-21) |
+| Marca de tiempo en el JS | Bajo | Falso positivo: números del bundle |
+| Tipo de contenido inesperado (`/`, `/api` y rutas inventadas) | Bajo | Falso positivo: fuera de `/api/` son pantallas de la web |
+| Avisos informativos (caché, aplicación moderna) | Informativo | Sin acción: describen el funcionamiento normal |
 
 ## Decisiones de riesgo
 

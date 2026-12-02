@@ -263,6 +263,17 @@ directamente.
 - [X] T110 (persona responsable) Cronometrar en el panel cambiar un ajuste y conceder premium de cortesía, menos de 1 minuto cada uno (SC-008), y aprobar el informe final en `specs/017-auditoria-seguridad-roles/checklists/validacion.md`
 - [X] T111 Actualizar `ROADMAP.md` (INI-17), `CLAUDE.md` (órdenes `admin` y `pnpm seguridad`) y ejecutar `graphify update .`
 
+### Tercera pasada: lo integrado por la 018 (FR-007)
+
+- [X] T112 Delimitar la superficie que cambia la 018 (`1efbec8` a `48a1e44`) y confirmar con `apps/server/tests/integration/inventario.test.ts` que no añade rutas HTTP ni mensajes WebSocket
+- [X] T113 Auditar `apps/server/src/actores/cierreMotor9.ts`: idempotencia, una sola devolución con dos arranques a la vez, la marca `cierre_motor_9` fuera del panel y de `pnpm ... ajuste`, su relación con el cierre del panel y con `registro_admin` (FR-047). Ataques `SEG-000` en `apps/server/tests/seguridad/repaso-motor.test.ts`
+- [X] T114 Auditar las tácticas y decisiones que envía el cliente (alineación por HTTP, `partido.decision` y `partido.decisiones`): forma, valores, coste del motor por táctica, volumen y visibilidad de la alineación rival (FR-024). Ataques `SEG-044` y `SEG-045`
+- [X] T115 Auditar `apps/server/src/actores/torneo.ts` y `partidoRapido.ts`: partidos de una partida cerrada, comandos en cola y premios (R21). Ataque `SEG-000`
+- [X] T116 Corregir SEG-044 y SEG-045 en `apps/server/src/actores/loteDecisiones.ts`, después de ver fallar sus ataques contra el código anterior
+- [X] T117 Ejecutar `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:integration`, `pnpm test:equivalence`, `pnpm seguridad`, `pnpm audit --audit-level=high` y `pnpm audit --prod --audit-level=high`, y anotarlo en `checklists/validacion.md`
+- [X] T118 Con el permiso de la persona responsable: ZAP contra la imagen final, escenarios C a F de `quickstart.md` contra esa imagen y `pnpm e2e` completo con una base de datos desechable
+- [X] T119 Documentar la tercera pasada en `auditoria.md` y `contracts/seguridad.md`, poner al día `ROADMAP.md` (INI-17) y `CLAUDE.md`, y ejecutar `graphify update .`
+
 ---
 
 ## Dependencies & Execution Order

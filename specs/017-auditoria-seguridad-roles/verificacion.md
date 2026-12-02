@@ -2,7 +2,7 @@
 
 Generado por `pnpm seguridad`. Cada fila es un ataque que se repite contra el sistema.
 
-**194 de 194 ataques bloqueados.**
+**199 de 199 ataques bloqueados.**
 
 | Ataque | Hallazgo | Resultado |
 |---|---|---|
@@ -172,6 +172,11 @@ Generado por `pnpm seguridad`. Cada fila es un ataque que se repite contra el si
 | los datos de las cuentas del panel quedan en la caché del navegador | SEG-039 | Bloqueado |
 | pedir una carta con un id fuera de rango para tirar la consulta | SEG-040 | Bloqueado |
 | inyectar SQL en el motivo y en los filtros del panel | SEG-000 | Bloqueado |
+| acumular cambios de táctica en un partido 2D en pausa hasta bloquear el servidor | SEG-044 | Bloqueado |
+| enviar decisiones mal formadas para provocar errores internos | SEG-045 | Bloqueado |
+| cambiar o borrar la marca del cierre del motor 9.0.0 desde el panel o la consola | SEG-000 | Bloqueado |
+| dos arranques a la vez devuelven el cobro del nivel de rareza dos veces | SEG-000 | Bloqueado |
+| abrir o seguir un partido de una partida cerrada por el cierre del motor para jugarlo o cobrar premios | SEG-000 | Bloqueado |
 | los buscadores pueden leer la portada y sus recursos | SEG-023 | Bloqueado |
 | un buscador rastrea /api/ | SEG-023 | Bloqueado |
 | un buscador rastrea /api/partidas | SEG-023 | Bloqueado |

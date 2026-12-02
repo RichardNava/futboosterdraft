@@ -1302,10 +1302,12 @@
       "betatester",
       "administrador"
     ],
-    "comprobacion": "sesion y participante al conectar; esquema Zod; participante del partido; requestId",
+    "comprobacion": "sesion y participante al conectar; esquema Zod; participante del partido; requestId; forma de datos por tipo; hasta 100 decisiones por partido",
     "hallazgos": [
       "SEG-006",
-      "SEG-020"
+      "SEG-020",
+      "SEG-044",
+      "SEG-045"
     ]
   },
   {
@@ -1317,10 +1319,12 @@
       "betatester",
       "administrador"
     ],
-    "comprobacion": "sesion y participante al conectar; esquema Zod; participante del partido; requestId",
+    "comprobacion": "sesion y participante al conectar; esquema Zod; participante del partido; requestId; forma de datos por tipo; hasta 100 decisiones por partido",
     "hallazgos": [
       "SEG-006",
-      "SEG-020"
+      "SEG-020",
+      "SEG-044",
+      "SEG-045"
     ]
   },
   {

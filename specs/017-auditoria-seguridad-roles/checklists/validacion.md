@@ -88,3 +88,38 @@ revisión sobre lo integrado por INI-16 sigue pendiente.
   juega con la segunda si la primera choca.
 - `apps/server/tests/integration/gestion-equipo.test.ts` («antes de la prórroga»): **sin cambios**. Busca un empate con semillas
   aleatorias en 20 intentos, así que aún puede fallar por azar. Pasó en las 5 ejecuciones completas de esta ronda.
+
+## Cuarta ronda: tercera pasada sobre lo integrado por la 018 (T117 y T118, 2026-12-02)
+
+En `main` después del merge de la 018 (`29603cd`), con las correcciones de SEG-044 y SEG-045.
+
+| Comprobación | Resultado |
+|---|---|
+| `pnpm lint` y `pnpm typecheck` | Correcto |
+| `pnpm test` | Correcto: 1.472 pruebas en 153 ficheros |
+| `pnpm test:integration` | Correcto: 283 pruebas en 51 ficheros, con el inventario (la 018 no añade rutas ni mensajes) |
+| `pnpm test:equivalence` | Correcto: 134 pruebas en 3 ficheros (la 018 retiró las equivalencias de motores anteriores) |
+| `pnpm seguridad` | Correcto: 199 de 199 ataques bloqueados, con SEG-044, SEG-045 y tres `SEG-000` nuevos |
+| `pnpm audit --audit-level=high` | Sin altos ni críticos: 12 moderados y 5 bajos |
+| `pnpm audit --prod --audit-level=high` | Sin altos ni críticos: 4 moderados y 4 bajos |
+| Imagen de producción | Se construye; el cierre del motor 9.0.0 corre antes de aceptar tráfico |
+
+### Escenarios del quickstart contra la imagen final
+
+Con HTTPS local (Caddy), PostgreSQL desechable y cuentas inventadas. Las acciones se hicieron por la API y la consola reales.
+
+| Escenario | Resultado |
+|---|---|
+| C. Producción | Correcto: salud mínima, `/metrics` y `/api/dev` con 404, `AUTH_SECRET` corto rechazado sin mostrarlo, euros cerrados |
+| D. Roles y panel | Correcto: designación por consola, ajuste, betatester, 1.000 fragmentos una sola vez, 10.001 y quitarse el rol rechazados, registro con 5 entradas, otra cuenta con `403` |
+| E. Suspensión y cierre | Correcto: conexión cortada en 1,2 s (código 4401), login con `403 CUENTA_SUSPENDIDA`, la partida sigue en draft, cierre con aviso sin motivo ni premios |
+| F. robots.txt | Correcto: `text/plain`, solo la portada y sus recursos permitidos (`Allow: /$`), todo lo demás con `Disallow: /` |
+| G. Escaneo externo | Correcto: ZAP sin fallos ni errores 500. Alertas en `auditoria.md` |
+
+### Suite e2e completa (T118)
+
+Con un PostgreSQL desechable, migrado y con el catálogo cargado: **126 correctas, 1 fallo y 2 omitidas** (18,5 min).
+
+- `apps/web/tests/e2e/diseno/menu.spec.ts:60` (logo oficial en el menú): **intermitente, sin relación con esta pasada**, que
+  solo cambia el servidor. El diálogo «Menú» no apareció en 15 s tras el clic. Aislada, pasa 3 de 3 repeticiones con la misma
+  base de datos. La repetición borró los artefactos del fallo, así que la causa queda sin confirmar.

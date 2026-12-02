@@ -28,6 +28,10 @@ Si una regla falla, el proceso termina con un mensaje que nombra la variable y n
 | API con sesión | Usuario | 60 de ráfaga, 20/s | `429` |
 | Toda `/api/` | IP | 300 de ráfaga, 100/s | `429` |
 | WebSocket | Partida y participante | 40 de ráfaga, 10/s | `error DEMASIADOS_MENSAJES` |
+| Decisiones del partido (SEG-044) | Partido y participante | 100, entre aplicadas y pendientes | `ack` con `DEMASIADAS_DECISIONES`; no se aplica ninguna del lote |
+
+Antes del límite, cada decisión se comprueba por su tipo (SEG-045): si `datos` no tiene la forma esperada, el `ack` lleva
+`DECISION_INVALIDA` y el índice de esa decisión.
 
 Al quinto fallo de login seguido, la cuenta registrada recibe un aviso por correo, como máximo uno al día. Un acierto
 reinicia la serie. La respuesta y su tiempo no cambian, exista o no la cuenta, y el aviso no incluye la dirección IP.

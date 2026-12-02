@@ -4,8 +4,8 @@
 
 **Created**: 2026-11-21
 
-**Status**: Implementada y validada: Richard aprobó el [informe](checklists/validacion.md) el 2026-12-01 (T110). Queda repetir la revisión
-sobre lo que ha integrado INI-16 ([ROADMAP](../../ROADMAP.md) INI-17, P0: bloquea INI-10)
+**Status**: Cerrada (2026-12-02). Richard aprobó el [informe](checklists/validacion.md) el 2026-12-01 (T110), y la tercera pasada
+de la auditoría sobre lo integrado por INI-16 corrigió SEG-044 y SEG-045 ([ROADMAP](../../ROADMAP.md) INI-17)
 
 **Input**: User description: "INI-17 del ROADMAP: «Auditoría de seguridad y roles». Spec nueva (será la 017). Prioridad
 P0: bloquea INI-10 (preparación para producción) y está en el camino crítico de la beta abierta, en paralelo a INI-16
