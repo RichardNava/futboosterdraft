@@ -39,6 +39,7 @@ import { RepoTorneo } from './persistencia/repos/torneo';
 import { ServicioAvisos } from './avisos/servicio';
 import { registrarRutasTorneo } from './http/torneo';
 import { registrarRutasPerfil } from './http/perfil';
+import { registrarRutasCuenta } from './http/cuenta';
 import { registrarRutasAspecto } from './http/aspecto';
 import { RepoPartidas } from './persistencia/repos/partidas';
 import { RelojFalso, type Reloj } from './programador/reloj';
@@ -279,6 +280,7 @@ export async function crearServidor(config: ConfigServidor): Promise<Servidor> {
   registrarRutasPartidos(app, auth, gestor);
   registrarRutasTorneo(app, auth, gestor, { avisos });
   registrarRutasPerfil(app, auth, gestor.servicios);
+  registrarRutasCuenta(app, auth, config.db);
   registrarRutasAspecto(app, auth, gestor.servicios);
   registrarRutasColeccion(app, auth, economia);
   registrarRutasTienda(app, auth, economia);

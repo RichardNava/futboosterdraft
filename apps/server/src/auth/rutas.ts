@@ -121,9 +121,11 @@ export function registrarRutasAuth(app: FastifyInstance, auth: Auth, opciones: O
     return responderSesion(reply, respuesta, true);
   });
 
-  app.post<{ Body: { email?: string; password?: string; apodo?: string } }>('/api/auth/registro', async (req, reply) => {
+  app.post<{ Body: { email?: string; password?: string; apodo?: string; aceptaTerminos?: unknown } }>('/api/auth/registro', async (req, reply) => {
     if (!limiteRegistro.permitir(claveCliente(req.ip))) return demasiados(reply);
-    const { email, password, apodo } = req.body ?? {};
+    const { email, password, apodo, aceptaTerminos } = req.body ?? {};
+    // Casilla sin marcar por defecto: tener 14 años o más y aceptar los términos y la privacidad (spec 017, FR-057, FR-058).
+    if (aceptaTerminos !== true) throw errores.validacion('TERMINOS_NO_ACEPTADOS', 'Para registrarte debes tener 14 años o más y aceptar los términos y la política de privacidad');
     if (!apodoValido(apodo)) throw errores.validacion('APODO_INVALIDO', 'El apodo debe tener entre 3 y 20 caracteres, sin símbolos < y >');
     if (typeof email !== 'string' || typeof password !== 'string') {
       throw errores.validacion('DATOS_INVALIDOS', 'Faltan el correo o la contraseña');

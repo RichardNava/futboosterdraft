@@ -94,7 +94,7 @@ test('equipación: rayas verticales blancas y rojas; la vista previa y la chapa 
 test('perfil: «Mi perfil» guarda los valores por defecto', async ({ page }) => {
   await page.goto('/');
   const correo = `perfil-${Date.now()}@pruebas.test`;
-  const r = await page.request.post('/api/auth/registro', { data: { email: correo, password: 'contraseña-segura', apodo: 'Perfilista' } });
+  const r = await page.request.post('/api/auth/registro', { data: { email: correo, aceptaTerminos: true, password: 'contraseña-segura', apodo: 'Perfilista' } });
   expect(r.ok()).toBe(true);
   await page.goto('/perfil');
   await expect(page.getByRole('heading', { name: 'Mi perfil' })).toBeVisible();

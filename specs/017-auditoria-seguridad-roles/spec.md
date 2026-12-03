@@ -4,8 +4,9 @@
 
 **Created**: 2026-11-21
 
-**Status**: Implementada y validada: Richard aprobó el [informe](checklists/validacion.md) el 2026-12-01 (T110). Queda repetir la revisión
-sobre lo que ha integrado INI-16 ([ROADMAP](../../ROADMAP.md) INI-17, P0: bloquea INI-10)
+**Status**: Cerrada (2026-12-03). Richard aprobó el [informe](checklists/validacion.md) el 2026-12-01 (T110). La tercera pasada
+de la auditoría sobre lo integrado por INI-16 corrigió SEG-044 y SEG-045, y la [lista de seguridad y cumplimiento](cumplimiento.md),
+SEG-046 (FR-054 a FR-058). Lo pendiente pasa a INI-10 ([ROADMAP](../../ROADMAP.md))
 
 **Input**: User description: "INI-17 del ROADMAP: «Auditoría de seguridad y roles». Spec nueva (será la 017). Prioridad
 P0: bloquea INI-10 (preparación para producción) y está en el camino crítico de la beta abierta, en paralelo a INI-16
@@ -368,6 +369,21 @@ se permiten.
 
 - **FR-053**: La guía de despliegue DEBE recoger la configuración de seguridad obligatoria, la designación del primer
   administrador y el uso del panel.
+
+#### Lista de seguridad y cumplimiento (añadida el 2026-12-03)
+
+Richard pidió revisar el proyecto contra una lista de 20 puntos de seguridad y 26 de cumplimiento antes de cerrar la spec.
+
+- **FR-054**: Cada punto de la lista DEBE constar en [cumplimiento.md](cumplimiento.md) como cumplido, implementado o
+  pendiente. Si queda pendiente, con el motivo y el requisito para hacerlo.
+- **FR-055**: Una cuenta registrada DEBE poder descargar en un fichero todo lo que el juego guarda de ella. El fichero NO
+  DEBE incluir la contraseña, los tokens de sesión, quién la administró ni datos de otras cuentas.
+- **FR-056**: Los correos con avisos de partidas DEBEN poder desactivarse desde el perfil, y cada correo DEBE indicar cómo
+  hacerlo. Los avisos siguen en la bandeja. Los correos de seguridad (recuperación e intentos de acceso) no se desactivan.
+- **FR-057**: Para crear una cuenta DEBE declararse tener 14 años o más (decisión de Richard, 2026-12-03), con una casilla
+  que empieza sin marcar. Jugar como invitado no pide datos personales ni esa declaración.
+- **FR-058**: La misma casilla DEBE aceptar los términos y la política de privacidad. Se guarda qué versión se aceptó y
+  cuándo, y el cliente no puede elegir ninguno de los dos valores.
 
 ### Key Entities *(include if feature involves data)*
 

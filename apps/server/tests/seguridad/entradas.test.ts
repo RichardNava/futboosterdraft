@@ -33,7 +33,7 @@ describe('entradas', () => {
   });
 
   it.each(MALICIOSOS)('SEG-026: registrarse con el apodo %j', async (apodo) => {
-    const r = await peticion(s.url, '/api/auth/registro', { cuerpo: { email: `apodo${Math.random()}@pruebas.test`, password: 'contraseña-segura', apodo } });
+    const r = await peticion(s.url, '/api/auth/registro', { cuerpo: { email: `apodo${Math.random()}@pruebas.test`, aceptaTerminos: true, password: 'contraseña-segura', apodo } });
     expect(r.estado).toBe(400);
     expect(r.cuerpo.error.codigo).toBe('APODO_INVALIDO');
   });
@@ -56,7 +56,7 @@ describe('entradas', () => {
 
   it('SEG-000: inyectar cabeceras de correo al registrarse o recuperar', async () => {
     const email = 'a@pruebas.test\r\nBcc: victima@pruebas.test';
-    expect((await peticion(s.url, '/api/auth/registro', { cuerpo: { email, password: 'contraseña-segura', apodo: 'Inyector' } })).estado).toBe(400);
+    expect((await peticion(s.url, '/api/auth/registro', { cuerpo: { email, aceptaTerminos: true, password: 'contraseña-segura', apodo: 'Inyector' } })).estado).toBe(400);
     const envio = vi.spyOn(ServicioAvisos.prototype, 'enviarRecuperacion');
     await peticion(s.url, '/api/auth/recuperar', { cuerpo: { email } });
     await new Promise((r) => setTimeout(r, 100));

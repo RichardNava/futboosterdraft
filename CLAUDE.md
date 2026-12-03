@@ -4,7 +4,7 @@ Juego de fútbol manager online basado en un draft de sobres de cartas de jugado
 
 - Principios del proyecto: [.specify/memory/constitution.md](.specify/memory/constitution.md)
 - Iniciativas, prioridades y estado de cada spec: [ROADMAP.md](ROADMAP.md)
-- Especificación en curso: [specs/017-auditoria-seguridad-roles/](specs/017-auditoria-seguridad-roles/) (auditoría de seguridad y roles), aprobada por Richard el 2026-12-01 (T110); falta repetir la revisión sobre lo integrado por la 018. La última cerrada, [specs/018-rework-motor/](specs/018-rework-motor/) (motor 9.0.0: fatiga, tácticas y rendimiento), el 2026-11-30
+- Especificación en curso: ninguna. La última cerrada, [specs/017-auditoria-seguridad-roles/](specs/017-auditoria-seguridad-roles/) (auditoría de seguridad y roles), el 2026-12-03, con la tercera pasada sobre la 018 y la [lista de seguridad y cumplimiento](specs/017-auditoria-seguridad-roles/cumplimiento.md); la anterior, [specs/018-rework-motor/](specs/018-rework-motor/) (motor 9.0.0: fatiga, tácticas y rendimiento), el 2026-11-30
 - Datos del catálogo: `data/core-real.json` (Core) y `data/expansiones-reales.json` (cartas de las expansiones), `data/colecciones.json` (pertenencia, número y sobre de regalo de cada expansión) y `data/cosmeticos.json` (escudos, sobres y packs); `pnpm seed` los carga todos y retira las colecciones de prueba si quedan
 - Las 300 cartas de Core son jugadores reales y su única fuente es `data/core-real.json`; `pnpm --filter @fbd/fixtures core-real` lo valida (solo retratos propios, en `/cartas/retratos-propios/`) y regenera `specs/008-datos-reales-core/sumario.md`
 - Expansiones (spec 016): `pnpm --filter @fbd/fixtures expansiones -- [--origen <dir>] [--solo A|B|C|D]` genera retratos, fondos, iconos, carteles y el icono del fragmento desde el material de origen (ya retirado del repo: las listas y rarezas están en `specs/016-expansiones-reales/fuentes/`), valida las expansiones y escribe `specs/016-expansiones-reales/sumario.md`; en el código, una expansión es una colección de pago (`coleccion`)
@@ -13,7 +13,8 @@ Juego de fútbol manager online basado en un draft de sobres de cartas de jugado
 - Ilustraciones de fondo de Core: `pnpm --filter @fbd/fixtures fondos-core -- --origen <dir>` (WebP en `apps/web/public/cartas/fondos/jugadores/<id>.webp`; escribe `imagen_bg` en `data/core-real.json`)
 - Acceso a los niveles de rareza del draft: `pnpm --filter @fbd/server ajuste acceso_niveles_rareza <libre|restringido>`; premium de cortesía: `pnpm --filter @fbd/server premium <email> <si|no>`
 - Administración (spec 017): panel en `/admin`; por consola, `pnpm --filter @fbd/server admin designar <email>` (solo sin administradores activos) y `pnpm --filter @fbd/server admin cerrar-partida <id> "<motivo>"` (con el servidor en marcha)
-- Seguridad: `pnpm seguridad` repite todos los ataques y regenera `specs/017-auditoria-seguridad-roles/verificacion.md`
+- Seguridad: `pnpm seguridad` repite todos los ataques y regenera `specs/017-auditoria-seguridad-roles/verificacion.md`; secretos en el historial con `gitleaks` y `.gitleaks.toml` (comando en ese fichero)
+- Textos legales: borradores en [docs/legal/](docs/legal/README.md), servidos en `/privacidad`, `/terminos`, `/reembolsos` y `/aviso-legal`; ocultos en producción hasta poner `TEXTOS_LEGALES_PUBLICADOS` a `true` tras la revisión legal
 - Guía de estilos visuales (referencia de la spec 004): [docs/diseno/DESIGN.md](docs/diseno/DESIGN.md)
 - Sonidos (acción → efecto, editable): [docs/juego/sonidos.md](docs/juego/sonidos.md)
 - Virtudes y defectos: [docs/juego/virtudes-y-defectos.md](docs/juego/virtudes-y-defectos.md) (generado; `pnpm --filter @fbd/domain rasgos:doc`)

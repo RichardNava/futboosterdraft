@@ -1,0 +1,13 @@
+# Escaneo de secretos (spec 017, lista de seguridad y cumplimiento). Se repite con:
+#   docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:latest detect --source /repo --redact
+title = "Fútboosterdraft"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Falsos positivos comprobados el 2026-12-03"
+# Hashes SHA-256 y tamaños de ficheros del índice de graphify.
+paths = ['''graphify-out/''']
+# Secreto inventado de los servidores de pruebas: nunca se usa fuera de los tests.
+regexes = ['''secreto-de-pruebas-suficientemente-largo-123''']

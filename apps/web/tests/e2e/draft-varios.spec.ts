@@ -8,7 +8,7 @@ import { expect, test, type Page } from '@playwright/test';
 async function registrar(page: Page): Promise<string> {
   await page.goto('/');
   const apodo = `E2E${randomUUID().slice(0, 6)}`;
-  const r = await page.request.post('/api/auth/registro', { data: { email: `${randomUUID()}@e2e.test`, password: 'contraseña-segura', apodo } });
+  const r = await page.request.post('/api/auth/registro', { data: { email: `${randomUUID()}@e2e.test`, aceptaTerminos: true, password: 'contraseña-segura', apodo } });
   expect(r.ok()).toBe(true);
   return apodo;
 }

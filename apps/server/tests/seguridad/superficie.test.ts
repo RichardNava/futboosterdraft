@@ -109,7 +109,7 @@ describe('superficie expuesta', () => {
     const email = 'registro-secreto@pruebas.test';
     await p(s.url, '/?restablecer=VALOR-SECRETO-1');
     await p(s.url, '/api/catalogo/formaciones?secreto=VALOR-SECRETO-2');
-    await p(s.url, '/api/auth/registro', { cuerpo: { email, password: 'VALOR-SECRETO-3', apodo: 'Registro' } });
+    await p(s.url, '/api/auth/registro', { cuerpo: { email, aceptaTerminos: true, password: 'VALOR-SECRETO-3', apodo: 'Registro' } });
     await p(s.url, '/api/auth/login', { cuerpo: { email, password: 'VALOR-SECRETO-3' }, cabeceras: { cookie: 'x=VALOR-SECRETO-4', authorization: 'Bearer VALOR-SECRETO-5' } });
     await new Promise((r) => setTimeout(r, 50));
     const texto = registros.join('');

@@ -50,7 +50,7 @@ test('con sesión: «Nueva partida» sin partidas y «Continuar partida» con un
 
 test('una equipación negra lleva contorno en la vista previa de «Mi perfil»', async ({ page }) => {
   await page.goto('/');
-  const r = await page.request.post('/api/auth/registro', { data: { email: `negra-${Date.now()}@pruebas.test`, password: 'contraseña-segura', apodo: 'Negra' } });
+  const r = await page.request.post('/api/auth/registro', { data: { email: `negra-${Date.now()}@pruebas.test`, aceptaTerminos: true, password: 'contraseña-segura', apodo: 'Negra' } });
   expect(r.ok()).toBe(true);
   const negra = { primera: { diseno: 'lisa', colores: ['#000000'] }, segunda: { diseno: 'lisa', colores: ['#ffffff'] } };
   const perfil = await page.request.put('/api/perfil', { data: { nombreEquipo: 'Los Negros', equipaciones: negra } });

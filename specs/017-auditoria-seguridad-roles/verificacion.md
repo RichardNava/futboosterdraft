@@ -2,7 +2,7 @@
 
 Generado por `pnpm seguridad`. Cada fila es un ataque que se repite contra el sistema.
 
-**194 de 194 ataques bloqueados.**
+**204 de 204 ataques bloqueados.**
 
 | Ataque | Hallazgo | Resultado |
 |---|---|---|
@@ -45,7 +45,12 @@ Generado por `pnpm seguridad`. Cada fila es un ataque que se repite contra el si
 | distinguir por la respuesta si un correo tiene cuenta al entrar | SEG-029 | Bloqueado |
 | eliminar una cuenta con pase premium | SEG-017 | Bloqueado |
 | un invitado reclama el correo de una cuenta existente | SEG-000 | Bloqueado |
+| leer de la base de datos el token de recuperación para cambiar la contraseña ajena | SEG-046 | Bloqueado |
 | reutilizar un enlace de recuperación o usarlo caducado | SEG-000 | Bloqueado |
+| descargar los datos de otra cuenta, sin sesión o como invitado | SEG-000 | Bloqueado |
+| entrar en una cuenta con un token de sesión leído de una copia de la base de datos | SEG-000 | Bloqueado |
+| registrarse sin aceptar los términos ni declarar la edad | SEG-000 | Bloqueado |
+| seguir recibiendo avisos por correo después de darse de baja | SEG-000 | Bloqueado |
 | desplegar nodemailer con una versión vulnerable | SEG-008 | Bloqueado |
 | desplegar @fastify/static con una versión vulnerable | SEG-008 | Bloqueado |
 | desplegar zod con una versión vulnerable | SEG-008 | Bloqueado |
@@ -172,6 +177,11 @@ Generado por `pnpm seguridad`. Cada fila es un ataque que se repite contra el si
 | los datos de las cuentas del panel quedan en la caché del navegador | SEG-039 | Bloqueado |
 | pedir una carta con un id fuera de rango para tirar la consulta | SEG-040 | Bloqueado |
 | inyectar SQL en el motivo y en los filtros del panel | SEG-000 | Bloqueado |
+| acumular cambios de táctica en un partido 2D en pausa hasta bloquear el servidor | SEG-044 | Bloqueado |
+| enviar decisiones mal formadas para provocar errores internos | SEG-045 | Bloqueado |
+| cambiar o borrar la marca del cierre del motor 9.0.0 desde el panel o la consola | SEG-000 | Bloqueado |
+| dos arranques a la vez devuelven el cobro del nivel de rareza dos veces | SEG-000 | Bloqueado |
+| abrir o seguir un partido de una partida cerrada por el cierre del motor para jugarlo o cobrar premios | SEG-000 | Bloqueado |
 | los buscadores pueden leer la portada y sus recursos | SEG-023 | Bloqueado |
 | un buscador rastrea /api/ | SEG-023 | Bloqueado |
 | un buscador rastrea /api/partidas | SEG-023 | Bloqueado |

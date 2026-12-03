@@ -17,7 +17,7 @@ test('«Mis partidas» sin partidas explica qué falta y ofrece «Nueva partida�
 
 test('guardar el perfil confirma con «Perfil guardado»', async ({ page }) => {
   await page.goto('/');
-  const r = await page.request.post('/api/auth/registro', { data: { email: `estados-${Date.now()}@pruebas.test`, password: 'contraseña-segura', apodo: 'Estados' } });
+  const r = await page.request.post('/api/auth/registro', { data: { email: `estados-${Date.now()}@pruebas.test`, aceptaTerminos: true, password: 'contraseña-segura', apodo: 'Estados' } });
   expect(r.ok()).toBe(true);
   await page.goto('/perfil');
   await page.getByLabel('Nombre del equipo').fill('Los Estados');

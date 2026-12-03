@@ -20,7 +20,7 @@ interface EstadoSesion {
   /** El servidor cerró el canal por falta de sesión (spec 017): si es cierto, vuelve a la portada con el aviso. */
   comprobarSesionTerminada(): Promise<void>;
   entrarComoInvitado(): Promise<void>;
-  registrarse(datos: { email: string; password: string; apodo: string }): Promise<void>;
+  registrarse(datos: { email: string; password: string; apodo: string; aceptaTerminos: boolean }): Promise<void>;
   iniciarSesion(datos: { email: string; password: string }): Promise<void>;
   cerrarSesion(): Promise<void>;
 }

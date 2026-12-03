@@ -60,11 +60,12 @@ export class ServicioAvisos {
   private async enviarCorreo(avisoId: string, a: NuevoAviso): Promise<void> {
     if (!this.transporte) return;
     const usuario = (await this.db.select().from(usuarios).where(eq(usuarios.id, a.usuarioId)).limit(1))[0];
-    if (!usuario || usuario.isAnonymous) return;
+    // Quien los desactiva en su perfil solo los ve en la bandeja (spec 017, FR-056).
+    if (!usuario || usuario.isAnonymous || !usuario.avisosCorreo) return;
     await this.transporte.sendMail({
       to: usuario.email,
       subject: `Fútboosterdraft: ${a.texto}`,
-      text: `${a.texto}\n\n${this.urlPublica}${a.tipo === 'partida_cerrada' ? '/mis-partidas' : `/partidas/${a.partidaId}/torneo`}`,
+      text: `${a.texto}\n\n${this.urlPublica}${a.tipo === 'partida_cerrada' ? '/mis-partidas' : `/partidas/${a.partidaId}/torneo`}\n\n--\nPara dejar de recibir estos avisos por correo, desactívalos en tu perfil: ${this.urlPublica}/perfil`,
     });
     await this.db.update(avisos).set({ enviadoEmailEn: new Date(this.reloj.ahora()) }).where(eq(avisos.id, avisoId));
   }

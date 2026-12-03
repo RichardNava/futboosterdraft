@@ -6,7 +6,6 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer, type AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { sql } from 'drizzle-orm';
 import type { RouteOptions } from 'fastify';
 import pino, { type Logger } from 'pino';
 import { RelojReal } from '../../src/programador/reloj';
@@ -23,6 +22,8 @@ export const URL_PUBLICA_PRODUCCION = 'https://juego.pruebas.test';
 export interface ServidorAtaque extends Servidor {
   url: string;
   urlWs: string;
+  /** Correos recibidos por su SMTP de pruebas (fuera de producción y sin `smtpUrl` propio). */
+  correos: string[];
   cerrar(): Promise<void>;
 }
 
@@ -53,7 +54,7 @@ export const peticionProduccion = (url: string, ruta: string, opciones: Opciones
 export async function registrarProduccion(url: string): Promise<UsuarioPrueba> {
   const id = randomUUID();
   const r = await peticionProduccion(url, '/api/auth/registro', {
-    cuerpo: { email: `${id}@pruebas.test`, password: 'contraseña-segura', apodo: `Jugador${id.slice(0, 6)}` },
+    cuerpo: { email: `${id}@pruebas.test`, aceptaTerminos: true, password: 'contraseña-segura', apodo: `Jugador${id.slice(0, 6)}` },
   });
   if (r.estado !== 200) throw new Error(`No se pudo registrar: ${r.estado} ${JSON.stringify(r.cuerpo)}`);
   const cookie = r.respuesta.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
@@ -95,28 +96,40 @@ export async function smtpDePruebas() {
   };
 }
 
-/** Token del último enlace de recuperación (espera hasta 3 s: el envío no bloquea la respuesta). */
-export async function tokenRecuperacion(bd: BdPruebas): Promise<string> {
+/** Texto de un correo tal como llega por SMTP, sin la codificación quoted-printable. */
+const decodificarCorreo = (crudo: string) => crudo.replace(/=\r?\n/g, '').replace(/=([0-9A-F]{2})/g, (_, h: string) => String.fromCharCode(parseInt(h, 16)));
+
+/**
+ * Token del último enlace de recuperación que ha recibido el servidor de pruebas (espera hasta 3 s: el envío no bloquea
+ * la respuesta). Sale del correo: la base de datos solo guarda su hash (SEG-046).
+ */
+export async function tokenRecuperacion(s: Pick<ServidorAtaque, 'correos'>, previos = 0): Promise<string> {
   for (let i = 0; i < 60; i++) {
-    const filas = await bd.db.execute<{ identificador: string }>(
-      sql`select identificador from verificaciones where identificador like 'reset-password:%' order by expira_en desc limit 1`,
-    );
-    const fila = filas.rows[0];
-    if (fila) return fila.identificador.slice('reset-password:'.length);
+    const enlaces = s.correos.slice(previos).flatMap((c) => /\?restablecer=([^\s]+)/.exec(decodificarCorreo(c))?.[1] ?? []);
+    if (enlaces.length) return decodeURIComponent(enlaces.at(-1)!);
     await new Promise((r) => setTimeout(r, 50));
   }
-  throw new Error('No se generó el enlace de recuperación');
+  throw new Error('No llegó el correo de recuperación');
 }
 
 /** Servidor de pruebas para lanzar ataques. En producción no admite dos a la vez: cambia `process.env`. */
 export async function iniciarServidorAtaque(bd: BdPruebas, opciones: OpcionesAtaque = {}): Promise<ServidorAtaque> {
   if (!opciones.produccion) {
-    return iniciarServidorPruebas(bd, undefined, {
+    const smtp = opciones.smtpUrl ? null : await smtpDePruebas();
+    const servidor = await iniciarServidorPruebas(bd, undefined, {
       ...(opciones.limitesReales ? { limitesReales: true } : {}),
       ...(opciones.alRegistrarRuta ? { alRegistrarRuta: opciones.alRegistrarRuta } : {}),
       ...(opciones.proxiesConfianza === undefined ? {} : { proxiesConfianza: opciones.proxiesConfianza }),
-      ...(opciones.smtpUrl ? { smtpUrl: opciones.smtpUrl } : {}),
+      smtpUrl: opciones.smtpUrl ?? smtp!.url,
     });
+    return {
+      ...servidor,
+      correos: smtp?.correos ?? [],
+      async cerrar() {
+        await servidor.cerrar();
+        await smtp?.cerrar();
+      },
+    };
   }
 
   const entorno = { nodeEnv: process.env.NODE_ENV, carpetaWeb: process.env.CARPETA_WEB };
@@ -149,6 +162,7 @@ export async function iniciarServidorAtaque(bd: BdPruebas, opciones: OpcionesAta
     const { port } = servidor.app.server.address() as AddressInfo;
     return {
       ...servidor,
+      correos: [],
       url: `http://127.0.0.1:${port}`,
       urlWs: `ws://127.0.0.1:${port}`,
       async cerrar() {

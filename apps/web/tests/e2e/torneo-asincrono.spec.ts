@@ -26,7 +26,7 @@ const avanzarReloj = (r: APIRequestContext, ms: number) => r.post('/api/dev/relo
 async function registrar(page: Page): Promise<void> {
   await page.goto('/');
   const r = await page.request.post('/api/auth/registro', {
-    data: { email: `${randomUUID()}@e2e.test`, password: 'contraseña-segura', apodo: `E2E${randomUUID().slice(0, 6)}` },
+    data: { email: `${randomUUID()}@e2e.test`, aceptaTerminos: true, password: 'contraseña-segura', apodo: `E2E${randomUUID().slice(0, 6)}` },
   });
   expect(r.ok()).toBe(true);
 }

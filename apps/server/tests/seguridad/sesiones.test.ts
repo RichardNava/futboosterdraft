@@ -55,7 +55,7 @@ describe('sesiones revocadas en tiempo real', () => {
     const { cierre } = await abrir(s, u);
     const codigo = cierre();
     await peticion(s.url, '/api/auth/recuperar', { cuerpo: { email: u.email } });
-    const token = await tokenRecuperacion(bd);
+    const token = await tokenRecuperacion(s);
     await peticion(s.url, '/api/auth/restablecer', { cuerpo: { token, password: 'contraseña-nueva' } });
     expect(await codigo).toBe(4401);
   });

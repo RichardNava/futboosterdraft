@@ -209,6 +209,42 @@
   {
     "tipo": "http",
     "metodo": "GET",
+    "ruta": "/api/cuenta/datos",
+    "acceso": [
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "requiereRegistrado; solo la propia cuenta; sin contraseña, tokens ni administradores; no-store",
+    "hallazgos": []
+  },
+  {
+    "tipo": "http",
+    "metodo": "GET",
+    "ruta": "/api/cuenta/avisos-correo",
+    "acceso": [
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "requiereRegistrado; solo la propia cuenta",
+    "hallazgos": []
+  },
+  {
+    "tipo": "http",
+    "metodo": "PUT",
+    "ruta": "/api/cuenta/avisos-correo",
+    "acceso": [
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "requiereRegistrado; esquema Zod; solo la propia cuenta",
+    "hallazgos": []
+  },
+  {
+    "tipo": "http",
+    "metodo": "GET",
     "ruta": "/api/me",
     "acceso": [
       "invitado",
@@ -1302,10 +1338,12 @@
       "betatester",
       "administrador"
     ],
-    "comprobacion": "sesion y participante al conectar; esquema Zod; participante del partido; requestId",
+    "comprobacion": "sesion y participante al conectar; esquema Zod; participante del partido; requestId; forma de datos por tipo; hasta 100 decisiones por partido",
     "hallazgos": [
       "SEG-006",
-      "SEG-020"
+      "SEG-020",
+      "SEG-044",
+      "SEG-045"
     ]
   },
   {
@@ -1317,10 +1355,12 @@
       "betatester",
       "administrador"
     ],
-    "comprobacion": "sesion y participante al conectar; esquema Zod; participante del partido; requestId",
+    "comprobacion": "sesion y participante al conectar; esquema Zod; participante del partido; requestId; forma de datos por tipo; hasta 100 decisiones por partido",
     "hallazgos": [
       "SEG-006",
-      "SEG-020"
+      "SEG-020",
+      "SEG-044",
+      "SEG-045"
     ]
   },
   {

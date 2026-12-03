@@ -18,6 +18,7 @@ import { Perfil } from '../pantallas/Perfil';
 import { Torneo } from '../pantallas/Torneo';
 import { Duelos } from '../pantallas/Duelos';
 import { Marco } from './Marco';
+import { TextoLegal } from '../pantallas/TextoLegal';
 import { PantallaCargando } from '../componentes/Esqueleto';
 
 /** Pantallas de prueba: solo se incluyen en desarrollo. */
@@ -142,6 +143,8 @@ const router = createBrowserRouter([
             },
           ]
         : []),
+      // Textos legales (spec 017): públicos, sin sesión.
+      ...(['privacidad', 'terminos', 'reembolsos', 'aviso-legal'] as const).map((id) => ({ path: `/${id}`, element: <TextoLegal id={id} /> })),
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },

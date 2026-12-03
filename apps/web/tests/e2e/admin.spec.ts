@@ -12,7 +12,7 @@ async function cuenta(browser: Browser, apodo: string): Promise<{ page: Page; em
   const page = await contexto.newPage();
   const email = `e2e-${randomUUID()}@pruebas.test`;
   await page.goto('/');
-  expect((await page.request.post('/api/auth/registro', { data: { email, password: PASSWORD, apodo } })).status()).toBe(200);
+  expect((await page.request.post('/api/auth/registro', { data: { email, aceptaTerminos: true, password: PASSWORD, apodo } })).status()).toBe(200);
   return { page, email };
 }
 

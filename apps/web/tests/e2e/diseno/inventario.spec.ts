@@ -15,7 +15,7 @@ test('inventario: panel de administración (spec 017)', async ({ page }) => {
   test.setTimeout(300_000);
   const email = `e2e-${randomUUID()}@pruebas.test`;
   await page.goto('/');
-  expect((await page.request.post('/api/auth/registro', { data: { email, password: 'contraseña-segura', apodo: 'Admin diseño' } })).status()).toBe(200);
+  expect((await page.request.post('/api/auth/registro', { data: { email, aceptaTerminos: true, password: 'contraseña-segura', apodo: 'Admin diseño' } })).status()).toBe(200);
   fijarRol(email, 'administrador');
   try {
     await page.goto('/admin');
@@ -171,7 +171,7 @@ test('inventario: derrota y campeón', async ({ page }) => {
 
 test('inventario: bandeja de avisos de un usuario registrado', async ({ page }) => {
   await page.goto('/');
-  const r = await page.request.post('/api/auth/registro', { data: { email: `inventario-${Date.now()}@pruebas.test`, password: 'contraseña-segura', apodo: 'Inventario' } });
+  const r = await page.request.post('/api/auth/registro', { data: { email: `inventario-${Date.now()}@pruebas.test`, aceptaTerminos: true, password: 'contraseña-segura', apodo: 'Inventario' } });
   expect(r.ok()).toBe(true);
   await page.goto('/');
   await page.getByRole('button', { name: /Avisos/ }).click();

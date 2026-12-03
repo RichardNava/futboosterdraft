@@ -100,7 +100,7 @@ describe('matriz de permisos en la API', () => {
   it('SEG-000: asignarse un rol al registrarse', async () => {
     const email = `${randomUUID()}@pruebas.test`;
     const r = await peticion(s.url, '/api/auth/registro', {
-      cuerpo: { email, password: 'contraseña-segura', apodo: 'Atacante', rol: 'administrador', suspendidaEn: null },
+      cuerpo: { email, aceptaTerminos: true, password: 'contraseña-segura', apodo: 'Atacante', rol: 'administrador', suspendidaEn: null },
     });
     expect(r.estado).toBe(200);
     expect(r.cuerpo.usuario.rol).toBe('jugador');

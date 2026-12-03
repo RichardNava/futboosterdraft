@@ -39,7 +39,7 @@ describe('cuentas', () => {
 
   it('SEG-025: leer el token de sesión en la respuesta de login y registro', async () => {
     const email = 'cuerpo@pruebas.test';
-    const registro = await peticion(s.url, '/api/auth/registro', { cuerpo: { email, password: 'contraseña-segura', apodo: 'SinFicha' } });
+    const registro = await peticion(s.url, '/api/auth/registro', { cuerpo: { email, aceptaTerminos: true, password: 'contraseña-segura', apodo: 'SinFicha' } });
     const login = await peticion(s.url, '/api/auth/login', { cuerpo: { email, password: 'contraseña-segura' } });
     for (const r of [registro, login]) {
       expect(r.estado).toBe(200);
@@ -63,7 +63,7 @@ describe('cuentas', () => {
 
   it('SEG-028: el registro no acepta un correo ya usado y no revela nada más', async () => {
     const u = await crearRegistrado(s.url);
-    const r = await peticion(s.url, '/api/auth/registro', { cuerpo: { email: u.email, password: 'contraseña-segura', apodo: 'Repetido' } });
+    const r = await peticion(s.url, '/api/auth/registro', { cuerpo: { email: u.email, aceptaTerminos: true, password: 'contraseña-segura', apodo: 'Repetido' } });
     expect(r.estado).toBe(422);
     expect(JSON.stringify(r.cuerpo)).not.toContain(u.id);
   });
@@ -113,22 +113,36 @@ describe('cuentas', () => {
     const invitado = await crearInvitado(s.url);
     const r = await peticion(s.url, '/api/auth/registro', {
       cookie: invitado.cookie,
-      cuerpo: { email: victima.email, password: 'contraseña-del-atacante', apodo: 'Atacante' },
+      cuerpo: { email: victima.email, aceptaTerminos: true, password: 'contraseña-del-atacante', apodo: 'Atacante' },
     });
     expect(r.estado).toBe(422);
     expect((await peticion(s.url, '/api/auth/login', { cuerpo: { email: victima.email, password: 'contraseña-del-atacante' } })).estado).toBe(401);
     expect((await peticion(s.url, '/api/auth/login', { cuerpo: { email: victima.email, password: 'contraseña-segura' } })).estado).toBe(200);
   });
 
+  it('SEG-046: leer de la base de datos el token de recuperación para cambiar la contraseña ajena', async () => {
+    const u = await crearRegistrado(s.url);
+    const previos = s.correos.length;
+    await peticion(s.url, '/api/auth/recuperar', { cuerpo: { email: u.email } });
+    const token = await tokenRecuperacion(s, previos);
+    // Quien lea una copia de la base de datos no encuentra el token que permite usarlo.
+    const filas = (await bd.db.execute<{ identificador: string; valor: string }>(sql`select identificador, valor from verificaciones`)).rows;
+    expect(filas.length).toBeGreaterThan(0);
+    expect(filas.some((f) => f.identificador.includes(token) || f.valor.includes(token))).toBe(false);
+    expect((await peticion(s.url, '/api/auth/restablecer', { cuerpo: { token, password: 'contraseña-nueva' } })).estado).toBe(200);
+  });
+
   it('SEG-000: reutilizar un enlace de recuperación o usarlo caducado', async () => {
     const u = await crearRegistrado(s.url);
+    let previos = s.correos.length;
     await peticion(s.url, '/api/auth/recuperar', { cuerpo: { email: u.email } });
-    const token = await tokenRecuperacion(bd);
+    const token = await tokenRecuperacion(s, previos);
     expect((await peticion(s.url, '/api/auth/restablecer', { cuerpo: { token, password: 'contraseña-nueva' } })).estado).toBe(200);
     expect((await peticion(s.url, '/api/auth/restablecer', { cuerpo: { token, password: 'otra-contraseña' } })).estado).toBe(400);
 
+    previos = s.correos.length;
     await peticion(s.url, '/api/auth/recuperar', { cuerpo: { email: u.email } });
-    const caducado = await tokenRecuperacion(bd);
+    const caducado = await tokenRecuperacion(s, previos);
     await bd.db.execute(sql`update verificaciones set expira_en = now() - interval '1 minute'`);
     expect((await peticion(s.url, '/api/auth/restablecer', { cuerpo: { token: caducado, password: 'tercera-contraseña' } })).estado).toBe(400);
   });
