@@ -22,7 +22,8 @@ COPY tools/fixtures/package.json tools/fixtures/
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 COPY . .
-RUN pnpm -r build
+# Con el almacén de pnpm: la web genera `licencias.txt` con `pnpm licenses` (spec 017).
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm -r build
 # Servidor con solo sus dependencias de producción (los paquetes @fbd/* ya van dentro del bundle).
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm --filter @fbd/server deploy --prod /salida
 

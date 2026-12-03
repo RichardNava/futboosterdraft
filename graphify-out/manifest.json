@@ -150,9 +150,9 @@
     "semantic_hash": "36421750385f4073f056a6151f3f3711"
   },
   "apps/server/drizzle/meta/_journal.json": {
-    "mtime": 1795257087.4296682,
-    "seen": 1796252620.847289,
-    "ast_hash": "aa3ddcc589e138e9dacdcb23ef19d77d",
+    "mtime": 1796306945.7187054,
+    "seen": 1796322018.091572,
+    "ast_hash": "1787a1cdf49811716d14099acfd5b35b",
     "semantic_hash": ""
   },
   "apps/server/package.json": {
@@ -258,21 +258,21 @@
     "semantic_hash": ""
   },
   "apps/server/src/auth/auth.ts": {
-    "mtime": 1795299228.707031,
-    "seen": 1796252620.8473434,
-    "ast_hash": "e646de7789147dd1c385e5d87321d486",
+    "mtime": 1796306957.8255198,
+    "seen": 1796322018.0964065,
+    "ast_hash": "3e07591267c998a16ec789036aa1af62",
     "semantic_hash": ""
   },
   "apps/server/src/auth/rutas.ts": {
-    "mtime": 1795313168.0905838,
-    "seen": 1796252620.8473446,
-    "ast_hash": "7f48b2ff035a4bb0199c5be8ef2d6872",
+    "mtime": 1796306957.8255198,
+    "seen": 1796322018.0964093,
+    "ast_hash": "e35e6c2e2e5f2c4cc0eddf0a41fc845e",
     "semantic_hash": ""
   },
   "apps/server/src/avisos/servicio.ts": {
-    "mtime": 1795313356.0853806,
-    "seen": 1796252620.847346,
-    "ast_hash": "7dd6e967c6cc0724e870818ef5953f43",
+    "mtime": 1796307120.9085815,
+    "seen": 1796322018.0964115,
+    "ast_hash": "7ba7fca167309e0e08bbabc5d3fbc047",
     "semantic_hash": ""
   },
   "apps/server/src/entorno.ts": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/persistencia/esquema/base.ts": {
-    "mtime": 1795257085.2535825,
-    "seen": 1796252620.8473864,
-    "ast_hash": "85d9c021dcd6d5ebf37b331903cdcf54",
+    "mtime": 1796306920.9178154,
+    "seen": 1796322018.1001456,
+    "ast_hash": "8b705b26dddc2732ee4684f778dbaa5f",
     "semantic_hash": ""
   },
   "apps/server/src/persistencia/esquema/draft.ts": {
@@ -468,9 +468,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/servidor.ts": {
-    "mtime": 1795299232.1229122,
-    "seen": 1796252620.8474426,
-    "ast_hash": "fd05920523560ccc169f561e926e310a",
+    "mtime": 1796307103.6366084,
+    "seen": 1796322018.103551,
+    "ast_hash": "0130cd9ccc49c637601f3933b91a997b",
     "semantic_hash": ""
   },
   "apps/server/src/ws/pasarela.ts": {
@@ -528,15 +528,15 @@
     "semantic_hash": "5927c2dbbc6cf57cb6f984c4a015caa8"
   },
   "apps/server/tests/helpers/usuarios.ts": {
-    "mtime": 1795194389.3189654,
-    "seen": 1796252620.8474739,
-    "ast_hash": "e084016f6b7edb147d2fc86cafc2d94b",
+    "mtime": 1796306985.9601128,
+    "seen": 1796322018.1063015,
+    "ast_hash": "28b7c76c567b79fb7f625f02424bb0c6",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/auth.test.ts": {
-    "mtime": 1795259623.9312353,
-    "seen": 1796252620.8474789,
-    "ast_hash": "4795fce5e694519607cd661134af10be",
+    "mtime": 1796306985.9613752,
+    "seen": 1796322018.1066203,
+    "ast_hash": "ff44002f13f91385592a4aafcae97033",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/avanzar.test.ts": {
@@ -666,9 +666,9 @@
     "semantic_hash": ""
   },
   "apps/web/package.json": {
-    "mtime": 1792592850.7633944,
-    "seen": 1796252620.8476179,
-    "ast_hash": "f94eb5a2511cf9b82c0802d8b8d4c0d7",
+    "mtime": 1796307434.2805653,
+    "seen": 1796322018.119929,
+    "ast_hash": "e16340f356468467f5b6d5504d71e6c8",
     "semantic_hash": ""
   },
   "apps/web/playwright.config.ts": {
@@ -690,9 +690,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/Rutas.tsx": {
-    "mtime": 1795299532.2443218,
-    "seen": 1796252620.8476293,
-    "ast_hash": "590b2129b376deb84d4183032204ce05",
+    "mtime": 1796307352.9638126,
+    "seen": 1796322018.121118,
+    "ast_hash": "45afa4a341ae7a947e83e3c3d3e28e9b",
     "semantic_hash": ""
   },
   "apps/web/src/campo2d/Lienzo2D.tsx": {
@@ -828,9 +828,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/estado/sesion.ts": {
-    "mtime": 1795313355.7872486,
-    "seen": 1796252620.8477912,
-    "ast_hash": "6c5a7a3fd2316b84e7547188be619167",
+    "mtime": 1796307026.3818972,
+    "seen": 1796322018.1374772,
+    "ast_hash": "cf0dc02606e747d048234e2e29f46038",
     "semantic_hash": ""
   },
   "apps/web/src/main.tsx": {
@@ -858,9 +858,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/Inicio.tsx": {
-    "mtime": 1795256373.8532734,
-    "seen": 1796252620.847804,
-    "ast_hash": "6104014064d34c8335ec4a1131eb4d67",
+    "mtime": 1796307352.9628263,
+    "seen": 1796322018.1385477,
+    "ast_hash": "5bffbcbf7a6f6ee79808772f97bab470",
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/MisPartidas.tsx": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/ayudas.ts": {
-    "mtime": 1795299618.3876488,
-    "seen": 1796252620.8478444,
-    "ast_hash": "330b527b3fbe6e861bb2934ab5b24459",
+    "mtime": 1796306985.9848385,
+    "seen": 1796322018.1420503,
+    "ast_hash": "957dfd6753ec37c647db707d4eacd1eb",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/cartas.spec.ts": {
@@ -978,9 +978,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/draft-varios.spec.ts": {
-    "mtime": 1792484980.7834404,
-    "seen": 1796252620.8478794,
-    "ast_hash": "f7a3c7c0e3c3e772f79ce5a5e66fc5cb",
+    "mtime": 1796306986.0365572,
+    "seen": 1796322018.144981,
+    "ast_hash": "a58142de2bbbd3153a37510d162ef70a",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/finalizar.spec.ts": {
@@ -990,9 +990,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/navegacion.spec.ts": {
-    "mtime": 1795154545.191577,
-    "seen": 1796252620.8478885,
-    "ast_hash": "610bbcaba10c8795e1789def366c452b",
+    "mtime": 1796306986.0691898,
+    "seen": 1796322018.1456037,
+    "ast_hash": "1723fc4889528a9be240167940ec2375",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/partido-2d.spec.ts": {
@@ -1008,9 +1008,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/torneo-asincrono.spec.ts": {
-    "mtime": 1793982621.4571214,
-    "seen": 1796252620.8479016,
-    "ast_hash": "5351c311b1dfc6ec96eca42bcb685581",
+    "mtime": 1796306986.1025417,
+    "seen": 1796322018.1466737,
+    "ast_hash": "868ecb009b63132494b45f1b1578efe4",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/torneo.spec.ts": {
@@ -2046,9 +2046,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796251324.5090666,
-    "seen": 1796252620.8486862,
-    "ast_hash": "1adaac9114bc597ea397284d7a16d5c9",
+    "mtime": 1796319977.4471726,
+    "seen": 1796322018.224461,
+    "ast_hash": "078254a2b3d23794b70598d5d8993480",
     "semantic_hash": ""
   },
   "README.md": {
@@ -2070,9 +2070,9 @@
     "semantic_hash": "5d9adb618448c82498a1711504f10c9e"
   },
   "docs/despliegue.md": {
-    "mtime": 1796146115.8863058,
-    "seen": 1796252620.8486962,
-    "ast_hash": "920f3888e2f94c71e60b65ae560b0bce",
+    "mtime": 1796307794.060569,
+    "seen": 1796322018.2250688,
+    "ast_hash": "ceca02c1b9a72b779d9577a2a2801196",
     "semantic_hash": ""
   },
   "pnpm-workspace.yaml": {
@@ -2472,9 +2472,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/Perfil.tsx": {
-    "mtime": 1794532742.7211843,
-    "seen": 1796252620.8478143,
-    "ast_hash": "abc614b2836eeaf7d84484a7b3589a08",
+    "mtime": 1796307601.004171,
+    "seen": 1796322018.1395237,
+    "ast_hash": "fa0eba4c7605bb356bcdef45fca457be",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/boton-principal.spec.ts": {
@@ -2490,9 +2490,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/identidad.spec.ts": {
-    "mtime": 1795344367.267513,
-    "seen": 1796252620.8478856,
-    "ast_hash": "10ffef995a569d9ef56803bf6b062b82",
+    "mtime": 1796306986.0545218,
+    "seen": 1796322018.1454546,
+    "ast_hash": "6bf3895dfeed83e56d979a2ded96956f",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/modo-partido.spec.ts": {
@@ -2856,15 +2856,15 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/diseno/estados.spec.ts": {
-    "mtime": 1792592850.811023,
-    "seen": 1796252620.8478594,
-    "ast_hash": "fd152d358f0adc41b5c6cf59681b0fd0",
+    "mtime": 1796306986.0039992,
+    "seen": 1796322018.1433566,
+    "ast_hash": "aaeea3916de17931781abd4edbc7317f",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/diseno/inventario.spec.ts": {
-    "mtime": 1795299618.87699,
-    "seen": 1796252620.847861,
-    "ast_hash": "26afeb1b2027660bfbd1416614419ad6",
+    "mtime": 1796306986.0190184,
+    "seen": 1796322018.1433592,
+    "ast_hash": "97861f81c898f13e285e5b13c735efec",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/diseno/jerarquia.spec.ts": {
@@ -2886,9 +2886,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/diseno/portada.spec.ts": {
-    "mtime": 1793978906.5268679,
-    "seen": 1796252620.8478668,
-    "ast_hash": "85c11ba3b7b139a2b0bc7217658f7e39",
+    "mtime": 1796306986.021056,
+    "seen": 1796322018.1438262,
+    "ast_hash": "726073d7d75f55f6b3d5d0c69d307bd8",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/diseno/teclado.spec.ts": {
@@ -4920,9 +4920,9 @@
     "semantic_hash": ""
   },
   "ROADMAP.md": {
-    "mtime": 1796251324.5090666,
-    "seen": 1796252620.8486896,
-    "ast_hash": "b1a5d6ae291bc5eab6e9b4f022079753",
+    "mtime": 1796319977.435101,
+    "seen": 1796322018.2246091,
+    "ast_hash": "ab6789a2b54532ea6f76eadc251fae70",
     "semantic_hash": ""
   },
   "specs/008-datos-reales-core/checklists/requirements.md": {
@@ -12966,21 +12966,21 @@
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/autorizacion.test.ts": {
-    "mtime": 1795256305.0120926,
-    "seen": 1796252620.84756,
-    "ast_hash": "90d7e29a20e574da3cc7100507e82d70",
+    "mtime": 1796306740.2718146,
+    "seen": 1796322018.114394,
+    "ast_hash": "1572acd05e0590338dc0c9865719d07f",
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/ayudas.ts": {
-    "mtime": 1795284061.5572202,
-    "seen": 1796252620.8475618,
-    "ast_hash": "891facf0fad19ae48a90a08680db2ef8",
+    "mtime": 1796307378.2148426,
+    "seen": 1796322018.1143994,
+    "ast_hash": "172ba4110516f2eb2c4a01fe6d005d63",
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/cuentas.test.ts": {
-    "mtime": 1795257674.8910782,
-    "seen": 1796252620.8475635,
-    "ast_hash": "bc591874bd2a84fc2c67b3c8ed7ab404",
+    "mtime": 1796306985.9613752,
+    "seen": 1796322018.1144042,
+    "ast_hash": "f005ff5d4b45fc2d66739de3b220fb33",
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/dependencias.test.ts": {
@@ -13002,9 +13002,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/entradas.test.ts": {
-    "mtime": 1795257255.3899922,
-    "seen": 1796252620.8475702,
-    "ast_hash": "88191387f09c353e0d4a65b0ec26967f",
+    "mtime": 1796306985.963376,
+    "seen": 1796322018.1151488,
+    "ast_hash": "3c3544ff0e430868347b6cdb653ebfde",
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/idempotencia.test.ts": {
@@ -13020,9 +13020,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/limites.test.ts": {
-    "mtime": 1796246324.6244283,
-    "seen": 1796252620.8475747,
-    "ast_hash": "7ad3ddaff02ee65cc7403cf31d57ca01",
+    "mtime": 1796306985.9638891,
+    "seen": 1796322018.1156063,
+    "ast_hash": "d731c79b84a300b89f4c156c5016ef7d",
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/resumen.ts": {
@@ -13038,15 +13038,15 @@
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/sesiones.test.ts": {
-    "mtime": 1795256173.5860488,
-    "seen": 1796252620.8475857,
-    "ast_hash": "3f84ce9ee9956acc3360062a8624e1fc",
+    "mtime": 1796306720.0600178,
+    "seen": 1796322018.1165278,
+    "ast_hash": "ecf146d75381cee52a3935518d0c501c",
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/superficie.test.ts": {
-    "mtime": 1795257675.0286014,
-    "seen": 1796252620.8475873,
-    "ast_hash": "c1f78c18e5899f3063408d64ab42dbdb",
+    "mtime": 1796306985.9638891,
+    "seen": 1796322018.1165328,
+    "ast_hash": "5737713450917a7ea031cbfab2be2a76",
     "semantic_hash": ""
   },
   "apps/server/tests/unit/resumenSeguridad.test.ts": {
@@ -13062,15 +13062,15 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/seguridad-csp.spec.ts": {
-    "mtime": 1795347123.5047166,
-    "seen": 1796252620.8478987,
-    "ast_hash": "31600d790f051f8a255e403134f44fd2",
+    "mtime": 1796306986.085577,
+    "seen": 1796322018.1464388,
+    "ast_hash": "aaeda2b8c3f4275cce20cdf1f59e641a",
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/inventario.json": {
-    "mtime": 1796250215.2742493,
-    "seen": 1796252620.8483784,
-    "ast_hash": "8e24d8e421b7a49d75cf898874f2baed",
+    "mtime": 1796307138.419685,
+    "seen": 1796322018.1928988,
+    "ast_hash": "4a6dc29e264b7fc3526e994429f526be",
     "semantic_hash": ""
   },
   "tools/balance/src/lineaBase.ts": {
@@ -13098,9 +13098,9 @@
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/auditoria.md": {
-    "mtime": 1796251423.4904037,
-    "seen": 1796252620.8490238,
-    "ast_hash": "981da7be7f3d514be52cd771a687954b",
+    "mtime": 1796307819.4829795,
+    "seen": 1796322018.2559862,
+    "ast_hash": "ca53ebc138b23639a170869d6575b469",
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/checklists/requirements.md": {
@@ -13110,15 +13110,15 @@
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/checklists/validacion.md": {
-    "mtime": 1796252583.0933712,
-    "seen": 1796252620.8490276,
-    "ast_hash": "7fe5fe3cf249c5257d849a66cfaa6179",
+    "mtime": 1796321582.2385225,
+    "seen": 1796322018.256141,
+    "ast_hash": "66963a213ad08cd073a6a36cf5d6fa37",
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/contracts/http-admin.md": {
-    "mtime": 1795313408.2907543,
-    "seen": 1796252620.8490293,
-    "ast_hash": "af9e671c54df39a331e1803f60e8fddf",
+    "mtime": 1796307841.244368,
+    "seen": 1796322018.256144,
+    "ast_hash": "7ad08f9556d0805a485c63259aeef052",
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/contracts/seguridad.md": {
@@ -13158,21 +13158,21 @@
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/spec.md": {
-    "mtime": 1796251334.3367567,
-    "seen": 1796252620.8490403,
-    "ast_hash": "18db4f84d4bab636357b8c77625f245a",
+    "mtime": 1796319983.4748864,
+    "seen": 1796322018.2570395,
+    "ast_hash": "b14fa205c46b866fd9a20a51d84ccd9e",
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/tasks.md": {
-    "mtime": 1796252583.1918135,
-    "seen": 1796252620.8490422,
-    "ast_hash": "9255f2c6c18675042528a0cb8cfa1417",
+    "mtime": 1796321932.2338932,
+    "seen": 1796322018.2570422,
+    "ast_hash": "974952218bb232113e6599e283c7f8e7",
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/verificacion.md": {
-    "mtime": 1796251153.3951054,
-    "seen": 1796252620.8490436,
-    "ast_hash": "e865893e05f07b1dea07d35cdf8a3100",
+    "mtime": 1796309711.5529037,
+    "seen": 1796322018.2570446,
+    "ast_hash": "e99c632adf2eba11b8ef299dfe2045da",
     "semantic_hash": ""
   },
   "specs/018-rework-motor/checklists/requirements.md": {
@@ -13392,9 +13392,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/permisos.test.ts": {
-    "mtime": 1795313008.112458,
-    "seen": 1796252620.8475766,
-    "ast_hash": "8f03964d857dfe84f6415ba18bd04090",
+    "mtime": 1796306985.9638891,
+    "seen": 1796322018.1156118,
+    "ast_hash": "b65e58811f3202c12266d2923b14ecf1",
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/repaso-admin.test.ts": {
@@ -13410,9 +13410,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/admin.spec.ts": {
-    "mtime": 1795306960.3287437,
-    "seen": 1796252620.8478372,
-    "ast_hash": "eb28d3485344984ae35e03302c31bbac",
+    "mtime": 1796306985.9689267,
+    "seen": 1796322018.1415768,
+    "ast_hash": "32943fb6ee7a65e09b7d2c9feaa2b1e3",
     "semantic_hash": ""
   },
   "apps/web/tests/unit/sesionPerdida.test.ts": {
@@ -13443,6 +13443,84 @@
     "mtime": 1796250154.6585076,
     "seen": 1796252620.8475802,
     "ast_hash": "51da8e21fdb16beaf52d697f9eef2fbd",
+    "semantic_hash": ""
+  },
+  "apps/server/src/http/cuenta.ts": {
+    "mtime": 1796307103.6360345,
+    "seen": 1796322018.0977983,
+    "ast_hash": "2298dc7c7a386ce1110b3f9695fecc64",
+    "semantic_hash": ""
+  },
+  "apps/server/tests/seguridad/cumplimiento.test.ts": {
+    "mtime": 1796307766.6848845,
+    "seen": 1796322018.1144087,
+    "ast_hash": "a4c635f69ca601b5f26fd0102aedb87b",
+    "semantic_hash": ""
+  },
+  "apps/web/scripts/licencias.mjs": {
+    "mtime": 1796307450.9808502,
+    "seen": 1796322018.120515,
+    "ast_hash": "713067dbad2261c0fbb0991b3fa75eb7",
+    "semantic_hash": ""
+  },
+  "apps/web/src/componentes/PieLegal.tsx": {
+    "mtime": 1796321315.6745665,
+    "seen": 1796322018.1293585,
+    "ast_hash": "b9356ce2381b886a29c210e94a5b6e17",
+    "semantic_hash": ""
+  },
+  "apps/web/src/pantallas/TextoLegal.tsx": {
+    "mtime": 1796321580.7480543,
+    "seen": 1796322018.1401613,
+    "ast_hash": "8f270d5a91d0e7081e2ea9a8352aea67",
+    "semantic_hash": ""
+  },
+  "apps/web/tests/e2e/cumplimiento.spec.ts": {
+    "mtime": 1796321315.6755111,
+    "seen": 1796322018.1428351,
+    "ast_hash": "6bd63537647e4aa6bc7e7bad01408660",
+    "semantic_hash": ""
+  },
+  "apps/web/tests/unit/textoLegal.test.ts": {
+    "mtime": 1796308448.0292547,
+    "seen": 1796322018.1515064,
+    "ast_hash": "a6958403c9ee19f17a5ec70c4f6fcec8",
+    "semantic_hash": ""
+  },
+  "docs/legal/README.md": {
+    "mtime": 1796319946.8654468,
+    "seen": 1796322018.2256777,
+    "ast_hash": "19495a332532660aee40b934cea7d727",
+    "semantic_hash": ""
+  },
+  "docs/legal/aviso-legal.md": {
+    "mtime": 1796319922.7754707,
+    "seen": 1796322018.2256806,
+    "ast_hash": "63d792bb51c7cd4c47fa9521e437a490",
+    "semantic_hash": ""
+  },
+  "docs/legal/privacidad.md": {
+    "mtime": 1796319922.7754707,
+    "seen": 1796322018.2256825,
+    "ast_hash": "7020b5dbca34d59fabd6e9ab92fae7d5",
+    "semantic_hash": ""
+  },
+  "docs/legal/reembolsos.md": {
+    "mtime": 1796319922.7764437,
+    "seen": 1796322018.2256844,
+    "ast_hash": "d1d1f063f9129734450963c9b8eaaff5",
+    "semantic_hash": ""
+  },
+  "docs/legal/terminos.md": {
+    "mtime": 1796319922.7764437,
+    "seen": 1796322018.2256866,
+    "ast_hash": "41b4a16135a7ea19bfa57e535d63e7c6",
+    "semantic_hash": ""
+  },
+  "specs/017-auditoria-seguridad-roles/cumplimiento.md": {
+    "mtime": 1796319934.4981983,
+    "seen": 1796322018.2564468,
+    "ast_hash": "acde3918e070f8cd95a247dc68238779",
     "semantic_hash": ""
   }
 }

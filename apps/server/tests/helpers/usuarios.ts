@@ -51,7 +51,7 @@ export async function crearInvitado(url: string): Promise<UsuarioPrueba> {
 
 export async function crearRegistrado(url: string, apodo = `Jugador${randomUUID().slice(0, 6)}`): Promise<UsuarioPrueba> {
   const email = `${randomUUID()}@pruebas.test`;
-  const r = await peticion(url, '/api/auth/registro', { cuerpo: { email, password: 'contraseña-segura', apodo } });
+  const r = await peticion(url, '/api/auth/registro', { cuerpo: { email, aceptaTerminos: true, password: 'contraseña-segura', apodo } });
   if (r.estado !== 200) throw new Error(`No se pudo registrar: ${r.estado} ${JSON.stringify(r.cuerpo)}`);
   const cookie = cookieDe(r.respuesta);
   const me = await peticion(url, '/api/me', { cookie });

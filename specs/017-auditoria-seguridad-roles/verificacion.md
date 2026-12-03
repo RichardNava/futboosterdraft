@@ -2,7 +2,7 @@
 
 Generado por `pnpm seguridad`. Cada fila es un ataque que se repite contra el sistema.
 
-**199 de 199 ataques bloqueados.**
+**204 de 204 ataques bloqueados.**
 
 | Ataque | Hallazgo | Resultado |
 |---|---|---|
@@ -45,7 +45,12 @@ Generado por `pnpm seguridad`. Cada fila es un ataque que se repite contra el si
 | distinguir por la respuesta si un correo tiene cuenta al entrar | SEG-029 | Bloqueado |
 | eliminar una cuenta con pase premium | SEG-017 | Bloqueado |
 | un invitado reclama el correo de una cuenta existente | SEG-000 | Bloqueado |
+| leer de la base de datos el token de recuperación para cambiar la contraseña ajena | SEG-046 | Bloqueado |
 | reutilizar un enlace de recuperación o usarlo caducado | SEG-000 | Bloqueado |
+| descargar los datos de otra cuenta, sin sesión o como invitado | SEG-000 | Bloqueado |
+| entrar en una cuenta con un token de sesión leído de una copia de la base de datos | SEG-000 | Bloqueado |
+| registrarse sin aceptar los términos ni declarar la edad | SEG-000 | Bloqueado |
+| seguir recibiendo avisos por correo después de darse de baja | SEG-000 | Bloqueado |
 | desplegar nodemailer con una versión vulnerable | SEG-008 | Bloqueado |
 | desplegar @fastify/static con una versión vulnerable | SEG-008 | Bloqueado |
 | desplegar zod con una versión vulnerable | SEG-008 | Bloqueado |

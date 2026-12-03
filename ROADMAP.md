@@ -82,7 +82,7 @@ graph LR
   INI16 --> INI20[INI-20 Decisiones de juego y draft]
 ```
 
-**Camino crítico a la beta**: INI-16 → INI-07 → INI-10 → INI-12. INI-17, que también bloqueaba INI-10, está hecha (2026-12-02). La beta
+**Camino crítico a la beta**: INI-16 → INI-07 → INI-10 → INI-12. INI-17, que también bloqueaba INI-10, está hecha (2026-12-03). La beta
 no se abre al público hasta cerrar INI-12 ([spec 017](specs/017-auditoria-seguridad-roles/spec.md), D-1). INI-05 e INI-09 están hechas; la carga de INI-07 ya no la limita el
 motor (spec 009), sino la apertura de partidos y la entrega de sobres ([spec 010](specs/010-latencia-apertura-sobres/spec.md),
 implementada, sin validar en tres máquinas). INI-16 está hecha (2026-11-30): con 100 partidas en un equipo de 8 núcleos
@@ -354,6 +354,16 @@ la CPU ya no se satura (~81 %) y la espera pasa a la base de datos ([informe](sp
   `acceso_niveles_rareza` a `restringido` (`pnpm --filter @fbd/server ajuste acceso_niveles_rareza restringido`); hoy
   vale `libre` por defecto (013/FR-019) y cualquier cuenta nueva elige el nivel de rareza gratis (observado en la
   prueba de 018/T071, 2026-11-28).
+  **Desde el 2026-12-03**, lo pendiente de la lista de seguridad y cumplimiento
+  ([017/cumplimiento.md](specs/017-auditoria-seguridad-roles/cumplimiento.md)):
+  - publicar los textos legales de [docs/legal/](docs/legal/README.md) tras su revisión legal, y volver a pedir la
+    aceptación de los términos;
+  - elegir los proveedores y añadirlos a la política de privacidad;
+  - fijar los plazos de conservación y borrar los datos al cumplirse;
+  - decidir si hace falta CAPTCHA;
+  - redirigir HTTP a HTTPS con un 301 y dar de alta la propiedad en Search Console;
+  - cifrar el disco y las copias;
+  - revisar los derechos de imagen de los jugadores reales y las condiciones de la herramienta de IA.
 - **Specs**: ninguna. **Requiere spec nueva** (la 010 se reserva para la latencia de INI-07).
 - **Prioridad / estado**: P0 · **Pendiente**.
 - **Dependencias**: INI-07 (la carga debe aguantar), INI-09 e INI-17 (auditoría de seguridad hecha). Desde el 2026-11-20 no depende de INI-08: los escudos
@@ -562,10 +572,12 @@ la CPU ya no se satura (~81 %) y la espera pasa a la base de datos ([informe](sp
   - Gestión de roles (RBAC). Hoy no hay roles: la administración se hace por CLI (`ajuste`, `premium`).
   - Crear `robots.txt` (no existe en `apps/web/public/`).
 - **Specs**: [017](specs/017-auditoria-seguridad-roles/spec.md), con su [informe](specs/017-auditoria-seguridad-roles/auditoria.md).
-- **Prioridad / estado**: P0 · **Hecho** (2026-12-02): 45 hallazgos corregidos, 199 ataques bloqueados, roles,
+- **Prioridad / estado**: P0 · **Hecho** (2026-12-03): 46 hallazgos corregidos, 204 ataques bloqueados, roles,
   panel y `robots.txt`. Richard aprobó el informe el 2026-12-01 (T110). La tercera pasada, sobre lo integrado por INI-16,
-  encontró y corrigió SEG-044 (crítico: tope de 100 decisiones por partido, decidido por Richard) y SEG-045. Recoge la
-  revisión de seguridad que antes estaba en INI-10.
+  encontró y corrigió SEG-044 (crítico: tope de 100 decisiones por partido, decidido por Richard) y SEG-045. Además, se
+  revisó contra la lista de seguridad y cumplimiento ([cumplimiento.md](specs/017-auditoria-seguridad-roles/cumplimiento.md)):
+  SEG-046, descarga de datos, baja de los correos, edad mínima de 14 años, aceptación de términos, borradores legales y
+  licencias. Lo que queda pasa a INI-10. Recoge la revisión de seguridad que antes estaba en INI-10.
 - **Dependencias**: ninguna. Puede ir en paralelo a INI-16. Bloquea INI-10 y debe repetirse en lo que añada INI-18.
 - **Criterios de cierre**: los de su spec, como mínimo: informe de la auditoría con cada hallazgo cerrado o aceptado
   por decisión registrada; ningún hallazgo crítico o alto abierto; roles con pruebas de acceso denegado; `robots.txt`

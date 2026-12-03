@@ -29,7 +29,7 @@ test('el panel de administración funciona sin ninguna violación de CSP', async
     const r = await fetch('/api/auth/registro', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ email: correo, password: 'contraseña-segura', apodo: 'Panel CSP' }),
+      body: JSON.stringify({ email: correo, aceptaTerminos: true, password: 'contraseña-segura', apodo: 'Panel CSP' }),
     });
     if (!r.ok) throw new Error(`registro ${r.status}`);
   }, email);
@@ -67,7 +67,7 @@ test('las pantallas principales funcionan sin ninguna violación de CSP', async 
     const registro = await fetch('/api/auth/registro', {
       method: 'POST',
       headers: cabeceras,
-      body: JSON.stringify({ email: `csp-${sufijo}@pruebas.test`, password: 'contraseña-segura', apodo: `Csp${sufijo}` }),
+      body: JSON.stringify({ email: `csp-${sufijo}@pruebas.test`, aceptaTerminos: true, password: 'contraseña-segura', apodo: `Csp${sufijo}` }),
     });
     if (!registro.ok) throw new Error(`registro ${registro.status}`);
     const partida = await fetch('/api/partidas', { method: 'POST', headers: cabeceras, body: JSON.stringify({ modo: 'liga', numParticipantes: 4 }) });

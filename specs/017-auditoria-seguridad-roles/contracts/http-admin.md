@@ -112,6 +112,9 @@ Solo lectura; no hay ruta para editar ni borrar. Una cuenta eliminada se muestra
 | Compras con `moneda: 'eur'` | Con el pago cerrado: `409 PAGO_NO_DISPONIBLE`, sin cobro ni entrega |
 | `GET /healthz` | Solo `estado` |
 | `/api/auth/ba/*` | Se retira |
+| `POST /api/auth/registro` | Exige `aceptaTerminos: true` (14 años o más y términos, FR-057 y FR-058); si no, `400 TERMINOS_NO_ACEPTADOS`. Guarda la versión aceptada y la fecha |
+| `GET /api/cuenta/datos` (nueva) | Cuentas registradas: un JSON descargable (`attachment`, `no-store`) con todo lo que se guarda de la cuenta, sin contraseña, tokens, administradores ni datos ajenos (FR-055) |
+| `GET` y `PUT /api/cuenta/avisos-correo` (nuevas) | Cuentas registradas: `{ "activo": boolean }`. Con `false`, los avisos de partidas solo llegan a la bandeja (FR-056) |
 
 ## Consola
 

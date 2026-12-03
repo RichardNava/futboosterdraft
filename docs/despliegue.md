@@ -42,6 +42,16 @@ La compilación usa pnpm (`corepack enable` y `pnpm install --frozen-lockfile`) 
 
 La web y la API comparten origen, así que las cookies de sesión son `HttpOnly`, `Secure` y `SameSite=Lax`. **Sirve la aplicación por HTTPS** (por ejemplo, detrás de un proxy inverso con TLS). Sin HTTPS, el navegador no guarda una cookie `Secure`.
 
+Además, en producción (spec 017, lista de seguridad y cumplimiento):
+
+- **Redirige HTTP a HTTPS con un 301.** Caddy lo hace solo; en nginx, un bloque `server` en el puerto 80 con
+  `return 301 https://$host$request_uri;`. El servidor ya envía `Strict-Transport-Security` y todos los enlaces internos
+  son relativos o usan `PUBLIC_URL`. Da de alta la propiedad `https://` en Google Search Console.
+- **Usa un usuario de PostgreSQL propio, sin privilegios de superusuario**, dueño solo de la base de datos del juego. El
+  navegador nunca habla con la base de datos: no hay claves de la base de datos en la web.
+- **Cifra el disco de la base de datos y las copias, y no guardes `AUTH_SECRET` junto a ellas.** Las sesiones abiertas
+  están en la base de datos y solo se pueden usar firmadas con `AUTH_SECRET`: una copia sin el secreto no permite entrar.
+
 En producción, el servidor **no arranca** si alguna de estas reglas falla, y el error nombra la variable sin mostrar su valor.
 
 ## 3. Arrancar
@@ -237,4 +247,4 @@ pnpm --filter @fbd/server admin cerrar-partida <id> "<motivo>"
 
 ## 7. Copias de seguridad
 
-Todo el estado persistente está en PostgreSQL: usuarios, partidas, drafts, alineaciones, partidos y avisos. Basta con copiar la base de datos (`pg_dump`). La memoria del proceso se reconstruye a partir de ella al arrancar.
+Todo el estado persistente está en PostgreSQL: usuarios, partidas, drafts, alineaciones, partidos y avisos. Basta con copiar la base de datos (`pg_dump`). La memoria del proceso se reconstruye a partir de ella al arrancar. Guarda las copias cifradas y sin `AUTH_SECRET`: contienen los correos y las sesiones abiertas.

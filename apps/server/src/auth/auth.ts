@@ -29,6 +29,11 @@ interface OpcionesAuth {
 }
 
 export const CUENTA_SUSPENDIDA = 'CUENTA_SUSPENDIDA';
+/**
+ * Versión de los términos y la política de privacidad que se aceptan al registrarse (spec 017, FR-058). Mientras sean un
+ * borrador sin revisión legal (docs/legal/), la versión lo dice; al aprobarlos se cambia por su fecha.
+ */
+export const VERSION_TERMINOS = 'borrador-2026-12-03';
 export const MENSAJE_CUENTA_SUSPENDIDA = 'Tu cuenta está suspendida. Si crees que es un error, contacta con el equipo.';
 
 /** Better Auth con correo y contraseña, invitados anónimos y sesiones en la base de datos. */
@@ -49,10 +54,19 @@ export function crearAuth(db: BaseDatos, opciones: OpcionesAuth) {
       additionalFields: {
         rol: { type: 'string', input: false, required: false, defaultValue: 'jugador' },
         suspendidaEn: { type: 'date', input: false, required: false },
+        terminosVersion: { type: 'string', input: false, required: false },
+        terminosAceptadosEn: { type: 'date', input: false, required: false },
       },
     },
     // Solo se llega aquí con la contraseña correcta: el mensaje no revela la cuenta a terceros (spec 017, R19).
     databaseHooks: {
+      // Solo se crea una cuenta registrada desde `/api/auth/registro`, que exige aceptar los términos (FR-058).
+      user: {
+        create: {
+          before: async (usuario) =>
+            (usuario as { isAnonymous?: boolean }).isAnonymous ? undefined : { data: { ...usuario, terminosVersion: VERSION_TERMINOS, terminosAceptadosEn: new Date() } },
+        },
+      },
       session: {
         create: {
           before: async (sesion) => {
@@ -62,6 +76,8 @@ export function crearAuth(db: BaseDatos, opciones: OpcionesAuth) {
         },
       },
     },
+    // Los tokens de recuperación se guardan con hash: una copia de la base de datos no permite usarlos (SEG-046).
+    verification: { storeIdentifier: 'hashed' },
     emailAndPassword: {
       enabled: true,
       minPasswordLength: 8,

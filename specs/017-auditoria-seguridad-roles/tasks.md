@@ -274,6 +274,17 @@ directamente.
 - [X] T118 Con el permiso de la persona responsable: ZAP contra la imagen final, escenarios C a F de `quickstart.md` contra esa imagen y `pnpm e2e` completo con una base de datos desechable
 - [X] T119 Documentar la tercera pasada en `auditoria.md` y `contracts/seguridad.md`, poner al día `ROADMAP.md` (INI-17) y `CLAUDE.md`, y ejecutar `graphify update .`
 
+### Lista de seguridad y cumplimiento (FR-054 a FR-058, 2026-12-03)
+
+- [X] T120 Revisar el proyecto contra los 20 puntos de seguridad y los 26 de cumplimiento y documentar cada uno en `specs/017-auditoria-seguridad-roles/cumplimiento.md`: cumplido, implementado, parcial, no aplica o pendiente con motivo y requisito (FR-054)
+- [X] T121 SEG-046: guardar con hash los tokens de recuperación (`apps/server/src/auth/auth.ts`), retirar los guardados en claro (migración `0019_spec017_cumplimiento.sql`) y leer el token del correo en las pruebas (`tests/seguridad/ayudas.ts`)
+- [X] T122 [P] Descargar los datos de la cuenta: `GET /api/cuenta/datos` en `apps/server/src/http/cuenta.ts` y «Tus datos» en `apps/web/src/pantallas/Perfil.tsx` (FR-055)
+- [X] T123 [P] Baja de los correos de avisos: `avisos_correo`, `GET` y `PUT /api/cuenta/avisos-correo`, la casilla del perfil y el enlace en cada correo (FR-056)
+- [X] T124 Casilla sin marcar de edad (14 años) y términos en el registro, con la versión y la fecha aceptadas (FR-057, FR-058)
+- [X] T125 Borradores en `docs/legal/`, páginas `/privacidad`, `/terminos`, `/reembolsos` y `/aviso-legal`, ocultas en producción hasta publicarlas, y pie con el aviso de contenido generado con IA
+- [X] T126 [P] `/licencias.txt` generado al compilar la web, `.gitleaks.toml` con el historial limpio y requisitos de despliegue (301, usuario de PostgreSQL y cifrado) en `docs/despliegue.md`
+- [X] T127 Ejecutar lint, typecheck, test, test:integration, seguridad y audit; construir la imagen y, con permiso de la persona responsable, la e2e completa. Anotarlo en `checklists/validacion.md` y poner al día `ROADMAP.md`, `CLAUDE.md` y el grafo
+
 ---
 
 ## Dependencies & Execution Order

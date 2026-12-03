@@ -1803,3 +1803,35 @@ span.error {
     overflow-wrap: anywhere;
   }
 }
+
+/* ---------- Pie legal de la portada (spec 017, lista de seguridad y cumplimiento) ---------- */
+/* Ocupa el margen inferior de los pasos: la portada sigue cabiendo sin desplazarse (spec 004, FR-051). */
+.pasos:has(+ .pie-legal) {
+  margin-bottom: var(--espacio-2);
+}
+
+.pie-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: var(--espacio-1) var(--espacio-4);
+  padding-bottom: var(--espacio-2);
+  color: var(--color-texto-suave);
+  text-align: center;
+}
+
+.pie-legal nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-1) var(--espacio-4);
+}
+
+.pie-legal p {
+  margin: 0;
+}
+
+.texto-legal {
+  max-width: 72ch;
+}

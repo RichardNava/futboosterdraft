@@ -37,7 +37,7 @@ describe('autenticación (FR-000)', () => {
 
   it('rechaza apodos fuera de 3–20 caracteres', async () => {
     const r = await peticion(srv.url, '/api/auth/registro', {
-      cuerpo: { email: 'x@pruebas.test', password: 'contraseña-segura', apodo: 'ab' },
+      cuerpo: { email: 'x@pruebas.test', aceptaTerminos: true, password: 'contraseña-segura', apodo: 'ab' },
     });
     expect(r.estado).toBe(400);
     expect(r.cuerpo.error.codigo).toBe('APODO_INVALIDO');

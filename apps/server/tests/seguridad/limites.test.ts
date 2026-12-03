@@ -27,7 +27,7 @@ describe('límites de uso', () => {
   const recuperar = (s: ServidorAtaque, email: string, ip: string) =>
     peticion(s.url, '/api/auth/recuperar', { cuerpo: { email }, cabeceras: { 'x-forwarded-for': ip } });
   const enlacesGenerados = async () =>
-    (await bd.db.execute<{ n: number }>(sql`select count(*)::int as n from verificaciones where identificador like 'reset-password:%'`)).rows[0]!.n;
+    (await bd.db.execute<{ n: number }>(sql`select count(*)::int as n from verificaciones`)).rows[0]!.n;
 
   beforeAll(async () => {
     bd = await iniciarBdPruebas();
@@ -87,7 +87,7 @@ describe('límites de uso', () => {
     expect((await login(s, u.email!, 'contraseña-segura', '192.0.2.200')).estado).toBe(429);
 
     expect((await recuperar(s, u.email!, '192.0.2.201')).estado).toBe(200);
-    const token = await tokenRecuperacion(bd);
+    const token = await tokenRecuperacion(s);
     const r = await peticion(s.url, '/api/auth/restablecer', { cuerpo: { token, password: 'contraseña-nueva' }, cabeceras: { 'x-forwarded-for': '192.0.2.201' } });
     expect(r.estado).toBe(200);
     expect((await login(s, u.email!, 'contraseña-nueva', '192.0.2.202')).estado).toBe(200);
@@ -233,7 +233,7 @@ describe('límites de uso', () => {
     const estados: number[] = [];
     for (let i = 0; i < 7; i++) {
       const r = await peticion(s.url, '/api/auth/registro', {
-        cuerpo: { email: `masiva${i}@pruebas.test`, password: 'contraseña-segura', apodo: `Masiva${i}` },
+        cuerpo: { email: `masiva${i}@pruebas.test`, aceptaTerminos: true, password: 'contraseña-segura', apodo: `Masiva${i}` },
         cabeceras: { 'x-forwarded-for': '203.0.113.50' },
       });
       estados.push(r.estado);

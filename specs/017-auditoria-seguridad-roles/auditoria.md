@@ -1,20 +1,21 @@
 # Informe de auditoría de seguridad
 
-**Spec**: [017-auditoria-seguridad-roles](spec.md) | **Fecha**: 2026-11-22, tercera pasada el 2026-12-02 | **Estado**: auditoría repetida tres veces, la última sobre la 018: 45 hallazgos corregidos, informe aprobado por Richard el 2026-12-01 (T110)
+**Spec**: [017-auditoria-seguridad-roles](spec.md) | **Fecha**: 2026-11-22, tercera pasada el 2026-12-02 | **Estado**: auditoría repetida tres veces, la última sobre la 018, y revisada contra la lista de seguridad y cumplimiento del 2026-12-03: 46 hallazgos corregidos, informe aprobado por Richard el 2026-12-01 (T110)
 
 ## Resumen
 
-**La beta no puede abrirse todavía**: faltan los pagos reales (INI-12). Los 45 hallazgos están corregidos y `pnpm seguridad`
-bloquea 199 ataques. Richard aprobó el informe el 2026-12-01 (T110). La tercera pasada revisó lo integrado por INI-16
-después de esa aprobación y encontró SEG-044 y SEG-045.
+**La beta no puede abrirse todavía**: faltan los pagos reales (INI-12) y publicar los textos legales (INI-10). Los 46
+hallazgos están corregidos y `pnpm seguridad` bloquea todos sus ataques. Richard aprobó el informe el 2026-12-01 (T110).
+Después, la tercera pasada revisó lo integrado por INI-16 (SEG-044 y SEG-045) y la revisión contra la lista de seguridad y
+cumplimiento encontró SEG-046 ([cumplimiento.md](cumplimiento.md)).
 
-| Severidad | Primera pasada | SEG-032 | Segunda pasada | Avisos 2026-12-01 | Tercera pasada | Total | Abiertos |
-|---|---|---|---|---|---|---|---|
-| Crítica | 1 | 0 | 0 | 1 | 1 | 3 | 0 |
-| Alta | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
-| Media | 13 | 1 | 3 | 0 | 0 | 17 | 0 |
-| Baja | 10 | 0 | 5 | 2 | 1 | 18 | 0 |
-| **Total** | **31** | **1** | **8** | **3** | **2** | **45** | **0** |
+| Severidad | Primera pasada | SEG-032 | Segunda pasada | Avisos 2026-12-01 | Tercera pasada | Lista 2026-12-03 | Total | Abiertos |
+|---|---|---|---|---|---|---|---|---|
+| Crítica | 1 | 0 | 0 | 1 | 1 | 0 | 3 | 0 |
+| Alta | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
+| Media | 13 | 1 | 3 | 0 | 0 | 0 | 17 | 0 |
+| Baja | 10 | 0 | 5 | 2 | 1 | 1 | 19 | 0 |
+| **Total** | **31** | **1** | **8** | **3** | **2** | **1** | **46** | **0** |
 
 Hallazgos de la primera pasada:
 
@@ -178,6 +179,16 @@ parar antes la versión anterior (`docs/despliegue.md`), así que no hay otra in
   hasta dejar de responder.
 - El coste por táctica se midió con equipos sintéticos de media 80 y 30 partidos por táctica, y se repitió la más cara con
   100. Es orientativo: la medida oficial del coste sigue siendo el job `rendimiento-motor`.
+
+## Lista de seguridad y cumplimiento (T120 a T127, 2026-12-03)
+
+Richard pidió revisar el proyecto contra una lista de 20 puntos de seguridad y 26 de cumplimiento. El detalle, punto por
+punto, está en [cumplimiento.md](cumplimiento.md). Para la seguridad:
+
+- Encontró **SEG-046** (bajo), ya corregido.
+- `gitleaks` no encontró secretos en los 166 commits.
+- Un token de sesión leído de la base de datos no sirve sin `AUTH_SECRET`: la cookie va firmada (`SEG-000`).
+- Lo que no depende del código queda pendiente en INI-10: CAPTCHA, cifrado del disco y las copias, y la redirección 301.
 
 ## Hallazgos
 
@@ -654,6 +665,17 @@ parar antes la versión anterior (`docs/despliegue.md`), así que no hay otra in
 - **Estado**: corregido
 - **Cierre**: ataque `SEG-045` de `tests/seguridad/` (repaso-motor). El servidor comprueba la forma de cada tipo, con los
   esquemas de la alineación de `@fbd/protocol`, y responde `DECISION_INVALIDA` con el índice de la decisión.
+
+### SEG-046. Los tokens de recuperación se guardaban en claro
+
+- **Área**: autenticación y sesiones, y secretos
+- **Severidad**: baja. Exige leer la base de datos o una copia, y el enlace caduca en una hora.
+- **Evidencia**: la tabla `verificaciones` guardaba `reset-password:<token>`. Con ese valor, `POST /api/auth/restablecer`
+  cambiaba la contraseña de la cuenta sin pasar por su correo. A diferencia de las sesiones, el token no lleva firma.
+- **Riesgo**: quien obtuviera una copia de la base de datos podía quedarse con las cuentas que tuvieran un enlace pendiente.
+- **Estado**: corregido
+- **Cierre**: ataque `SEG-046` de `tests/seguridad/` (cuentas). Better Auth guarda el token con hash
+  (`verification.storeIdentifier: 'hashed'`) y la migración 0019 retira los enlaces que quedaban en claro.
 
 ## Dependencias
 

@@ -10,6 +10,7 @@ import { Icono } from '../componentes/Icono';
 import { Estadio } from '../componentes/arte/Estadio';
 import { SobreDecorativo } from '../componentes/SobreDecorativo';
 import { useSesion } from '../estado/sesion';
+import { PieLegal } from '../componentes/PieLegal';
 import { destinoPartida, type PartidaResumen } from './MisPartidas';
 
 type Modo = 'menu' | 'login' | 'registro' | 'recuperar';
@@ -86,7 +87,7 @@ export function Inicio() {
     const email = String(datos.get('email') ?? '');
     const password = String(datos.get('password') ?? '');
     if (modo === 'login') void ejecutar(() => iniciarSesion({ email, password }));
-    else void ejecutar(() => registrarse({ email, password, apodo: String(datos.get('apodo') ?? '') }));
+    else void ejecutar(() => registrarse({ email, password, apodo: String(datos.get('apodo') ?? ''), aceptaTerminos: datos.get('aceptaTerminos') === 'on' }));
   };
 
   // Spec 013 (FR-026, FR-028): en los formularios, el aviso va arriba, sobre su cabecera, sin cambiar su altura.
@@ -145,6 +146,7 @@ export function Inicio() {
           </div>
           <EscenaPortada />
         </section>
+        <PieLegal />
       </main>
     );
   }
@@ -216,6 +218,7 @@ export function Inicio() {
           <p>Elige tu once y la táctica, y juega cada partido en simulación rápida o en 2D.</p>
         </li>
       </ol>
+      <PieLegal />
     </main>
   );
 }
@@ -379,6 +382,22 @@ function FormularioCuenta({
         Contraseña
         <input name="password" type="password" required minLength={8} autoComplete={modo === 'login' ? 'current-password' : 'new-password'} />
       </label>
+      {/* Spec 017 (FR-057, FR-058): sin marcar por defecto. Los textos se abren aparte para no perder el formulario. */}
+      {modo === 'registro' && (
+        <label className="opcion">
+          <input type="checkbox" name="aceptaTerminos" required />
+          <span>
+            Tengo 14 años o más y acepto los{' '}
+            <a href="/terminos" target="_blank" rel="noopener">
+              términos
+            </a>{' '}
+            y la{' '}
+            <a href="/privacidad" target="_blank" rel="noopener">
+              política de privacidad
+            </a>
+          </span>
+        </label>
+      )}
       <div className="acciones">
         <button type="submit" className={principal ? 'boton-principal' : 'secundario'} {...(principal ? { 'data-principal': '' } : {})} disabled={enviando}>
           {modo === 'login' ? 'Entrar' : 'Crear cuenta'}

@@ -105,6 +105,7 @@ export function Perfil() {
         </section>
         <AspectoPerfil />
       </div>
+      <TusDatos />
       <EliminarCuenta />
       <BarraPrincipal
         principal={{
@@ -178,6 +179,44 @@ function EstadoPase() {
         ? 'activo'
         : `activo hasta el ${new Date(premium.fin).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' })}`}
     </p>
+  );
+}
+
+/**
+ * Tus datos (spec 017, FR-055, FR-056): elegir si los avisos de las partidas llegan también por correo y descargar todo lo
+ * que el juego guarda de la cuenta. Los avisos siguen en la bandeja aunque se desactive el correo.
+ */
+function TusDatos() {
+  const preferencia = useApi<{ activo: boolean }>('/api/cuenta/avisos-correo');
+  // La casilla cambia al momento y vuelve atrás si no se guarda.
+  const [elegido, setElegido] = useState<boolean | null>(null);
+  const activo = elegido ?? preferencia.datos?.activo ?? true;
+  const cambiar = async (nuevo: boolean) => {
+    setElegido(nuevo);
+    try {
+      poner('/api/cuenta/avisos-correo', await api<{ activo: boolean }>('/api/cuenta/avisos-correo', { metodo: 'PUT', cuerpo: { activo: nuevo } }));
+    } catch (e) {
+      setElegido(!nuevo);
+      mostrarAviso('error', e instanceof ErrorApi ? e.message : 'No se ha podido guardar la preferencia');
+    }
+  };
+  return (
+    <section className="perfil-datos" aria-labelledby="titulo-tus-datos">
+      <h2 id="titulo-tus-datos">Tus datos</h2>
+      <label className="opcion">
+        <input
+          type="checkbox"
+          checked={activo}
+          disabled={!preferencia.datos}
+          onChange={(e) => void cambiar(e.target.checked)}
+        />
+        Recibir también por correo los avisos de mis partidas
+      </label>
+      <p className="nota">Descarga en un fichero todo lo que el juego guarda de tu cuenta: perfil, colección, fragmentos, compras, partidas y avisos.</p>
+      <a className="boton secundario" href="/api/cuenta/datos" download>
+        Descargar mis datos
+      </a>
+    </section>
   );
 }
 

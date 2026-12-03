@@ -40,6 +40,11 @@ export const usuarios = pgTable(
     /** Spec 017 (R16): el rol «invitado» se deriva de `es_invitado`. */
     rol: text('rol').$type<'jugador' | 'betatester' | 'administrador'>().notNull().default('jugador'),
     suspendidaEn: timestamp('suspendida_en', { withTimezone: true }),
+    /** Versión de los términos aceptados al registrarse y cuándo (spec 017, FR-058); null en invitados y cuentas anteriores. */
+    terminosVersion: text('terminos_version'),
+    terminosAceptadosEn: timestamp('terminos_aceptados_en', { withTimezone: true }),
+    /** Recibir por correo los avisos de las partidas (spec 017, FR-056). */
+    avisosCorreo: boolean('avisos_correo').notNull().default(true),
   },
   (t) => [
     uniqueIndex('usuarios_email_uq').on(t.email),
