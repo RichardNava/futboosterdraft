@@ -27,7 +27,7 @@ import {
   type Coleccion,
   type Jugador,
   type TipoCosmetico,
-  type DatosCelebracion,
+  type DatosCosmetico,
   validarDatosCosmetico,
 } from '@fbd/domain';
 import Ajv2020 from 'ajv/dist/2020.js';
@@ -258,6 +258,7 @@ export async function cargarCatalogo(db: BaseDatos, jugadores: readonly Jugador[
         apellidosAlt: j.identidad_alternativa?.apellidos ?? null,
         nombreCartaAlt: j.identidad_alternativa?.nombre_carta ?? null,
         imagenAlt: j.identidad_alternativa?.imagen ?? null,
+        imagenBgAlt: j.identidad_alternativa?.imagen_bg ?? null,
       };
       await tx
         .insert(tablaJugadores)
@@ -342,7 +343,7 @@ export interface CosmeticoJson {
   /** false: solo se consigue con su expansión (spec 016, FR-026). */
   vendible?: boolean;
   /** Solo celebraciones (spec 012). */
-  datos?: DatosCelebracion;
+  datos?: DatosCosmetico;
 }
 export interface PackJson {
   id: string;

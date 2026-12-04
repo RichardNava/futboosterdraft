@@ -101,7 +101,7 @@ describe('idempotencia', () => {
   it('SEG-020: un mensaje mal formado o de otro participante gasta el requestId', async () => {
     const a = await crearRegistrado(s.url);
     const b = await crearRegistrado(s.url);
-    const p = await peticion(s.url, '/api/partidas', { cookie: a.cookie, cuerpo: { ...PARTIDA, plazasHumanas: 2 } });
+    const p = await peticion(s.url, '/api/partidas', { cookie: a.cookie, cuerpo: { ...PARTIDA, modalidad: 'compartida', plazasHumanas: 2 } });
     await peticion(s.url, `/api/partidas/${p.cuerpo.id}/unirse`, { metodo: 'POST', cookie: b.cookie });
     const wsA = await ClienteWs.conectar(s.urlWs, p.cuerpo.id, a.cookie);
     const wsB = await ClienteWs.conectar(s.urlWs, p.cuerpo.id, b.cookie);

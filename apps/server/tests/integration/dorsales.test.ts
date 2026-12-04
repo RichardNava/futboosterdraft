@@ -79,7 +79,7 @@ describe('dorsales (US8)', () => {
     const b = await crearRegistrado(srv.url);
     const r = await peticion(srv.url, '/api/partidas', {
       cookie: a.cookie,
-      cuerpo: { modo: 'liga', numParticipantes: 4, plazoJornadaHoras: 24, plazasHumanas: 2 },
+      cuerpo: { modo: 'liga', numParticipantes: 4, plazoJornadaMin: 1440, modalidad: 'compartida', plazasHumanas: 2 },
     });
     const partidaId: string = r.cuerpo.id;
     await peticion(srv.url, `/api/partidas/${partidaId}/unirse`, { metodo: 'POST', cookie: b.cookie });

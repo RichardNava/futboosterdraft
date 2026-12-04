@@ -143,10 +143,12 @@ Como hay 25 cartas de más en otras celdas, los huecos suman 25: cuadrar la dist
 
 | Rareza | Total | Con identidad alternativa | Retrato propio | Retrato de terceros |
 |---|---:|---:|---:|---:|
-| Superclase | 140 | 0 | 140 | 0 |
-| Crack | 70 | 0 | 70 | 0 |
-| Legendario | 54 | 0 | 54 | 0 |
-| GOAT | 36 | 0 | 36 | 0 |
+| Superclase | 140 | 140 | 140 | 0 |
+| Crack | 70 | 70 | 70 | 0 |
+| Legendario | 54 | 54 | 54 | 0 |
+| GOAT | 36 | 36 | 36 | 0 |
 
 Retratos de terceros: 0.
 
+
+396 de 396 con identidad alternativa (0 con retrato y fondo alternativos; spec 019, FR-103).

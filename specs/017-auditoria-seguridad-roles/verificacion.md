@@ -2,7 +2,7 @@
 
 Generado por `pnpm seguridad`. Cada fila es un ataque que se repite contra el sistema.
 
-**204 de 204 ataques bloqueados.**
+**213 de 213 ataques bloqueados.**
 
 | Ataque | Hallazgo | Resultado |
 |---|---|---|
@@ -198,6 +198,15 @@ Generado por `pnpm seguridad`. Cada fila es un ataque que se repite contra el si
 | seguir conectado tras eliminar la cuenta | SEG-006 | Bloqueado |
 | seguir conectado con la sesión retirada desde otro proceso | SEG-006 | Bloqueado |
 | la revisión no cierra una sesión vigente | SEG-006 | Bloqueado |
+| volver a unirse a una sala tras ser expulsado | SEG-000 | Bloqueado |
+| expulsar a otro sin ser el anfitrión | SEG-000 | Bloqueado |
+| unirse a una sala por encima del cupo de partidas de la cuenta | SEG-000 | Bloqueado |
+| apostar sin saldo suficiente | SEG-000 | Bloqueado |
+| unirse a una sala con apuesta sin aceptarla o con otro importe | SEG-000 | Bloqueado |
+| cobrar dos veces la recompensa o el bote de un torneo | SEG-000 | Bloqueado |
+| elegir en la Ruleta una carta no ofrecida o un hueco que no le corresponde | SEG-000 | Bloqueado |
+| ver la copia ajena del torneo independiente o la tabla de copias sin participar | SEG-000 | Bloqueado |
+| consultar la lista pública en bucle por encima del límite | SEG-000 | Bloqueado |
 | pedir / sin las protecciones del navegador | SEG-011 | Bloqueado |
 | pedir /api/catalogo/formaciones sin las protecciones del navegador | SEG-011 | Bloqueado |
 | pedir /api/no-existe sin las protecciones del navegador | SEG-011 | Bloqueado |

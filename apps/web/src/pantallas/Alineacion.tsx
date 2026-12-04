@@ -1,3 +1,4 @@
+import { ContextoMarco, useMisCosmeticos } from '../componentes/aspectoCosmetico';
 import { enCache } from '../api/cache';
 import { nombreCartaDe } from '../componentes/CartaJugador';
 import {
@@ -136,7 +137,17 @@ function estadoDesde(a: AlineacionDominio): EstadoCampo {
  * o mantener pulsado. El botón principal es siempre «Confirmar alineación», que guarda y lleva al torneo, donde está la
  * preparación del partido con el modo y «Comenzar partido» (FR-003b, FR-032).
  */
+/** Spec 019 (FR-084): las cartas propias llevan el marco de la cuenta. */
 export function Alineacion() {
+  const { marco } = useMisCosmeticos();
+  return (
+    <ContextoMarco.Provider value={marco}>
+      <AlineacionBase />
+    </ContextoMarco.Provider>
+  );
+}
+
+function AlineacionBase() {
   const { partidaId } = useParams();
   const usuario = useSesion((s) => s.usuario);
   const navegar = useNavigate();

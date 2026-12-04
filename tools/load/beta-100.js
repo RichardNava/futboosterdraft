@@ -46,6 +46,9 @@ const LIMITE_PARTIDA_MS = Number(__ENV.LIMITE_PARTIDA_S || 1200) * 1000;
 const APERTURA_MAX_MS = Number(__ENV.APERTURA_MAX_S || 0) * 1000;
 /** `/metrics` del servidor: si se indica, `teardown()` imprime el desglose por fases (spec 010). */
 const METRICAS_URL = __ENV.METRICAS_URL;
+// Spec 019 (R13, FR-046): `independiente` da a cada humano su copia del torneo (90 × 8 = 720 copias); por defecto, la
+// compartida, para no mover la línea base de INI-07.
+const MODALIDAD = __ENV.MODALIDAD === 'independiente' ? 'independiente' : 'compartida';
 /** Peticiones simultáneas en `setup()` (registro y creación). */
 const LOTE = 50;
 /** Descansos cortos para que el torneo dure minutos, no horas (ya no hay tiempo de preparación, spec 002). */
@@ -142,7 +145,7 @@ export function setup() {
   const anfitriones = altas.filter((a) => a.anfitrion);
   const creadas = enLotes(
     anfitriones.map((a) =>
-      peticion('/api/partidas', { modo: 'liga', numParticipantes: 8, ...(a.conNPC ? {} : { plazasHumanas: HUMANOS }), tiempos: TIEMPOS }, a.cookie),
+      peticion('/api/partidas', { modo: 'liga', numParticipantes: 8, modalidad: MODALIDAD, ...(a.conNPC ? {} : { plazasHumanas: HUMANOS }), tiempos: TIEMPOS }, a.cookie),
     ),
   );
   const ids = creadas.map((r, p) => {
@@ -159,7 +162,9 @@ export function setup() {
 }
 
 /** Conecta al humano de este VU y juega por él; resuelve cuando el torneo tiene campeón. */
-function jugar({ partidaId, cookie, anfitrion, conNPC }) {
+function jugar({ partidaId: madre, cookie, anfitrion, conNPC }) {
+  // Con la modalidad independiente, tras el draft cada humano pasa a su copia (`partida.copia`).
+  let partidaId = madre;
   return new Promise((resolve) => {
     let ws;
     let iniciada = false;
@@ -211,6 +216,14 @@ function jugar({ partidaId, cookie, anfitrion, conNPC }) {
           break;
         case 'draft.terminado':
           eligioEn = null;
+          break;
+        case 'partida.copia':
+          // Spec 019 (R10): se sigue en la copia propia, sin plazos.
+          partidaId = m.partidaId;
+          ws.onerror = null;
+          ws.onmessage = null;
+          ws.close();
+          conectar();
           break;
         case 'preparacion.inicio':
           // «Comenzar partido» (rival NPC) o «Ver partido» (rival humano): ya no hay temporizador de preparación.
@@ -288,11 +301,12 @@ function jugar({ partidaId, cookie, anfitrion, conNPC }) {
       }
     };
     // Un turno fijo por VU (1 conexión cada 4 ms, las 730 en ~3 s): todas a la vez desbordan la cola de listen de Windows.
-    setTimeout(() => {
+    const conectar = () => {
       ws = new WebSocket(`${WS}/ws?partidaId=${partidaId}`, null, { headers: { cookie, origin: ORIGEN } });
       ws.onerror = alError;
       ws.onmessage = alMensaje;
-    }, (__VU - 1) * 4);
+    };
+    setTimeout(conectar, (__VU - 1) * 4);
   });
 }
 

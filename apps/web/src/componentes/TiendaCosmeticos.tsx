@@ -5,7 +5,7 @@
  * la previsualización a tamaño grande (con ← y → para pasar al siguiente) y desde ella se puede comprar.
  */
 import type { Cosmetico, PackCosmeticos, RespuestaCompraCosmetico } from '@fbd/protocol';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { Link } from 'react-router';
 import { api } from '../api/cliente';
 import { useAspecto } from '../estado/aspecto';
@@ -22,10 +22,17 @@ import { Fragmentos } from './Fragmentos';
 import { CapaCelebracion } from './celebraciones/CapaCelebracion';
 import type { CelebracionElegida } from './celebraciones/tipos';
 
-type TipoTienda = 'escudo' | 'sobre' | 'celebracion';
+type TipoTienda = 'escudo' | 'sobre' | 'celebracion' | 'dorso' | 'marco' | 'cesped';
 
 /** Qué es cada cosmético, para los subtítulos y el resumen de la compra. */
-const NOMBRE_TIPO: Record<TipoTienda, string> = { escudo: 'Escudo', sobre: 'Diseño de sobre', celebracion: 'Celebración de gol' };
+const NOMBRE_TIPO: Record<TipoTienda, string> = {
+  escudo: 'Escudo',
+  sobre: 'Diseño de sobre',
+  celebracion: 'Celebración de gol',
+  dorso: 'Dorso de carta',
+  marco: 'Marco de carta',
+  cesped: 'Césped',
+};
 
 type Compra =
   | { tipo: 'cosmetico'; cosmetico: Cosmetico; moneda: 'eur' | 'fragmentos' }
@@ -35,9 +42,24 @@ const BLOQUES = [
   { tipo: 'escudo', id: 'escudos', titulo: 'Escudos' },
   { tipo: 'sobre', id: 'sobres', titulo: 'Sobres' },
   { tipo: 'celebracion', id: 'celebraciones', titulo: 'Celebraciones' },
+  { tipo: 'dorso', id: 'dorsos', titulo: 'Dorsos' },
+  { tipo: 'marco', id: 'marcos', titulo: 'Marcos' },
+  { tipo: 'cesped', id: 'cesped', titulo: 'Césped' },
 ] as const;
 
-function Miniatura({ id, tipo }: { id: string; tipo: TipoTienda }) {
+const NUEVOS = new Set<TipoTienda>(['dorso', 'marco', 'cesped']);
+
+/** Spec 019: dorso, marco o césped en pequeño; los de por defecto, con su aspecto del juego. */
+function MiniaturaNueva({ tipo, datos }: { tipo: TipoTienda; datos?: Cosmetico['datos'] }) {
+  const d = (datos ?? {}) as { imagen?: string; colores?: string[] };
+  if (tipo === 'cesped') return <span className="miniatura-cesped campo" style={estiloCespedDe(d.colores)} />;
+  return d.imagen ? <img src={d.imagen} alt="" width={48} height={72} loading="lazy" className={`miniatura-${tipo}`} /> : <span className={`miniatura-${tipo} por-defecto`} />;
+}
+
+const estiloCespedDe = (colores?: string[]) => (colores?.length ? ({ '--cesped': colores[0], '--cesped-franja': colores[1] ?? colores[0] } as CSSProperties) : undefined);
+
+function Miniatura({ id, tipo, datos }: { id: string; tipo: TipoTienda; datos?: Cosmetico['datos'] }) {
+  if (NUEVOS.has(tipo)) return <MiniaturaNueva tipo={tipo} {...(datos ? { datos } : {})} />;
   if (tipo === 'celebracion')
     return (
       <span className="miniatura-celebracion">
@@ -101,6 +123,30 @@ function PreviaCelebracion({ celebracion }: { celebracion: CelebracionElegida })
 
 /** El cosmético a tamaño grande: el escudo como se ve en el juego, el sobre cerrado y abierto, la celebración en marcha. */
 export function ArteGrande({ id, tipo, datos }: { id: string; tipo: TipoTienda; datos?: Cosmetico['datos'] }) {
+  // Spec 019 (contracts/ui.md): dorso sobre una carta boca abajo, marco alrededor de una carta, césped con su campo.
+  if (NUEVOS.has(tipo)) {
+    const d = (datos ?? {}) as { imagen?: string; colores?: string[] };
+    if (tipo === 'cesped') {
+      return (
+        <figure className="previsualizacion-cesped">
+          <div className="campo" style={estiloCespedDe(d.colores)} />
+          <figcaption className="nota">Así se ve tu campo en la Formación y en el 2D cuando juegas en casa.</figcaption>
+        </figure>
+      );
+    }
+    return (
+      <figure className={`previsualizacion-${tipo}`}>
+        {tipo === 'dorso' ? (
+          <div className="apertura-carta-dorso carta-boca-abajo" style={d.imagen ? ({ '--dorso-imagen': `url(${d.imagen})` } as CSSProperties) : undefined} />
+        ) : (
+          <span className="carta-con-marco" style={d.imagen ? ({ '--marco-imagen': `url(${d.imagen})` } as CSSProperties) : undefined}>
+            <span className="carta-muestra" />
+          </span>
+        )}
+        <figcaption className="nota">{tipo === 'dorso' ? 'Tus cartas boca abajo.' : 'Alrededor de tus cartas; el color de su nivel sigue a la vista.'}</figcaption>
+      </figure>
+    );
+  }
   if (tipo === 'celebracion') return datos ? <PreviaCelebracion key={id} celebracion={{ id, datos } as CelebracionElegida} /> : null;
   if (tipo === 'escudo')
     return (
@@ -204,7 +250,7 @@ interface Props {
 }
 
 /** Escaparate de cosméticos (escudos, sobres y celebraciones) con su compra. */
-export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre', 'celebracion'], compacta = false }: Props) {
+export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre', 'celebracion', 'dorso', 'marco', 'cesped'], compacta = false }: Props) {
   const { catalogo, error } = useCatalogoCosmeticos();
   const [compra, setCompra] = useState<Compra | null>(null);
   const [pedirCuenta, setPedirCuenta] = useState(false);
@@ -330,7 +376,7 @@ export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre',
                     aria-label={`Ver ${c.nombre} en grande`}
                     onClick={() => setVista({ tipo: 'cosmetico', lista, indice: i })}
                   >
-                    <Miniatura id={c.id} tipo={b.tipo} />
+                    <Miniatura id={c.id} tipo={b.tipo} {...(c.datos ? { datos: c.datos } : {})} />
                   </button>
                   <span className="nombre-cosmetico">{c.nombre}</span>
                   {comprarCosmetico(c)}

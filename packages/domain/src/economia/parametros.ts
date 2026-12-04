@@ -11,8 +11,30 @@ export interface PaqueteFragmentos {
   centimos: number;
 }
 
+/** Nivel de un rival a efectos de la recompensa (spec 019, FR-021). */
+export type TipoRivalRecompensa = 'amateur' | 'intermedio' | 'avanzado' | 'pro' | 'humano';
+
+/** Recompensa por torneo: sistema 2 ajustado (spec 019, recompensas.md, decidido el 2026-12-04). */
+export interface ParametrosRecompensa {
+  version: number;
+  valorRival: Readonly<Record<TipoRivalRecompensa, number>>;
+  baseCampeon: number;
+  topeTorneo: number;
+  /** Porcentaje de lo del campeón para el resto de humanos, con redondeo hacia abajo. */
+  porcentaje: Readonly<{ subcampeon: number; semifinal: number }>;
+  /** Fragmentos para los demás humanos que terminan el torneo. */
+  participa: number;
+  topeDiario: number;
+  ventanaHoras: number;
+  /** A partir de aquí, la misma cuenta rival cuenta como `rivalDegradadoA` (FR-025). */
+  maxTorneosMismoRival: number;
+  rivalDegradadoA: TipoRivalRecompensa;
+}
+
 export interface ParametrosEconomia {
-  recompensaTorneo: number;
+  recompensa: Readonly<ParametrosRecompensa>;
+  /** Apuesta máxima por persona en la modalidad compartida (spec 019, FR-030). */
+  apuestaMaxima: number;
   desfragmentar: Readonly<Record<Nivel, number>>;
   precioSobreFragmentos: number;
   precioSobreCentimos: number;
@@ -24,7 +46,19 @@ export interface ParametrosEconomia {
 }
 
 export const PARAMETROS_ECONOMIA: Readonly<ParametrosEconomia> = {
-  recompensaTorneo: 10,
+  recompensa: {
+    version: 1,
+    valorRival: { amateur: 0, intermedio: 1, avanzado: 2, pro: 4, humano: 4 },
+    baseCampeon: 10,
+    topeTorneo: 50,
+    porcentaje: { subcampeon: 50, semifinal: 25 },
+    participa: 2,
+    topeDiario: 300,
+    ventanaHoras: 24,
+    maxTorneosMismoRival: 3,
+    rivalDegradadoA: 'avanzado',
+  },
+  apuestaMaxima: 20,
   desfragmentar: { Superclase: 25, Crack: 75, Legendario: 125, GOAT: 175 },
   precioSobreFragmentos: 1000,
   precioSobreCentimos: 99,

@@ -1380,3 +1380,45 @@
 .confirmacion-sobre-regalo .sobre-arte {
   width: 56px;
 }
+
+/* Spec 019: miniaturas y previsualizaciones de dorsos, marcos y césped en la tienda. */
+.miniatura-dorso,
+.miniatura-marco,
+.miniatura-cesped {
+  display: inline-block;
+  width: 48px;
+  height: 72px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.miniatura-cesped {
+  aspect-ratio: auto;
+  box-shadow: none;
+}
+
+.miniatura-dorso.por-defecto {
+  background: linear-gradient(160deg, #1f5a3d, #0a1f15 60%, #05110b);
+  border: 2px solid #b7ff2c;
+}
+
+.miniatura-marco.por-defecto {
+  border: 3px solid var(--color-borde-control, #707072);
+}
+
+.previsualizacion-dorso .carta-boca-abajo,
+.previsualizacion-marco .carta-muestra {
+  display: block;
+  width: 200px;
+  aspect-ratio: 2 / 3;
+}
+
+.carta-muestra {
+  border: 3px solid var(--nivel-legendario);
+  border-radius: 8px;
+  background: var(--color-card-charcoal, #1f1f21);
+}
+
+.previsualizacion-cesped .campo {
+  width: 220px;
+}

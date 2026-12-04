@@ -1,0 +1,90 @@
+/**
+ * Modo Ruleta en el servidor (spec 019, T076; FR-060 a FR-072, R16).
+ */
+import { sql } from 'drizzle-orm';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { iniciarServidorPruebas, type ServidorPruebas } from '../helpers/app';
+import { iniciarBdPruebas, type BdPruebas } from '../helpers/bd';
+import { ClienteWs } from '../helpers/clienteWs';
+import { espera } from '../helpers/torneo';
+import { crearRegistrado, peticion } from '../helpers/usuarios';
+
+describe('Modo Ruleta (spec 019)', () => {
+  let bd: BdPruebas;
+  let srv: ServidorPruebas;
+
+  beforeAll(async () => {
+    bd = await iniciarBdPruebas();
+  });
+  beforeEach(async () => {
+    await srv?.cerrar();
+    await bd.limpiar();
+    srv = await iniciarServidorPruebas(bd);
+  });
+  afterAll(async () => {
+    await srv?.cerrar();
+    await bd?.detener();
+  });
+
+  it('crear: 4 participantes y el tipo de ruleta obligatorio', async () => {
+    const a = await crearRegistrado(srv.url);
+    const sin = await peticion(srv.url, '/api/partidas', { cookie: a.cookie, cuerpo: { modo: 'ruleta', numParticipantes: 4, plazasHumanas: 1 } });
+    expect(sin.estado).not.toBe(201);
+    const ocho = await peticion(srv.url, '/api/partidas', { cookie: a.cookie, cuerpo: { modo: 'ruleta', numParticipantes: 8, plazasHumanas: 1, ruleta: { tipo: 'comun', formacion: '4-3-3', estadoForma: true } } });
+    expect(ocho.estado).not.toBe(201);
+    const ok = await peticion(srv.url, '/api/partidas', { cookie: a.cookie, cuerpo: { modo: 'ruleta', numParticipantes: 4, plazasHumanas: 1, ruleta: { tipo: 'individual', formacion: '4-4-2', estadoForma: false } } });
+    expect(ok.estado).toBe(201);
+    expect(ok.cuerpo).toMatchObject({ modo: 'ruleta', tipoRuleta: 'individual', duelos: { formacion: '4-4-2', estadoForma: false } });
+  });
+
+  it('11 rondas con validación, elección automática y reconexión; termina con 11 cartas y sigue por Duelos', { timeout: 180_000 }, async () => {
+    const a = await crearRegistrado(srv.url);
+    const r = await peticion(srv.url, '/api/partidas', { cookie: a.cookie, cuerpo: { modo: 'ruleta', numParticipantes: 4, plazasHumanas: 1, dificultad: 'normal', ruleta: { tipo: 'comun', formacion: '4-3-3', estadoForma: true } } });
+    const id: string = r.cuerpo.id;
+    const ws = await ClienteWs.conectar(srv.urlWs, id, a.cookie);
+    await ws.esperar('estado');
+    await peticion(srv.url, `/api/partidas/${id}/iniciar`, { metodo: 'POST', cookie: a.cookie });
+    const tirada = await ws.esperar('ruleta.tirada');
+    expect(tirada.ronda).toBe(1);
+    const ofertas = tirada.ofertas as { id: number }[];
+    expect(ofertas).toHaveLength(4);
+    const huecos = tirada.huecosPosibles as Record<string, string[]>;
+    const elegir = (jugadorId: number, hueco: string, ronda = 1) => ws.enviarYEsperarAck({ t: 'ruleta.elegir', ronda, jugadorId, hueco });
+    expect(((await elegir(999_999, 'POR')).error as { codigo: string }).codigo).toBe('CARTA_NO_OFRECIDA');
+    const carta = ofertas[0]!.id;
+    const malo = huecos[String(carta)]!.includes('POR') ? 'DC' : 'POR';
+    expect(((await elegir(carta, malo)).error as { codigo: string }).codigo).toBe('HUECO_INVALIDO');
+    expect(((await elegir(carta, huecos[String(carta)]![0]!, 2)).error as { codigo: string }).codigo).toBe('RONDA_CERRADA');
+    expect((await elegir(carta, huecos[String(carta)]![0]!)).ok).toBe(true);
+    // Reconexión: la instantánea trae la Ruleta y la tirada en curso.
+    const otra = await ClienteWs.conectar(srv.urlWs, id, a.cookie);
+    const estado = await otra.esperar('estado');
+    expect(estado.fase).toBe('ruleta');
+    await otra.cerrar();
+    // El resto, por elección automática al vencer cada ronda.
+    for (let i = 0; i < 40; i++) {
+      const p = (await peticion(srv.url, `/api/partidas/${id}`, { cookie: a.cookie })).cuerpo;
+      if (p.estado === 'en_torneo') break;
+      srv.reloj.avanzar(46_000);
+      await espera(150);
+    }
+    expect(ws.recibidos.some((m) => m.t === 'ruleta.eleccion_auto')).toBe(true);
+    expect(ws.recibidos.some((m) => m.t === 'ruleta.terminada')).toBe(true);
+    const c = await srv.gestor.obtenerOError(id);
+    expect(c.partida.estado).toBe('en_torneo');
+    const plantillas = await srv.gestor.servicios.repoDraft.plantillas(c.participantes.map((p) => p.id));
+    const todas = [...plantillas.values()];
+    expect(todas).toHaveLength(4);
+    for (const ids of todas) {
+      expect(ids).toHaveLength(11);
+      expect(ids.filter((x) => c.catalogo.jugador(x).demarcacion === 'POR')).toHaveLength(1);
+    }
+    expect(new Set(todas.flat()).size).toBe(44);
+    const repetidas = (await bd.db.execute<{ n: number }>(sql`select count(*)::int as n from tiradas where partida_id = ${id}::uuid and eleccion is not null`)).rows[0]!.n;
+    expect(repetidas).toBe(44);
+    // Sigue por Duelos: los cruces de la primera ronda son de duelos.
+    const tipos = (await bd.db.execute<{ tipo: string }>(sql`select distinct tipo from partidos where partida_id = ${id}::uuid`)).rows.map((f) => f.tipo);
+    expect(tipos).toEqual(['duelos']);
+    await ws.cerrar();
+  });
+});

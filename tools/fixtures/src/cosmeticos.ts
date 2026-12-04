@@ -10,10 +10,19 @@
  * lo publicado pesa más del 10 % de los originales (SC-005).
  *
  * Uso: `pnpm --filter @fbd/fixtures imagenes -- --escudos <dir> --sobres <dir>`.
+ *
+ * Spec 019 (R19): dorsos, marcos y césped.
+ * - `--placeholders`: escribe los placeholders SVG propios (3 por tipo) y añade al catálogo los de por defecto y los
+ *   placeholders que falten, con `datos.placeholder: true`.
+ * - `--dorsos <dir> --marcos <dir> --cespedes <dir>`: `<id>.png` → `apps/web/public/cosmeticos/{dorsos,marcos,cespedes}/<id>.webp`;
+ *   un id que ya existe cambia de imagen y pierde `placeholder`; uno nuevo se añade con los precios por defecto. Los
+ *   colores de referencia del césped salen de la imagen y debe pasar el contraste de FR-087.
+ * - `--comprobar-cierre`: falla si queda algún placeholder activo y a la venta (SC-014).
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cespedLegible, contrasteCesped } from '@fbd/domain';
 import sharp from 'sharp';
 
 const RAIZ = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
@@ -22,18 +31,22 @@ const JSON_COSMETICOS = resolve(RAIZ, 'data/cosmeticos.json');
 const CALIDAD = 80;
 
 type Tipo = 'escudo' | 'sobre';
+type TipoNuevo = 'dorso' | 'marco' | 'cesped';
 interface CosmeticoJson {
   id: string;
-  tipo: Tipo;
+  tipo: Tipo | TipoNuevo | 'celebracion';
   nombre: string;
   gratuito: boolean;
   precio_centimos?: number;
   precio_fragmentos?: number;
   orden: number;
+  activo?: boolean;
+  vendible?: boolean;
+  datos?: Record<string, unknown>;
 }
 interface PackJson {
   id: string;
-  tipo: Tipo;
+  tipo: Tipo | TipoNuevo;
   nombre: string;
   precio_centimos: number;
   cosmeticos: string[];
@@ -139,7 +152,161 @@ function argumento(nombre: string): string | undefined {
   return i >= 0 ? process.argv[i + 1] : undefined;
 }
 
+// ---------- Spec 019: dorsos, marcos y césped ----------
+
+const CARPETA: Record<TipoNuevo, string> = { dorso: 'dorsos', marco: 'marcos', cesped: 'cespedes' };
+const TAMANO: Record<TipoNuevo, [number, number]> = { dorso: [400, 600], marco: [400, 600], cesped: [640, 1000] };
+const PRECIO_NUEVO = { centimos: 25, fragmentos: 250 };
+
+/** Placeholders propios, sencillos y sin derechos de nadie: tres por tipo. */
+const PLACEHOLDERS: { tipo: TipoNuevo; id: string; nombre: string; colores: [string, string]; estilo?: string }[] = [
+  { tipo: 'dorso', id: 'dorso-rayas-lima', nombre: 'Rayas lima', colores: ['#1f1f21', '#b7ff2c'] },
+  { tipo: 'dorso', id: 'dorso-rombos-azules', nombre: 'Rombos azules', colores: ['#10203a', '#4aa3ff'] },
+  { tipo: 'dorso', id: 'dorso-ajedrez-granate', nombre: 'Ajedrez granate', colores: ['#2b0b12', '#c23a52'] },
+  { tipo: 'marco', id: 'marco-oro-liso', nombre: 'Oro liso', colores: ['#e0a82e', '#7a5a14'], estilo: 'oro' },
+  { tipo: 'marco', id: 'marco-plata-doble', nombre: 'Plata doble', colores: ['#c9d1da', '#5b6570'], estilo: 'plata' },
+  { tipo: 'marco', id: 'marco-neon', nombre: 'Neón', colores: ['#b7ff2c', '#2a4a00'], estilo: 'neon' },
+  { tipo: 'cesped', id: 'cesped-noche', nombre: 'Noche', colores: ['#1d5a2c', '#184f26'] },
+  { tipo: 'cesped', id: 'cesped-ajedrez', nombre: 'Ajedrez', colores: ['#2a7a3d', '#1f6631'] },
+  { tipo: 'cesped', id: 'cesped-azul', nombre: 'Pista azul', colores: ['#1d4f7a', '#184569'] },
+];
+
+/** SVG del placeholder: dorso con su patrón, marco como borde grueso con el centro transparente, césped a franjas. */
+export function svgPlaceholder(tipo: TipoNuevo, [a, b]: readonly [string, string]): string {
+  const [w, h] = TAMANO[tipo];
+  if (tipo === 'marco') {
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="22" fill="none" stroke="${a}" stroke-width="12"/><rect x="18" y="18" width="${w - 36}" height="${h - 36}" rx="14" fill="none" stroke="${b}" stroke-width="4"/></svg>\n`;
+  }
+  if (tipo === 'cesped') {
+    const franjas = Array.from({ length: 12 }, (_, i) => `<rect y="${(i * h) / 12}" width="${w}" height="${h / 12}" fill="${i % 2 ? b : a}"/>`).join('');
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${franjas}</svg>\n`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="40" height="40" fill="${a}"/><rect width="16" height="40" fill="${b}"/></pattern></defs><rect width="${w}" height="${h}" rx="24" fill="url(#p)"/><rect x="14" y="14" width="${w - 28}" height="${h - 28}" rx="16" fill="none" stroke="${b}" stroke-width="6"/></svg>\n`;
+}
+
+/** Datos del catálogo de un dorso, marco o césped. */
+function datosNuevo(tipo: TipoNuevo, colores: readonly string[], imagen: string | null, estilo?: string, placeholder = false): Record<string, unknown> {
+  return {
+    ...(tipo === 'cesped' ? { colores: [...colores], contraste: contrasteCesped(colores) } : {}),
+    ...(tipo === 'marco' ? { estilo: estilo ?? 'liso' } : {}),
+    ...(imagen ? { imagen } : {}),
+    ...(placeholder ? { placeholder: true } : {}),
+  };
+}
+
+/** Los tres gratuitos por defecto (FR-081) y los placeholders que falten. */
+export function completarPlaceholders(catalogo: CatalogoJson): void {
+  const ids = new Set(catalogo.cosmeticos.map((c) => c.id));
+  const originales: CosmeticoJson[] = [
+    { id: 'dorso-original', tipo: 'dorso', nombre: 'Original', gratuito: true, orden: 0, datos: {} },
+    { id: 'marco-original', tipo: 'marco', nombre: 'Original', gratuito: true, orden: 0, datos: { estilo: 'original' } },
+    { id: 'cesped-original', tipo: 'cesped', nombre: 'Original', gratuito: true, orden: 0, datos: datosNuevo('cesped', ['#2a7a3d', '#24703a'], null) },
+  ];
+  for (const o of originales) if (!ids.has(o.id)) catalogo.cosmeticos.push(o);
+  PLACEHOLDERS.forEach((p, i) => {
+    if (ids.has(p.id)) return;
+    catalogo.cosmeticos.push({
+      id: p.id,
+      tipo: p.tipo,
+      nombre: p.nombre,
+      gratuito: false,
+      precio_centimos: PRECIO_NUEVO.centimos,
+      precio_fragmentos: PRECIO_NUEVO.fragmentos,
+      orden: (i % 3) + 1,
+      datos: datosNuevo(p.tipo, p.colores, `/cosmeticos/${CARPETA[p.tipo]}/${p.id}.svg`, p.estilo, true),
+    });
+  });
+}
+
+function escribirPlaceholders(): void {
+  for (const p of PLACEHOLDERS) {
+    const dir = resolve(PUBLICO, CARPETA[p.tipo]);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, `${p.id}.svg`), svgPlaceholder(p.tipo, p.colores));
+  }
+}
+
+/** Colores de referencia de un césped: el medio y el de la franja más oscura, sacados de la imagen. */
+async function coloresDeImagen(fichero: string): Promise<string[]> {
+  const { channels } = await sharp(fichero).stats();
+  const hex = (r: number, g: number, b: number) => `#${[r, g, b].map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, '0')).join('')}`;
+  const [r, g, b] = channels;
+  return [hex(r!.mean, g!.mean, b!.mean), hex(r!.mean - r!.stdev, g!.mean - g!.stdev, b!.mean - b!.stdev)];
+}
+
+/** Importa las imágenes definitivas de un tipo nuevo; quita `placeholder` de los ids que ya existían. */
+async function importarNuevos(tipo: TipoNuevo, dir: string, catalogo: CatalogoJson): Promise<number> {
+  const salida = resolve(PUBLICO, CARPETA[tipo]);
+  mkdirSync(salida, { recursive: true });
+  const [w, h] = TAMANO[tipo];
+  const ficheros = readdirSync(dir).filter((f) => extname(f).toLowerCase() === '.png');
+  for (const f of ficheros) {
+    const base = slug(basename(f, extname(f)));
+    const id = base.startsWith(`${tipo}-`) ? base : `${tipo}-${base}`;
+    const origen = join(dir, f);
+    await sharp(origen).resize(w, h, { fit: 'cover' }).webp({ quality: CALIDAD, alphaQuality: 90, effort: 6 }).toFile(join(salida, `${id}.webp`));
+    const colores = tipo === 'cesped' ? await coloresDeImagen(origen) : [];
+    if (tipo === 'cesped' && !cespedLegible(colores)) {
+      const c = contrasteCesped(colores);
+      throw new Error(`${id}: el césped no llega al contraste (texto ${c.texto}:1, gráficos ${c.graficos}:1); oscurécelo y vuelve a importarlo`);
+    }
+    const imagen = `/cosmeticos/${CARPETA[tipo]}/${id}.webp`;
+    const previo = catalogo.cosmeticos.find((c) => c.id === id);
+    if (previo) {
+      const { placeholder: _fuera, ...resto } = previo.datos ?? {};
+      previo.datos = { ...resto, imagen, ...(tipo === 'cesped' ? { colores, contraste: contrasteCesped(colores) } : {}) };
+    } else {
+      const orden = catalogo.cosmeticos.filter((c) => c.tipo === tipo).length + 1;
+      catalogo.cosmeticos.push({
+        id,
+        tipo,
+        nombre: basename(f, extname(f)).replace(/[_-]+/g, ' '),
+        gratuito: false,
+        precio_centimos: PRECIO_NUEVO.centimos,
+        precio_fragmentos: PRECIO_NUEVO.fragmentos,
+        orden,
+        datos: datosNuevo(tipo, colores, imagen),
+      });
+    }
+  }
+  return ficheros.length;
+}
+
+/** Placeholders aún activos y a la venta (SC-014): la spec no se cierra con alguno. */
+export function placeholdersEnVenta(catalogo: Pick<CatalogoJson, 'cosmeticos'>): string[] {
+  return catalogo.cosmeticos.filter((c) => c.datos?.placeholder === true && c.activo !== false && c.vendible !== false && !c.gratuito).map((c) => c.id);
+}
+
 async function main(): Promise<void> {
+  const nuevos: Partial<Record<TipoNuevo, string>> = { dorso: argumento('dorsos'), marco: argumento('marcos'), cesped: argumento('cespedes') };
+  const placeholders = process.argv.includes('--placeholders');
+  if (process.argv.includes('--comprobar-cierre')) {
+    const quedan = placeholdersEnVenta(JSON.parse(readFileSync(JSON_COSMETICOS, 'utf8')) as CatalogoJson);
+    if (quedan.length) {
+      console.error(`imagenes: quedan ${quedan.length} placeholders a la venta: ${quedan.join(', ')} (SC-014).`);
+      process.exit(1);
+    }
+    console.log('imagenes: ningún placeholder a la venta.');
+    return;
+  }
+  if (placeholders || Object.values(nuevos).some(Boolean)) {
+    const catalogo = JSON.parse(readFileSync(JSON_COSMETICOS, 'utf8')) as CatalogoJson;
+    if (placeholders) {
+      escribirPlaceholders();
+      completarPlaceholders(catalogo);
+      console.log(`imagenes: ${PLACEHOLDERS.length} placeholders escritos.`);
+    }
+    for (const tipo of ['dorso', 'marco', 'cesped'] as const) {
+      const dir = nuevos[tipo];
+      if (dir) console.log(`imagenes: ${await importarNuevos(tipo, resolve(process.cwd(), dir), catalogo)} ${CARPETA[tipo]} importados.`);
+    }
+    writeFileSync(JSON_COSMETICOS, `${JSON.stringify(catalogo, null, 2)}\n`);
+    if (!argumento('escudos') && !argumento('sobres')) return;
+  }
+  await mainEscudosYSobres();
+}
+
+async function mainEscudosYSobres(): Promise<void> {
   const dirs: Partial<Record<Tipo, string>> = { escudo: argumento('escudos'), sobre: argumento('sobres') };
   const catalogo: CatalogoJson = existsSync(JSON_COSMETICOS)
     ? (JSON.parse(readFileSync(JSON_COSMETICOS, 'utf8')) as CatalogoJson)

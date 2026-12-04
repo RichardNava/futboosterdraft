@@ -7,7 +7,7 @@ import { mantenerConexionInvitado } from './activa';
 import { ConexionPartida, type MensajeServidor } from './ws';
 
 interface EstadoServidor {
-  fase: 'sala' | 'draft' | 'preparacion' | 'partido' | 'torneo';
+  fase: 'sala' | 'draft' | 'ruleta' | 'preparacion' | 'partido' | 'torneo';
   vista: any; // eslint-disable-line @typescript-eslint/no-explicit-any -- la forma depende de la fase
 }
 
@@ -43,6 +43,19 @@ export function useConexion(partidaId: string | undefined, alMensaje?: (m: Mensa
           participantes: vista.partida?.participantes ?? [],
           conexion: c,
         });
+      }
+      // Spec 019 (R10): en la modalidad independiente, tras el draft cada uno sigue en su copia del torneo.
+      const copia =
+        m.t === 'partida.copia'
+          ? (m.partidaId as string)
+          : m.t === 'estado'
+            ? ((m.vista as { partida?: { estado?: string; miCopiaId?: string | null } }).partida?.estado === 'en_copias'
+              ? (m.vista as { partida: { miCopiaId?: string | null } }).partida.miCopiaId
+              : null)
+            : null;
+      if (copia) {
+        void irAlInicio.current(location.pathname.replace(partidaId, copia), { replace: true });
+        return;
       }
       if (m.t === 'sala.actualizada' && Array.isArray(m.participantes)) activa.actualizar({ participantes: m.participantes as [] });
       if (m.t === 'draft.turno' && m.animacion === true) activa.actualizar({ aperturaPendiente: { partidaId, ronda: m.ronda as number } });

@@ -22,10 +22,10 @@ Siete historias en cinco bloques, casi todo sobre piezas que ya existen y sin de
    el del draft y, tras el draft, el camino de Duelos (R14 a R16).
 5. **Cosméticos e identidad** (US6, INI-11): tres tipos nuevos en el catálogo de la 011 con contraste comprobado en el
    dominio, importación de imágenes ampliada; identidad alternativa completa de las 396 cartas con su validación y su
-   importador de retratos (R17 a R20).
+   importador de retratos y fondos (R17 a R20).
 
-Cuatro lecturas de la spec quedan **a confirmar** por la persona responsable antes de `/speckit-tasks` (final de
-[research.md](research.md)).
+Las cuatro lecturas de la spec que necesitaban a la persona responsable (R7, R9, R11 y R15) se decidieron el
+2026-12-04 (final de [research.md](research.md)).
 
 ## Technical Context
 
@@ -79,7 +79,7 @@ Constitución 1.7.0.
 | VII. Monetización | Cosméticos con euros; apuestas con fragmentos | Cumple: el dinero solo compra cosméticos; las apuestas solo mueven fragmentos ganados y se apagan si algún día se venden fragmentos (FR-036); la regla del anfitrión no entrega nada (R5) |
 | VIII. Modularidad | Módulos nuevos | Cumple: `domain/ruleta`, `domain/economia/recompensa`, actor `ruleta.ts` |
 | IX. Calidad con pruebas | Cada criterio con su prueba | Cumple: tabla de recompensas, invariante del bote, 1000 drafts, contraste, e2e y quickstart para personas no técnicas |
-| X. Incremental y trazable | Siete historias independientes | Cumple: orden por prioridad; puntos a confirmar listados |
+| X. Incremental y trazable | Siete historias independientes | Cumple: orden por prioridad; decisiones de la persona responsable registradas en research |
 | XI. Sin desplazamiento | Dos pantallas nuevas | Cumple: Ruleta en tres columnas; la lista en tarjetas con filtro arriba ([contracts/ui.md](contracts/ui.md)) |
 | Flujo de git | Los agentes no confirman | Cumple |
 
@@ -93,7 +93,7 @@ beta (FR-036): no es una violación, es una condición de despliegue y por eso s
 ```text
 specs/019-pre-despliegue-fase-1/
 ├── plan.md                        # Este fichero
-├── research.md                    # Decisiones técnicas (R1 a R22) y puntos a confirmar
+├── research.md                    # Decisiones técnicas (R1 a R22) y decisiones de la persona responsable
 ├── data-model.md                  # Migración 0020 y entidades
 ├── quickstart.md                  # Validación de punta a punta
 ├── contracts/
@@ -141,8 +141,8 @@ apps/web/src/
 ├── pantallas/{CrearPartida,Sala,Inicio,PantallaCampeon,PantallaDerrota,Perfil,Tienda}.tsx
 └── componentes/                   # Selector{Dorso,Marco,Cesped}, CartaJugador, CartaMesa, AperturaSobre, CampoEquipo
 
-apps/web/public/cosmeticos/{dorsos,marcos,cespedes}/, apps/web/public/cartas/retratos-alternativos/
-tools/fixtures/src/                # cosmeticos.ts (tipos nuevos), retratosAlternativos.ts (NUEVO)
+apps/web/public/cosmeticos/{dorsos,marcos,cespedes}/, apps/web/public/cartas/{retratos,fondos}-alternativos/
+tools/fixtures/src/                # cosmeticos.ts (tipos nuevos), identidadAlternativa.ts (NUEVO)
 tools/load/beta-100.js             # MODALIDAD=independiente
 data/core-real.json, data/expansiones-reales.json, data/cosmeticos.json
 ```
@@ -160,7 +160,8 @@ estructuras nuevas de torneo: reutiliza la partida como unidad (partida hija).
 5. **US4 Apuestas**: sobre la sala y la compartida; ajuste apagado por defecto.
 6. **US5 Ruleta**: dominio ya hecho; actor, protocolo y pantalla.
 7. **US6 Cosméticos**: tipos, selectores, aplicación en pantallas, placeholders; importación al llegar las imágenes.
-8. **INI-11**: nombres alternativos (propuesta del agente → revisión), validación, importador de retratos.
+8. **INI-11**: nombres alternativos (propuesta del agente → revisión), validación, importador de retratos y fondos;
+   la importación, en una ronda posterior.
 9. **Cierre**: `pnpm seguridad`, auditoría sobre lo nuevo, quickstart, ROADMAP y decisión de streaming.
 
 ## Riesgos

@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { iniciarServidorPruebas, type ServidorPruebas } from '../helpers/app';
 import { iniciarBdPruebas, type BdPruebas } from '../helpers/bd';
 import { partidaTrasDraft } from '../helpers/partidas';
-import { avanzarHasta, torneo } from '../helpers/torneo';
+import { avanzarHasta, torneo, mantenerActivos } from '../helpers/torneo';
 import { crearRegistrado, peticion, type UsuarioPrueba } from '../helpers/usuarios';
 
 const HORA = 3600_000;
@@ -25,13 +25,14 @@ describe('contrato HTTP de partidos (spec 002)', () => {
     bd = await iniciarBdPruebas();
     srv = await iniciarServidorPruebas(bd);
     b = await crearRegistrado(srv.url);
-    const r = await partidaTrasDraft(srv, { cuerpo: { plazasHumanas: 2, plazoJornadaHoras: 24 }, otros: [b] });
+    const r = await partidaTrasDraft(srv, { cuerpo: { modalidad: 'compartida', plazasHumanas: 2, plazoJornadaMin: 1440 }, otros: [b] });
     a = r.anfitrion;
     partidaId = r.partida.id;
     const c = await srv.gestor.obtenerOError(partidaId);
     const ia = c.participanteDeUsuario(a.id)!.id;
     const ib = c.participanteDeUsuario(b.id)!.id;
     await avanzarHasta(srv, 24 * HORA + 1, async () => {
+      mantenerActivos(c);
       const t = await torneo(srv, partidaId, a);
       const j = t.jornadas.find((x: any) => x.estado === 'abierta');
       if (!j) return false;

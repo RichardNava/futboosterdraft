@@ -1001,7 +1001,9 @@ img.carta-fondo-accion {
   border: 3px solid #b7ff2c;
   /* Silueta achaflanada de los marcos (spec 007). */
   clip-path: polygon(7% 0, 93% 0, 100% 5%, 100% 95%, 93% 100%, 7% 100%, 0 95%, 0 5%);
+  /* Spec 019: el dorso de la tienda encima; si su imagen no carga, se ve este (FR-089). */
   background:
+    var(--dorso-imagen, linear-gradient(transparent, transparent)) center / cover no-repeat,
     radial-gradient(circle at 50% 45%, rgb(183 255 44 / 22%), transparent 45%),
     repeating-linear-gradient(45deg, rgb(183 255 44 / 9%) 0 2px, transparent 2px 12px),
     repeating-linear-gradient(-45deg, rgb(255 255 255 / 4%) 0 2px, transparent 2px 12px),
@@ -1074,4 +1076,19 @@ img.carta-fondo-accion {
 /* Sobre recién abierto (SobreArte `rasgado`, en «Draft terminado»): sin el sellado superior y con dientes hondos, para que se lea como abierto. */
 .sobre-arte.rasgado {
   clip-path: polygon(0% 16%, 5% 9%, 9% 19%, 14% 11%, 19% 22%, 25% 12%, 30% 18%, 36% 8%, 42% 20%, 48% 13%, 53% 21%, 59% 10%, 65% 19%, 70% 12%, 76% 22%, 82% 9%, 87% 18%, 93% 11%, 100% 17%, 100% 100%, 0 100%);
+}
+
+/* Spec 019 (FR-086): marco de la tienda como capa exterior; el borde de color del nivel queda dentro, a la vista. */
+.carta-con-marco {
+  /* Ocupa el sitio que tenía la carta en su rejilla; la carta, dentro, a todo el ancho. */
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px;
+  background: var(--marco-imagen) center / 100% 100% no-repeat;
+  border-radius: 12px;
+}
+
+.carta-con-marco > .carta {
+  width: 100%;
 }

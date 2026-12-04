@@ -23,6 +23,9 @@ import { CapaCelebracion } from '../componentes/celebraciones/CapaCelebracion';
 import type { CelebracionElegida } from '../componentes/celebraciones/tipos';
 import { efectoDeEvento, goleadorDe } from '../componentes/sonidosPartido';
 import { reproducir } from '../sonido/sonido';
+import { usePartidaActiva } from '../estado/partidaActiva';
+import { useCatalogoCosmeticos } from '../estado/cosmeticos';
+import { coloresCesped } from '../componentes/aspectoCosmetico';
 import { useAmbiente } from '../sonido/ambiente';
 import { SelectorModoIncidencias } from '../componentes/SelectorModoIncidencias';
 import { iconosParada, textoParada, type IncidenciaVista } from '../componentes/textoParada';
@@ -265,10 +268,14 @@ export function Partido2D() {
     lateral.current?.scrollTo({ top: lateral.current.scrollHeight, behavior: movimientoReducido() ? 'auto' : 'smooth' });
   }, [eventosVistos.length, gestion]);
 
+  // Spec 019 (FR-084): el césped del equipo local, de sus cosméticos en la partida.
+  const participantesActivos = usePartidaActiva((x) => x.participantes) as { id: string; cosmeticos?: { cesped: string | null } }[];
+  const { catalogo: catalogoCosmeticos } = useCatalogoCosmeticos();
   if (!inicio) return <PantallaCargando forma="campo" texto={conectada ? 'Esperando el inicio del partido…' : 'Conectando…'} diferida />;
 
   const miLado = miId === inicio.local.id ? 'local' : miId === inicio.visitante.id ? 'visitante' : null;
   const nombresEquipo = { local: inicio.local.nombre, visitante: inicio.visitante.nombre };
+  const cespedLocal = coloresCesped(catalogoCosmeticos?.cosmeticos, participantesActivos.find((p) => p.id === inicio.local.id)?.cosmeticos?.cesped);
   const nombre = (id: number) => {
     const j = jugadores.get(id);
     return j ? `${j.dorsal ? `${j.dorsal}. ` : ''}${j.nombre}` : String(id);
@@ -420,6 +427,7 @@ export function Partido2D() {
       <div className="partido-2d-mesa">
         <div className="partido-2d-zona">
           <Lienzo2D
+            {...(cespedLocal ? { cesped: cespedLocal } : {})}
             inicio={inicio}
             reloj={reloj}
             datos={datos}

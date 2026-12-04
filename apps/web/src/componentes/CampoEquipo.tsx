@@ -1,3 +1,4 @@
+import { useMisCosmeticos } from './aspectoCosmetico';
 import { etiquetaEnergia, IndicadorEnergia } from './IndicadorEnergia';
 import {
   ANCHO_CAMPO,
@@ -84,6 +85,8 @@ interface Arrastre {
  * En horizontal, la portería propia queda a la izquierda: x hacia la derecha e y de arriba abajo.
  */
 export function CampoEquipo(props: Props) {
+  // Spec 019 (FR-084): el césped de la cuenta en su propio campo.
+  const { cesped: cespedPropio } = useMisCosmeticos();
   const {
     estado,
     colocacion,
@@ -399,6 +402,7 @@ export function CampoEquipo(props: Props) {
         <div
           ref={campo}
           className={`campo campo-unico${horizontal ? ' horizontal' : ''}`}
+          style={cespedPropio}
           aria-label="Campo del equipo"
           data-testid="campo-equipo"
           data-ayuda="Arrastra a un titular para recolocarlo o suéltalo sobre otro para intercambiarlos."

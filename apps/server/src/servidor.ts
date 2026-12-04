@@ -2,10 +2,11 @@
  * Composición del servidor: une base de datos, autenticación, actores, pasarela y rutas.
  * La usan `main.ts` y las pruebas de integración (con `RelojFalso` y una base de datos de pruebas).
  */
-import { MsgDraftElegir, MsgPartidaPausar, MsgPartidoDecision, MsgPartidoDecisiones, MsgPartidoFinalizar, MsgPartidoModoIncidencias, MsgPartidoReproduccion, MsgPartidoSeguir } from '@fbd/protocol';
+import { MsgDraftElegir, MsgRuletaElegir, MsgPartidaPausar, MsgPartidoDecision, MsgPartidoDecisiones, MsgPartidoFinalizar, MsgPartidoModoIncidencias, MsgPartidoReproduccion, MsgPartidoSeguir } from '@fbd/protocol';
 import { procesarPausar } from './actores/pausa';
 import type { FastifyInstance, RouteOptions } from 'fastify';
 import { procesarEleccion } from './actores/draft';
+import { procesarEleccionRuleta } from './actores/ruleta';
 import { procesarReproduccion } from './actores/partido2d';
 import { procesarDecisionesLote, procesarDecisionPartido, procesarFinalizar, procesarModoIncidencias, procesarSeguir } from './actores/partidoRapido';
 import { GestorPartidas } from './actores/gestor';
@@ -189,6 +190,17 @@ export async function crearServidor(config: ConfigServidor): Promise<Servidor> {
     },
   });
 
+  // Spec 019 (R16): elección de la Ruleta.
+  pasarela.registrarManejador('ruleta.elegir', {
+    esquema: MsgRuletaElegir,
+    conAck: true,
+    operacion: 'eleccion',
+    manejar: async (ctx, msg) => {
+      const c = await gestor.obtenerOError(ctx.partidaId);
+      return c.ejecutar((cmd) => procesarEleccionRuleta(c, cmd, ctx.participanteId, msg));
+    },
+  });
+
   pasarela.registrarManejador('partido.seguir', {
     esquema: MsgPartidoSeguir,
     conAck: true,
@@ -275,7 +287,7 @@ export async function crearServidor(config: ConfigServidor): Promise<Servidor> {
     await ajustes.identidadCartas();
   });
   registrarRutasCatalogo(app, config.db, ajustes);
-  registrarRutasPartidas(app, auth, gestor);
+  registrarRutasPartidas(app, auth, gestor, config.limitesDesactivados);
   registrarRutasAlineacion(app, auth, gestor);
   registrarRutasPartidos(app, auth, gestor);
   registrarRutasTorneo(app, auth, gestor, { avisos });

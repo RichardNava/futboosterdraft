@@ -15,6 +15,10 @@ import { Aviso } from '../componentes/Aviso';
 import { SobreDecorativo } from '../componentes/SobreDecorativo';
 import { ConfigDuelos } from '../componentes/ConfigDuelos';
 import type { ConfigDuelos as Duelos } from '@fbd/domain';
+import { Dialogo } from '../componentes/Dialogo';
+import { DialogoApuesta } from '../componentes/DialogoApuesta';
+import { Fragmentos } from '../componentes/Fragmentos';
+import { textoPlazo } from '../textos/torneos';
 
 interface ParticipanteSala {
   id: string;
@@ -24,6 +28,8 @@ interface ParticipanteSala {
   conectado: boolean;
   esAnfitrion: boolean;
   nombreAjustado?: boolean;
+  /** Spec 019: el anfitrión puede expulsarlo. */
+  expulsable?: boolean;
 }
 
 interface Sala {
@@ -33,6 +39,14 @@ interface Sala {
   modo?: string;
   /** Modo Duelo de jugadores (spec 005): formación común y Estado de forma. */
   duelos?: Duelos | null;
+  /** Spec 019: sala pública, modalidad, plazo, apuesta y bote, Ruleta y caducidad. */
+  publica?: boolean;
+  modalidad?: 'compartida' | 'independiente';
+  plazoJornadaMin?: number;
+  apuesta?: number;
+  bote?: number;
+  ruleta?: { tipo: 'comun' | 'individual'; formacion: string; estadoForma: boolean } | null;
+  caducaEn?: string | null;
 }
 
 /** Sala de espera (T053): participantes, búsqueda y acciones del anfitrión. */
@@ -49,20 +63,31 @@ export function Sala() {
   const [yo, setYo] = useState<string | null>(null);
   const [dificultad, setDificultad] = useState<Dificultad | null>(null);
   const [nivelRareza, setNivelRareza] = useState<NivelRareza | null>(null);
+  // Spec 019: apuesta de la partida (para unirse por enlace), confirmación de expulsar y diálogo de la apuesta.
+  const [apuestaPartida, setApuestaPartida] = useState(0);
+  const [expulsando, setExpulsando] = useState<ParticipanteSala | null>(null);
+  const [aceptandoApuesta, setAceptandoApuesta] = useState(false);
 
   useEffect(() => {
-    api<{ miParticipanteId: string | null; dificultad?: Dificultad; nivelRareza?: NivelRareza }>(`/api/partidas/${partidaId}`)
+    api<{ miParticipanteId: string | null; dificultad?: Dificultad; nivelRareza?: NivelRareza; apuesta?: number; modo?: string }>(`/api/partidas/${partidaId}`)
       .then((p) => {
         setParticipa(p.miParticipanteId !== null);
         setYo(p.miParticipanteId);
         setDificultad(p.dificultad ?? null);
-        setNivelRareza(p.nivelRareza ?? null);
+        // Spec 019 (FR-074): en la Ruleta, la rareza no se aplica.
+        setNivelRareza(p.modo === 'ruleta' ? null : (p.nivelRareza ?? null));
+        setApuestaPartida(p.apuesta ?? 0);
       })
       .catch((e: unknown) => setError(e instanceof ErrorApi ? e.message : 'No se pudo cargar la partida'));
   }, [partidaId]);
 
   const { conexion, estado, conectada } = useConexion(participa ? partidaId : undefined, (m) => {
     if (m.t === 'sala.actualizada') setSala(m as unknown as Sala);
+    // Spec 019 (R3): el anfitrión te ha expulsado.
+    if (m.t === 'sala.expulsado') {
+      mostrarAviso('advertencia', 'El anfitrión te ha expulsado de la sala');
+      navegar('/buscar-torneos', { replace: true });
+    }
   });
 
   useEffect(() => {
@@ -71,10 +96,12 @@ export function Sala() {
       setSala(estado.vista.sala);
       setAnfitrionId(estado.vista.partida.anfitrionId);
     } else if (estado.fase === 'draft') navegar(`/partidas/${partidaId}/draft`, { replace: true });
+    else if (estado.fase === 'ruleta') navegar(`/partidas/${partidaId}/ruleta`, { replace: true });
     else navegar(`/partidas/${partidaId}/plantillas`, { replace: true });
   }, [estado, navegar, partidaId]);
 
-  const restante = useCuentaAtras(sala?.venceBusquedaEn, conexion);
+  // Una sala pública no tiene búsqueda: caduca a los 60 min (spec 019, FR-005).
+  const restante = useCuentaAtras(sala?.publica ? sala.caducaEn : sala?.venceBusquedaEn, conexion);
   // Sin más humanos en la sala (spec 004, contracts/ui.md §7).
   const soloYo = sala !== null && sala.participantes.filter((p) => p.tipo === 'humano').length <= 1;
   const esAnfitrion = usuario?.id === anfitrionId;
@@ -97,10 +124,30 @@ export function Sala() {
     }
   };
 
-  const unirse = async () => {
+  const salirDeSala = async () => {
     setError(null);
     try {
-      const r = await api<{ miParticipanteId: string | null }>(`/api/partidas/${partidaId}/unirse`, { metodo: 'POST', idempotente: true });
+      await api(`/api/partidas/${partidaId}/salir`, { metodo: 'POST' });
+      navegar(esAnfitrion ? '/' : '/buscar-torneos', { replace: true });
+    } catch (e) {
+      setError(e instanceof ErrorApi ? e.message : 'No se ha podido salir de la sala');
+    }
+  };
+
+  const unirse = async (aceptada = false) => {
+    setError(null);
+    // Spec 019 (FR-037): con apuesta, primero se acepta.
+    if (apuestaPartida > 0 && !aceptada) {
+      setAceptandoApuesta(true);
+      return;
+    }
+    setAceptandoApuesta(false);
+    try {
+      const r = await api<{ miParticipanteId: string | null }>(`/api/partidas/${partidaId}/unirse`, {
+        metodo: 'POST',
+        idempotente: true,
+        ...(apuestaPartida > 0 ? { cuerpo: { apuestaAceptada: apuestaPartida } } : {}),
+      });
       setYo(r.miParticipanteId);
       setParticipa(true);
       mostrarAviso('exito', 'Te has unido a la partida');
@@ -116,8 +163,9 @@ export function Sala() {
         {usuario?.tipo === 'invitado' ? (
           <p>Necesitas una cuenta registrada para jugar con otras personas.</p>
         ) : (
-          <BarraPrincipal principal={{ etiqueta: 'Unirme', onClick: unirse }} />
+          <BarraPrincipal principal={{ etiqueta: 'Unirme', onClick: () => unirse() }} />
         )}
+        {aceptandoApuesta && <DialogoApuesta apuesta={apuestaPartida} alAceptar={() => void unirse(true)} alCancelar={() => setAceptandoApuesta(false)} />}
         {error && (
           <Aviso tipo="error">
             <p>{error}</p>
@@ -150,15 +198,28 @@ export function Sala() {
             </p>
           )}
           {/* Spec 013 (FR-016): el nivel de rareza, igual para todos los de la partida. */}
-          {nivelRareza && (
+          {nivelRareza ? (
             <p className="nota" data-testid="rareza">
               Rareza: <strong>{ETIQUETA_RAREZA[nivelRareza]}</strong>
             </p>
+          ) : (
+            sala.modo === 'ruleta' && <p className="nota">Rareza: <strong>No aplica</strong></p>
           )}
+          {/* Spec 019: pública, modalidad, plazo, apuesta y bote, tipo de ruleta. */}
+          <p className="nota sala-etiquetas" data-testid="modalidad">
+            {sala.publica && <Insignia texto="Pública" />} {sala.modalidad === 'independiente' ? 'Independiente: cada uno juega su copia del torneo' : `Compartida · ${textoPlazo(sala.plazoJornadaMin ?? 60)} por jornada`}
+            {sala.ruleta && <> · Ruleta {sala.ruleta.tipo === 'comun' ? 'común' : 'individual'}</>}
+            {(sala.apuesta ?? 0) > 0 && (
+              <>
+                {' '}
+                · Apuesta <Fragmentos cantidad={sala.apuesta!} /> · Bote <Fragmentos cantidad={sala.bote ?? 0} />
+              </>
+            )}
+          </p>
         </div>
         {restante !== null && (
           <p className="sala-cuenta" aria-live="off">
-            <span className="sala-cuenta-etiqueta">El draft empezará en</span>
+            <span className="sala-cuenta-etiqueta">{sala.publica ? 'La sala caduca en' : 'El draft empezará en'}</span>
             <strong className="cifra-cartel">
               {Math.floor(restante / 60)}:{String(restante % 60).padStart(2, '0')}
             </strong>
@@ -199,6 +260,11 @@ export function Sala() {
                     {p.tipo === 'npc' && <span className={`etiqueta nivel-npc ${p.nivelNPC ?? ''}`}>{etiquetaNPC(p.nivelNPC)}</span>}
                   </span>
                 </span>
+                {esAnfitrion && p.expulsable && (
+                  <button type="button" className="secundario participante-expulsar" onClick={() => setExpulsando(p)}>
+                    Expulsar
+                  </button>
+                )}
               </li>
             ))}
             {Array.from({ length: sala.plazasLibres }, (_, i) => (
@@ -233,7 +299,7 @@ export function Sala() {
           )}
         </section>
 
-        {sala.modo === 'duelos' && sala.duelos && <ConfigDuelos partidaId={partidaId!} duelos={sala.duelos} editable={esAnfitrion} />}
+        {(sala.modo === 'duelos' || sala.modo === 'ruleta') && sala.duelos && <ConfigDuelos partidaId={partidaId!} duelos={sala.duelos} editable={esAnfitrion} />}
         <div className="sala-lateral panel">
           {(() => {
             const mio = sala.participantes.find((p) => p.id === yo);
@@ -248,7 +314,11 @@ export function Sala() {
             );
           })()}
           <SobreDecorativo className="sala-sobre" />
-          <p className="nota">Cada participante abre un sobre de 8 cartas por ronda, se queda una y pasa el resto. Tres rondas: 24 jugadores.</p>
+          <p className="nota">
+            {sala.modo === 'ruleta'
+              ? 'Once tiradas a la vez: en cada una sale una condición y eliges una de 4 cartas para un hueco de tu once.'
+              : 'Cada participante abre un sobre de 8 cartas por ronda, se queda una y pasa el resto. Tres rondas: 24 jugadores.'}
+          </p>
         </div>
       </div>
       {error && (
@@ -256,8 +326,30 @@ export function Sala() {
           <p>{error}</p>
         </Aviso>
       )}
+      {expulsando && (
+        <Dialogo etiqueta="Expulsar de la sala" alEscape={() => setExpulsando(null)} alPulsarFondo={() => setExpulsando(null)}>
+          <h2>¿Expulsar a {expulsando.nombre}?</h2>
+          <p>No podrá volver a unirse a este torneo. Si apostó, se le devuelve la apuesta.</p>
+          <div className="acciones">
+            <button
+              type="button"
+              onClick={() => {
+                const id = expulsando.id;
+                setExpulsando(null);
+                void accion('expulsar', { participanteId: id });
+              }}
+            >
+              Expulsar
+            </button>
+            <button type="button" className="secundario" onClick={() => setExpulsando(null)}>
+              Cancelar
+            </button>
+          </div>
+        </Dialogo>
+      )}
       <BarraPrincipal
         principal={esAnfitrion ? { etiqueta: 'Empezar', onClick: () => accion('iniciar') } : null}
+        secundarios={[{ etiqueta: esAnfitrion ? 'Cancelar torneo' : 'Salir de la sala', onClick: salirDeSala }]}
         estado={esAnfitrion ? 'Empieza el draft cuando quieras; las plazas libres se rellenan con NPC.' : 'Esperando a que el anfitrión empiece el draft…'}
       />
     </main>

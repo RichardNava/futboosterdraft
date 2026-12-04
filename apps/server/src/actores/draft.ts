@@ -30,8 +30,10 @@ import {
   type Eleccion,
   type Mesa,
   type NivelNPC,
+  esModoDuelos,
 } from '@fbd/domain';
 import type { ContextoComando } from './actor';
+import { avisarCopias, crearCopias, repartiraCopias } from './copias';
 import { alineacionAutomatica, dorsalesIniciales } from './equipo';
 import type { ControladorPartida } from './partida';
 import { fase, renombrar } from '../observabilidad/desglose';
@@ -292,10 +294,24 @@ function resolver(c: ControladorPartida, ctx: ContextoComando, indice: number, w
 }
 
 async function terminarDraft(c: ControladorPartida, ctx: ContextoComando): Promise<void> {
-  const { repoDraft, repoPartidas, db } = c.servicios;
-  const catalogo = c.catalogo;
   const todas: Record<string, number[]> = {};
   for (const m of c.mesas) Object.assign(todas, plantillas(m.mesa));
+  await finalizarDraft(c, ctx, todas);
+}
+
+/**
+ * Cierra el draft con las plantillas de cada participante: equipaciones, dorsales, torneo o copias (spec 019, R10). Lo
+ * usan el draft de sobres y la Ruleta (spec 019, R16); `antesDeCerrar` escribe en la misma transacción.
+ */
+export async function finalizarDraft(
+  c: ControladorPartida,
+  ctx: ContextoComando,
+  todas: Record<string, number[]>,
+  antesDeCerrar?: (tx: Ejecutor) => Promise<void>,
+): Promise<void> {
+  const { repoDraft, repoPartidas, db } = c.servicios;
+  const catalogo = c.catalogo;
+  let copias: Map<string, string> | null = null;
   await db.transaction(async (tx) => {
     await repoDraft.guardarPlantillas(todas, tx);
     // Cada equipo sin equipaciones (las del perfil se conservan, spec 003) recibe unas aleatorias (FR-031b).
@@ -312,10 +328,26 @@ async function terminarDraft(c: ControladorPartida, ctx: ContextoComando): Promi
       if (plantilla.length === 0) continue;
       const automatica = alineacionAutomatica(c, p.id, plantilla, new Set());
       // En el modo duelos no hay dorsales (spec 005, FR-063).
-      if (c.partida.modo !== 'duelos') await c.servicios.repoEquipo.guardarDorsales(p.id, dorsalesIniciales(c, p.id, plantilla, automatica), tx);
+      if (!esModoDuelos(c.partida.modo)) await c.servicios.repoEquipo.guardarDorsales(p.id, dorsalesIniciales(c, p.id, plantilla, automatica), tx);
     }
-    await repoPartidas.actualizarEstado(c.id, 'en_torneo', tx);
+    await antesDeCerrar?.(tx);
+    // Spec 019 (R10): en la independiente con varios humanos, una copia del torneo por humano.
+    if (repartiraCopias(c)) copias = await crearCopias(c, tx);
+    else await repoPartidas.actualizarEstado(c.id, 'en_torneo', tx);
   });
+  // Asignada dentro de la transacción: el compilador no lo ve.
+  const reparto = copias as Map<string, string> | null;
+  if (reparto) {
+    c.partida = { ...c.partida, estado: transicion(c.partida.estado as 'en_draft', 'repartir_copias') };
+    c.copias = reparto;
+    ctx.emitirATodos({
+      t: 'draft.terminado',
+      plantillas: Object.entries(todas).map(([participanteId, ids]) => ({ participanteId, jugadores: ids.map((id) => catalogo.resumen(id)) })),
+    });
+    avisarCopias(ctx, reparto);
+    c.alRepartirCopias?.([...reparto.values()]);
+    return;
+  }
   c.partida = { ...c.partida, estado: transicion(c.partida.estado as 'en_draft', 'terminar_draft') };
   // Primera jornada del torneo: preparación del equipo y, al vencer, los partidos.
   await c.programarPrimeraJornada?.(ctx);

@@ -40,6 +40,8 @@ export function registrarRutasCosmeticos(app: FastifyInstance, auth: Auth, econo
         regaloDe: c.vendible === false ? (regalos.get(c.id) ?? null) : null,
         // Celebraciones (spec 012): con sus datos, para la vista previa y el selector del perfil.
         ...(c.datos ? { datos: c.datos } : {}),
+        // Spec 019 (R19): imagen provisional hasta la definitiva.
+        ...((c.datos as { placeholder?: boolean } | null | undefined)?.placeholder ? { placeholder: true } : {}),
         ...(registrado ? { poseido: c.gratuito || poseidos.has(c.id) } : {}),
       })),
       packs: cosmeticos.packs

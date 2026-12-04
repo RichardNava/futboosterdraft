@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useMisCosmeticos } from './aspectoCosmetico';
 import { reproducir } from '../sonido/sonido';
 import { CartaJugador, type CartaResumen } from './CartaJugador';
 import { iniciarParticulas, type SistemaParticulas } from './particulas';
@@ -69,6 +70,8 @@ interface Props {
  * Las cartas nunca dependen de las partículas: si el canvas falla o se desactiva, la secuencia sigue igual.
  */
 export function AperturaSobre({ cartas, onTerminar, onFundido, diseno }: Props) {
+  // Spec 019 (FR-084): el dorso de quien abre el sobre.
+  const { dorso } = useMisCosmeticos();
   const reducido = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
   const [fase, setFase] = useState<Fase>(reducido ? 'fundido' : 'sobre');
   const [estados, setEstados] = useState<EstadoCarta[]>(() => cartas.map(() => 'oculta'));
@@ -186,7 +189,7 @@ export function AperturaSobre({ cartas, onTerminar, onFundido, diseno }: Props) 
               }}
               className={`apertura-carta ${especial(c) ? 'especial' : ''} ${reducido ? 'girada' : estados[i]}`}
             >
-              <div className="apertura-carta-dorso">
+              <div className="apertura-carta-dorso" style={dorso ? ({ '--dorso-imagen': `url(${dorso})` } as CSSProperties) : undefined}>
                 <Escudo tamano={72} />
               </div>
               <div className="apertura-carta-frente">

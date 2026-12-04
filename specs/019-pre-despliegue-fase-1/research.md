@@ -2,8 +2,8 @@
 
 **Spec**: [spec.md](spec.md) · **Plan**: [plan.md](plan.md) · **Fecha**: 2026-12-04
 
-Cada decisión sigue el formato Decisión / Razón / Alternativas. Las marcadas **«a confirmar»** son lecturas de la spec
-que la persona responsable debe validar antes de `/speckit-tasks` (ver el final del documento).
+Cada decisión sigue el formato Decisión / Razón / Alternativas. Las lecturas de la spec que necesitaban a la persona
+responsable están al final del documento: R7, R9, R11 y R15, decididas el 2026-12-04.
 
 ## Emparejamiento (US1, US2; FR-001 a FR-011)
 
@@ -132,9 +132,9 @@ que la persona responsable debe validar antes de `/speckit-tasks` (ver el final 
 - **Alternativas**: varios torneos por partida (clave `(partida, copia)` en ocho tablas y en todos los repositorios;
   mucho más invasivo).
 
-### R11. Recompensa en la copia **(a confirmar)**
+### R11. Recompensa en la copia (decidido el 2026-12-04)
 
-- **Decisión propuesta**: en la hija, un rival con `origen_participante_id` de un humano válido de la madre vale 4 y
+- **Decisión**: en la hija, un rival con `origen_participante_id` de un humano válido de la madre vale 4 y
   cuenta como «humano rival válido» a efectos de FR-025 (3 torneos/24 h) y de la condición «al menos otro humano
   rival» del reparto al resto de humanos (FR-020). Así, en una partida independiente entre amigos, quien no gana su
   copia cobra su 50 % / 25 % / 2.
@@ -182,7 +182,7 @@ que la persona responsable debe validar antes de `/speckit-tasks` (ver el final 
 - **Razón**: Principio III y V (función de dominio pura, no un segundo motor); SC-008 se prueba con 1000 drafts
   simulados en Vitest sin servidor.
 
-### R15. Lectura de FR-064, FR-065 y FR-068 **(a confirmar)**
+### R15. Lectura de FR-064, FR-065 y FR-068 (decidido el 2026-12-04)
 
 - Cada carta elegida ocupa siempre un hueco libre, así que «huecos libres = rondas que quedan» se cumple en todas las
   rondas. Se lee «encajar» como **posición natural** en un hueco libre y la excepción de FR-068 como **cartas que se
@@ -234,10 +234,16 @@ que la persona responsable debe validar antes de `/speckit-tasks` (ver el final 
   (`identidad_alternativa.nombre`, `apellidos`, `nombre_carta`) y los revisa la persona responsable. La validación de
   `core-real` y `expansiones` comprueba cobertura, nombres alternativos repetidos y coincidencias con cualquier nombre
   real del catálogo (normalizado sin tildes ni mayúsculas); los sumarios cuentan «N de 396 con identidad
-  alternativa». Comando nuevo `pnpm --filter @fbd/fixtures retratos-alternativos -- --origen <dir>` (WebP en
-  `apps/web/public/cartas/retratos-alternativos/<id>.webp`, escribe `identidad_alternativa.imagen`).
-- **Razón**: el mismo flujo que los retratos propios de Core; lo no automatizable de FR-102 (parecido con personas
-  reales) queda en la revisión manual del quickstart.
+  alternativa». Comando nuevo `pnpm --filter @fbd/fixtures identidad-alternativa -- [--retratos <dir>]
+  [--fondos <dir>]` (WebP en `apps/web/public/cartas/retratos-alternativos/<id>.webp` y
+  `apps/web/public/cartas/fondos-alternativos/<id>.webp`, al tamaño de los fondos de Core; escribe
+  `identidad_alternativa.imagen` e `identidad_alternativa.imagen_bg`).
+- **Fondo** (decidido al generar las tareas): el fondo de las 396 cartas muestra al futbolista; hoy `conIdentidad`
+  lo cambia por el fondo genérico de la demarcación (013/FR-006), que es correcto pero deja 4 fondos para 396 cartas.
+  `conIdentidad` usa `identidad_alternativa.imagen_bg` cuando existe y, si no, sigue con el genérico; nunca el real.
+- **Razón**: el mismo flujo que `fondos-core` (id al principio del nombre del fichero, un plan con faltan, sobran y
+  repetidos que no se aplica si no cuadra); lo no automatizable de FR-102 (parecido con personas reales) queda en la
+  revisión manual del quickstart.
 
 ## Seguridad (FR-011; Assumptions)
 
@@ -255,11 +261,13 @@ que la persona responsable debe validar antes de `/speckit-tasks` (ver el final 
 - El estudio ya está en [viabilidad-apuestas-streaming.md](viabilidad-apuestas-streaming.md). El plan solo añade la
   tarea de registrar la decisión de la persona responsable (SC-015).
 
-## Puntos a confirmar por la persona responsable
+## Decisiones de la persona responsable
 
-1. **R11**: en la copia independiente, ¿un rival drafteado por un humano válido cuenta como «humano rival» para el
-   reparto al resto de humanos y para el límite de 3 torneos/24 h?
-2. **R15**: lectura de «encajar» como posición natural y de la excepción de FR-068 como colocación fuera de posición,
-   con el portero siempre en su hueco.
+Decididas el 2026-12-04:
+
+1. **R11**: sí; en la copia independiente, un rival drafteado por un humano válido cuenta como «humano rival» para el
+   reparto al resto de humanos y para el límite de 3 torneos/24 h.
+2. **R15**: se acepta tal como está escrita: «encajar» es posición natural, la excepción de FR-068 es colocar fuera de
+   posición y el portero va siempre a su hueco.
 3. **R9**: apuestas **apagadas** por defecto hasta la revisión legal.
 4. **R7**: tope diario como ventana móvil de 24 h, no por día natural.

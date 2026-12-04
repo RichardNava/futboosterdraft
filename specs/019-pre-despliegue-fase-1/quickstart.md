@@ -89,11 +89,12 @@ nombres repetidos o iguales a uno real.
 
 ### G. Identidad alternativa (FR-100 a FR-104; SC-018)
 
-1. `pnpm --filter @fbd/fixtures retratos-alternativos -- --origen <dir>`.
-2. `pnpm --filter @fbd/server ajuste identidad_cartas alternativa` y crear una partida nueva: colección, draft,
-   alineación y partido muestran nombres y retratos alternativos, sin siluetas ni «Defensa 40».
-3. Revisión manual de los nombres y retratos (que no identifiquen a nadie real), por la persona responsable.
-4. Volver a `real`.
+1. `pnpm --filter @fbd/fixtures identidad-alternativa -- --retratos <dir> --fondos <dir>`.
+2. `pnpm --filter @fbd/server ajuste identidad_cartas alternativa` (solo para la prueba) y crear una partida nueva:
+   colección, draft, alineación y partido muestran nombres, retratos y fondos alternativos, sin siluetas, sin fondos
+   genéricos de demarcación ni «Defensa 40».
+3. Revisión manual de los nombres, retratos y fondos (que no identifiquen a nadie real), por la persona responsable.
+4. Volver a `real` y comprobar que ya no se ve nada de la identidad alternativa (FR-105).
 
 ## Cierre
 

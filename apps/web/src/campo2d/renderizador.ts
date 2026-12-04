@@ -85,6 +85,8 @@ function chapaConRetrato(url: string, radio: number, aro: string, contorno: stri
 }
 
 interface Escena {
+  /** Spec 019 (FR-084): césped del equipo local, o el del juego. */
+  cesped?: readonly [string, string];
   posiciones: Posiciones;
   jugadores: ReadonlyMap<number, JugadorDibujo>;
   /** Equipaciones v2 del partido (spec 003, FR-045, FR-046). */
@@ -198,14 +200,15 @@ function teselaCesped(): HTMLCanvasElement | null {
 
 let tesela: HTMLCanvasElement | null | undefined;
 
-function campo(ctx: CanvasRenderingContext2D, e: number, ratio: number): void {
+function campo(ctx: CanvasRenderingContext2D, e: number, ratio: number, cesped?: readonly [string, string]): void {
   const ancho = LARGO * e;
   const alto = ANCHO * e;
   // Franjas del corte, cada una con un brillo hacia un lado, como el césped segado en sentidos opuestos.
   for (let i = 0; i < 10; i++) {
     const x0 = (i * ancho) / 10;
     const brillo = ctx.createLinearGradient(x0, 0, x0 + ancho / 10, 0);
-    const [base, claro] = i % 2 === 0 ? [CESPED_FRANJA, '#2e7a39'] : [CESPED, '#32833f'];
+    // Un césped de la tienda (spec 019) usa sus dos colores, sin el brillo.
+    const [base, claro] = cesped ? (i % 2 === 0 ? [cesped[1], cesped[1]] : [cesped[0], cesped[0]]) : i % 2 === 0 ? [CESPED_FRANJA, '#2e7a39'] : [CESPED, '#32833f'];
     brillo.addColorStop(i % 2 === 0 ? 0 : 1, base);
     brillo.addColorStop(i % 2 === 0 ? 1 : 0, claro);
     ctx.fillStyle = brillo;
@@ -255,21 +258,22 @@ function campo(ctx: CanvasRenderingContext2D, e: number, ratio: number): void {
 }
 
 /** El campo se dibuja una vez por tamaño en un lienzo aparte y en cada fotograma solo se copia. */
-let fondo: { lienzo: HTMLCanvasElement; ancho: number; ratio: number } | null = null;
+let fondo: { lienzo: HTMLCanvasElement; ancho: number; ratio: number; cesped: string } | null = null;
 
-function fondoCampo(ctx: CanvasRenderingContext2D, ancho: number): void {
+function fondoCampo(ctx: CanvasRenderingContext2D, ancho: number, cesped?: readonly [string, string]): void {
   const ratio = ctx.getTransform().a || 1;
   const e = ancho / LARGO;
-  if (typeof document === 'undefined') return campo(ctx, e, ratio);
-  if (!fondo || fondo.ancho !== ancho || fondo.ratio !== ratio) {
+  if (typeof document === 'undefined') return campo(ctx, e, ratio, cesped);
+  const clave = cesped?.join() ?? '';
+  if (!fondo || fondo.ancho !== ancho || fondo.ratio !== ratio || fondo.cesped !== clave) {
     const lienzo = document.createElement('canvas');
     lienzo.width = Math.round(ancho * ratio);
     lienzo.height = Math.round(ANCHO * e * ratio);
     const octx = lienzo.getContext('2d');
-    if (!octx) return campo(ctx, e, ratio);
+    if (!octx) return campo(ctx, e, ratio, cesped);
     octx.scale(ratio, ratio);
-    campo(octx, e, ratio);
-    fondo = { lienzo, ancho, ratio };
+    campo(octx, e, ratio, cesped);
+    fondo = { lienzo, ancho, ratio, cesped: clave };
   }
   ctx.drawImage(fondo.lienzo, 0, 0, ancho, ANCHO * e);
 }
@@ -297,7 +301,7 @@ export function dibujar(ctx: CanvasRenderingContext2D, ancho: number, escena: Es
   ctx.save();
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  fondoCampo(ctx, ancho);
+  fondoCampo(ctx, ancho, escena.cesped);
 
   const radio = Math.max(7, 15 * e);
   const tamDorsal = Math.max(8, radio * 0.95);

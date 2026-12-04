@@ -89,6 +89,8 @@ function ordenDe(inicio: Inicio): number[] {
 }
 
 interface Props {
+  /** Spec 019: césped del equipo local. */
+  cesped?: readonly [string, string];
   inicio: Inicio;
   reloj: RelojReproduccion;
   datos: MutableRefObject<DatosReproduccion>;
@@ -104,8 +106,10 @@ interface Props {
  * Campo 2D: dibuja a 60 fps la posición interpolada en el tick del reloj de reproducción, con el rótulo de
  * la acción en curso, los avisos y la tanda de penaltis en el propio campo.
  */
-export function Lienzo2D({ inicio, reloj, datos, superposicion, alAvanzar, etiqueta, sinRotulos = false }: Props) {
+export function Lienzo2D({ inicio, reloj, datos, superposicion, alAvanzar, etiqueta, sinRotulos = false, cesped }: Props) {
   const lienzo = useRef<HTMLCanvasElement>(null);
+  const cespedRef = useRef(cesped);
+  cespedRef.current = cesped;
   const jugadores = useMemo(() => jugadoresDe(inicio), [inicio]);
   const orden = useMemo(() => ordenDe(inicio), [inicio]);
   const porteros = useMemo(
@@ -144,6 +148,7 @@ export function Lienzo2D({ inicio, reloj, datos, superposicion, alAvanzar, etiqu
         const accion = tanda || sinRotulos ? null : accionEn(d.acciones, t);
         const s = superposicion.current;
         dibujar(ctx, ancho, {
+          ...(cespedRef.current ? { cesped: cespedRef.current } : {}),
           posiciones,
           jugadores,
           equipaciones: inicio.equipaciones,

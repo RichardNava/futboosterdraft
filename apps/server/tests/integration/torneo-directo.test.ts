@@ -99,7 +99,7 @@ describe('torneo de un humano y abandonos (spec 001/US4; spec 002/US11)', () => 
     const b = await crearRegistrado(srv.url);
     const r = await peticion(srv.url, '/api/partidas', {
       cookie: a.cookie,
-      cuerpo: { modo: 'liga', numParticipantes: 4, plazasHumanas: 2 },
+      cuerpo: { modo: 'liga', numParticipantes: 4, modalidad: 'compartida', plazasHumanas: 2 },
     });
     const partidaId = r.cuerpo.id;
     await peticion(srv.url, `/api/partidas/${partidaId}/unirse`, { metodo: 'POST', cookie: b.cookie });

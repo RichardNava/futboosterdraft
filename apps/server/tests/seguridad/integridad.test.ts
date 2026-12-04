@@ -19,7 +19,7 @@ describe('integridad del draft', () => {
     s = await iniciarServidorAtaque(bd);
     const ua = await crearRegistrado(s.url);
     const ub = await crearRegistrado(s.url);
-    const p = await peticion(s.url, '/api/partidas', { cookie: ua.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, plazasHumanas: 2 } });
+    const p = await peticion(s.url, '/api/partidas', { cookie: ua.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, modalidad: 'compartida', plazasHumanas: 2 } });
     await peticion(s.url, `/api/partidas/${p.cuerpo.id}/unirse`, { metodo: 'POST', cookie: ub.cookie });
     for (let i = 0; i < 2; i++) await peticion(s.url, `/api/partidas/${p.cuerpo.id}/npc`, { cookie: ua.cookie, cuerpo: { nivel: 'intermedio' } });
     a = await ClienteWs.conectar(s.urlWs, p.cuerpo.id, ua.cookie);

@@ -55,7 +55,7 @@ describe('torneo asíncrono (spec 001/US4 y spec 002/US11; FR-030)', () => {
     const b = await crearRegistrado(srv.url);
     const r = await peticion(srv.url, '/api/partidas', {
       cookie: a.cookie,
-      cuerpo: { modo: 'liga', numParticipantes: 4, plazoJornadaHoras: 24, plazasHumanas: 2 },
+      cuerpo: { modo: 'liga', numParticipantes: 4, plazoJornadaMin: 1440, modalidad: 'compartida', plazasHumanas: 2 },
     });
     const partidaId: string = r.cuerpo.id;
     await peticion(srv.url, `/api/partidas/${partidaId}/unirse`, { metodo: 'POST', cookie: b.cookie });
@@ -95,6 +95,9 @@ describe('torneo asíncrono (spec 001/US4 y spec 002/US11; FR-030)', () => {
     const ib = c.participanteDeUsuario(b.id)!.id;
     let partidoId: string | undefined;
     await avanzarHasta(srv, 24 * HORA + 1, async () => {
+      // Spec 019 (FR-041): los dos siguen activos (como si fijaran su once), para que la inactividad no los pase a la IA.
+      c.activosEnJornada.add(ia);
+      c.activosEnJornada.add(ib);
       const t = await torneo(srv, partidaId, a);
       const j = t.jornadas.find((x: any) => x.estado === 'abierta');
       partidoId = j?.partidos.find((p: any) => [p.local.id, p.visitante.id].sort().join() === [ia, ib].sort().join())?.partidoId;
@@ -234,12 +237,20 @@ describe('torneo asíncrono (spec 001/US4 y spec 002/US11; FR-030)', () => {
   });
 
   it('aunque ningún humano se conecte, el torneo termina en como mucho (jornadas × plazo) (SC-016)', async () => {
-    const { a, partidaId, wa } = await ligaAsincrona();
+    const { partidaId, wa } = await ligaAsincrona();
     await wa.cerrar();
     const inicio = srv.reloj.ahora();
-    await avanzarHasta(srv, 24 * HORA + 1, async () => (await torneo(srv, partidaId, a)).campeon !== null, 10);
+    const estado = async () => (await srv.gestor.servicios.repoPartidas.obtener(partidaId))!.estado;
+    // Cada plazo se deja resolver antes del siguiente: al pasar todos a la IA, el servidor simula el resto de golpe.
+    for (let i = 0; i < 8 && (await estado()) !== 'terminada'; i++) {
+      srv.reloj.avanzar(24 * HORA + 1);
+      for (let k = 0; k < 40 && (await estado()) !== 'terminada'; k++) await espera(100);
+    }
+    expect(await estado()).toBe('terminada');
     expect(srv.reloj.ahora() - inicio).toBeLessThanOrEqual(6 * 24 * HORA + 6 * 1000);
-    expect((await peticion(srv.url, `/api/partidas/${partidaId}`, { cookie: a.cookie })).cuerpo.estado).toBe('terminada');
-    expect(await hayAviso(a, 'torneo_terminado')).toBe(true);
+    // Spec 019 (FR-041): a los dos plazos sin jugar la IA dirige a los dos y juega el resto del torneo.
+    const c = await srv.gestor.obtenerOError(partidaId);
+    expect(c.participantes.filter((p) => p.tipo === 'humano').every((p) => p.controladoPorNPC)).toBe(true);
+    expect(c.torneo?.campeon).toBeTruthy();
   });
 });

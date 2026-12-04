@@ -4,7 +4,7 @@
  */
 export class ErrorApi extends Error {
   constructor(
-    readonly estado: 400 | 401 | 403 | 404 | 409 | 410 | 422,
+    readonly estado: 400 | 401 | 403 | 404 | 409 | 410 | 422 | 429,
     readonly codigo: string,
     mensaje: string,
     readonly detalles: Record<string, unknown> = {},
@@ -25,6 +25,8 @@ export const errores = {
     new ErrorApi(409, codigo, mensaje, detalles),
   regla: (codigo: string, mensaje: string, detalles?: Record<string, unknown>) =>
     new ErrorApi(422, codigo, mensaje, detalles),
+  /** Límite de uso de una acción concreta (spec 019, R21). */
+  demasiadas: () => new ErrorApi(429, 'DEMASIADAS_PETICIONES', 'Demasiadas peticiones: espera un momento'),
 };
 
 /** Id de una carta en la dirección: fuera del rango de la columna `integer`, la consulta acabaría en un 500 (SEG-040). */

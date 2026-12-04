@@ -4,7 +4,7 @@
 import type { MotivoMovimiento, ViaCarta } from '@fbd/protocol';
 import { sql } from 'drizzle-orm';
 import { boolean, check, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
-import { jugadores, usuarios } from './base';
+import { jugadores, partidas, usuarios } from './base';
 import { cosmeticos } from './cosmeticos';
 
 /** Tabla de colecciones de cartas. */
@@ -162,10 +162,48 @@ export const movimientosFragmentos = pgTable(
     check('movimientos_fragmentos_importe_ck', sql`${t.importe} <> 0`),
     check(
       'movimientos_fragmentos_motivo_ck',
-      sql`${t.motivo} in ('recompensa_torneo','desfragmentacion','duplicado','compra_fragmentos','compra_sobre','compra_cosmetico','compra_coleccion','nivel_rareza','devolucion_nivel_rareza','compra_pase_premium','entrega_betatester')`,
+      sql`${t.motivo} in ('recompensa_torneo','desfragmentacion','duplicado','compra_fragmentos','compra_sobre','compra_cosmetico','compra_coleccion','nivel_rareza','devolucion_nivel_rareza','compra_pase_premium','entrega_betatester','apuesta_retenida','apuesta_devuelta','bote')`,
     ),
     uniqueIndex('movimientos_devolucion_rareza_uq').on(t.referencia).where(sql`${t.motivo} = 'devolucion_nivel_rareza'`),
     uniqueIndex('movimientos_entrega_betatester_uq').on(t.referencia).where(sql`${t.motivo} = 'entrega_betatester'`),
+    // Apuestas (spec 019, R8): retención y devolución por participante; bote por partida y cuenta.
+    uniqueIndex('movimientos_apuesta_retenida_uq').on(t.referencia).where(sql`${t.motivo} = 'apuesta_retenida'`),
+    uniqueIndex('movimientos_apuesta_devuelta_uq').on(t.referencia).where(sql`${t.motivo} = 'apuesta_devuelta'`),
+    uniqueIndex('movimientos_bote_uq').on(t.usuarioId, t.motivo, t.referencia).where(sql`${t.motivo} = 'bote'`),
+  ],
+);
+
+/** Desglose guardado de una recompensa de torneo (spec 019, data-model §4). */
+export interface DesgloseRecompensaGuardado {
+  base: number;
+  porRival: Record<'amateur' | 'intermedio' | 'avanzado' | 'pro' | 'humano', { cuantos: number; valor: number }>;
+  topeTorneo: boolean;
+  topeDiario: boolean;
+  porcentaje: number | null;
+}
+
+/** Recompensa pagada a cada humano al terminar un torneo (spec 019, R7). */
+export const recompensasTorneo = pgTable(
+  'recompensas_torneo',
+  {
+    partidaId: uuid('partida_id')
+      .notNull()
+      .references(() => partidas.id, { onDelete: 'cascade' }),
+    usuarioId: text('usuario_id')
+      .notNull()
+      .references(() => usuarios.id, { onDelete: 'cascade' }),
+    puesto: text('puesto').$type<'campeon' | 'subcampeon' | 'semifinal' | 'participa'>().notNull(),
+    fragmentos: integer('fragmentos').notNull(),
+    desglose: jsonb('desglose').$type<DesgloseRecompensaGuardado>().notNull(),
+    rivalesHumanos: text('rivales_humanos').array().notNull().default(sql`'{}'::text[]`),
+    versionEconomia: integer('version_economia').notNull(),
+    creadaEn: timestamp('creada_en', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ name: 'recompensas_torneo_pk', columns: [t.partidaId, t.usuarioId] }),
+    index('recompensas_torneo_usuario_idx').on(t.usuarioId, t.creadaEn),
+    check('recompensas_torneo_puesto_ck', sql`${t.puesto} in ('campeon','subcampeon','semifinal','participa')`),
+    check('recompensas_torneo_fragmentos_ck', sql`${t.fragmentos} >= 0`),
   ],
 );
 

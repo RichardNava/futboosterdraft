@@ -750,6 +750,185 @@
         "clase": "juego",
         "duracionMs": 3000
       }
+    },
+    {
+      "id": "dorso-original",
+      "tipo": "dorso",
+      "nombre": "Original",
+      "gratuito": true,
+      "orden": 0,
+      "datos": {}
+    },
+    {
+      "id": "marco-original",
+      "tipo": "marco",
+      "nombre": "Original",
+      "gratuito": true,
+      "orden": 0,
+      "datos": {
+        "estilo": "original"
+      }
+    },
+    {
+      "id": "cesped-original",
+      "tipo": "cesped",
+      "nombre": "Original",
+      "gratuito": true,
+      "orden": 0,
+      "datos": {
+        "colores": [
+          "#2a7a3d",
+          "#24703a"
+        ],
+        "contraste": {
+          "texto": 16.12,
+          "graficos": 3.06
+        }
+      }
+    },
+    {
+      "id": "dorso-rayas-lima",
+      "tipo": "dorso",
+      "nombre": "Rayas lima",
+      "gratuito": false,
+      "precio_centimos": 25,
+      "precio_fragmentos": 250,
+      "orden": 1,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-rayas-lima.svg",
+        "placeholder": true
+      }
+    },
+    {
+      "id": "dorso-rombos-azules",
+      "tipo": "dorso",
+      "nombre": "Rombos azules",
+      "gratuito": false,
+      "precio_centimos": 25,
+      "precio_fragmentos": 250,
+      "orden": 2,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-rombos-azules.svg",
+        "placeholder": true
+      }
+    },
+    {
+      "id": "dorso-ajedrez-granate",
+      "tipo": "dorso",
+      "nombre": "Ajedrez granate",
+      "gratuito": false,
+      "precio_centimos": 25,
+      "precio_fragmentos": 250,
+      "orden": 3,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-ajedrez-granate.svg",
+        "placeholder": true
+      }
+    },
+    {
+      "id": "marco-oro-liso",
+      "tipo": "marco",
+      "nombre": "Oro liso",
+      "gratuito": false,
+      "precio_centimos": 25,
+      "precio_fragmentos": 250,
+      "orden": 1,
+      "datos": {
+        "estilo": "oro",
+        "imagen": "/cosmeticos/marcos/marco-oro-liso.svg",
+        "placeholder": true
+      }
+    },
+    {
+      "id": "marco-plata-doble",
+      "tipo": "marco",
+      "nombre": "Plata doble",
+      "gratuito": false,
+      "precio_centimos": 25,
+      "precio_fragmentos": 250,
+      "orden": 2,
+      "datos": {
+        "estilo": "plata",
+        "imagen": "/cosmeticos/marcos/marco-plata-doble.svg",
+        "placeholder": true
+      }
+    },
+    {
+      "id": "marco-neon",
+      "tipo": "marco",
+      "nombre": "Neón",
+      "gratuito": false,
+      "precio_centimos": 25,
+      "precio_fragmentos": 250,
+      "orden": 3,
+      "datos": {
+        "estilo": "neon",
+        "imagen": "/cosmeticos/marcos/marco-neon.svg",
+        "placeholder": true
+      }
+    },
+    {
+      "id": "cesped-noche",
+      "tipo": "cesped",
+      "nombre": "Noche",
+      "gratuito": false,
+      "precio_centimos": 25,
+      "precio_fragmentos": 250,
+      "orden": 1,
+      "datos": {
+        "colores": [
+          "#1d5a2c",
+          "#184f26"
+        ],
+        "contraste": {
+          "texto": 17.26,
+          "graficos": 4.25
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-noche.svg",
+        "placeholder": true
+      }
+    },
+    {
+      "id": "cesped-ajedrez",
+      "tipo": "cesped",
+      "nombre": "Ajedrez",
+      "gratuito": false,
+      "precio_centimos": 25,
+      "precio_fragmentos": 250,
+      "orden": 2,
+      "datos": {
+        "colores": [
+          "#2a7a3d",
+          "#1f6631"
+        ],
+        "contraste": {
+          "texto": 16.12,
+          "graficos": 3.06
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-ajedrez.svg",
+        "placeholder": true
+      }
+    },
+    {
+      "id": "cesped-azul",
+      "tipo": "cesped",
+      "nombre": "Pista azul",
+      "gratuito": false,
+      "precio_centimos": 25,
+      "precio_fragmentos": 250,
+      "orden": 3,
+      "datos": {
+        "colores": [
+          "#1d4f7a",
+          "#184569"
+        ],
+        "contraste": {
+          "texto": 17.47,
+          "graficos": 4.39
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-azul.svg",
+        "placeholder": true
+      }
     }
   ],
   "packs": [

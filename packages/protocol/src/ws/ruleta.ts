@@ -1,0 +1,58 @@
+/**
+ * Mensajes del Modo Ruleta (spec 019, contracts/ws.md). Mismo sobre, `requestId` e idempotencia que el draft.
+ */
+import { z } from 'zod';
+import { RequestId } from './base';
+import { JugadorResumen } from './draft';
+
+/** Condición de la ruleta tal como la ve el cliente: su texto y su tipo. */
+export const CondicionVista = z.object({ indice: z.number().int(), tipo: z.string(), texto: z.string() });
+export type CondicionVista = z.infer<typeof CondicionVista>;
+
+// ---- Servidor → cliente ----
+
+/** Estado de la Ruleta para un participante (al conectar y en cada ronda). */
+export const MsgRuletaEstado = z.object({
+  t: z.literal('ruleta.estado'),
+  ronda: z.number().int(),
+  venceEn: z.string().datetime().nullable(),
+  tipo: z.enum(['comun', 'individual']),
+  formacion: z.string(),
+  condicionesUsadas: z.array(CondicionVista),
+  condicionesRestantes: z.array(CondicionVista),
+  /** Once en construcción: hueco → carta o null. */
+  once: z.record(z.string(), JugadorResumen.nullable()),
+  /** Cuántos rivales han elegido ya en la ronda. */
+  rivales: z.object({ total: z.number().int(), eligieron: z.number().int() }),
+});
+export type MsgRuletaEstado = z.infer<typeof MsgRuletaEstado>;
+
+/** Tirada propia de la ronda: el cliente solo anima el giro hasta `condicion` (FR-067). */
+export const MsgRuletaTirada = z.object({
+  t: z.literal('ruleta.tirada'),
+  ronda: z.number().int(),
+  giro: z.number().int(),
+  condicion: CondicionVista.nullable(),
+  ofertas: z.array(JugadorResumen),
+  huecosPosibles: z.record(z.string(), z.array(z.string())),
+  /** Ya elegida en esta ronda (al reconectar). */
+  elegida: z.object({ jugadorId: z.number().int(), hueco: z.string() }).nullable(),
+});
+export type MsgRuletaTirada = z.infer<typeof MsgRuletaTirada>;
+
+export const MsgRuletaEleccionAuto = z.object({ t: z.literal('ruleta.eleccion_auto'), ronda: z.number().int(), jugadorId: z.number().int(), hueco: z.string() });
+export type MsgRuletaEleccionAuto = z.infer<typeof MsgRuletaEleccionAuto>;
+
+export const MsgRuletaTerminada = z.object({ t: z.literal('ruleta.terminada'), once: z.record(z.string(), JugadorResumen.nullable()) });
+export type MsgRuletaTerminada = z.infer<typeof MsgRuletaTerminada>;
+
+// ---- Cliente → servidor ----
+
+export const MsgRuletaElegir = z.object({
+  t: z.literal('ruleta.elegir'),
+  requestId: RequestId,
+  ronda: z.number().int().min(1).max(11),
+  jugadorId: z.number().int(),
+  hueco: z.string().min(1).max(20),
+});
+export type MsgRuletaElegir = z.infer<typeof MsgRuletaElegir>;

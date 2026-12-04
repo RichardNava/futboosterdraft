@@ -112,6 +112,10 @@ export function Inicio() {
               <Link className="boton boton-principal" data-principal="" to={enCurso ? destinoPartida(enCurso) : '/partidas/nueva'}>
                 {enCurso ? 'Continuar partida' : 'Nueva partida'}
               </Link>
+              {/* Spec 019 (SC-001): junto a «Nueva partida». */}
+              <Link className="boton secundario" to="/buscar-torneos">
+                Buscar torneos
+              </Link>
               <Link className="boton secundario" to="/mis-partidas">
                 Mis partidas
               </Link>

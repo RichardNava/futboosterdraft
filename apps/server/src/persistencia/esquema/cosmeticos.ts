@@ -1,7 +1,7 @@
 /**
  * Cosméticos (escudos y sobres), packs, posesión y ajustes (spec 011, data-model §1, §2 y §6; migración 0014).
  */
-import type { DatosCelebracion, TipoCosmetico } from '@fbd/domain';
+import type { DatosCosmetico, TipoCosmetico } from '@fbd/domain';
 import { sql } from 'drizzle-orm';
 import { boolean, check, integer, jsonb, pgTable, primaryKey, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 import { usuarios } from './base';
@@ -21,11 +21,11 @@ export const cosmeticos = pgTable(
     /** false en los sobres que solo se consiguen con su expansión (spec 016, FR-026; migración 0017). */
     vendible: boolean('vendible').notNull().default(true),
     orden: integer('orden').notNull(),
-    /** Solo celebraciones (spec 012, migración 0015). */
-    datos: jsonb('datos').$type<DatosCelebracion>(),
+    /** Celebraciones (spec 012), césped y marco (spec 019, data-model §7). */
+    datos: jsonb('datos').$type<DatosCosmetico>(),
   },
   (t) => [
-    check('cosmeticos_tipo_ck', sql`${t.tipo} in ('escudo','sobre','celebracion')`),
+    check('cosmeticos_tipo_ck', sql`${t.tipo} in ('escudo','sobre','celebracion','dorso','marco','cesped')`),
     check('cosmeticos_precio_ck', sql`${t.gratuito} or (coalesce(${t.precioCentimos}, 0) > 0 and coalesce(${t.precioFragmentos}, 0) > 0)`),
   ],
 );

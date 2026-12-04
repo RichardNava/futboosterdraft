@@ -8,7 +8,7 @@ import { iniciarBdPruebas, type BdPruebas } from '../helpers/bd';
 import { ClienteWs } from '../helpers/clienteWs';
 import { bdHasta } from '../helpers/migraciones';
 import { partidaTrasDraft } from '../helpers/partidas';
-import { avanzarHasta, espera, torneo } from '../helpers/torneo';
+import { avanzarHasta, espera, torneo, mantenerActivos } from '../helpers/torneo';
 import { crearInvitado, crearRegistrado, peticion, type UsuarioPrueba } from '../helpers/usuarios';
 
 const TURNO = 46_000;
@@ -90,7 +90,7 @@ describe('modo de simulación por partido (US3)', () => {
 
   it('dos humanos con modos distintos ven el mismo partido entre ellos (SC-018)', async () => {
     const b = await crearRegistrado(srv.url);
-    const { anfitrion: a, partida } = await partidaTrasDraft(srv, { cuerpo: { plazasHumanas: 2, plazoJornadaHoras: 24 }, otros: [b] });
+    const { anfitrion: a, partida } = await partidaTrasDraft(srv, { cuerpo: { modalidad: 'compartida', plazasHumanas: 2, plazoJornadaMin: 1440 }, otros: [b] });
     const c = await srv.gestor.obtenerOError(partida.id);
     const ids = [c.participanteDeUsuario(a.id)!.id, c.participanteDeUsuario(b.id)!.id].sort().join();
     let partidoId = '';
@@ -98,6 +98,7 @@ describe('modo de simulación por partido (US3)', () => {
       srv,
       24 * HORA + 1,
       async () => {
+      mantenerActivos(c);
         const j = (await torneo(srv, partida.id, a)).jornadas.find((x: any) => x.estado === 'abierta');
         partidoId = j?.partidos.find((p: any) => [p.local.id, p.visitante.id].sort().join() === ids)?.partidoId ?? '';
         return partidoId !== '';

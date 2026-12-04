@@ -10,6 +10,8 @@ import { CrearPartida } from '../pantallas/CrearPartida';
 import { Draft } from '../pantallas/Draft';
 import { Inicio } from '../pantallas/Inicio';
 import { MisPartidas } from '../pantallas/MisPartidas';
+import { BuscarTorneos } from '../pantallas/BuscarTorneos';
+import { Ruleta } from '../pantallas/Ruleta';
 import { Partido } from '../pantallas/Partido';
 import { Plantillas } from '../pantallas/Plantillas';
 import { ReproduccionPartido } from '../pantallas/ReproduccionPartido';
@@ -99,9 +101,11 @@ const router = createBrowserRouter([
       { path: '/coleccion', element: <ConSesionRegistrada><Coleccion /></ConSesionRegistrada>, loader: cargar(() => [{ ruta: '/api/coleccion' }]) },
       { path: '/tienda', element: conSesion(<Tienda />), loader: cargar(() => [{ ruta: '/api/tienda', fresco: true }]) },
       { path: '/admin', element: <SoloAdministrador><Admin /></SoloAdministrador> },
+      { path: '/buscar-torneos', element: conSesion(<BuscarTorneos />) },
       { path: '/partidas/nueva', element: conSesion(<CrearPartida />), loader: cargar(() => [{ ruta: '/api/partidas/niveles-rareza', fresco: true }]) },
       { path: '/partidas/:partidaId/sala', element: conSesion(<Sala />), loader: cargar((p) => [{ ruta: `/api/partidas/${p.partidaId}`, fresco: true }]) },
       { path: '/partidas/:partidaId/draft', element: conSesion(<Draft />) },
+      { path: '/partidas/:partidaId/ruleta', element: conSesion(<Ruleta />) },
       {
         path: '/partidas/:partidaId/plantillas',
         element: conSesion(<Plantillas />),

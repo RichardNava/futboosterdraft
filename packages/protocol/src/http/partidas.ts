@@ -7,8 +7,15 @@ import { ParticipanteSala } from '../ws/draft';
 export const NivelNPC = z.enum(['amateur', 'intermedio', 'avanzado', 'PRO']);
 /** Dificultad de la partida: niveles del relleno automático de NPC (spec 003, FR-038a). */
 export const Dificultad = z.enum(['facil', 'normal', 'dificil', 'extrema']);
-/** Modos de juego; `duelos` es el modo Duelo de jugadores (spec 005, FR-060). */
-export const ModoPartida = z.enum(['liga', 'playoff', 'mixto', 'duelos']);
+/** Modos de juego; `duelos` es el modo Duelo de jugadores (spec 005, FR-060) y `ruleta` el Modo Ruleta (spec 019). */
+export const ModoPartida = z.enum(['liga', 'playoff', 'mixto', 'duelos', 'ruleta']);
+/** Modalidad del torneo (spec 019, FR-040). */
+export const ModalidadTorneo = z.enum(['compartida', 'independiente']);
+export type ModalidadTorneo = z.infer<typeof ModalidadTorneo>;
+/** Plazos de jornada admitidos, en minutos (spec 019, R12). */
+export const PlazoJornadaMin = z.union([z.literal(5), z.literal(15), z.literal(60), z.literal(240), z.literal(720), z.literal(1440)]);
+export const TipoRuleta = z.enum(['comun', 'individual']);
+export type TipoRuleta = z.infer<typeof TipoRuleta>;
 /** Nivel de rareza del draft (spec 013, FR-012), en el orden de la interfaz. */
 export const NivelRareza = z.enum(['pobre', 'escaso', 'moderado', 'abundante', 'rico']);
 export type NivelRareza = z.infer<typeof NivelRareza>;
@@ -31,7 +38,18 @@ export const CrearPartida = z
   duelos: ConfigDuelosEntrada.optional(),
   /** Obsoleto (spec 003): se ignora. */
   tipoSimulacion: z.unknown().optional(),
-  plazoJornadaHoras: z.number().int().min(1).max(24 * 14).optional(),
+  /** Obsoleto (spec 019): se ignora; el plazo va en `plazoJornadaMin`. */
+  plazoJornadaHoras: z.unknown().optional(),
+  /** Spec 019 (R12): por defecto, 60. */
+  plazoJornadaMin: PlazoJornadaMin.optional(),
+  /** Spec 019 (FR-001): sala pública en «Buscar torneos»; solo registrados. */
+  publica: z.boolean().optional(),
+  /** Spec 019 (FR-040): por defecto, independiente si es privada y compartida si es pública. */
+  modalidad: ModalidadTorneo.optional(),
+  /** Spec 019 (FR-030): fragmentos por persona, solo en la compartida. */
+  apuesta: z.number().int().min(0).max(20).optional(),
+  /** Spec 019 (FR-061): obligatorio con `modo: 'ruleta'`. */
+  ruleta: z.object({ tipo: TipoRuleta, formacion: ConfigDuelosEntrada.shape.formacion, estadoForma: z.boolean() }).strict().optional(),
   npc: z.array(z.object({ nivel: NivelNPC })).optional(),
   plazasHumanas: z.number().int().min(1).optional(),
   /** Por defecto, `'normal'`. */
@@ -67,12 +85,21 @@ export const ResumenPartida = z.object({
   versionCatalogo: z.number().int(),
   /** Hay plazos de jornada: la partida tiene 2 o más humanos activos (research R9). */
   conPlazos: z.boolean(),
-  plazoJornadaHoras: z.number().int(),
+  plazoJornadaMin: z.number().int(),
+  /** Spec 019: sala pública, modalidad, apuesta y bote (suma retenida), tipo de ruleta y partida madre de una copia. */
+  publica: z.boolean(),
+  modalidad: ModalidadTorneo,
+  apuesta: z.number().int(),
+  bote: z.number().int(),
+  tipoRuleta: TipoRuleta.nullable(),
+  partidaOrigenId: z.string().nullable(),
+  /** Spec 019 (R10): en una madre en `en_copias`, la copia de quien pregunta. */
+  miCopiaId: z.string().nullable(),
   dificultad: Dificultad,
   /** Spec 013 (FR-016): nivel de rareza y fragmentos cobrados por él (null = gratis). */
   nivelRareza: NivelRareza,
   cobroRareza: z.number().int().nullable(),
-  estado: z.enum(['buscando', 'en_draft', 'en_torneo', 'terminada', 'cancelada', 'abandonada']),
+  estado: z.enum(['buscando', 'en_draft', 'en_torneo', 'en_copias', 'terminada', 'cancelada', 'abandonada']),
   participantes: z.array(ParticipanteSala),
   miParticipanteId: z.string().nullable(),
 });
@@ -89,6 +116,9 @@ export const PartidaResumen = z.object({
   jornadaActual: z.number().int().optional(),
   accionPendiente: z.enum(['elegir', 'jugar', 'ver', 'siguiente_jornada']).optional(),
   actualizadaEn: z.string().datetime(),
+  /** Spec 019: modalidad y, en una copia, la partida madre. */
+  modalidad: ModalidadTorneo.optional(),
+  partidaOrigenId: z.string().nullable().optional(),
 });
 export type PartidaResumen = z.infer<typeof PartidaResumen>;
 
@@ -126,6 +156,8 @@ export interface RespuestaNivelesRareza {
   /** null para invitados. */
   saldo: number | null;
   niveles: { nivel: NivelRareza; estado: 'gratis' | 'pago' | 'no_disponible'; coste?: number; motivo?: 'INVITADO' }[];
+  /** Spec 019 (FR-036): se pueden crear torneos con apuesta. */
+  apuestas: boolean;
 }
 
 /** `POST /api/partidas/:id/simular-resto` (spec 003, FR-041a). */
@@ -139,3 +171,58 @@ export type CuerpoPantallaVista = z.infer<typeof CuerpoPantallaVista>;
 /** `PUT /api/partidas/:id/nombre-equipo` (spec 003, FR-042). */
 export const CuerpoNombreEquipo = z.object({ nombre: z.string() });
 export type CuerpoNombreEquipo = z.infer<typeof CuerpoNombreEquipo>;
+
+/** Tipos de rival de la recompensa (spec 019, FR-021). */
+export type TipoRivalRecompensa = 'amateur' | 'intermedio' | 'avanzado' | 'pro' | 'humano';
+
+/** `GET /api/partidas/:id/recompensa` (spec 019, FR-023): desglose de lo cobrado, o 404 si no cobró. */
+export interface RespuestaRecompensa {
+  fragmentos: number;
+  puesto: 'campeon' | 'subcampeon' | 'semifinal' | 'participa';
+  base: number;
+  porRival: Record<TipoRivalRecompensa, { cuantos: number; valor: number }>;
+  /** Porcentaje de lo del campeón (subcampeón, semifinal); null para el campeón y los que solo participan. */
+  porcentaje: number | null;
+  topes: { torneo: boolean; diario: boolean };
+  /** Fragmentos del bote cobrados (spec 019, FR-033). */
+  bote: number;
+}
+
+/** `POST /api/partidas/:id/unirse` (spec 019, FR-037): con apuesta, el importe aceptado. */
+export const CuerpoUnirse = z.object({ apuestaAceptada: z.number().int().min(0).max(20).optional() }).strict();
+export type CuerpoUnirse = z.infer<typeof CuerpoUnirse>;
+
+/** `POST /api/partidas/:id/expulsar` (spec 019, FR-004). */
+export const CuerpoExpulsar = z.object({ participanteId: z.string().uuid() }).strict();
+export type CuerpoExpulsar = z.infer<typeof CuerpoExpulsar>;
+
+/** `GET /api/partidas/publicas?modo=` (spec 019, FR-002). */
+export const ConsultaPublicas = z.object({ modo: ModoPartida.optional() }).strict();
+
+/** Torneo de la lista pública (spec 019, FR-002). */
+export interface TorneoPublico {
+  id: string;
+  codigo: string;
+  anfitrion: string;
+  modo: z.infer<typeof ModoPartida>;
+  modalidad: ModalidadTorneo;
+  plazas: { total: number; humanos: number; npc: number; libres: number };
+  dificultad: z.infer<typeof Dificultad>;
+  nivelRareza: NivelRareza | 'no_aplica';
+  colecciones: string[];
+  duelos: { formacion: string; estadoForma: boolean } | null;
+  tipoRuleta: TipoRuleta | null;
+  plazoJornadaMin: number;
+  apuesta: number;
+  recompensaCampeonEstimada: number;
+  publicadaEn: string;
+}
+
+export interface RespuestaPublicas {
+  torneos: TorneoPublico[];
+}
+
+/** `GET /api/partidas/:id/copias` (spec 019, FR-045): cómo le fue a cada uno en su copia. */
+export interface RespuestaCopias {
+  copias: { nombre: string; partidaId?: string; estado: 'en_juego' | 'terminada' | 'abandonada'; resultado: string | null }[];
+}

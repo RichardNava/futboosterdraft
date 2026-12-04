@@ -36,7 +36,7 @@ sustituyen por las imágenes definitivas antes de cerrar la spec."
   anfitrión al configurar: ruleta común (lo que sale se quita para todos) o individual (cada uno gira su copia y
   lo que sale se quita solo de la suya) (FR-061, FR-063).
 - Q: ¿Qué hace esta spec con INI-11, sabiendo que las historias ya existen y la nota R13 la cubre FR-027? → A: Cerrar
-  INI-11 con esta spec y, además, completar la identidad alternativa (nombre ficticio y retrato genérico propio) de las
+  INI-11 con esta spec y, además, completar la identidad alternativa (nombre ficticio, retrato y fondo propios) de las
   396 cartas para que el plan B tenga buen aspecto (FR-100 a FR-104).
 - Q: En la modalidad compartida, ¿entre qué plazos por jornada puede elegir el anfitrión? → A: 5 min, 15 min, 1 h,
   4 h, 12 h y 24 h, con 1 h por defecto (FR-041).
@@ -45,6 +45,19 @@ sustituyen por las imágenes definitivas antes de cerrar la spec."
   compartida; modalidad fija; en la independiente, la IA PRO dirige los equipos de los demás humanos desde el primer
   partido, valen 4 y cada uno cobra en su copia; tabla final de copias; sin partidos en directo (FR-034, FR-040, FR-041,
   FR-043 a FR-045, FR-047).
+- Q (plan, R11): En la independiente, ¿un rival drafteado por un humano válido cuenta como «humano rival» para el
+  reparto al resto de humanos y para el límite de 3 torneos cada 24 h? → A: Sí (FR-044).
+- Q (plan, R15): ¿Cómo se lee «encajar» en FR-064, FR-065 y FR-068, si cada carta elegida ocupa siempre un hueco?
+  → A: «Encajar» es tener posición natural en un hueco libre; la excepción de FR-068 coloca la carta fuera de
+  posición, y un portero solo va al hueco de portero (y ningún jugador de campo a él) (FR-068).
+- Q (plan, R9): ¿Las apuestas salen encendidas o apagadas? → A: Apagadas por defecto hasta la revisión legal (FR-036).
+- Q (plan, R7): ¿El tope diario de fragmentos cuenta por día natural o por las últimas 24 h? → A: Las últimas 24 h,
+  igual que el límite de rival repetido (FR-025).
+- Q (tareas): ¿Basta con cambiar el retrato, si el fondo de la carta también muestra al futbolista? → A: No. La
+  identidad alternativa incluye también un fondo propio por carta, que entrega la persona responsable junto con los
+  retratos; hasta entonces se usa el fondo genérico de la demarcación, como hoy (FR-101, FR-102, FR-104).
+- Q (tareas): ¿Se activa la identidad alternativa para probarla? → A: Solo en las pruebas y volviendo a «real» al
+  acabar; con «real», ningún nombre, retrato ni fondo alternativo se ve en ninguna parte (FR-105).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -119,7 +132,7 @@ coincide con la tabla de ejemplos del sistema elegido en [recompensas.md](recomp
    NPC de nivel Normal, y el desglose dice cuánto viene de cada tipo de rival.
 3. **Given** un rival humano que abandonó el torneo, **When** se calcula la recompensa, **Then** no cuenta como humano.
 4. **Given** una cuenta que ya ha cobrado el tope diario, **When** gana otro torneo, **Then** no recibe más fragmentos
-   por torneos ese día y se le dice por qué.
+   por torneos hasta que lo cobrado en las últimas 24 h baje del tope, y se le dice por qué.
 5. **Given** un torneo terminado, **When** se repite el cierre (reinicio o doble comando), **Then** la recompensa se
    paga una sola vez.
 
@@ -271,8 +284,9 @@ humano termina con su propio campeón.
 - **Un solo humano**: las dos modalidades son iguales y no se pregunta (FR-040).
 - **Plazos muy cortos**: con 5 min, el aviso de fin de plazo llega a falta de 1 min 15 s; quien no esté conectado verá su
   partido jugado en automático (FR-041).
-- **Identidad alternativa a medias**: mientras falten retratos alternativos, esas cartas muestran su nombre
-  alternativo con la silueta; el sumario lo cuenta y la spec no se cierra así (FR-103, SC-018).
+- **Identidad alternativa a medias**: mientras falten retratos o fondos alternativos, esas cartas muestran su nombre
+  alternativo con la silueta y el fondo genérico de su demarcación (nunca el fondo real, que muestra al futbolista);
+  el sumario lo cuenta y la spec no se cierra así (FR-103, SC-018).
 
 ## Requirements *(mandatory)*
 
@@ -326,7 +340,7 @@ humano termina con su propio campeón.
   draft y no abandonó (no lo controla un NPC). El que abandona no cobra.
 - **FR-025**: Para limitar el abuso con cuentas múltiples: contra una misma cuenta, solo los 3 primeros torneos de
   cada 24 h cuentan como rival humano (los siguientes, como NPC avanzado); y una cuenta no cobra más de 300 fragmentos
-  al día por torneos. Las apuestas no cuentan para ese tope.
+  por torneos en las últimas 24 h. Las apuestas no cuentan para ese tope.
 - **FR-026**: El pago DEBE ser idempotente por torneo y cuenta (como 006/R14) y quedar en el historial de fragmentos.
 - **FR-027**: La regla de 006/FR-024 (comprar un sobre y desfragmentarlo nunca devuelve su precio) DEBE seguir
   cumpliéndose; los valores de desfragmentar (25 / 75 / 125 / 175) no cambian en esta spec.
@@ -350,7 +364,7 @@ humano termina con su propio campeón.
 - **FR-035**: Las apuestas DEBEN conservar los fragmentos: en cada torneo, la suma de los saldos de sus participantes
   es la misma antes de retener y después de repartir (más la recompensa de FR-020). Cada movimiento queda en el
   historial, es idempotente y sobrevive a un reinicio del servidor.
-- **FR-036**: Las apuestas DEBEN poder **apagarse** con un ajuste del servidor, sin reiniciar (como el ajuste de
+- **FR-036**: Las apuestas DEBEN poder **apagarse** con un ajuste del servidor, **apagado por defecto**, sin reiniciar (como el ajuste de
   identidad de las cartas de la 011). Apagadas, no se pueden crear torneos con apuesta y los ya creados terminan con sus reglas.
   Antes de abrir la beta al público DEBE haber una revisión legal (ver [viabilidad](viabilidad-apuestas-streaming.md));
   si algún día los fragmentos se venden con dinero, las apuestas DEBEN apagarse.
@@ -377,7 +391,8 @@ humano termina con su propio campeón.
   propios de cada copia.
 - **FR-044**: Cada copia tiene su clasificación, su campeón, su pantalla final y su recompensa (FR-020): cada humano
   cobra lo que gane en su copia, y un rival drafteado por otra persona vale 4, como un PRO, con las mismas medidas
-  contra el abuso (FR-024, FR-025). La partida termina cuando terminan o se abandonan todas las copias. El servidor DEBE
+  contra el abuso (FR-024, FR-025); si lo drafteó un humano válido, cuenta además como humano rival para el reparto
+  al resto de humanos (FR-020) y para el límite de FR-025. La partida termina cuando terminan o se abandonan todas las copias. El servidor DEBE
   calcular y validar todo, como en la compartida (Principio VI).
 - **FR-045**: Al terminar la partida independiente, cada humano DEBE ver una tabla con cómo le fue a cada uno en su
   copia (p. ej. «Ana: campeona · Luis: semifinales»), sin poder ver los partidos de las copias ajenas. Hasta que todas
@@ -435,7 +450,9 @@ humano termina con su propio campeón.
 - **FR-068**: Si una condición no tiene 4 cartas que cumplan FR-064 a FR-066, la oferta se completa, en este orden, con
   cartas que cumplen la condición aunque no encajen en un hueco (salvo en el caso de FR-065) y, si aún faltan, se gira
   de nuevo sin gastar la ronda (la condición se quita). Si ya no quedan condiciones válidas, la oferta son 4 cartas que
-  encajan en un hueco libre, sin condición.
+  encajan en un hueco libre, sin condición. «Encajar» es tener posición natural en un hueco libre; una carta que no
+  encaja se coloca fuera de posición, salvo el portero, que solo va al hueco de portero, hueco que solo ocupa un
+  portero.
 - **FR-069**: Cada ronda tiene el límite de tiempo del turno del draft; al vencer, se elige automáticamente la carta de
   mayor media que encaja en un hueco. Desconexión, reconexión y abandono funcionan como en el draft de sobres (NPC que
   ocupa la plaza).
@@ -485,16 +502,21 @@ humano termina con su propio campeón.
   de las cartas existen para las 396 cartas y se muestran en las fichas (008/FR-012, 016), y la nota de economía R13
   la resuelve FR-027. Al cerrar la spec, el ROADMAP DEBE reflejarlo.
 - **FR-101**: Las 396 cartas del catálogo (Core y expansiones) DEBEN tener **identidad alternativa** completa (011/FR-017):
-  un nombre ficticio y un retrato propio genérico. Con el ajuste de identidad en «alternativa», ninguna carta DEBE
-  caer en el nombre genérico de reserva ni en la silueta por defecto (011/FR-018).
+  un nombre ficticio, un retrato propio y un **fondo propio** (la ilustración de fondo de la carta, que en la identidad
+  real muestra al futbolista). Con el ajuste de identidad en «alternativa», ninguna carta DEBE caer en el nombre
+  genérico de reserva, en la silueta por defecto ni en el fondo genérico de su demarcación (011/FR-018, 013/FR-006).
 - **FR-102**: El nombre alternativo NO DEBE identificar al futbolista real ni a otra persona real conocida, y NO DEBE
-  repetirse entre cartas. El retrato alternativo NO DEBE parecerse al real (sin rasgos reconocibles ni el mismo
-  dibujo retocado). La carta conserva todo lo demás: stats, nacionalidad, posiciones, rasgos y nivel.
-- **FR-103**: La validación del catálogo DEBE comprobar FR-101 y FR-102 en lo que se pueda automatizar (cobertura, nombres
-  repetidos, nombre alternativo igual a algún nombre real) y el sumario DEBE decir cuántas cartas tienen identidad
-  alternativa (hoy, 0 de 396).
-- **FR-104**: Los retratos alternativos DEBEN poder importarse desde un directorio con un solo comando, como los de los
-  cosméticos (FR-088); hasta entonces, la carta usa la silueta.
+  repetirse entre cartas. El retrato y el fondo alternativos NO DEBEN parecerse a los reales (sin rasgos reconocibles
+  ni el mismo dibujo retocado). La carta conserva todo lo demás: stats, nacionalidad, posiciones, rasgos y nivel.
+- **FR-103**: La validación del catálogo DEBE comprobar FR-101 y FR-102 en lo que se pueda automatizar (cobertura de
+  nombre, retrato y fondo, nombres repetidos, nombre alternativo igual a algún nombre real) y el sumario DEBE decir
+  cuántas cartas tienen identidad alternativa completa (hoy, 0 de 396).
+- **FR-104**: Los retratos y fondos alternativos DEBEN poder importarse desde sus directorios con un solo comando,
+  como los fondos de Core (`fondos-core`); hasta entonces, la carta usa la silueta y el fondo genérico de su
+  demarcación.
+- **FR-105**: Con el ajuste de identidad en «real» (el valor por defecto), ningún nombre, retrato ni fondo
+  alternativo DEBE verse en ninguna pantalla ni respuesta del servidor. El ajuste solo se pone en «alternativa» para
+  probar, o por decisión de la persona responsable.
 
 ### Key Entities
 
@@ -554,8 +576,8 @@ humano termina con su propio campeón.
   plazo por defecto de 1 h, una liga de 4 (6 jornadas, ida y vuelta) termina en 6 h o menos aunque nadie abra sus
   partidos; ningún torneo
   independiente admite una apuesta.
-- **SC-018**: Con el ajuste de identidad en «alternativa», el 100 % de las 396 cartas muestra su nombre y su retrato
-  alternativos en colección, draft, alineación y partido; 0 nombres alternativos repetidos o iguales a uno real; y un
+- **SC-018**: Con el ajuste de identidad en «alternativa», el 100 % de las 396 cartas muestra su nombre, su retrato y su
+  fondo alternativos en colección, draft, alineación y partido; 0 nombres alternativos repetidos o iguales a uno real; y un
   mismo partido con la misma semilla da el mismo resultado con las dos identidades.
 
 ## Assumptions
@@ -577,7 +599,8 @@ humano termina con su propio campeón.
 - **Exclusividad de cartas**: como en el draft de sobres, una carta solo puede estar en un equipo de la partida (FR-066).
 - **Cosméticos visibles para el rival**: como el escudo (011); en la 2D manda el local para que los dos vean el mismo
   campo (FR-084).
-- **Retratos alternativos**: los entrega la persona responsable en un directorio, como los retratos propios de Core;
+- **Retratos y fondos alternativos**: los entrega la persona responsable en dos directorios, con el id de la carta al
+  principio de cada nombre de fichero, como los fondos de Core; se importan en una ronda posterior a la del código;
   los nombres ficticios los propone el agente y los revisa ella antes del cierre.
 - **Placeholders**: se generan sin derechos de terceros (dibujos propios sencillos) y se sustituyen antes del cierre
   con el directorio de imágenes que entregará la persona responsable.

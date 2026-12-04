@@ -139,5 +139,6 @@ PLAZOS_JORNADA_MIN = [5, 15, 60, 240, 720, 1440]; PLAZO_JORNADA_MIN_DEFECTO = 60
 ## 10. Datos del catálogo
 
 - `data/core-real.json` y `data/expansiones-reales.json`: `identidad_alternativa` completa en las 396 cartas
-  (`nombre`, `apellidos`, `nombre_carta`, `imagen`).
+  (`nombre`, `apellidos`, `nombre_carta`, `imagen`, `imagen_bg`). `imagen_bg` es nuevo en `IdentidadAlternativa`
+  (`packages/domain/src/catalogo/tipos.ts`); solo lo lee `conIdentidad` con el ajuste en «alternativa».
 - `data/cosmeticos.json`: entradas de los tres tipos nuevos.

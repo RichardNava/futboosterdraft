@@ -87,3 +87,24 @@ y en `apps/web/tests/e2e/cumplimiento.spec.ts`.
 | Certificado, 301 y Search Console (cumplimiento 1) | Dependen del dominio y del alojamiento | Desplegar con un proxy HTTPS que redirija con 301 y dar de alta la propiedad `https://` | INI-10 |
 | Derechos de imagen e IA (cumplimiento 9) | Es una cuestión legal sobre jugadores reales y la herramienta de IA usada | Revisión legal; si no se pueden usar los nombres reales, activar `identidad_cartas alternativa` | Richard, INI-10 |
 | Cifrar el disco y las copias (seguridad 5) | Depende del alojamiento, que aún no se ha elegido | Disco cifrado en la base de datos y copias cifradas, guardadas sin `AUTH_SECRET` (`docs/despliegue.md`) | INI-10 |
+
+## Repaso sobre la spec 019 (2026-12-04)
+
+Superficie nueva: lista pública, unirse, salir, expulsar, apuestas, recompensas, Modo Ruleta y copias de la modalidad
+independiente. Los ataques están en `apps/server/tests/seguridad/spec019.test.ts` y en
+[verificacion.md](verificacion.md) (213 de 213 bloqueados).
+
+| Superficie | Control | Ataque |
+|---|---|---|
+| `GET /api/partidas/publicas` | Sesión (también invitados), límite propio por usuario (10 de ráfaga, 1/s) → 429; sin consultas a la base de datos salvo las expulsiones del usuario | Consultar la lista en bucle |
+| `POST /unirse` | Actor serializado (última plaza), cupo de partidas, expulsiones, apuesta aceptada por su importe y retenida en la transacción del alta; límite propio | Volver tras ser expulsado, por encima del cupo, sin aceptar la apuesta |
+| `POST /salir`, `POST /expulsar` | Solo anfitrión para expulsar, solo en la sala, nunca a sí mismo ni a un NPC; devolución de la apuesta en la misma transacción; límites propios | Expulsar sin ser anfitrión |
+| Apuestas | Apagadas por defecto (`ajuste apuestas`); retención con el saldo bloqueado y cargo condicional (nunca saldo negativo); índices únicos por participante (retenida, devuelta) y por cuenta y partida (bote) | Apostar sin saldo, cobrar el bote dos veces |
+| Recompensas | Una fila por partida y cuenta en `recompensas_torneo` con el saldo bloqueado; tope diario y rival repetido calculados dentro de la transacción | Cobrar dos veces la recompensa |
+| Ruleta | El servidor calcula ruleta, tiradas y ofertas; valida carta ofrecida, hueco y ronda; índice único de carta por partida | Elegir una carta no ofrecida o un hueco que no le corresponde |
+| Copias | `GET /copias` solo para participantes de la madre y con el id solo de la copia propia; las rutas de cada copia exigen participar en ella | Ver la copia ajena o la tabla sin participar |
+
+Pendiente que depende de una decisión: FR-024 pide **correo confirmado** para contar como rival humano, pero el juego
+aún no confirma correos; hasta que lo haga, cuenta cualquier cuenta registrada (marcado con `shortcut:` en
+`apps/server/src/actores/recompensas.ts`). Las demás medidas contra cuentas múltiples (rival repetido degradado a NPC
+avanzado y tope diario de 300) sí se aplican.

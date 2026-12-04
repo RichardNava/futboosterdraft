@@ -65,7 +65,7 @@ function salidaDe(desde: string, hacia: string): Salida {
   const humanos = humanosActivos(a.participantes);
   const otros = humanos.some((h) => h.id !== a.miParticipanteId);
   // Modal solo en el draft con otros humanos activos; en solitario, se pausa sin preguntar.
-  if (a.fase === 'draft' && otros) return 'modal';
+  if ((a.fase === 'draft' || a.fase === 'ruleta') && otros) return 'modal';
   if (!otros && humanos.length === 1) return 'pausa';
   return null;
 }
@@ -134,7 +134,7 @@ export function Marco() {
   const puedeAbandonar =
     partidaVista !== null &&
     activa.partidaId === partidaVista &&
-    (activa.fase === 'draft' || activa.fase === 'torneo') &&
+    (activa.fase === 'draft' || activa.fase === 'ruleta' || activa.fase === 'torneo') &&
     humanosActivos(activa.participantes).some((p) => p.id === activa.miParticipanteId);
   const salida = useRef<Salida>(null);
   const bloqueo = useBlocker(({ currentLocation, nextLocation }) => {
@@ -268,7 +268,7 @@ export function Marco() {
           <p>Si sales ahora, abandonarás la partida y un NPC ocupará tu plaza</p>
           <div className="acciones">
             <button type="button" className="secundario" onClick={seguir} autoFocus>
-              {activa.fase === 'draft' ? 'Seguir en el draft' : 'Seguir jugando'}
+              {activa.fase === 'draft' || activa.fase === 'ruleta' ? 'Seguir en el draft' : 'Seguir jugando'}
             </button>
             <button type="button" className="peligro" onClick={() => void abandonar()} disabled={abandonando}>
               Abandonar

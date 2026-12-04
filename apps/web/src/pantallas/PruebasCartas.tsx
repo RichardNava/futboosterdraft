@@ -1,4 +1,4 @@
-import type { Jugador, Nivel } from '@fbd/domain';
+import type { DatosCelebracion, Jugador, Nivel } from '@fbd/domain';
 import { useEffect, useState } from 'react';
 import { api } from '../api/cliente';
 import { CartaJugador } from '../componentes/CartaJugador';
@@ -14,7 +14,7 @@ function PruebaCelebraciones() {
   const { catalogo } = useCatalogoCosmeticos();
   const [vista, setVista] = useState<{ c: CelebracionElegida; n: number } | null>(null);
   const lista: CelebracionElegida[] = [
-    ...(catalogo?.cosmeticos ?? []).filter((c) => c.tipo === 'celebracion' && c.datos).map((c) => ({ id: c.id, datos: c.datos! })),
+    ...(catalogo?.cosmeticos ?? []).filter((c) => c.tipo === 'celebracion' && c.datos).map((c) => ({ id: c.id, datos: c.datos as DatosCelebracion })),
     SECUENCIA_PRUEBA,
   ];
   return (

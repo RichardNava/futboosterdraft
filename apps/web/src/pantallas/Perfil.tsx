@@ -14,6 +14,7 @@ import { Aviso } from '../componentes/Aviso';
 import { Dialogo } from '../componentes/Dialogo';
 import { SelectorEscudo } from '../componentes/SelectorEscudo';
 import { SelectorCelebracion } from '../componentes/SelectorCelebracion';
+import { SelectorCesped, SelectorDorso, SelectorMarco } from '../componentes/SelectorCartaCampo';
 import { SelectorSobre } from '../componentes/SelectorSobre';
 import { useAspecto } from '../estado/aspecto';
 import type { CuerpoAspecto, EstadoPremium } from '@fbd/protocol';
@@ -160,6 +161,19 @@ function AspectoPerfil() {
           onElegir={(celebracion) => void guardar({ celebracion })}
           desactivado={guardando}
         />
+      </section>
+      {/* Spec 019 (FR-082): dorso, marco y césped; valen para las partidas nuevas. */}
+      <section className="perfil-dorso" aria-labelledby="titulo-dorso">
+        <h2 id="titulo-dorso">Dorso de las cartas</h2>
+        <SelectorDorso elegido={aspecto.dorso} onElegir={(dorso) => void guardar({ dorso })} desactivado={guardando} />
+      </section>
+      <section className="perfil-marco" aria-labelledby="titulo-marco">
+        <h2 id="titulo-marco">Marco de las cartas</h2>
+        <SelectorMarco elegido={aspecto.marco} onElegir={(marco) => void guardar({ marco })} desactivado={guardando} />
+      </section>
+      <section className="perfil-cesped" aria-labelledby="titulo-cesped">
+        <h2 id="titulo-cesped">Césped</h2>
+        <SelectorCesped elegido={aspecto.cesped} onElegir={(cesped) => void guardar({ cesped })} desactivado={guardando} />
       </section>
     </>
   );

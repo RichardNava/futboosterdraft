@@ -2,9 +2,9 @@
  * Repositorio del draft: mesas, elecciones y plantillas.
  */
 import type { Eleccion, Mesa, Ronda, SobreEnJuego } from '@fbd/domain';
-import { asc, eq, inArray } from 'drizzle-orm';
+import { and, asc, eq, inArray, isNull } from 'drizzle-orm';
 import type { BaseDatos } from '../db';
-import { elecciones, mesas, plantillas } from '../esquema/index';
+import { elecciones, mesas, plantillas, ruletas, tiradas } from '../esquema/index';
 
 type Tx = Parameters<Parameters<BaseDatos['transaction']>[0]>[0];
 type Ejecutor = BaseDatos | Tx;
@@ -134,5 +134,57 @@ export class RepoDraft {
     if (participanteIds.length === 0) return new Map();
     const filas = await this.db.select().from(plantillas).where(inArray(plantillas.participanteId, participanteIds));
     return new Map(filas.map((f) => [f.participanteId, f.jugadores]));
+  }
+
+  // ---------- Modo Ruleta (spec 019, data-model §6) ----------
+
+  /** Guarda la ruleta de la partida al empezar. */
+  async crearRuleta(datos: { partidaId: string; tipo: 'comun' | 'individual'; condiciones: unknown[]; version: number }, ejecutor: Ejecutor = this.db): Promise<void> {
+    await ejecutor.insert(ruletas).values({ ...datos, ronda: 1 });
+  }
+
+  /** Ruleta de la partida, o undefined. */
+  async ruleta(partidaId: string) {
+    return (await this.db.select().from(ruletas).where(eq(ruletas.partidaId, partidaId)))[0];
+  }
+
+  /** Ronda en curso y su vencimiento. */
+  async actualizarRuleta(partidaId: string, ronda: number, venceEn: number | null, ejecutor: Ejecutor = this.db): Promise<void> {
+    await ejecutor.update(ruletas).set({ ronda, venceEn: venceEn === null ? null : new Date(venceEn) }).where(eq(ruletas.partidaId, partidaId));
+  }
+
+  /** Guarda las tiradas de una ronda (una por participante). */
+  async guardarTiradas(
+    partidaId: string,
+    lista: readonly { ronda: number; participanteId: string; giro: number; condicion: unknown; ofertas: number[] }[],
+    ejecutor: Ejecutor = this.db,
+  ): Promise<void> {
+    if (lista.length === 0) return;
+    await ejecutor
+      .insert(tiradas)
+      .values(lista.map((t) => ({ partidaId, ronda: t.ronda, participanteId: t.participanteId, giro: t.giro, condicion: t.condicion, ofertas: t.ofertas })))
+      .onConflictDoNothing();
+  }
+
+  /** Anota una elección; el índice único impide que una carta acabe en dos equipos (FR-066). */
+  async guardarEleccionRuleta(
+    partidaId: string,
+    ronda: number,
+    participanteId: string,
+    eleccion: { jugadorId: number; hueco: string; origen: 'manual' | 'auto' | 'npc' },
+    ejecutor: Ejecutor = this.db,
+  ): Promise<void> {
+    await ejecutor
+      .update(tiradas)
+      .set({ eleccion: eleccion.jugadorId, hueco: eleccion.hueco, origen: eleccion.origen })
+      .where(and(eq(tiradas.partidaId, partidaId), eq(tiradas.ronda, ronda), eq(tiradas.participanteId, participanteId), isNull(tiradas.eleccion)));
+  }
+
+  /** Elecciones guardadas, por ronda, para reconstruir el estado desde la semilla. */
+  async eleccionesRuleta(partidaId: string) {
+    return this.db
+      .select({ ronda: tiradas.ronda, participanteId: tiradas.participanteId, eleccion: tiradas.eleccion, hueco: tiradas.hueco })
+      .from(tiradas)
+      .where(eq(tiradas.partidaId, partidaId));
   }
 }

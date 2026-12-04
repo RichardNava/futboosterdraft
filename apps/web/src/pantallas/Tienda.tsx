@@ -59,6 +59,9 @@ const SECCIONES: DefinicionSeccion[] = [
       { id: 'escudos', texto: 'Escudos' },
       { id: 'sobres', texto: 'Sobres' },
       { id: 'celebraciones', texto: 'Celebraciones' },
+      { id: 'dorsos', texto: 'Dorsos' },
+      { id: 'marcos', texto: 'Marcos' },
+      { id: 'cesped', texto: 'Césped' },
     ],
   },
   {
@@ -84,6 +87,9 @@ const POR_ANCLA: Record<string, [SeccionTienda, string]> = {
   escudos: ['cosmeticos', 'escudos'],
   sobres: ['cosmeticos', 'sobres'],
   celebraciones: ['cosmeticos', 'celebraciones'],
+  dorsos: ['cosmeticos', 'dorsos'],
+  marcos: ['cosmeticos', 'marcos'],
+  cesped: ['cosmeticos', 'cesped'],
 };
 
 interface Navegacion {
@@ -242,14 +248,14 @@ function SeccionesFuturas({ seccion, ruta, premium }: Navegacion & { premium?: R
 /** Cosméticos de la sección elegida: en «Todo» o sin subsección, escudos, sobres y celebraciones; si no, solo la subsección. */
 function SeccionCosmeticos({ seccion, sub, ruta, invitado }: Navegacion & { invitado: boolean }) {
   if (seccion !== 'todo' && seccion !== 'cosmeticos') return null;
-  const tipos: ('escudo' | 'sobre' | 'celebracion')[] =
-    sub === 'escudos' ? ['escudo'] : sub === 'sobres' ? ['sobre'] : sub === 'celebraciones' ? ['celebracion'] : ['escudo', 'sobre', 'celebracion'];
+  const porSub = { escudos: 'escudo', sobres: 'sobre', celebraciones: 'celebracion', dorsos: 'dorso', marcos: 'marco', cesped: 'cesped' } as const;
+  const tipos = sub && sub in porSub ? [porSub[sub as keyof typeof porSub]] : (['escudo', 'sobre', 'celebracion', 'dorso', 'marco', 'cesped'] as const);
   return (
     <section className="tienda-seccion-bloque" aria-labelledby="titulo-cosmeticos">
       <CabeceraSeccion
         id="cosmeticos"
         titulo="Cosméticos"
-        descripcion="Escudos para tu equipo, diseños para tus sobres y celebraciones de gol. Se eligen en «Mi perfil»."
+        descripcion="Escudos, sobres, celebraciones de gol, dorsos y marcos de carta y césped. Se eligen en «Mi perfil»."
         enTodo={seccion === 'todo'}
         ruta={ruta}
       />

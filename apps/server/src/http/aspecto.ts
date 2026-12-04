@@ -39,6 +39,9 @@ const ASPECTO_INVITADO: Aspecto = {
   sobreActual: SOBRE_ORIGINAL,
   celebracion: null,
   modoIncidencias: MODO_INCIDENCIAS_POR_DEFECTO,
+  dorso: null,
+  marco: null,
+  cesped: null,
 };
 
 /** Aspecto guardado con los ids que ya no están disponibles descartados (retirados sin poseerlos). */
@@ -48,17 +51,39 @@ async function leer(deps: Deps, usuarioId: string, ejecutor: Ejecutor = deps.db,
   const disponibles = await deps.cosmeticos.disponibles(quien, undefined, ejecutor);
   const escudo = guardado.escudo !== null && disponibles.has(guardado.escudo) ? guardado.escudo : null;
   const celebracion = guardado.celebracion !== null && disponibles.has(guardado.celebracion) ? guardado.celebracion : null;
-  return { escudo, celebracion, modoIncidencias: guardado.modoIncidencias, sobre: limpiarPreferenciasSobre(guardado, disponibles), disponibles };
+  // Spec 019 (FR-089): uno retirado sin poseerlo vuelve al de por defecto.
+  const vigente = (id: string | null) => (id !== null && disponibles.has(id) ? id : null);
+  return {
+    escudo,
+    celebracion,
+    modoIncidencias: guardado.modoIncidencias,
+    dorso: vigente(guardado.dorso),
+    marco: vigente(guardado.marco),
+    cesped: vigente(guardado.cesped),
+    sobre: limpiarPreferenciasSobre(guardado, disponibles),
+    disponibles,
+  };
 }
 
 function respuesta(
   deps: Deps,
   usuarioId: string,
-  { escudo, sobre, celebracion, modoIncidencias }: { escudo: string | null; sobre: PreferenciasSobre; celebracion: string | null; modoIncidencias: ModoIncidencias },
+  {
+    escudo,
+    sobre,
+    celebracion,
+    modoIncidencias,
+    dorso,
+    marco,
+    cesped,
+  }: { escudo: string | null; sobre: PreferenciasSobre; celebracion: string | null; modoIncidencias: ModoIncidencias; dorso: string | null; marco: string | null; cesped: string | null },
 ): Aspecto {
   return {
     celebracion,
     modoIncidencias,
+    dorso,
+    marco,
+    cesped,
     escudo: escudo ?? escudoAsignado(usuarioId, deps.cosmeticos.gratuitos('escudo')),
     escudoAsignado: escudo === null,
     sobreFavorito: sobre.sobreFavorito ?? SOBRE_ORIGINAL,
@@ -82,16 +107,20 @@ export function registrarRutasAspecto(app: FastifyInstance, auth: Auth, deps: De
     const cuerpo = CuerpoAspecto.safeParse(req.body);
     if (!cuerpo.success) throw errores.validacion('CUERPO_INVALIDO', 'Aspecto mal formado');
     const usuarioId = req.usuario!.id;
-    const { escudo, sobreFavorito, sobreCarrusel, sobresMarcados, celebracion, modoIncidencias } = cuerpo.data;
+    const { escudo, sobreFavorito, sobreCarrusel, sobresMarcados, celebracion, modoIncidencias, dorso, marco, cesped } = cuerpo.data;
     const { disponibles } = await leer(deps, usuarioId);
     const tipoDe = (id: string) => deps.cosmeticos.cosmetico(id)?.tipo;
-    const exigir = (id: string, tipo: 'escudo' | 'sobre' | 'celebracion') => {
+    const exigir = (id: string, tipo: 'escudo' | 'sobre' | 'celebracion' | 'dorso' | 'marco' | 'cesped') => {
       if (tipoDe(id) !== tipo || !disponibles.has(id)) throw errores.regla('COSMETICO_NO_DISPONIBLE', `El cosmético ${id} no está disponible para tu cuenta`, { id });
     };
     if (escudo) exigir(escudo, 'escudo');
     if (sobreFavorito !== undefined) exigir(sobreFavorito, 'sobre');
     for (const id of sobresMarcados ?? []) exigir(id, 'sobre');
     if (celebracion) exigir(celebracion, 'celebracion');
+    // Spec 019 (FR-082): solo los poseídos o gratuitos de su tipo.
+    if (dorso) exigir(dorso, 'dorso');
+    if (marco) exigir(marco, 'marco');
+    if (cesped) exigir(cesped, 'cesped');
 
     await deps.repoPerfiles.guardarAspecto(
       usuarioId,
@@ -99,6 +128,9 @@ export function registrarRutasAspecto(app: FastifyInstance, auth: Auth, deps: De
         ...(escudo !== undefined ? { escudo } : {}),
         ...(celebracion !== undefined ? { celebracion } : {}),
         ...(modoIncidencias !== undefined ? { modoIncidencias } : {}),
+        ...(dorso !== undefined ? { dorso } : {}),
+        ...(marco !== undefined ? { marco } : {}),
+        ...(cesped !== undefined ? { cesped } : {}),
         ...(sobreFavorito !== undefined ? { sobreFavorito } : {}),
         ...(sobreCarrusel !== undefined ? { sobreCarrusel } : {}),
         ...(sobresMarcados !== undefined ? { sobresMarcados: [...new Set(sobresMarcados)] } : {}),

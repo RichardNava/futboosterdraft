@@ -1,7 +1,7 @@
 /**
  * Cosméticos, aspecto del perfil y escudo por partida (spec 011, contracts/http-api.md). Pagos en euros simulados.
  */
-import type { DatosCelebracion, ModoIncidencias, TipoCosmetico } from '@fbd/domain';
+import type { DatosCosmetico, ModoIncidencias, TipoCosmetico } from '@fbd/domain';
 import { z } from 'zod';
 import { CuerpoCompra } from './tienda';
 
@@ -14,8 +14,10 @@ export interface Cosmetico {
   precioFragmentos: number | null;
   /** Solo con sesión registrada; los gratuitos siempre `true`. */
   poseido?: boolean;
-  /** Solo celebraciones (spec 012). */
-  datos?: DatosCelebracion;
+  /** Celebraciones (spec 012); césped, marco y dorso (spec 019). */
+  datos?: DatosCosmetico;
+  /** Imagen provisional hasta la definitiva (spec 019, R19). */
+  placeholder?: boolean;
   /** false en los sobres de regalo de una expansión (spec 016, FR-026). */
   vendible: boolean;
   /** Expansión que lo regala, si `vendible` es false (el nombre, para «Se consigue con la expansión…»). */
@@ -66,6 +68,10 @@ export interface Aspecto {
   celebracion: string | null;
   /** Modo de incidencias contra un NPC (spec 012, FR-020). */
   modoIncidencias: ModoIncidencias;
+  /** Dorso, marco y césped elegidos (spec 019, FR-082); null = los de por defecto. */
+  dorso: string | null;
+  marco: string | null;
+  cesped: string | null;
 }
 
 const idCosmetico = z.string().min(1).max(80);
@@ -78,6 +84,9 @@ export const CuerpoAspecto = z
     sobresMarcados: z.array(idCosmetico).max(100),
     celebracion: idCosmetico.nullable(),
     modoIncidencias: z.enum(['automatico', 'control_total']),
+    dorso: idCosmetico.nullable(),
+    marco: idCosmetico.nullable(),
+    cesped: idCosmetico.nullable(),
   })
   .partial()
   .strict();

@@ -12,6 +12,13 @@ import { equipacionesDe, vistaPartido } from './partidoRapido';
 import { escudoDe } from './identidad';
 import { modalidadPreferida } from './preparacion';
 import { resumenSala } from './sala';
+import { tiradaVista, vistaRuleta } from './ruleta';
+
+/** Fragmentos en juego (spec 019, R8): las apuestas retenidas y las perdidas, que siguen en el bote. */
+export function boteDe(c: ControladorPartida): number {
+  if (c.partida.apuesta === 0) return 0;
+  return c.participantes.filter((p) => p.apuestaEstado === 'retenida' || p.apuestaEstado === 'perdida').length * c.partida.apuesta;
+}
 
 /** Resumen de la partida para un usuario (estado, modo y su participante). */
 export function resumenPartida(c: ControladorPartida, usuarioId: string | undefined) {
@@ -22,7 +29,14 @@ export function resumenPartida(c: ControladorPartida, usuarioId: string | undefi
     modo: p.modo,
     numParticipantes: p.numParticipantes,
     conPlazos: !soloUnHumano(c.participantes),
-    plazoJornadaHoras: p.plazoJornadaHoras,
+    plazoJornadaMin: p.plazoJornadaMin,
+    publica: p.publica,
+    modalidad: p.modalidad,
+    apuesta: p.apuesta,
+    bote: boteDe(c),
+    tipoRuleta: p.tipoRuleta ?? null,
+    partidaOrigenId: p.partidaOrigenId ?? null,
+    miCopiaId: (usuarioId && c.copias.get(c.participanteDeUsuario(usuarioId)?.id ?? '')) || null,
     dificultad: p.dificultad,
     nivelRareza: p.nivelRareza,
     cobroRareza: p.cobroRareza,
@@ -58,6 +72,10 @@ export async function vistaEstado(c: ControladorPartida, participanteId: string)
   const usuarioId = c.participante(participanteId)?.usuarioId ?? undefined;
   const partida = resumenPartida(c, usuarioId);
   if (c.partida.estado === 'buscando') return { fase: 'sala', vista: { partida, sala: resumenSala(c) } };
+  // Spec 019 (R16): el draft del Modo Ruleta tiene su propia pantalla.
+  if (c.partida.estado === 'en_draft' && c.partida.modo === 'ruleta') {
+    return { fase: 'ruleta', vista: { partida, ruleta: vistaRuleta(c, participanteId), tirada: tiradaVista(c, participanteId) } };
+  }
   if (c.partida.estado === 'en_draft') return { fase: 'draft', vista: { partida, draft: vistaDraft(c, participanteId) } };
   return {
     fase: 'torneo',

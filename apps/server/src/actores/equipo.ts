@@ -24,6 +24,7 @@ import {
   type Dorsales,
   type Equipaciones,
   type Jugador,
+  esModoDuelos,
 } from '@fbd/domain';
 import type { AvisoEquipo } from '@fbd/protocol';
 import { errores } from '../http/errores';
@@ -57,7 +58,7 @@ export function exigirEquipoEditable(c: ControladorPartida): void {
 }
 
 /** Partida del modo Duelo de jugadores (spec 005). */
-const esDuelos = (c: ControladorPartida): boolean => c.partida.modo === 'duelos';
+const esDuelos = (c: ControladorPartida): boolean => esModoDuelos(c.partida.modo);
 
 /** Formación común y Estado de forma de una partida de duelos. */
 export function configDuelos(c: ControladorPartida): ConfigDuelos {
@@ -243,6 +244,13 @@ export async function bloquearOnceDuelos(c: ControladorPartida, participanteId: 
 /** Valida y guarda la alineación de un participante. */
 export async function confirmarAlineacion(c: ControladorPartida, participanteId: string, a: Alineacion) {
   exigirEquipoEditable(c);
+  // Spec 019 (R12): fijar un once cuenta como actividad para la regla de inactividad.
+  const p = c.participante(participanteId);
+  c.activosEnJornada.add(participanteId);
+  if (p && p.plazosSinJugar > 0) {
+    p.plazosSinJugar = 0;
+    await c.servicios.repoPartidas.fijarPlazosSinJugar(p.id, 0);
+  }
   if (esDuelos(c)) return confirmarOnceDuelos(c, participanteId, a);
   const { repoEquipo, reloj, db } = c.servicios;
   const plantilla = await plantillaDe(c, participanteId);

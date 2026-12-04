@@ -1537,5 +1537,82 @@
       "SEG-036",
       "SEG-039"
     ]
+  },
+  {
+    "tipo": "http",
+    "metodo": "GET",
+    "ruta": "/api/partidas/publicas",
+    "acceso": [
+      "invitado",
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "requiereSesion; límite propio por usuario (429); sin las partidas de las que fue expulsado; índice en memoria (spec 019)",
+    "hallazgos": []
+  },
+  {
+    "tipo": "http",
+    "metodo": "POST",
+    "ruta": "/api/partidas/:id/salir",
+    "acceso": [
+      "invitado",
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "requiereSesion; solo su propia plaza y en la sala; el anfitrión cancela; devuelve la apuesta en la transacción; límite propio (spec 019)",
+    "hallazgos": []
+  },
+  {
+    "tipo": "http",
+    "metodo": "POST",
+    "ruta": "/api/partidas/:id/expulsar",
+    "acceso": [
+      "invitado",
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "requiereSesion; solo el anfitrión, en la sala, a otro humano; esquema Zod; devuelve la apuesta; límite propio (spec 019)",
+    "hallazgos": []
+  },
+  {
+    "tipo": "http",
+    "metodo": "GET",
+    "ruta": "/api/partidas/:id/copias",
+    "acceso": [
+      "invitado",
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "requiereSesion; participante de la partida madre; id de partida solo de la copia propia (spec 019)",
+    "hallazgos": []
+  },
+  {
+    "tipo": "http",
+    "metodo": "GET",
+    "ruta": "/api/partidas/:id/recompensa",
+    "acceso": [
+      "invitado",
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "requiereSesion; participante de la partida; solo lo de su propia cuenta (spec 019)",
+    "hallazgos": []
+  },
+  {
+    "tipo": "ws",
+    "mensaje": "ruleta.elegir",
+    "acceso": [
+      "invitado",
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "sesion y participante al conectar; esquema Zod; ronda, carta ofrecida y hueco validados en el actor; requestId (spec 019)",
+    "hallazgos": []
   }
 ]

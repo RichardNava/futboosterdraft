@@ -24,7 +24,8 @@ export async function partidaTrasDraft(
   const anfitrion = opciones.invitado ? await crearInvitado(srv.url) : await crearRegistrado(srv.url);
   const r = await peticion(srv.url, '/api/partidas', {
     cookie: anfitrion.cookie,
-    cuerpo: { modo: 'liga', numParticipantes: 4, ...opciones.cuerpo },
+    // Spec 019 (FR-040): las privadas de varios humanos son independientes por defecto; estas pruebas esperan un solo torneo.
+    cuerpo: { modo: 'liga', numParticipantes: 4, modalidad: 'compartida', ...opciones.cuerpo },
   });
   if (r.estado !== 201) throw new Error(`No se pudo crear la partida: ${JSON.stringify(r.cuerpo)}`);
   for (const otro of opciones.otros ?? []) {

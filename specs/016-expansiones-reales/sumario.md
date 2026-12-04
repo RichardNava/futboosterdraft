@@ -9,6 +9,7 @@ Generado por `pnpm --filter @fbd/fixtures expansiones` a partir de `data/expansi
 - ✅ 3. Core: 300 cartas, Kimmich dentro con media ≥ 88 y Verratti fuera (FR-007)
 - ✅ 4. Retrato y fondo en disco para cada carta y ningún retrato sin ficha (FR-015)
 - ✅ 5. Peso medio de retrato + fondo ≤ 1,10 × el del Core (SC-009)
+- ✅ 6. Identidad alternativa: 396 de 396 con identidad alternativa (0 con retrato y fondo), sin nombres repetidos ni reales (spec 019, FR-103)
 
 Peso medio de retrato + fondo: expansiones 74.4 KB, Core 71.0 KB (límite 78.1 KB).
 

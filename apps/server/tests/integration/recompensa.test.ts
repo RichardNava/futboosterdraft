@@ -63,20 +63,25 @@ describe('recompensa de torneo (spec 006)', () => {
     return { partidaId, t: await torneo(srv, partidaId, u) };
   }
 
-  it('al terminar un torneo, la vista da 10 al campeón registrado y null si ganó otro; nunca se duplica', { timeout: 300_000 }, async () => {
+  it('al terminar un torneo, la vista da lo cobrado al campeón registrado y null si ganó otro; nunca se duplica', { timeout: 300_000 }, async () => {
     const u = await crearRegistrado(srv.url);
     const { partidaId, t } = await jugarLiga(u);
     const yoCampeon = t.campeon.id === (await bd.db.execute<{ id: string }>(sql`select id from participantes where partida_id = ${partidaId} and usuario_id = ${u.id}`)).rows[0]!.id;
-    expect(t.recompensaFragmentos).toBe(yoCampeon ? 10 : null);
-    expect(await saldoYSuma(bd.db, u.id)).toEqual(yoCampeon ? { saldo: 10, suma: 10 } : { saldo: 0, suma: 0 });
+    // Spec 019 (FR-020): 10 más el valor de los rivales; en Fácil, amateur (0) e intermedio (1): de 10 a 13. Solo, sin otro
+    // humano rival, el que no gana no cobra.
+    const cobrado = t.recompensaFragmentos as number | null;
+    if (yoCampeon) expect(cobrado).toBeGreaterThanOrEqual(10);
+    if (yoCampeon) expect(cobrado).toBeLessThanOrEqual(13);
+    else expect(cobrado).toBeNull();
+    expect(await saldoYSuma(bd.db, u.id)).toEqual({ saldo: cobrado ?? 0, suma: cobrado ?? 0 });
     // Recargar la vista no recompensa otra vez.
     expect((await torneo(srv, partidaId, u)).recompensaFragmentos).toBe(t.recompensaFragmentos);
-    expect((await saldoYSuma(bd.db, u.id)).saldo).toBe(yoCampeon ? 10 : 0);
+    expect((await saldoYSuma(bd.db, u.id)).saldo).toBe(cobrado ?? 0);
   });
 
   it('una partida cancelada no recompensa', async () => {
     const u = await crearRegistrado(srv.url);
-    const r = await peticion(srv.url, '/api/partidas', { cookie: u.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, plazasHumanas: 2 } });
+    const r = await peticion(srv.url, '/api/partidas', { cookie: u.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, modalidad: 'compartida', plazasHumanas: 2 } });
     expect(r.estado).toBe(201);
     await peticion(srv.url, `/api/partidas/${r.cuerpo.id}/abandonar`, { metodo: 'POST', cookie: u.cookie });
     expect(await saldoYSuma(bd.db, u.id)).toEqual({ saldo: 0, suma: 0 });

@@ -8,7 +8,7 @@ import { iniciarServidorPruebas, type ServidorPruebas } from '../helpers/app';
 import { iniciarBdPruebas, type BdPruebas } from '../helpers/bd';
 import { ClienteWs } from '../helpers/clienteWs';
 import { partidaTrasDraft } from '../helpers/partidas';
-import { avanzarHasta, espera, torneo } from '../helpers/torneo';
+import { avanzarHasta, espera, torneo, mantenerActivos } from '../helpers/torneo';
 import { crearInvitado, crearRegistrado, peticion, type UsuarioPrueba } from '../helpers/usuarios';
 
 const TURNO = 46_000;
@@ -169,7 +169,7 @@ describe('gestión del equipo durante el partido (US5)', () => {
 
   it('en un partido entre humanos no hay gestión: SIN_PAUSA y gestionDisponible = false', async () => {
     const b = await crearRegistrado(srv.url);
-    const { anfitrion: a, partida } = await partidaTrasDraft(srv, { cuerpo: { plazasHumanas: 2, plazoJornadaHoras: 24 }, otros: [b] });
+    const { anfitrion: a, partida } = await partidaTrasDraft(srv, { cuerpo: { modalidad: 'compartida', plazasHumanas: 2, plazoJornadaMin: 1440 }, otros: [b] });
     const c = await srv.gestor.obtenerOError(partida.id);
     const ids = [c.participanteDeUsuario(a.id)!.id, c.participanteDeUsuario(b.id)!.id].sort().join();
     let partidoId = '';
@@ -177,6 +177,7 @@ describe('gestión del equipo durante el partido (US5)', () => {
       srv,
       24 * HORA + 1,
       async () => {
+      mantenerActivos(c);
         const j = (await torneo(srv, partida.id, a)).jornadas.find((x: any) => x.estado === 'abierta');
         partidoId = j?.partidos.find((p: any) => [p.local.id, p.visitante.id].sort().join() === ids)?.partidoId ?? '';
         return partidoId !== '';

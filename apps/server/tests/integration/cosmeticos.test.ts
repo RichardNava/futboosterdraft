@@ -37,8 +37,9 @@ describe('cosméticos (spec 011, US3)', () => {
 
   it('GET /api/cosmeticos: sin sesión sin poseído ni saldo; con sesión, poseído, packs disponibles y saldo', async () => {
     const anonimo = (await catalogo()).cuerpo;
-    // 69 de la 011 + las 6 celebraciones activas de la 012 (Discoteca y Fuegos desde la ronda 4) + los sobres 25–33 de la 016.
-    expect(anonimo.cosmeticos).toHaveLength(84);
+    // 69 de la 011 + las 6 celebraciones activas de la 012 (Discoteca y Fuegos desde la ronda 4) + los sobres 25–33 de la 016
+    // + los 3 por defecto y los 9 placeholders de dorso, marco y césped de la 019.
+    expect(anonimo.cosmeticos).toHaveLength(96);
     expect(anonimo.packs).toHaveLength(11);
     expect(anonimo.saldo).toBeUndefined();
     expect(anonimo.cosmeticos[0].poseido).toBeUndefined();

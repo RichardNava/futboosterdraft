@@ -50,6 +50,7 @@ const TEXTO_RESULTADO: Record<EntradaRegistroAdmin['resultado'], string> = { ok:
 const TEXTO_AJUSTE: Record<string, { nombre: string; valores: Record<string, string> }> = {
   identidad_cartas: { nombre: 'Identidad de las cartas', valores: { real: 'Real', alternativa: 'Alternativa' } },
   acceso_niveles_rareza: { nombre: 'Acceso a los niveles de rareza', valores: { libre: 'Libre', restringido: 'Restringido' } },
+  apuestas: { nombre: 'Apuestas entre jugadores', valores: { apagadas: 'Apagadas', activadas: 'Activadas' } },
 };
 
 const fecha = (iso: string) => new Date(iso).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' });

@@ -48,7 +48,7 @@ describe('grupo de aperturas (spec 010, US2)', () => {
     for (let i = 0; i < 8; i++) usuarios.push(await crearRegistrado(srv.url));
     const r = await peticion(srv.url, '/api/partidas', {
       cookie: usuarios[0]!.cookie,
-      cuerpo: { modo: 'liga', numParticipantes: 8, plazoJornadaHoras: 24, plazasHumanas: 8 },
+      cuerpo: { modo: 'liga', numParticipantes: 8, plazoJornadaMin: 1440, modalidad: 'compartida', plazasHumanas: 8 },
     });
     expect(r.estado, JSON.stringify(r.cuerpo)).toBe(201);
     const partidaId: string = r.cuerpo.id;

@@ -1,3 +1,4 @@
+import { ContextoMarco, useMisCosmeticos } from '../componentes/aspectoCosmetico';
 /**
  * Colección (spec 006, US1, US2 y US3; FR-034 a FR-041; contracts/ui.md «Colección»): las cartas propias con
  * buscador, orden, filtros, tres tamaños y paginador; el interruptor «Activa» de cada carta con el mínimo; la ficha
@@ -107,7 +108,17 @@ function useColumnas(tamano: Tamano) {
 }
 
 /** Pantalla «Colección»: cartas, filtros, orden, paginación, ficha y fragmentos. */
+/** Spec 019 (FR-084): las cartas propias llevan el marco de la cuenta. */
 export function Coleccion() {
+  const { marco } = useMisCosmeticos();
+  return (
+    <ContextoMarco.Provider value={marco}>
+      <ColeccionBase />
+    </ContextoMarco.Provider>
+  );
+}
+
+function ColeccionBase() {
   const usuarioId = useSesion((s) => s.usuario?.id ?? '');
   const [datos, setDatos] = useState<RespuestaColeccion | null>(() => enCache<RespuestaColeccion>('/api/coleccion') ?? null);
   const [error, setError] = useState<string | null>(null);

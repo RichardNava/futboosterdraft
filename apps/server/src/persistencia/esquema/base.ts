@@ -131,6 +131,8 @@ export const jugadores = pgTable(
     apellidosAlt: text('apellidos_alt'),
     nombreCartaAlt: text('nombre_carta_alt'),
     imagenAlt: text('imagen_alt'),
+    /** Fondo alternativo (spec 019, R20). */
+    imagenBgAlt: text('imagen_bg_alt'),
   },
   (t) => [
     check('jugadores_demarcacion_ck', sql`${t.demarcacion} in ('POR','DEF','MED','DEL')`),
@@ -175,6 +177,18 @@ export const partidas = pgTable(
     cobroRareza: integer('cobro_rareza'),
     /** `Idempotency-Key` del envío del formulario de crear partida (FR-033). */
     claveCreacion: text('clave_creacion'),
+    /** Sala pública (spec 019, FR-001) y su publicación, que abre los 60 min de FR-005. */
+    publica: boolean('publica').notNull().default(false),
+    publicadaEn: timestamp('publicada_en', { withTimezone: true }),
+    /** Modalidad del torneo (spec 019, FR-040) y apuesta por persona (FR-030; 0 = sin apuesta). */
+    modalidad: text('modalidad').$type<'compartida' | 'independiente'>().notNull().default('compartida'),
+    apuesta: integer('apuesta').notNull().default(0),
+    /** Plazo de jornada en minutos (spec 019, R12); sustituye a `plazo_jornada_horas`. */
+    plazoJornadaMin: integer('plazo_jornada_min').notNull().default(60),
+    /** Tipo de ruleta del Modo Ruleta (spec 019, FR-061); null en los demás modos. */
+    tipoRuleta: text('tipo_ruleta').$type<'comun' | 'individual'>(),
+    /** Partida madre de una copia de la modalidad independiente (spec 019, R10). */
+    partidaOrigenId: uuid('partida_origen_id'),
     creadaEn: timestamp('creada_en', { withTimezone: true }).notNull().defaultNow(),
     actualizadaEn: timestamp('actualizada_en', { withTimezone: true }).notNull().defaultNow(),
   },
@@ -182,18 +196,27 @@ export const partidas = pgTable(
     index('partidas_estado_idx').on(t.estado),
     uniqueIndex('partidas_anfitrion_clave_uq').on(t.anfitrionId, t.claveCreacion).where(sql`${t.claveCreacion} is not null`),
     check('partidas_nivel_rareza_ck', sql`${t.nivelRareza} in ('pobre','escaso','moderado','abundante','rico')`),
-    check('partidas_modo_ck', sql`${t.modo} in ('liga','playoff','mixto','duelos')`),
+    check('partidas_modo_ck', sql`${t.modo} in ('liga','playoff','mixto','duelos','ruleta')`),
+    check('partidas_modalidad_ck', sql`${t.modalidad} in ('compartida','independiente')`),
+    check('partidas_apuesta_ck', sql`${t.apuesta} between 0 and 20 and (${t.apuesta} = 0 or ${t.modalidad} = 'compartida')`),
+    check(
+      'partidas_tipo_ruleta_ck',
+      sql`(${t.tipoRuleta} is null or ${t.tipoRuleta} in ('comun','individual')) and (${t.modo} <> 'ruleta' or ${t.tipoRuleta} is not null)`,
+    ),
+    index('partidas_publicas_idx').on(t.estado).where(sql`${t.publica}`),
+    index('partidas_origen_idx').on(t.partidaOrigenId),
     // "Liga 4–8; playoff ∈ {4, 8, 16}; mixto = 8; duelos como el playoff"
     check(
       'partidas_num_participantes_ck',
       sql`(${t.modo} = 'liga' and ${t.numParticipantes} between 4 and 8)
         or (${t.modo} = 'playoff' and ${t.numParticipantes} in (4, 8, 16))
         or (${t.modo} = 'mixto' and ${t.numParticipantes} = 8)
-        or (${t.modo} = 'duelos' and ${t.numParticipantes} in (4, 8, 16))`,
+        or (${t.modo} = 'duelos' and ${t.numParticipantes} in (4, 8, 16))
+        or (${t.modo} = 'ruleta' and ${t.numParticipantes} = 4)`,
     ),
     check(
       'partidas_estado_ck',
-      sql`${t.estado} in ('buscando','en_draft','en_torneo','terminada','cancelada','abandonada')`,
+      sql`${t.estado} in ('buscando','en_draft','en_torneo','en_copias','terminada','cancelada','abandonada')`,
     ),
     check('partidas_dificultad_ck', sql`${t.dificultad} in ('facil','normal','dificil','extrema')`),
   ],
@@ -226,6 +249,16 @@ export const participantes = pgTable(
     /** Celebración de gol y modo de incidencias copiados del perfil al unirse (spec 012); FK en la 0015. */
     celebracion: text('celebracion'),
     modoIncidencias: text('modo_incidencias').$type<ModoIncidencias>().notNull().default('automatico'),
+    /** Estado de la apuesta (spec 019, R8); null sin apuesta. */
+    apuestaEstado: text('apuesta_estado').$type<'retenida' | 'devuelta' | 'perdida' | 'cobrada'>(),
+    /** Plazos seguidos sin jugar en la compartida (spec 019, R12); a 2 pasa a la IA. */
+    plazosSinJugar: integer('plazos_sin_jugar').notNull().default(0),
+    /** En una copia, el participante de la madre cuyo equipo copia (spec 019, R10). */
+    origenParticipanteId: uuid('origen_participante_id'),
+    /** Dorso, marco y césped copiados del perfil al unirse (spec 019, R17); null = por defecto. */
+    dorso: text('dorso'),
+    marco: text('marco'),
+    cesped: text('cesped'),
     unidoEn: timestamp('unido_en', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
@@ -245,6 +278,10 @@ export const participantes = pgTable(
     ),
     check('participantes_modalidad_ck', sql`${t.ultimaModalidad} is null or ${t.ultimaModalidad} in ('rapida','2d')`),
     check('participantes_modo_incidencias_ck', sql`${t.modoIncidencias} in ('automatico','control_total')`),
+    check(
+      'participantes_apuesta_estado_ck',
+      sql`${t.apuestaEstado} is null or ${t.apuestaEstado} in ('retenida','devuelta','perdida','cobrada')`,
+    ),
   ],
 );
 
@@ -272,12 +309,36 @@ export const perfilesUsuario = pgTable(
     /** Celebración de gol favorita (null = la del juego) y modo de incidencias (spec 012, migración 0015). */
     celebracion: text('celebracion'),
     modoIncidencias: text('modo_incidencias').$type<ModoIncidencias>().notNull().default('automatico'),
+    /** Dorso, marco y césped elegidos (spec 019, R17); null = los de por defecto. */
+    dorso: text('dorso'),
+    marco: text('marco'),
+    cesped: text('cesped'),
+    /** Primera vez que aceptó una apuesta, tras ver la explicación (spec 019, FR-037). */
+    apuestasExplicadasEn: timestamp('apuestas_explicadas_en', { withTimezone: true }),
     actualizadoEn: timestamp('actualizado_en', { withTimezone: true }).notNull(),
   },
   (t) => [
     check('perfiles_usuario_modalidad_ck', sql`${t.ultimaModalidad} is null or ${t.ultimaModalidad} in ('rapida','2d')`),
     check('perfiles_usuario_modo_incidencias_ck', sql`${t.modoIncidencias} in ('automatico','control_total')`),
   ],
+);
+
+/** Usuarios expulsados de una sala, que no pueden volver a unirse (spec 019, R3). */
+export const expulsiones = pgTable(
+  'expulsiones',
+  {
+    partidaId: uuid('partida_id')
+      .notNull()
+      .references(() => partidas.id, { onDelete: 'cascade' }),
+    usuarioId: text('usuario_id')
+      .notNull()
+      .references(() => usuarios.id, { onDelete: 'cascade' }),
+    porUsuarioId: text('por_usuario_id')
+      .notNull()
+      .references(() => usuarios.id, { onDelete: 'cascade' }),
+    creadaEn: timestamp('creada_en', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ name: 'expulsiones_pk', columns: [t.partidaId, t.usuarioId] })],
 );
 
 /** Peticiones ya procesadas por partida, para descartar duplicados (FR-062). */

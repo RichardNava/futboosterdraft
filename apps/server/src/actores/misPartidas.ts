@@ -47,6 +47,8 @@ export async function misPartidas(
         fase: partida.estado,
         nombreEquipo: c.nombreDe(participante),
         actualizadaEn: partida.actualizadaEn.toISOString(),
+        modalidad: partida.modalidad,
+        partidaOrigenId: partida.partidaOrigenId ?? null,
         ...(await c.ejecutar(() => accionYRival(c, participanteId))),
       });
     }
@@ -60,6 +62,8 @@ export async function misPartidas(
     fase: f.abandonada ? 'abandonada' : f.estado,
     nombreEquipo: f.nombreEquipo,
     actualizadaEn: f.clave,
+    modalidad: f.modalidad,
+    partidaOrigenId: f.partidaOrigenId,
   }));
   const ultima = filas.at(-1);
   return { enCurso, terminadas, siguiente: hayMas && ultima ? `${ultima.clave}|${ultima.id}` : null };

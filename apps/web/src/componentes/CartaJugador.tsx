@@ -1,3 +1,4 @@
+import { useMarcoCarta } from './aspectoCosmetico';
 import { CLAVES_STATS, type Demarcacion, type Nivel } from '@fbd/domain';
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { useTextosRasgos } from '../estado/catalogo';
@@ -72,7 +73,19 @@ interface Props {
  * Carta de jugador (FR-001 a FR-005; contracts/ui.md): imagen, media y nombre arriba; posiciones resaltadas
  * justo debajo del nombre; los seis stats, las virtudes y los defectos en el pie. El acabado depende del nivel.
  */
-export function CartaJugador({ jugador, compacta, seleccionada, dorsal, onClick, onDobleClick, onVerFicha }: Props) {
+export function CartaJugador(props: Props) {
+  // Spec 019 (FR-084, FR-086): el marco de la tienda va por fuera de la carta, así el color de su nivel (la rareza) sigue
+  // a la vista; solo en las cartas propias (lo da `ContextoMarco`) y nunca en las compactas.
+  const marco = useMarcoCarta();
+  if (!marco || props.compacta) return <CartaBase {...props} />;
+  return (
+    <span className="carta-con-marco" style={{ '--marco-imagen': `url(${marco})` } as CSSProperties}>
+      <CartaBase {...props} />
+    </span>
+  );
+}
+
+function CartaBase({ jugador, compacta, seleccionada, dorsal, onClick, onDobleClick, onVerFicha }: Props) {
   const clases = ['carta', compacta ? 'compacta' : 'completa', `nivel-${jugador.nivel.toLowerCase()}`, seleccionada ? 'seleccionada' : '']
     .filter(Boolean)
     .join(' ');

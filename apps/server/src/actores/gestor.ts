@@ -30,7 +30,9 @@ import type { UsuarioSesion } from '../auth/auth';
 import { errores } from '../http/errores';
 import { participantes, partidas, registroAdmin, usuarios } from '../persistencia/esquema/index';
 import type { FilaPartida } from '../persistencia/repos/partidas';
+import { cerrarMadreSiToca } from './copias';
 import { reprogramarTurnos } from './draft';
+import { cargarRuleta, reprogramarRuleta } from './ruleta';
 import { enPartido } from './partidoRapido';
 import { engancharTorneo, reprogramarTorneo, type DependenciasTorneo } from './torneo';
 import { nombresNPC } from './nombres';
@@ -40,7 +42,8 @@ import { abandonarPartidaInvitado, alCambiarConexion, cerrarPartidaAdmin, progra
 import type { ServiciosPartida } from './servicios';
 import { plantillasVisibles, resumenPartida, vistaEstado } from './vistas';
 
-const ESTADOS_ACTIVOS = ['buscando', 'en_draft', 'en_torneo'] as const;
+// `en_copias` (spec 019): la madre de una partida independiente sigue en memoria hasta que terminan sus copias.
+const ESTADOS_ACTIVOS = ['buscando', 'en_draft', 'en_torneo', 'en_copias'] as const;
 
 /** Controladores de las partidas en memoria: los carga, los cierra y les pasa los comandos. */
 export class GestorPartidas {
@@ -75,7 +78,49 @@ export class GestorPartidas {
     c.partidoEnCurso = (pid) => enPartido(c, pid);
     c.torneo = (await repoTorneo.cargar(partida.id)) ?? null;
     if (this.depsTorneo) engancharTorneo(c, this.depsTorneo);
+    await cargarRuleta(c);
+    // Spec 019 (R10): copias de la modalidad independiente.
+    c.alRepartirCopias = (hijas) => void this.arrancarCopias(hijas);
+    c.alCerrarCopia = () => this.revisarMadre(c);
+    if (partida.modalidad === 'independiente' && !partida.partidaOrigenId && partida.estado !== 'buscando' && partida.estado !== 'en_draft') {
+      c.copias = await this.copiasDe(partida.id);
+    }
     return c;
+  }
+
+  /** Copia de cada humano de una madre: participante de la madre → partida hija. */
+  private async copiasDe(madreId: string): Promise<Map<string, string>> {
+    const filas = await this.servicios.db
+      .select({ hija: partidas.id, origen: participantes.origenParticipanteId })
+      .from(partidas)
+      .innerJoin(participantes, eq(participantes.partidaId, partidas.id))
+      .where(and(eq(partidas.partidaOrigenId, madreId), eq(participantes.tipo, 'humano')));
+    return new Map(filas.flatMap((f) => (f.origen ? [[f.origen, f.hija] as [string, string]] : [])));
+  }
+
+  /** Carga las copias recién creadas y abre su primera jornada (spec 019, R10). */
+  private async arrancarCopias(hijas: readonly string[]): Promise<void> {
+    for (const id of hijas) {
+      try {
+        const h = await this.obtenerOError(id);
+        await h.ejecutar(async (ctx) => {
+          if (!h.torneo) await h.programarPrimeraJornada?.(ctx);
+        });
+      } catch (err) {
+        this.servicios.logger.error({ err, partidaId: id }, 'No se pudo arrancar la copia');
+      }
+    }
+  }
+
+  /** Una copia ha terminado o se ha abandonado: si era la última abierta, la madre termina y sale de memoria. */
+  private async revisarMadre(hija: ControladorPartida): Promise<void> {
+    const madreId = hija.partida.partidaOrigenId;
+    if (!madreId || !(await cerrarMadreSiToca(hija, madreId))) return;
+    const madre = this.controladores.get(madreId);
+    if (madre) {
+      madre.partida = { ...madre.partida, estado: 'terminada' };
+      this.quitar(madreId);
+    }
   }
 
   /** Controlador de una partida; las partidas activas quedan en memoria. */
@@ -104,7 +149,10 @@ export class GestorPartidas {
       const c = this.registrar(await this.construir(partida));
       programarBusqueda(c);
       reprogramarTurnos(c);
+      reprogramarRuleta(c);
       if (this.depsTorneo) await reprogramarTorneo(c, this.depsTorneo);
+      // Una copia creada justo antes de un reinicio, sin torneo todavía (spec 019, R10).
+      if (partida.partidaOrigenId && partida.estado === 'en_torneo' && !c.torneo) void this.arrancarCopias([partida.id]);
     }
     return activas.length;
   }
@@ -125,7 +173,11 @@ export class GestorPartidas {
       ...base,
       modo: entrada.modo,
       numParticipantes: entrada.numParticipantes,
-      plazoJornadaHoras: entrada.plazoJornadaHoras ?? base.plazoJornadaHoras,
+      plazoJornadaMin: entrada.plazoJornadaMin ?? base.plazoJornadaMin,
+      ...(entrada.publica !== undefined ? { publica: entrada.publica } : {}),
+      ...(entrada.modalidad !== undefined ? { modalidad: entrada.modalidad } : {}),
+      ...(entrada.apuesta !== undefined ? { apuesta: entrada.apuesta } : {}),
+      ...(entrada.ruleta ? { tipoRuleta: entrada.ruleta.tipo } : {}),
       npc: entrada.npc ?? [],
       dificultad: entrada.dificultad ?? base.dificultad,
       nivelRareza: (entrada.nivelRareza ?? base.nivelRareza) as NivelRareza,
@@ -133,16 +185,28 @@ export class GestorPartidas {
       // Un invitado solo juega contra la IA: una única plaza humana (FR-000).
       plazasHumanas: usuario.tipo === 'invitado' ? (entrada.plazasHumanas ?? 1) : entrada.plazasHumanas,
       // Modo Duelo de jugadores (spec 005, FR-061): formación común y Estado de forma, con sus valores por defecto.
-      ...(entrada.modo === 'duelos' ? { duelos: entrada.duelos ?? { ...CONFIG_DUELOS_POR_DEFECTO } } : entrada.duelos ? { duelos: entrada.duelos } : {}),
+      ...(entrada.modo === 'duelos'
+        ? { duelos: entrada.duelos ?? { ...CONFIG_DUELOS_POR_DEFECTO } }
+        : entrada.modo === 'ruleta'
+          ? { duelos: entrada.ruleta ? { formacion: entrada.ruleta.formacion, estadoForma: entrada.ruleta.estadoForma } : { ...CONFIG_DUELOS_POR_DEFECTO } }
+          : entrada.duelos
+            ? { duelos: entrada.duelos }
+            : {}),
     };
     const problemas = validarConfigPartida(config, usuario.tipo);
-    const prohibido = problemas.find((p) => p.codigo === 'INVITADO_NO_PERMITIDO');
+    const prohibido = problemas.find((p) => p.codigo === 'INVITADO_NO_PERMITIDO' || p.codigo === 'SOLO_REGISTRADOS');
     if (prohibido) throw errores.prohibido(prohibido.codigo, prohibido.mensaje);
     const nivelInvalido = problemas.find((p) => p.codigo === 'NIVEL_RAREZA_INVALIDO');
     if (nivelInvalido) throw errores.validacion(nivelInvalido.codigo, nivelInvalido.mensaje);
+    const apuestaSoloCompartida = problemas.find((p) => p.codigo === 'APUESTA_SOLO_COMPARTIDA');
+    if (apuestaSoloCompartida) throw errores.validacion(apuestaSoloCompartida.codigo, apuestaSoloCompartida.mensaje);
     if (problemas.length) {
       throw errores.regla(problemas[0]!.codigo, problemas[0]!.mensaje, { problemas });
     }
+
+    // Spec 019 (FR-036): con el ajuste apagado no se crean torneos con apuesta; los ya creados siguen sus reglas.
+    const apuesta = config.apuesta ?? 0;
+    if (apuesta > 0 && !(await ajustes.apuestasActivadas())) throw errores.conflicto('APUESTAS_APAGADAS', 'Las apuestas están desactivadas');
 
     // Acceso al nivel (FR-019): el ajuste y el pase se leen ahora; lo que cambie después no afecta a esta partida.
     const acceso = accesoNivelRareza({
@@ -200,7 +264,12 @@ export class GestorPartidas {
           tx,
         );
         if (acceso.coste > 0) await economia.cobrarRareza(tx, usuario.id, partida.id, acceso.coste);
-        await repoPartidas.anadirHumano(partida.id, usuario.id, identidad.nombre, tx, identidad.equipaciones, identidad);
+        const anfitrion = await repoPartidas.anadirHumano(partida.id, usuario.id, identidad.nombre, tx, identidad.equipaciones, identidad);
+        // Spec 019 (FR-031): la apuesta del anfitrión se retiene al crear.
+        if (apuesta > 0) {
+          await economia.retenerApuesta(tx, usuario.id, anfitrion.id, apuesta);
+          await repoPartidas.fijarApuestaEstado([anfitrion.id], 'retenida', tx);
+        }
         const niveles: NivelNPC[] = config.npc.map((n) => n.nivel);
         // En una partida de invitado, el resto de plazas se rellenan con NPC desde el principio.
         const libres = config.numParticipantes - 1 - niveles.length;
@@ -219,9 +288,25 @@ export class GestorPartidas {
     }
 
     if (!creada.nueva) return this.obtenerOError(creada.id);
+    if (apuesta > 0) await this.servicios.repoPerfiles.marcarApuestasExplicadas(usuario.id, this.servicios.reloj.ahora());
     const c = this.registrar(await this.construir((await repoPartidas.obtener(creada.id))!));
     programarBusqueda(c);
     return c;
+  }
+
+  /**
+   * Salas públicas abiertas (spec 019, R1): las partidas activas están todas en memoria, así que la lista se sirve sin
+   * consultar la base de datos. Sin las llenas, las de invitado ni las que no admiten más humanos.
+   */
+  salasPublicas(): ControladorPartida[] {
+    return [...this.controladores.values()].filter(
+      (c) =>
+        c.partida.publica &&
+        c.partida.estado === 'buscando' &&
+        !c.anfitrionEsInvitado &&
+        c.humanos().length < c.partida.plazasHumanas &&
+        c.participantes.length < c.partida.numParticipantes,
+    );
   }
 
   /** Resumen de la partida para un usuario (`GET /api/partidas/:id`). */
@@ -341,6 +426,13 @@ export class GestorPartidas {
       await cerrarPartidaAdmin(c, ctx, this.depsTorneo?.avisos, anotar);
     });
     this.quitar(c.id);
+    // Spec 019 (R10): cerrar la madre cierra sus copias abiertas; el registro es el de la madre.
+    for (const hijaId of c.copias.values()) {
+      const h = await this.obtener(hijaId);
+      if (!h || h.partida.estado !== 'en_torneo') continue;
+      await h.ejecutar((ctx) => cerrarPartidaAdmin(h, ctx, this.depsTorneo?.avisos, async () => undefined));
+      this.quitar(hijaId);
+    }
   }
 
   /** Plantillas de la partida que se pueden ver. */

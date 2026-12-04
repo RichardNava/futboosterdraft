@@ -14,7 +14,7 @@ import { ErrorCalculo, type Calculo, type GrupoHilos } from '../../src/simulacio
 import { iniciarServidorPruebas, type ServidorPruebas } from '../helpers/app';
 import { iniciarBdPruebas, type BdPruebas } from '../helpers/bd';
 import { ClienteWs } from '../helpers/clienteWs';
-import { avanzarHasta, espera, seguirSiempre, torneo } from '../helpers/torneo';
+import { avanzarHasta, espera, seguirSiempre, torneo, mantenerActivos } from '../helpers/torneo';
 import { crearInvitado, crearRegistrado, peticion } from '../helpers/usuarios';
 
 const HORA = 3600_000;
@@ -82,7 +82,7 @@ describe('fallos del cálculo de partidos (spec 009)', () => {
     const b = await crearRegistrado(s.url);
     const r = await peticion(s.url, '/api/partidas', {
       cookie: a.cookie,
-      cuerpo: { modo: 'liga', numParticipantes: 4, plazoJornadaHoras: 24, plazasHumanas: 2 },
+      cuerpo: { modo: 'liga', numParticipantes: 4, plazoJornadaMin: 1440, modalidad: 'compartida', plazasHumanas: 2 },
     });
     const partidaId: string = r.cuerpo.id;
     await peticion(s.url, `/api/partidas/${partidaId}/unirse`, { metodo: 'POST', cookie: b.cookie });
@@ -96,6 +96,7 @@ describe('fallos del cálculo de partidos (spec 009)', () => {
     const pareja = [c.participanteDeUsuario(a.id)!.id, c.participanteDeUsuario(b.id)!.id].sort().join();
     let partidoId: string | undefined;
     await avanzarHasta(s, 24 * HORA + 1, async () => {
+      mantenerActivos(c);
       const j = (await torneo(s, partidaId, a)).jornadas.find((x: any) => x.estado === 'abierta');
       partidoId = j?.partidos.find((p: any) => [p.local.id, p.visitante.id].sort().join() === pareja)?.partidoId;
       return partidoId !== undefined;

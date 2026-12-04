@@ -3,7 +3,7 @@ import type { Metricas } from '../../src/observabilidad/metricas';
 import { iniciarServidorPruebas, type ServidorPruebas } from '../helpers/app';
 import { iniciarBdPruebas, type BdPruebas } from '../helpers/bd';
 import { ClienteWs } from '../helpers/clienteWs';
-import { avanzarHasta, torneo } from '../helpers/torneo';
+import { avanzarHasta, torneo, mantenerActivos } from '../helpers/torneo';
 import { crearInvitado, crearRegistrado, peticion, type UsuarioPrueba } from '../helpers/usuarios';
 
 const HORA = 3600_000;
@@ -77,7 +77,7 @@ describe('desglose por fases (spec 010, US1)', () => {
     const b = await crearRegistrado(s.url);
     const r = await peticion(s.url, '/api/partidas', {
       cookie: a.cookie,
-      cuerpo: { modo: 'liga', numParticipantes: 4, plazoJornadaHoras: 24, plazasHumanas: 2 },
+      cuerpo: { modo: 'liga', numParticipantes: 4, plazoJornadaMin: 1440, modalidad: 'compartida', plazasHumanas: 2 },
     });
     const partidaId: string = r.cuerpo.id;
     await peticion(s.url, `/api/partidas/${partidaId}/unirse`, { metodo: 'POST', cookie: b.cookie });
@@ -90,6 +90,7 @@ describe('desglose por fases (spec 010, US1)', () => {
     const ids = [a, b].map((u: UsuarioPrueba) => c.participanteDeUsuario(u.id)!.id).sort().join();
     let partidoId: string | undefined;
     await avanzarHasta(s, 24 * HORA + 1, async () => {
+      mantenerActivos(c);
       const j = (await torneo(s, partidaId, a)).jornadas.find((x: any) => x.estado === 'abierta');
       partidoId = j?.partidos.find((p: any) => [p.local.id, p.visitante.id].sort().join() === ids)?.partidoId;
       return partidoId !== undefined;

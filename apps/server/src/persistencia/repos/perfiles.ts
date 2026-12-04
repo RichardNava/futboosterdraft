@@ -6,7 +6,15 @@ import { eq, sql } from 'drizzle-orm';
 import { MODO_INCIDENCIAS_POR_DEFECTO, type Equipaciones, type ModoIncidencias, type ModoSimulacion, type PreferenciasSobre } from '@fbd/domain';
 
 /** Aspecto guardado en el perfil (specs 011 y 012): escudo, sobres, celebración y modo de incidencias. */
-type AspectoGuardado = { escudo: string | null; celebracion: string | null; modoIncidencias: ModoIncidencias } & PreferenciasSobre;
+type AspectoGuardado = {
+  escudo: string | null;
+  celebracion: string | null;
+  modoIncidencias: ModoIncidencias;
+  /** Spec 019 (R17). */
+  dorso: string | null;
+  marco: string | null;
+  cesped: string | null;
+} & PreferenciasSobre;
 import type { BaseDatos } from '../db';
 import { perfilesUsuario, usuarios } from '../esquema/index';
 
@@ -48,6 +56,9 @@ export class RepoPerfiles {
         sobreUltimo: perfilesUsuario.sobreUltimo,
         celebracion: perfilesUsuario.celebracion,
         modoIncidencias: perfilesUsuario.modoIncidencias,
+        dorso: perfilesUsuario.dorso,
+        marco: perfilesUsuario.marco,
+        cesped: perfilesUsuario.cesped,
       })
       .from(perfilesUsuario)
       .where(eq(perfilesUsuario.usuarioId, usuarioId))
@@ -63,6 +74,9 @@ export class RepoPerfiles {
         sobreUltimo: null,
         celebracion: null,
         modoIncidencias: MODO_INCIDENCIAS_POR_DEFECTO,
+        dorso: null,
+        marco: null,
+        cesped: null,
       }
     );
   }
@@ -87,6 +101,20 @@ export class RepoPerfiles {
         target: perfilesUsuario.usuarioId,
         set: { nombreEquipo: datos.nombreEquipo, equipaciones: datos.equipaciones, actualizadoEn: sql`excluded.actualizado_en` },
       });
+  }
+
+  /** Primera vez que el usuario acepta una apuesta, tras ver la explicación (spec 019, FR-037); solo escribe una vez. */
+  async marcarApuestasExplicadas(usuarioId: string, ahora: number, ejecutor: Ejecutor = this.db): Promise<void> {
+    await ejecutor
+      .insert(perfilesUsuario)
+      .values({ usuarioId, apuestasExplicadasEn: new Date(ahora), actualizadoEn: new Date(ahora) })
+      .onConflictDoUpdate({ target: perfilesUsuario.usuarioId, set: { apuestasExplicadasEn: sql`coalesce(${perfilesUsuario.apuestasExplicadasEn}, excluded.apuestas_explicadas_en)` } });
+  }
+
+  /** Cuándo vio la explicación de las apuestas, o null (spec 019, FR-037). */
+  async apuestasExplicadasEn(usuarioId: string): Promise<Date | null> {
+    const [fila] = await this.db.select({ en: perfilesUsuario.apuestasExplicadasEn }).from(perfilesUsuario).where(eq(perfilesUsuario.usuarioId, usuarioId)).limit(1);
+    return fila?.en ?? null;
   }
 
   /**

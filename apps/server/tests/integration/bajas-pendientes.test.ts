@@ -9,7 +9,7 @@ import type { ControladorPartida } from '../../src/actores/partida';
 import { iniciarServidorPruebas, type ServidorPruebas } from '../helpers/app';
 import { iniciarBdPruebas, type BdPruebas } from '../helpers/bd';
 import { ClienteWs } from '../helpers/clienteWs';
-import { avanzarHasta, espera, seguirSiempre, torneo } from '../helpers/torneo';
+import { avanzarHasta, espera, seguirSiempre, torneo, mantenerActivos } from '../helpers/torneo';
 import { crearRegistrado, peticion, type UsuarioPrueba } from '../helpers/usuarios';
 
 const HORA = 3600_000;
@@ -162,7 +162,7 @@ describe('bajas pendientes en la alineación confirmada (spec 012, US5)', () => 
   it('con dos humanos, al vencer el plazo se sustituye solo la baja y se avisa', async () => {
     const a = await crearRegistrado(srv.url);
     const b = await crearRegistrado(srv.url);
-    const r = await peticion(srv.url, '/api/partidas', { cookie: a.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, plazoJornadaHoras: 24, plazasHumanas: 2 } });
+    const r = await peticion(srv.url, '/api/partidas', { cookie: a.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, plazoJornadaMin: 1440, modalidad: 'compartida', plazasHumanas: 2 } });
     const partidaId = r.cuerpo.id as string;
     await peticion(srv.url, `/api/partidas/${partidaId}/unirse`, { metodo: 'POST', cookie: b.cookie });
     const wa = await ClienteWs.conectar(srv.urlWs, partidaId, a.cookie);
@@ -175,7 +175,7 @@ describe('bajas pendientes en la alineación confirmada (spec 012, US5)', () => 
     expect((await confirmar(a, partidaId, alineacion)).estado).toBe(200);
     const lesionado = alineacion.titulares[3].jugadorId as number;
     await ponerBajas(c, [baja(ia, lesionado)]);
-    await avanzarHasta(srv, 24 * HORA + 1, async () => (await avisos(a)).some((x) => x.tipo === 'baja_sustituida'), 10);
+    await avanzarHasta(srv, 24 * HORA + 1, async () => (mantenerActivos(c), (await avisos(a)).some((x) => x.tipo === 'baja_sustituida')), 10);
     const aviso = (await avisos(a)).find((x) => x.tipo === 'baja_sustituida')!;
     expect(aviso.texto).toMatch(/no jugaba: entró .+ en su lugar\./);
     await wa.cerrar();

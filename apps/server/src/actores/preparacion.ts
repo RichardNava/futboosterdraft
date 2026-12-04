@@ -5,7 +5,7 @@
  * partida tiene varios humanos, el plazo de la jornada. Su partido empieza cuando lo abre con «Comenzar
  * partido» o «Ver partido» (`POST /api/partidos/:id/abrir`), o se resuelve solo al vencer el plazo.
  */
-import { derivarSemilla, parametrosActuales, type Emparejamiento, type ModoSimulacion } from '@fbd/domain';
+import { derivarSemilla, esModoDuelos, parametrosActuales, type Emparejamiento, type ModoSimulacion } from '@fbd/domain';
 import type { FilaPartido } from '../persistencia/repos/partidos';
 import type { ContextoComando } from './actor';
 import type { ControladorPartida } from './partida';
@@ -35,7 +35,7 @@ export async function crearPartidosJornada(
       eliminatoria: opciones.eliminatoria ?? false,
       semilla: derivarSemilla(c.partida.semilla, `partido:${numero}:${i}`),
       versionParametros: parametrosActuales().version,
-      ...(c.partida.modo === 'duelos' ? { tipo: 'duelos' as const } : {}),
+      ...(esModoDuelos(c.partida.modo) ? { tipo: 'duelos' as const } : {}),
     })),
   );
   const cruces = emparejamientos.map((e, i) => ({ partidoId: ids[i]!, local: e.local, visitante: e.visitante }));
@@ -131,7 +131,7 @@ export async function emitirPreparacion(c: ControladorPartida, ctx: ContextoComa
         modalidadPreferida: await modalidadPreferida(c, pid),
         // Modo duelos (spec 005, contracts/realtime-protocol.md): once único en la formación común.
         modo: c.partida.modo,
-        ...(c.partida.modo === 'duelos'
+        ...(esModoDuelos(c.partida.modo)
           ? { formacionFija: ((c.partida.configDuelos as { formacion?: string } | null)?.formacion ?? '4-3-3'), soloTitulares: true }
           : {}),
       });

@@ -2,7 +2,7 @@
  * Selector de la celebración de gol (spec 012, FR-011; contracts/ui.md «Mi perfil»): las celebraciones disponibles
  * por nombre y una vista previa con la propia `CapaCelebracion` a escala. Elegir una la guarda y la reproduce.
  */
-import { CELEBRACION_DEL_JUEGO } from '@fbd/domain';
+import { CELEBRACION_DEL_JUEGO, type DatosCelebracion } from '@fbd/domain';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useCatalogoCosmeticos } from '../estado/cosmeticos';
@@ -62,7 +62,7 @@ export function SelectorCelebracion({ elegida, onElegir, escudo = null, desactiv
         {enVista ? (
           <CapaCelebracion
             key={vista.n}
-            celebracion={{ id: enVista.id, datos: enVista.datos! }}
+            celebracion={{ id: enVista.id, datos: enVista.datos as DatosCelebracion }}
             equipo={{ nombre: 'Tu equipo', escudo, color: 'var(--color-accion)' }}
             goleador="Tu goleador"
             vistaPrevia

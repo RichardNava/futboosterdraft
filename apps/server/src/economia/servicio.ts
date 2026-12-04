@@ -25,6 +25,8 @@ import {
   nuevoFin,
   premiumActivo,
   type EstadoPremium as EstadoPremiumDominio,
+  calcularRecompensas,
+  type ParticipanteRecompensa,
 } from '@fbd/domain';
 import type {
   CartaPoseida,
@@ -39,7 +41,7 @@ import type {
   RespuestaCompraPase,
   RespuestaEntregaFragmentos,
 } from '@fbd/protocol';
-import { and, asc, desc, eq, lt, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gt, lt, sql } from 'drizzle-orm';
 import { anotarRegistro, conRegistro, type Actor } from '../admin/registro';
 import { errores } from '../http/errores';
 import type { BaseDatos } from '../persistencia/db';
@@ -52,6 +54,7 @@ import {
   movimientosFragmentos,
   partidas,
   pasesPremium,
+  recompensasTorneo,
   registroAdmin,
   saldosFragmentos,
   usuarios,
@@ -72,7 +75,7 @@ const MENSAJE_SOBRE_NO_DISPONIBLE = 'Ya tienes casi todas las cartas de las expa
 function descripcion(motivo: MotivoMovimiento, nombreCarta: string | undefined): string {
   switch (motivo) {
     case 'recompensa_torneo':
-      return 'Torneo ganado';
+      return 'Recompensa de torneo';
     case 'desfragmentacion':
       return `Carta desfragmentada: ${nombreCarta ?? '—'}`;
     case 'duplicado':
@@ -93,11 +96,24 @@ function descripcion(motivo: MotivoMovimiento, nombreCarta: string | undefined):
       return 'Pase premium';
     case 'entrega_betatester':
       return 'Entrega para betatesters';
+    case 'apuesta_retenida':
+      return 'Apuesta de torneo';
+    case 'apuesta_devuelta':
+      return 'Apuesta devuelta';
+    case 'bote':
+      return 'Bote de torneo';
   }
 }
 
 type TipoProducto = 'coleccion' | 'sobre' | 'fragmentos' | 'cosmetico' | 'pack_cosmeticos' | 'pase_premium';
-type MotivoCargo = 'compra_sobre' | 'compra_coleccion' | 'compra_cosmetico' | 'compra_pase_premium' | 'nivel_rareza';
+type MotivoCargo = 'compra_sobre' | 'compra_coleccion' | 'compra_cosmetico' | 'compra_pase_premium' | 'nivel_rareza' | 'apuesta_retenida';
+
+/** Un humano que cobra recompensa: su participante, su cuenta y las cuentas de los rivales que cuentan como humanos. */
+export interface EntradaPagoTorneo {
+  participantes: readonly ParticipanteRecompensa[];
+  /** Cuenta de cada participante humano (o de quien drafteó el equipo, en una copia; R11). */
+  cuentas: ReadonlyMap<string, string>;
+}
 /** `ResumenCompra` más los cosméticos entregados, que solo devuelven las compras de cosméticos. */
 type ResumenCompraInterno = ResumenCompra & { cosmeticos: string[] };
 
@@ -257,6 +273,116 @@ export class ServicioEconomia {
       await anotarRegistro(tx, { ...base, valorAnterior: { saldo: anterior }, valorNuevo: { saldo, cantidad, idEntrega }, resultado: 'ok' });
       return { idEntrega, cantidad, saldo };
     });
+  }
+
+  /**
+   * Recompensas de un torneo terminado (spec 019, R7; FR-020 a FR-026): una transacción por cuenta con el saldo bloqueado.
+   * Por cada humano que cobra: los rivales humanos que ya contaron 3 veces en 24 h cuentan como `rivalDegradadoA`
+   * (FR-025), el tope diario se calcula con la suma de `recompensas_torneo` de las últimas 24 h (que no incluye apuestas
+   * ni el saldo de pruebas) y la fila de `recompensas_torneo` y el movimiento van juntos. Idempotente por (partida, cuenta).
+   */
+  async pagarRecompensasTorneo(partidaId: string, entrada: EntradaPagoTorneo): Promise<void> {
+    const p = PARAMETROS_ECONOMIA.recompensa;
+    const ahora = this.ahora();
+    const desde = new Date(ahora - p.ventanaHoras * 3600_000);
+    for (const yo of entrada.participantes) {
+      const usuarioId = entrada.cuentas.get(yo.id);
+      if (!yo.cobra || !usuarioId) continue;
+      await this.db.transaction(async (tx) => {
+        await this.bloquearSaldo(tx, usuarioId);
+        const [ya] = await tx
+          .select({ u: recompensasTorneo.usuarioId })
+          .from(recompensasTorneo)
+          .where(and(eq(recompensasTorneo.partidaId, partidaId), eq(recompensasTorneo.usuarioId, usuarioId)));
+        if (ya) return;
+        const previas = await tx
+          .select({ fragmentos: recompensasTorneo.fragmentos, rivales: recompensasTorneo.rivalesHumanos })
+          .from(recompensasTorneo)
+          .where(and(eq(recompensasTorneo.usuarioId, usuarioId), gt(recompensasTorneo.creadaEn, desde)));
+        const veces = new Map<string, number>();
+        for (const f of previas) for (const r of f.rivales) veces.set(r, (veces.get(r) ?? 0) + 1);
+        const degradados = entrada.participantes
+          .filter((o) => o.id !== yo.id && o.rival === 'humano' && (veces.get(entrada.cuentas.get(o.id) ?? '') ?? 0) >= p.maxTorneosMismoRival)
+          .map((o) => o.id);
+        const mia = calcularRecompensas({ participantes: entrada.participantes, degradados: { [yo.id]: degradados } }, p).find((r) => r.id === yo.id);
+        if (!mia) return;
+        const cobrado = previas.reduce((s, f) => s + f.fragmentos, 0);
+        const fragmentos = Math.min(mia.fragmentos, Math.max(0, p.topeDiario - cobrado));
+        await tx.insert(recompensasTorneo).values({
+          partidaId,
+          usuarioId,
+          puesto: mia.puesto,
+          fragmentos,
+          desglose: { ...mia.desglose, topeDiario: fragmentos < mia.fragmentos },
+          rivalesHumanos: mia.rivalesHumanos.map((id) => entrada.cuentas.get(id)!).filter(Boolean),
+          versionEconomia: p.version,
+          creadaEn: new Date(ahora),
+        });
+        if (fragmentos > 0) await this.sumar(tx, usuarioId, fragmentos, 'recompensa_torneo', partidaId);
+      });
+    }
+  }
+
+  /** Recompensa de un torneo para la cuenta (`GET /api/partidas/:id/recompensa`), o null si no cobró. */
+  async recompensaTorneoDe(usuarioId: string, partidaId: string): Promise<(typeof recompensasTorneo.$inferSelect & { bote: number }) | null> {
+    const [fila] = await this.db
+      .select()
+      .from(recompensasTorneo)
+      .where(and(eq(recompensasTorneo.partidaId, partidaId), eq(recompensasTorneo.usuarioId, usuarioId)));
+    const [bote] = await this.db
+      .select({ importe: movimientosFragmentos.importe })
+      .from(movimientosFragmentos)
+      .where(and(eq(movimientosFragmentos.usuarioId, usuarioId), eq(movimientosFragmentos.motivo, 'bote'), eq(movimientosFragmentos.referencia, partidaId)));
+    if (!fila && !bote) return null;
+    return {
+      ...(fila ?? {
+        partidaId,
+        usuarioId,
+        puesto: 'participa' as const,
+        fragmentos: 0,
+        desglose: { base: 0, porRival: { amateur: { cuantos: 0, valor: 0 }, intermedio: { cuantos: 0, valor: 0 }, avanzado: { cuantos: 0, valor: 0 }, pro: { cuantos: 0, valor: 0 }, humano: { cuantos: 0, valor: 0 } }, topeTorneo: false, topeDiario: false, porcentaje: null },
+        rivalesHumanos: [],
+        versionEconomia: PARAMETROS_ECONOMIA.recompensa.version,
+        creadaEn: new Date(this.ahora()),
+      }),
+      bote: bote?.importe ?? 0,
+    };
+  }
+
+  // ---------- Apuestas (spec 019, R8) ----------
+
+  /** Retiene la apuesta en la transacción del alta (FR-031); `422 SALDO_INSUFICIENTE` si no alcanza. */
+  async retenerApuesta(tx: Tx, usuarioId: string, participanteId: string, importe: number): Promise<void> {
+    await this.bloquearSaldo(tx, usuarioId);
+    await this.cobrar(tx, usuarioId, importe, participanteId, 'apuesta_retenida');
+  }
+
+  /** Devuelve la apuesta retenida de un participante, una sola vez (índice único por participante). */
+  async devolverApuesta(tx: Tx, usuarioId: string, participanteId: string, importe: number): Promise<boolean> {
+    await this.asegurarColeccion(usuarioId, tx);
+    const nuevo = await tx
+      .insert(movimientosFragmentos)
+      .values({ usuarioId, importe, motivo: 'apuesta_devuelta', referencia: participanteId })
+      .onConflictDoNothing()
+      .returning({ id: movimientosFragmentos.id });
+    if (!nuevo.length) return false;
+    await tx.update(saldosFragmentos).set({ saldo: sql`${saldosFragmentos.saldo} + ${importe}`, actualizadoEn: new Date() }).where(eq(saldosFragmentos.usuarioId, usuarioId));
+    return true;
+  }
+
+  /** Paga el bote de un torneo (FR-033), una sola vez por cuenta y partida. */
+  async pagarBote(tx: Tx, partidaId: string, reparto: ReadonlyMap<string, number>): Promise<void> {
+    for (const [usuarioId, importe] of reparto) {
+      if (importe <= 0) continue;
+      await this.asegurarColeccion(usuarioId, tx);
+      const nuevo = await tx
+        .insert(movimientosFragmentos)
+        .values({ usuarioId, importe, motivo: 'bote', referencia: partidaId })
+        .onConflictDoNothing()
+        .returning({ id: movimientosFragmentos.id });
+      if (!nuevo.length) continue;
+      await tx.update(saldosFragmentos).set({ saldo: sql`${saldosFragmentos.saldo} + ${importe}`, actualizadoEn: new Date() }).where(eq(saldosFragmentos.usuarioId, usuarioId));
+    }
   }
 
   /** Fragmentos recibidos por ganar el torneo, o `null`. */

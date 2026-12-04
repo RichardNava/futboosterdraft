@@ -39,7 +39,7 @@ test('dos humanos ven el mismo partido cada uno cuando quiere, sin revelarse el 
   await registrar(b);
 
   // 1. Liga de 4 con 2 humanos, plazo de 24 h y simulación 2D.
-  const r = await a.request.post('/api/partidas', { data: { modo: 'liga', numParticipantes: 4, plazasHumanas: 2, plazoJornadaHoras: 24 } });
+  const r = await a.request.post('/api/partidas', { data: { modo: 'liga', numParticipantes: 4, modalidad: 'compartida', plazasHumanas: 2, plazoJornadaMin: 1440 } });
   expect(r.status()).toBe(201);
   const { id: partidaId } = (await r.json()) as { id: string };
   expect((await b.request.post(`/api/partidas/${partidaId}/unirse`)).ok()).toBe(true);

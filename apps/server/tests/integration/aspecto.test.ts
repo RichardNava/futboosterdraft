@@ -57,6 +57,10 @@ describe('aspecto del perfil (spec 011)', () => {
         // Spec 012.
         celebracion: null,
         modoIncidencias: 'automatico',
+        // Spec 019.
+        dorso: null,
+        marco: null,
+        cesped: null,
       });
       const otro = gratuitos().find((e) => e !== asignado)!;
       expect((await guardar(u, { escudo: otro })).cuerpo).toMatchObject({ escudo: otro, escudoAsignado: false });
@@ -87,6 +91,10 @@ describe('aspecto del perfil (spec 011)', () => {
         // Spec 012.
         celebracion: null,
         modoIncidencias: 'automatico',
+        // Spec 019.
+        dorso: null,
+        marco: null,
+        cesped: null,
       });
       expect((await guardar(g, { escudo: gratuitos()[0] })).estado).toBe(403);
       expect(await siguiente(g)).toBe('sobre-original');

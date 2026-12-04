@@ -33,6 +33,10 @@ interface IdentidadInicial {
   /** Celebración de gol del perfil, si sigue disponible (null = la del juego) y modo de incidencias (spec 012). */
   celebracion: string | null;
   modoIncidencias: ModoIncidencias;
+  /** Dorso, marco y césped del perfil, si siguen disponibles (spec 019, R17); null = los de por defecto. */
+  dorso: string | null;
+  marco: string | null;
+  cesped: string | null;
   /** El nombre del perfil estaba ocupado y se le ha dado otro. */
   ajustado: boolean;
 }
@@ -48,12 +52,20 @@ export async function identidadInicial(
   const equipaciones = desdeV1(perfil?.equipaciones ?? null);
   const aspecto = registrado ? await servicios.repoPerfiles.obtenerAspecto(usuario.id) : null;
   const quien = { id: usuario.id, tipo: 'registrado' as const };
-  const disponible = async (id: string | null | undefined, tipo: 'escudo' | 'celebracion') =>
+  const disponible = async (id: string | null | undefined, tipo: 'escudo' | 'celebracion' | 'dorso' | 'marco' | 'cesped') =>
     id && (await servicios.cosmeticos.estaDisponible(quien, id, tipo)) ? id : null;
   const escudo = await disponible(aspecto?.escudo, 'escudo');
   const celebracion = await disponible(aspecto?.celebracion, 'celebracion');
   const modoIncidencias = aspecto?.modoIncidencias ?? MODO_INCIDENCIAS_POR_DEFECTO;
-  const comun = { equipaciones, escudo, celebracion, modoIncidencias };
+  const comun = {
+    equipaciones,
+    escudo,
+    celebracion,
+    modoIncidencias,
+    dorso: await disponible(aspecto?.dorso, 'dorso'),
+    marco: await disponible(aspecto?.marco, 'marco'),
+    cesped: await disponible(aspecto?.cesped, 'cesped'),
+  };
   const propio = perfil?.nombreEquipo ? normalizarNombre(perfil.nombreEquipo) : null;
   if (propio && validarNombre(propio, usados).length === 0) return { nombre: propio, ...comun, ajustado: false };
   return { nombre: nombrePorDefecto(usuario.apodo, usados), ...comun, ajustado: propio !== null };

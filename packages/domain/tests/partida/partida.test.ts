@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  antelacionAvisoPlazoMs,
   configPorDefecto,
+  esModoDuelos,
+  modalidadEfectiva,
+  PLAZOS_JORNADA_MIN,
   debeAbandonarsePorDesconexion,
   humanosActivos,
   rellenarConNPC,
@@ -26,9 +30,9 @@ describe('Partida', () => {
     expect(codigos(conf({ modo: 'mixto', numParticipantes: 6 }))).toContain('NUM_PARTICIPANTES_INVALIDO');
   });
 
-  it('valores por defecto: plazo 24 h, tiempos y colecciones Core (FR-015)', () => {
+  it('valores por defecto: plazo 1 h (spec 019, R12), tiempos y colecciones Core (FR-015)', () => {
     const c = configPorDefecto();
-    expect(c.plazoJornadaHoras).toBe(24);
+    expect(c.plazoJornadaMin).toBe(60);
     expect(c.tiempos).toEqual({ busquedaS: 180, turnoDraftS: 45, descansoS: 120 });
     expect(c).not.toHaveProperty('ritmo');
     expect(c.colecciones).toEqual(['core']);
@@ -167,5 +171,64 @@ describe('modo Duelo de jugadores (spec 005, T059)', () => {
     expect(validarConfigPartida({ ...base, duelos: { formacion: 'x' as never, estadoForma: true } }, 'registrado').map((e) => e.codigo)).toContain('CONFIG_INVALIDA');
     // La configuración de duelos solo tiene sentido en el modo duelos.
     expect(validarConfigPartida({ ...base, modo: 'liga', duelos: { formacion: '4-3-3', estadoForma: true } }, 'registrado').map((e) => e.codigo)).toContain('CONFIG_INVALIDA');
+  });
+});
+
+describe('spec 019: plazos, modalidad, apuesta, Ruleta y copias (T006)', () => {
+  it('plazos admitidos en minutos y el de por defecto (R12)', () => {
+    expect(PLAZOS_JORNADA_MIN).toEqual([5, 15, 60, 240, 720, 1440]);
+    for (const m of PLAZOS_JORNADA_MIN) expect(codigos(conf({ plazoJornadaMin: m }))).toEqual([]);
+    for (const m of [0, 1, 30, 24, 2880]) expect(codigos(conf({ plazoJornadaMin: m }))).toContain('CONFIG_INVALIDA');
+  });
+
+  it('aviso de fin de plazo a min(plazo/4, 2 h)', () => {
+    expect(antelacionAvisoPlazoMs(5)).toBe(75_000);
+    expect(antelacionAvisoPlazoMs(60)).toBe(15 * 60_000);
+    expect(antelacionAvisoPlazoMs(1440)).toBe(2 * 3600_000);
+  });
+
+  it('modalidad por defecto: independiente si privada, compartida si pública (FR-040)', () => {
+    expect(modalidadEfectiva({})).toBe('independiente');
+    expect(modalidadEfectiva({ publica: true })).toBe('compartida');
+    expect(modalidadEfectiva({ publica: false, modalidad: 'compartida' })).toBe('compartida');
+  });
+
+  it('apuesta solo en la compartida (FR-030)', () => {
+    expect(codigos(conf({ plazasHumanas: 2, modalidad: 'compartida', apuesta: 10 }))).toEqual([]);
+    expect(codigos(conf({ plazasHumanas: 2, modalidad: 'independiente', apuesta: 10 }))).toContain('APUESTA_SOLO_COMPARTIDA');
+    expect(codigos(conf({ plazasHumanas: 2, apuesta: 10 }))).toContain('APUESTA_SOLO_COMPARTIDA');
+    expect(codigos(conf({ apuesta: -1 }))).toContain('CONFIG_INVALIDA');
+  });
+
+  it('pública solo para registrados', () => {
+    expect(codigos(conf({ publica: true }), 'invitado')).toContain('SOLO_REGISTRADOS');
+    expect(codigos(conf({ publica: true }))).toEqual([]);
+  });
+
+  it('Ruleta: 4 participantes y tipo de ruleta obligatorio', () => {
+    expect(codigos(conf({ modo: 'ruleta', numParticipantes: 4, tipoRuleta: 'comun' }))).toEqual([]);
+    expect(codigos(conf({ modo: 'ruleta', numParticipantes: 8, tipoRuleta: 'comun' }))).toContain('NUM_PARTICIPANTES_INVALIDO');
+    expect(codigos(conf({ modo: 'ruleta', numParticipantes: 4 }))).toContain('CONFIG_INVALIDA');
+    expect(codigos(conf({ modo: 'liga', tipoRuleta: 'individual' }))).toContain('CONFIG_INVALIDA');
+    expect(codigos(conf({ modo: 'ruleta', numParticipantes: 4, tipoRuleta: 'individual', duelos: { formacion: '4-4-2', estadoForma: false } }))).toEqual(
+      [],
+    );
+  });
+
+  it('esModoDuelos: duelos y ruleta', () => {
+    expect(esModoDuelos('duelos')).toBe(true);
+    expect(esModoDuelos('ruleta')).toBe(true);
+    for (const m of ['liga', 'playoff', 'mixto'] as const) expect(esModoDuelos(m)).toBe(false);
+  });
+
+  it('copias: repartir desde en_draft y terminar o cerrar desde en_copias', () => {
+    expect(transicion('en_draft', 'repartir_copias')).toBe('en_copias');
+    expect(transicion('en_copias', 'terminar_copias')).toBe('terminada');
+    expect(transicion('en_copias', 'cerrar_admin')).toBe('abandonada');
+    expect(transicion('en_copias', 'cerrar_version')).toBe('abandonada');
+    expect(() => transicion('en_torneo', 'repartir_copias')).toThrow();
+    expect(() => transicion('buscando', 'repartir_copias')).toThrow();
+    expect(() => transicion('en_copias', 'terminar_torneo')).toThrow();
+    expect(() => transicion('en_copias', 'cancelar')).toThrow();
   });
 });

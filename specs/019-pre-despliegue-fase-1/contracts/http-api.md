@@ -97,4 +97,4 @@ Una partida madre en `en_copias` no aparece; aparece la hija del usuario, con `m
 - `pnpm --filter @fbd/server ajuste apuestas <activadas|apagadas>`
 - `pnpm --filter @fbd/fixtures imagenes -- --dorsos <dir> --marcos <dir> --cespedes <dir>` (además de `--escudos` y
   `--sobres`)
-- `pnpm --filter @fbd/fixtures retratos-alternativos -- --origen <dir>`
+- `pnpm --filter @fbd/fixtures identidad-alternativa -- [--retratos <dir>] [--fondos <dir>]`

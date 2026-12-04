@@ -30,7 +30,9 @@ import {
   ETIQUETA_FASE,
   humanosEnCompeticion,
   jornadaActual,
-  PARAMETROS_ECONOMIA,
+  antelacionAvisoPlazoMs,
+  esModoDuelos,
+  PLAZOS_SIN_JUGAR_MAXIMO,
   registrarResultado,
   soloUnHumano,
   transicion,
@@ -49,10 +51,11 @@ import { esHumano, forzarFinal, iniciarPartido, nivelNPCDe, sinHumanos, type Par
 import { cartasDelCruce, resolverCrucesDuelos } from './duelos';
 import { exigirSinBajasPendientes } from './equipo';
 import { crearPartidosJornada, emitirPreparacion, resolverPartidosSinHumanos } from './preparacion';
+import { pagarRecompensas } from './recompensas';
+import { perderApuesta, repartirBoteTorneo } from './apuestas';
 import type { ResultadoCruce } from '@fbd/domain';
 
 /** Aviso anticipado antes de que venza el plazo de una jornada asíncrona. */
-const AVISO_PLAZO_MS = 2 * 60 * 60 * 1000;
 
 export interface DependenciasTorneo {
   avisos: ServicioAvisos;
@@ -97,14 +100,22 @@ export function engancharTorneo(c: ControladorPartida, deps: DependenciasTorneo)
 
 /** Modo duelos (spec 005, T070): resuelve los cruces que se pueden y, si ha resuelto alguno, sigue el torneo. */
 async function resolverDuelos(c: ControladorPartida, ctx: ContextoComando, deps: DependenciasTorneo, opciones: { forzar?: boolean; soloPartido?: string } = {}) {
-  if (c.partida.modo !== 'duelos') return;
+  if (!esModoDuelos(c.partida.modo)) return;
   if ((await resolverCrucesDuelos(c, opciones)) > 0) await despuesDePartido(c, ctx, deps);
+}
+
+/** Mesas de una copia, por el índice de mesa y el asiento que tenían en la madre. */
+function mesasDeCopia(c: ControladorPartida): string[][] {
+  const porMesa = new Map<number, typeof c.participantes>();
+  for (const p of c.participantes) porMesa.set(p.mesaIndice ?? 0, [...(porMesa.get(p.mesaIndice ?? 0) ?? []), p]);
+  return [...porMesa.entries()].sort(([a], [b]) => a - b).map(([, ps]) => ps.sort((a, b) => (a.asiento ?? 0) - (b.asiento ?? 0)).map((p) => p.id));
 }
 
 /** Crea el torneo al terminar el draft y abre su primera jornada. */
 async function iniciarTorneo(c: ControladorPartida, ctx: ContextoComando, deps: DependenciasTorneo): Promise<void> {
-  const participantes = c.mesas.flatMap((m) => m.mesa.participantes);
-  const mesas = c.mesas.map((m) => m.mesa.participantes);
+  // Una copia (spec 019, R10) no tiene mesas: los asientos son los de la madre.
+  const mesas = c.mesas.length ? c.mesas.map((m) => m.mesa.participantes) : mesasDeCopia(c);
+  const participantes = mesas.flat();
   c.torneo = crearTorneo(c.partida.modo as EstadoTorneo['modo'], participantes, mesas, c.partida.semilla);
   await c.servicios.repoTorneo.guardar(c.id, c.torneo);
   await abrirSiguienteJornada(c, ctx, deps);
@@ -161,18 +172,19 @@ async function abrirSiguienteJornada(c: ControladorPartida, ctx: ContextoComando
   const j = jornadaActual(t);
   if (!j) return;
   c.torneo = abrirJornada(t, j.numero);
+  c.activosEnJornada.clear();
   const { reloj, repoTorneo } = c.servicios;
   const ahora = reloj.ahora();
   // Con un solo humano no hay plazos (research R9); tampoco si no queda ningún humano en competición (spec 003).
   const conPlazo = !soloUnHumano(c.participantes) && hayHumanosEnCompeticion(c);
-  const venceEn = conPlazo ? ahora + c.partida.plazoJornadaHoras * 3600_000 : null;
+  const venceEn = conPlazo ? ahora + c.partida.plazoJornadaMin * 60_000 : null;
   const jornadaId = await repoTorneo.guardarJornada(c.id, { ...j, estado: 'abierta' }, { abreEn: ahora, venceEn });
   await repoTorneo.guardar(c.id, c.torneo, undefined, guardado);
   await crearPartidosJornada(c, j.numero, j.cruces, { eliminatoria: esEliminatoria(j), jornadaId }, venceEn);
   await emitirTorneo(c, ctx);
   if (!silenciosas.has(c)) await emitirPreparacion(c, ctx, venceEn);
   // Los partidos sin humanos se resuelven ya; los demás esperan a que su humano los abra.
-  if (c.partida.modo !== 'duelos') await resolverPartidosSinHumanos(c, ctx);
+  if (!esModoDuelos(c.partida.modo)) await resolverPartidosSinHumanos(c, ctx);
   if (venceEn === null) {
     // Duelos: los cruces cuyos onces ya están fijados se resuelven al abrir la ronda.
     await resolverDuelos(c, ctx, deps);
@@ -192,9 +204,11 @@ async function abrirSiguienteJornada(c: ControladorPartida, ctx: ContextoComando
 function programarPlazos(c: ControladorPartida, deps: DependenciasTorneo, numero: number, venceEn: number): void {
   const { temporizadores, logger } = c.servicios;
   temporizadores.programar(c.clave(`plazo:${numero}`), venceEn, () => {
-    void c.ejecutar((ctx) => vencerJornada(c, ctx, numero)).catch((err: unknown) => logger.error({ err, partidaId: c.id }, 'Error al vencer la jornada'));
+    void c.ejecutar((ctx) => vencerJornada(c, ctx, numero, deps)).catch((err: unknown) => logger.error({ err, partidaId: c.id }, 'Error al vencer la jornada'));
   });
-  temporizadores.programar(c.clave(`aviso-plazo:${numero}`), venceEn - AVISO_PLAZO_MS, () => {
+  // Spec 019 (R12): el aviso llega con la cuarta parte del plazo por delante, como mucho 2 h antes.
+  const antelacion = antelacionAvisoPlazoMs(c.partida.plazoJornadaMin);
+  temporizadores.programar(c.clave(`aviso-plazo:${numero}`), venceEn - antelacion, () => {
     void c
       .ejecutar(async () => {
         if (c.jornada?.numero !== numero) return;
@@ -203,17 +217,20 @@ function programarPlazos(c: ControladorPartida, deps: DependenciasTorneo, numero
           const fila = await c.servicios.repoPartidos.obtener(cruce.partidoId);
           if (fila?.estado === 'programado') for (const pid of [cruce.local, cruce.visitante]) pendientes.add(pid);
         }
-        await avisarHumanos(c, deps, [...pendientes], 'plazo_proximo', `Quedan 2 horas para que venza el plazo de la jornada ${numero}.`);
+        const queda = antelacion >= 3600_000 ? `${antelacion / 3600_000} h` : `${Math.round(antelacion / 60_000)} min`;
+        await avisarHumanos(c, deps, [...pendientes], 'plazo_proximo', `Quedan ${queda} para que venza el plazo de la jornada ${numero}.`);
       })
       .catch((err: unknown) => logger.error({ err, partidaId: c.id }, 'Error en el aviso de plazo'));
   });
 }
 
 /** Vence el plazo de una jornada: se resuelve todo lo pendiente (FR-056a; spec 002, FR-030). */
-async function vencerJornada(c: ControladorPartida, ctx: ContextoComando, numero: number): Promise<void> {
+async function vencerJornada(c: ControladorPartida, ctx: ContextoComando, numero: number, deps: DependenciasTorneo): Promise<void> {
   if (!c.jornada || c.jornada.numero !== numero || c.partida.estado !== 'en_torneo') return;
+  await aplicarInactividad(c, ctx, deps);
+  if (!c.jornada || c.partida.estado !== 'en_torneo') return;
   // Duelos: al vencer el plazo, la alineación automática de quien no confirmó, también bloqueada.
-  if (c.partida.modo === 'duelos') {
+  if (esModoDuelos(c.partida.modo)) {
     await c.resolverDuelos?.(ctx, { forzar: true });
     return;
   }
@@ -233,6 +250,41 @@ async function vencerJornada(c: ControladorPartida, ctx: ContextoComando, numero
       c.servicios.logger.error({ err, partidaId: c.id, partidoId: cruce.partidoId }, 'No se pudo resolver el partido al vencer el plazo');
     }
   }
+}
+
+/**
+ * Regla de inactividad de la compartida (spec 019, FR-041, R12): al vencer el plazo, quien tiene su partido sin abrir suma
+ * un plazo sin jugar; con dos seguidos, su equipo pasa a la IA hasta el final y pierde su apuesta (FR-034). Abrir un
+ * partido o fijar un once pone la cuenta a 0 (`marcarActividad`).
+ */
+async function aplicarInactividad(c: ControladorPartida, ctx: ContextoComando, deps: DependenciasTorneo): Promise<void> {
+  const pendientes = new Set<string>();
+  for (const cruce of c.jornada!.cruces) {
+    const fila = await c.servicios.repoPartidos.obtener(cruce.partidoId);
+    if (fila?.estado === 'programado') for (const pid of [cruce.local, cruce.visitante]) pendientes.add(pid);
+  }
+  for (const p of [...c.participantes]) {
+    if (p.tipo !== 'humano' || p.controladoPorNPC || !pendientes.has(p.id) || c.activosEnJornada.has(p.id)) continue;
+    p.plazosSinJugar += 1;
+    await c.servicios.repoPartidas.fijarPlazosSinJugar(p.id, p.plazosSinJugar);
+    if (p.plazosSinJugar < PLAZOS_SIN_JUGAR_MAXIMO) continue;
+    // Como si hubiera abandonado, pero la partida sigue aunque no quede nadie: la IA la juega hasta el final.
+    await c.servicios.repoPartidas.pasarANPC(p.id);
+    p.controladoPorNPC = true;
+    p.nivelNPC = 'intermedio';
+    await perderApuesta(c, p.id);
+  }
+  // Sin humanos activos nadie abriría las jornadas: se simula el resto y el torneo termina (002/SC-016).
+  if (!c.participantes.some((x) => x.tipo === 'humano' && !x.controladoPorNPC)) await simularHastaElFinal(c, ctx, deps);
+}
+
+/** Abrir un partido o fijar un once reinicia la cuenta de plazos sin jugar (R12). */
+export async function marcarActividad(c: ControladorPartida, participanteId: string): Promise<void> {
+  const p = c.participante(participanteId);
+  c.activosEnJornada.add(participanteId);
+  if (!p || p.plazosSinJugar === 0) return;
+  p.plazosSinJugar = 0;
+  await c.servicios.repoPartidas.fijarPlazosSinJugar(p.id, 0);
 }
 
 export type ResultadoAbrir =
@@ -255,6 +307,7 @@ export async function abrirPartido(
   const fila = await repoPartidos.obtener(partidoId);
   const error = errorAlAbrir(c, fila, participanteId);
   if (error) return { error };
+  await marcarActividad(c, participanteId);
   // Cruce de duelos (spec 005): se resuelve ya si falta (fijando el once de quien lo abre) y se entrega para la animación.
   if (fila!.tipo === 'duelos') {
     if (fila!.estado === 'programado') await c.resolverDuelos?.(ctx, { forzar: true, soloPartido: partidoId });
@@ -403,7 +456,7 @@ async function despuesDePartido(c: ControladorPartida, ctx: ContextoComando, dep
   await emitirTorneo(c, ctx);
   if (!cerrada) {
     // Un partido NPC cuyo cálculo falló se reintenta al terminar otro de la jornada (spec 009, research R6).
-    if (c.partida.modo !== 'duelos') await resolverPartidosSinHumanos(c, ctx);
+    if (!esModoDuelos(c.partida.modo)) await resolverPartidosSinHumanos(c, ctx);
     return;
   }
   if (torneo.campeon) {
@@ -426,12 +479,8 @@ type ResultadoSimularResto =
  * faltan, sin emitir las actualizaciones intermedias; al final se emite una vez (el torneo termina con
  * `terminarTorneo` desde `despuesDePartido`). La idempotencia por `Idempotency-Key` la da la ruta.
  */
-export async function simularResto(c: ControladorPartida, ctx: ContextoComando, deps: DependenciasTorneo, participanteId: string): Promise<ResultadoSimularResto> {
-  const t = c.torneo;
-  if (!t) return { error: 'TORNEO_TERMINADO' };
-  if (!eliminacionDe(t, participanteId)) return { error: 'NO_ELIMINADO' };
-  if (t.campeon || c.partida.estado !== 'en_torneo') return { error: 'TORNEO_TERMINADO' };
-  if (await hayHumanosEnCompeticionVisibles(c, { excepto: participanteId })) return { error: 'HAY_HUMANOS_EN_COMPETICION' };
+/** Juega en silencio las jornadas que faltan hasta que hay campeón (simular resto e inactividad de todos). */
+async function simularHastaElFinal(c: ControladorPartida, ctx: ContextoComando, deps: DependenciasTorneo): Promise<void> {
   silenciosas.add(c);
   try {
     for (let guarda = 0; guarda < 200 && !c.torneo!.campeon; guarda++) {
@@ -445,6 +494,15 @@ export async function simularResto(c: ControladorPartida, ctx: ContextoComando, 
     silenciosas.delete(c);
   }
   await emitirTorneo(c, ctx);
+}
+
+export async function simularResto(c: ControladorPartida, ctx: ContextoComando, deps: DependenciasTorneo, participanteId: string): Promise<ResultadoSimularResto> {
+  const t = c.torneo;
+  if (!t) return { error: 'TORNEO_TERMINADO' };
+  if (!eliminacionDe(t, participanteId)) return { error: 'NO_ELIMINADO' };
+  if (t.campeon || c.partida.estado !== 'en_torneo') return { error: 'TORNEO_TERMINADO' };
+  if (await hayHumanosEnCompeticionVisibles(c, { excepto: participanteId })) return { error: 'HAY_HUMANOS_EN_COMPETICION' };
+  await simularHastaElFinal(c, ctx, deps);
   const campeon = c.torneo!.campeon;
   if (!campeon) return { error: 'TORNEO_TERMINADO' };
   return { ok: true, campeon: { id: campeon, nombre: nombre(c, campeon) } };
@@ -465,11 +523,9 @@ export async function terminarTorneo(c: ControladorPartida, ctx: ContextoComando
   if (c.partida.estado !== 'en_torneo') return;
   await c.servicios.repoPartidas.actualizarEstado(c.id, 'terminada');
   c.partida = { ...c.partida, estado: transicion(c.partida.estado as 'en_torneo', 'terminar_torneo') };
-  // Recompensa del campeón (spec 006, R14; FR-019): solo humanos registrados; idempotente por partida.
-  const campeon = c.participante(c.torneo!.campeon!);
-  if (campeon?.tipo === 'humano' && campeon.usuarioId) {
-    await c.servicios.economia.recompensarTorneo(campeon.usuarioId, c.id, PARAMETROS_ECONOMIA.recompensaTorneo);
-  }
+  // Spec 019: primero el bote de las apuestas (FR-033) y después las recompensas (FR-020 a FR-026); los dos, idempotentes.
+  await repartirBoteTorneo(c);
+  await pagarRecompensas(c);
   // A quien aún tiene partidos o duelos sin ver no se le nombra al campeón: lo verá al terminar de verlos.
   for (const p of c.participantes) {
     const sinVer = p.tipo === 'humano' && (await pendientesDe(c, p.id)).length > 0;
@@ -478,6 +534,8 @@ export async function terminarTorneo(c: ControladorPartida, ctx: ContextoComando
   }
   const { emitirEstadoATodos } = await import('./vistas');
   await emitirEstadoATodos(c, ctx);
+  // Spec 019 (R10): una copia que termina puede cerrar su madre.
+  if (c.partida.partidaOrigenId) await c.alCerrarCopia?.();
 }
 
 /**
@@ -494,7 +552,7 @@ export async function reprogramarTorneo(c: ControladorPartida, deps: Dependencia
   const fila = (await repoTorneo.jornadas(c.id)).find((x) => x.numero === j.numero);
   const partidos = (await repoPartidos.resumenesDePartida(c.id)).filter((x) => x.jornadaNumero === j.numero);
   const ahora = reloj.ahora();
-  const plazoMs = c.partida.plazoJornadaHoras * 3600_000;
+  const plazoMs = c.partida.plazoJornadaMin * 60_000;
   let venceEn = fila?.venceEn?.getTime() ?? null;
   if (soloUnHumano(c.participantes)) venceEn = null;
   else {
@@ -513,7 +571,7 @@ export async function reprogramarTorneo(c: ControladorPartida, deps: Dependencia
   if (venceEn !== null) programarPlazos(c, deps, j.numero, venceEn);
   const enJuego = partidos.filter((x) => x.estado !== 'programado' && x.estado !== 'finalizado' && entreHumanos(c, x));
   // Partidos NPC cuyo cálculo falló antes del reinicio (spec 009, research R6).
-  const npcPendientes = c.partida.modo !== 'duelos' && partidos.some((x) => x.estado === 'programado' && sinHumanos(c, x));
+  const npcPendientes = !esModoDuelos(c.partida.modo) && partidos.some((x) => x.estado === 'programado' && sinHumanos(c, x));
   if (enJuego.length || npcPendientes) {
     await c.ejecutar(async (ctx) => {
       for (const x of enJuego) await terminarPartidoEntreHumanosEnJuego(c, ctx, x.id);
@@ -601,6 +659,8 @@ async function construirVistaTorneo(c: ControladorPartida, datos: Awaited<Return
   return {
     miEliminacion,
     recompensaFragmentos,
+    plazosSinJugar: yo?.plazosSinJugar ?? 0,
+    dirigidosPorIA: c.participantes.filter((x) => x.tipo === 'humano' && x.controladoPorNPC).map((x) => x.id),
     puedeSimularResto:
       miEliminacion !== null && !t.campeon && c.partida.estado === 'en_torneo' && !(await hayHumanosEnCompeticionVisibles(c, { partidos, pendientes: pendientesPorParticipante, excepto: participanteId })),
     pantallas,
@@ -630,13 +690,13 @@ async function construirVistaTorneo(c: ControladorPartida, datos: Awaited<Return
             estado: pendiente ? 'pendiente_de_ver' : (partido?.estado ?? 'pendiente'),
             resueltoAutomaticamente: partido && !pendiente ? resueltoAutomaticamente(partido) : false,
             resolucion: partido && !pendiente ? (partido.resolucion as 'directo' | 'apertura' | 'plazo' | 'npc') : null,
-            tipo: (partido?.tipo ?? (t.modo === 'duelos' ? 'duelos' : 'futbol')) as 'futbol' | 'duelos',
+            tipo: (partido?.tipo ?? (esModoDuelos(t.modo) ? 'duelos' : 'futbol')) as 'futbol' | 'duelos',
           };
         }),
       };
     }),
     clasificacion:
-      t.modo === 'playoff' || t.modo === 'duelos'
+      t.modo === 'playoff' || esModoDuelos(t.modo)
         ? []
         : clasificacionActual(t, { excluirPartidos: pendientes }).map((f, i) => ({
             posicion: i + 1,
@@ -732,6 +792,8 @@ export async function abandonar(c: ControladorPartida, ctx: ContextoComando, par
   await c.servicios.repoPartidas.pasarANPC(participanteId);
   p.controladoPorNPC = true;
   p.nivelNPC = 'intermedio';
+  // Spec 019 (FR-034): pierde su apuesta, que sigue en el bote.
+  await perderApuesta(c, participanteId);
   // Sin humanos activos nadie abriría las jornadas manuales y la partida quedaría atascada: se da por abandonada.
   if (!c.participantes.some((x) => x.tipo === 'humano' && !x.controladoPorNPC)) {
     const { abandonarPartidaInvitado } = await import('./sala');
@@ -739,6 +801,11 @@ export async function abandonar(c: ControladorPartida, ctx: ContextoComando, par
     return;
   }
   // En el draft (spec 002, FR-019): el NPC que ocupa su plaza elige ya si no lo había hecho.
+  if (c.partida.estado === 'en_draft' && c.partida.modo === 'ruleta') {
+    const { abandonarRuleta } = await import('./ruleta');
+    await abandonarRuleta(c, ctx, participanteId);
+    return;
+  }
   if (c.partida.estado === 'en_draft') {
     const { abandonarDraft } = await import('./draft');
     await abandonarDraft(c, ctx, participanteId);
