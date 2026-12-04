@@ -42,13 +42,13 @@ a la suya, y las que aún no tienen spec DEBEN tenerla antes de implementarse (c
 | [INI-10](#ini-10-preparación-para-producción) | Preparación para producción | sin spec | P0 | Pendiente | INI-07, INI-09, INI-17 |
 | [INI-11](#ini-11-catálogo-de-cartas-definitivo) | Catálogo de cartas definitivo | 008 (fase 0.1), 011, 016 | P1 | Parcial | INI-08, INI-05 |
 | [INI-12](#ini-12-pagos-reales) | Pagos reales | sin spec | P0 | Pendiente | INI-10 |
-| [INI-13](#ini-13-modos-de-juego-adicionales) | Modos de juego adicionales: Modo Ruleta | sin spec | P2 | Pendiente | INI-05, INI-09 |
+| [INI-13](#ini-13-modos-de-juego-adicionales) | Modos de juego adicionales: Modo Ruleta | 019 | P2 | Pendiente | INI-05, INI-09 |
 | [INI-14](#ini-14-cosméticos-y-versiones-premium) | Cosméticos y versiones premium de cartas | 011 | P2 | Implementada | INI-08 |
 | [INI-15](#ini-15-retoques-visuales-y-sonoros) | Retoques visuales y sonoros | 007, 012, 013 | P1 | Hecho | INI-03, INI-04, INI-08 |
 | [INI-16](#ini-16-rework-del-motor-fatiga-tácticas-y-rendimiento) | Rework del motor: fatiga, tácticas y rendimiento | 018 | P0 | Hecho | INI-05 |
 | [INI-17](#ini-17-auditoría-de-seguridad-y-roles) | Auditoría de seguridad y roles (RBAC) | 017 | P0 | Hecho | — |
-| [INI-18](#ini-18-multijugador-emparejamiento-y-recompensas) | Multijugador: emparejamiento y recompensas | sin spec | P2 | Pendiente | INI-07, INI-17 |
-| [INI-19](#ini-19-cosméticos-de-carta-y-de-campo) | Cosméticos de carta y de campo: dorsos, marcos y césped | sin spec | P2 | Pendiente | INI-14 |
+| [INI-18](#ini-18-multijugador-emparejamiento-y-recompensas) | Multijugador: emparejamiento y recompensas | 019 | P2 | Pendiente | INI-07, INI-17 |
+| [INI-19](#ini-19-cosméticos-de-carta-y-de-campo) | Cosméticos de carta y de campo: dorsos, marcos y césped | 019 | P2 | Pendiente | INI-14 |
 | [INI-20](#ini-20-decisiones-de-juego-y-draft-de-los-npc) | Decisiones de juego y draft de los NPC | sin spec | P1 | Pendiente | INI-16 |
 
 Los ids siguen el orden en que se registran, no el de prioridad: INI-15 se añadió al aparecer la spec 007.
