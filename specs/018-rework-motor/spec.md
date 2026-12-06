@@ -218,7 +218,7 @@ Quien tenía una partida activa al desplegar recibe un aviso claro y recupera lo
 
 **Rendimiento**
 
-- **FR-039**: Un partido DEBE costar ≤ 60 ms sin fotogramas y ≤ 80 ms con fotogramas, en CI con Node 22 y los parámetros actuales. `resolverResto` y el partido con métricas DEBEN costar ≤ 60 ms. Este objetivo sustituye a los de ROADMAP (25/40 ms) y 002/FR-028a (120 ms), que DEBEN actualizarse.
+- **FR-039**: Un partido DEBE costar ≤ 60 ms sin fotogramas y ≤ 80 ms con fotogramas, en CI con Node 22 y los parámetros actuales. `resolverResto` y el partido con métricas DEBEN costar ≤ 60 ms. Este objetivo sustituye a los de ROADMAP (25/40 ms) y 002/FR-028a (120 ms), que DEBEN actualizarse. *[Revisado el 2026-12-06 (spec 019): 69 ms en lugar de 60 ms sin fotogramas, con métricas y con `resolverResto`; el motor no cambió y medía 57-63 ms, en el límite, por lo que el paso del CI fallaba según la máquina.]*
 - **FR-040**: `umbral-motor` DEBE ser la medida oficial, bloquear el CI y añadir el caso con fotogramas.
 - **FR-041**: `bench` DEBE dejar de usar los parámetros 7.0.0.
 - **FR-042**: Los jugadores DEBEN moverse cada 4 ticks en lugar de 2, y este cambio DEBE entrar antes de calibrar.

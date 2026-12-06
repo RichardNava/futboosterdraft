@@ -1,7 +1,7 @@
 # Graph Report - futboosterdraft  (2026-12-06)
 
 ## Corpus Check
-- 1189 files · ~7,035,659 words
+- 1189 files · ~7,035,782 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 24 file(s) not represented in the graph (top: (none) 9, .css 7, .woff2 5)
 
@@ -2105,7 +2105,7 @@ Nodes (4): token(), SEG-025. Login y registro devuelven el token en el cuerpo, A
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `main()` connect `main` to `Implementation Plan: Mejora de cartas y nivel de rareza del draft`, `Implementation Plan: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos`, `domain/src/index.ts`, `Validación de la spec 017`, `juego.ts`, `Validación de la spec 007 (T052)`, `Clarifications`, `Tasks: Mejora de cartas y nivel de rareza del draft`, `Feature Specification: Mejoras del motor, navegación sin pestañeo y refactorización`, `Roadmap de Fútboosterdraft`, `Git Workflow and Versioning`, `Tasks: Mejoras del motor, navegación sin pestañeo y refactorización`, `Quickstart — Validar la spec 008`, `Git Workflow and Versioning`, `User Scenarios & Testing *(mandatory)*`, `economia/servicio.ts`, `Implementation Plan: Mejoras del motor, navegación sin pestañeo y refactorización`, `Implementation Plan: Últimas implementaciones pre-despliegue (fase 1)`, `main`, `Feature Specification: Latencia de apertura de partidos y de entrega de sobres`, `Research: Latencia de apertura de partidos y de entrega de sobres`, `Research: Rework del motor (spec 018)`, `Feature Specification: Simulación de partidos en hilos de trabajo`, `Implementation Plan: Mejoras de la simulación 2D, control de bajas y retoques del torneo`, `Feature Specification: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos`, `Informe de auditoría de seguridad`, `Implementation Plan: Simulación de partidos en hilos de trabajo`, `Implementation Plan: Auditoría de seguridad y roles`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+  _High betweenness centrality (0.032) - this node is a cross-community bridge._
 - **Are the 14 inferred relationships involving `parametrosActuales()` (e.g. with `Implementation` and `R7. Parámetros 4.0.0 y reproducibilidad (FR-017, FR-072, SC-003)`) actually correct?**
   _`parametrosActuales()` has 14 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `@fbd/ai`, `@fbd/domain`, `@fbd/engine` to the rest of the system?**

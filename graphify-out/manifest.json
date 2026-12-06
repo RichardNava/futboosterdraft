@@ -246,8 +246,8 @@
     "semantic_hash": ""
   },
   "apps/server/src/actores/torneo.ts": {
-    "mtime": 1796408883.6570053,
-    "seen": 1796426766.8730583,
+    "mtime": 1796591587.0475981,
+    "seen": 1796591846.4244826,
     "ast_hash": "dc5bcecf1b7e2162f4219ea09a465634",
     "semantic_hash": ""
   },
@@ -5316,9 +5316,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/actores/aperturas.ts": {
-    "mtime": 1793696969.167748,
-    "seen": 1796252620.847295,
-    "ast_hash": "b13743eedc84664fd2e4a26bf0e354c6",
+    "mtime": 1796591587.1176364,
+    "seen": 1796591846.4218986,
+    "ast_hash": "9a1441500de8f78a9c328faaa45f40d6",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/aperturas-grupo.test.ts": {
@@ -13128,9 +13128,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/plazos-inactividad.test.ts": {
-    "mtime": 1796563755.1971173,
-    "seen": 1796563787.71381,
-    "ast_hash": "48a16d50cbc9a4c31cc02cdb2d067ba0",
+    "mtime": 1796591587.1184776,
+    "seen": 1796591846.4414234,
+    "ast_hash": "e371c1027c8d845e889404875b0796a1",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/recompensas-torneo.test.ts": {
@@ -15369,252 +15369,6 @@
     "mtime": 1795154545.1641417,
     "seen": 1796562390.251307,
     "ast_hash": "bd96ee95c0392a46178ccf06d014c8ed",
-    "semantic_hash": ""
-  },
-  "dorsos/core.png": {
-    "mtime": 1796554259.4297056,
-    "seen": 1796562390.2547655,
-    "ast_hash": "1c344aca4350660a8ea60c2f94e2fa94",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 1 - collectors/3d_render.png": {
-    "mtime": 1796555259.5097542,
-    "seen": 1796562390.2547686,
-    "ast_hash": "16e9ff382c97a0c4c0599fc785db50b2",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 1 - collectors/golden.png": {
-    "mtime": 1796560224.402177,
-    "seen": 1796562390.2547703,
-    "ast_hash": "5dc87f3a425b6e9b17659e77e1c33899",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 1 - collectors/green_foil.png": {
-    "mtime": 1796553633.7799592,
-    "seen": 1796562390.2547724,
-    "ast_hash": "f62bf879d6cd1e8bc3fe6b55602224c7",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 1 - collectors/holographic.png": {
-    "mtime": 1796554397.056599,
-    "seen": 1796562390.2547743,
-    "ast_hash": "51bbc727ebf838a31df7395d63434753",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 1 - collectors/minimal_flat_vector.png": {
-    "mtime": 1796553813.8736563,
-    "seen": 1796562390.2547767,
-    "ast_hash": "8556e259d5060ba40165033b8cdc4ab8",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 2 - old art/art_nouveau.png": {
-    "mtime": 1796554549.8442225,
-    "seen": 1796562390.2547789,
-    "ast_hash": "7501ed72716a02fe8c9d3513080da945",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 2 - old art/gouache.png": {
-    "mtime": 1796553450.5853448,
-    "seen": 1796562390.2547808,
-    "ast_hash": "3a6d3ea20b45fcdcc39d9d66a4d6601d",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 2 - old art/ink_n_weft.png": {
-    "mtime": 1796554972.1144164,
-    "seen": 1796562390.2547824,
-    "ast_hash": "f2a4014e092152e5b651c6e594376457",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 2 - old art/retro_poster.png": {
-    "mtime": 1796553718.8637877,
-    "seen": 1796562390.254784,
-    "ast_hash": "b4c4005c086e2ad447b03a6af8b8f025",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 2 - old art/ukiyo-e.png": {
-    "mtime": 1796553062.6975052,
-    "seen": 1796562390.2547858,
-    "ast_hash": "7c9a3fb1b2fe16260e9d77911a75df85",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 3 - videogames/cell_shading.png": {
-    "mtime": 1796555676.2685883,
-    "seen": 1796562390.2547874,
-    "ast_hash": "a38434d6dd9cdeca5538bc470a454e2b",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 3 - videogames/low_poly.png": {
-    "mtime": 1796555095.8364866,
-    "seen": 1796562390.254789,
-    "ast_hash": "be25394720bfefc0c91543f7a0adac5b",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 3 - videogames/pixel_art.png": {
-    "mtime": 1796554804.1639988,
-    "seen": 1796562390.2547903,
-    "ast_hash": "0ec9e3db4a7158dd7ef4293accc1d775",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 3 - videogames/pixel_art_16bits.png": {
-    "mtime": 1796555835.827422,
-    "seen": 1796562390.2547922,
-    "ast_hash": "c2fe326d4162575958c27f51ce98b349",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 3 - videogames/voxel_art.png": {
-    "mtime": 1796555476.9603376,
-    "seen": 1796562390.2547936,
-    "ast_hash": "e4ffe995ae2c08d450cc05e20882fdec",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 4 - manual crafting/clay_art.png": {
-    "mtime": 1796556400.0266428,
-    "seen": 1796562390.254798,
-    "ast_hash": "6844aee97f63901a52e2463a4f7514b3",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 4 - manual crafting/papercraft.png": {
-    "mtime": 1796556062.9634576,
-    "seen": 1796562390.2547994,
-    "ast_hash": "d1130ca5c61677db1362742a1c22abe6",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 4 - manual crafting/sketch.png": {
-    "mtime": 1796556793.511162,
-    "seen": 1796562390.2548008,
-    "ast_hash": "d940aab247ff84709023ad95b4cc34cf",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 4 - manual crafting/soft_color.png": {
-    "mtime": 1796556665.4602308,
-    "seen": 1796562390.254803,
-    "ast_hash": "4e1515d6612455aab5748e6f73841955",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 4 - manual crafting/string_art.png": {
-    "mtime": 1796556524.5676947,
-    "seen": 1796562390.254805,
-    "ast_hash": "243821b5de8e4c95152c641eeaf9ad6d",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 5 - museum art/abstract_expresionist.png": {
-    "mtime": 1796557911.9123614,
-    "seen": 1796562390.254807,
-    "ast_hash": "654504f177d55d177cd84c4b3c055bd5",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 5 - museum art/baroque.png": {
-    "mtime": 1796558082.7491963,
-    "seen": 1796562390.254809,
-    "ast_hash": "244c59be436fc7adf94b4249bac34fff",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 5 - museum art/bauhaus.png": {
-    "mtime": 1796557695.2261324,
-    "seen": 1796562390.25481,
-    "ast_hash": "7c88b715896149483d7dda4786f462cd",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 5 - museum art/impressionist.png": {
-    "mtime": 1796558016.684872,
-    "seen": 1796562390.254812,
-    "ast_hash": "834465ec4ca22c3c1644e36cd9fdcb56",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 5 - museum art/surrealism.png": {
-    "mtime": 1796557839.565195,
-    "seen": 1796562390.2548137,
-    "ast_hash": "6dc14e9dc7ba699755e22e2dda1aaa0e",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 6 - museum art 2/concept_art.png": {
-    "mtime": 1796555762.981275,
-    "seen": 1796562390.2548149,
-    "ast_hash": "dacf53d2c0c0f6877cd2754b0a569fe6",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 6 - museum art 2/cubism.png": {
-    "mtime": 1796558724.9344249,
-    "seen": 1796562390.2548168,
-    "ast_hash": "087d092b12087dbbbf7ab5b6dbd827db",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 6 - museum art 2/matte_painting.png": {
-    "mtime": 1796558415.1910286,
-    "seen": 1796562390.254819,
-    "ast_hash": "fd0551c363a7a4a5fed8759a693987ec",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 6 - museum art 2/oleo.png": {
-    "mtime": 1796558226.4560442,
-    "seen": 1796562390.25482,
-    "ast_hash": "9c1dd09d2e021376c0ab6433fe3abf16",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 6 - museum art 2/watercolor.png": {
-    "mtime": 1796558317.034004,
-    "seen": 1796562390.2548218,
-    "ast_hash": "a7eef3589d77623349ba223bc8ac4b7e",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 7 - graphic art/american_comic.png": {
-    "mtime": 1796559570.1434183,
-    "seen": 1796562390.2548237,
-    "ast_hash": "73436c8680628a1dfa2e3ed6889e5be9",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 7 - graphic art/anime.png": {
-    "mtime": 1796559825.1958318,
-    "seen": 1796562390.254826,
-    "ast_hash": "4d93c75d37b2441ac76f6e6272e314f0",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 7 - graphic art/child_book.png": {
-    "mtime": 1796559979.6390026,
-    "seen": 1796562390.2548275,
-    "ast_hash": "07655fcf1506c04a45da283f11aea98b",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 7 - graphic art/pop_art.png": {
-    "mtime": 1796559144.7564588,
-    "seen": 1796562390.2548287,
-    "ast_hash": "34e6e5f2a623a6bfa9ed92dda9b6a903",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 7 - graphic art/western_cartoon.png": {
-    "mtime": 1796558931.9719133,
-    "seen": 1796562390.2548304,
-    "ast_hash": "d27f977b6cc9eacbad689cab32502416",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 8 - manual crafting 2/cross_stitch.png": {
-    "mtime": 1796557148.2787206,
-    "seen": 1796562390.2548318,
-    "ast_hash": "7e4b68cad9924c7fb1858b3ac21fe146",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 8 - manual crafting 2/papier_mache.png": {
-    "mtime": 1796557417.392964,
-    "seen": 1796562390.2548337,
-    "ast_hash": "2aa01df0823c42f62450e115b4a7269e",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 8 - manual crafting 2/patchwork.png": {
-    "mtime": 1796556966.0087833,
-    "seen": 1796562390.2548354,
-    "ast_hash": "96147fc504e6eb8540fe3653a7cc916d",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 8 - manual crafting 2/stained_glass.png": {
-    "mtime": 1796557575.9820096,
-    "seen": 1796562390.2548373,
-    "ast_hash": "8731d49da13c908fdfb077ac2c2fc2e6",
-    "semantic_hash": ""
-  },
-  "dorsos/pack 8 - manual crafting 2/wood_craft.png": {
-    "mtime": 1796556857.736987,
-    "seen": 1796562390.254839,
-    "ast_hash": "022183ce24fef1f1f45083467f3d0665",
     "semantic_hash": ""
   }
 }

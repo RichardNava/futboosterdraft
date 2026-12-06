@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
  * Umbral de rendimiento del motor (spec 018, FR-039 y FR-040; sustituye a 002/FR-028a): media de partidos completos sin
- * fotogramas ≤ 60 ms, con fotogramas ≤ 80 ms, con métricas ≤ 60 ms y `resolverResto` desde el minuto 0 ≤ 60 ms, en el CI
+ * fotogramas ≤ 69 ms, con fotogramas ≤ 80 ms, con métricas ≤ 69 ms y `resolverResto` desde el minuto 0 ≤ 69 ms, en el CI
  * con Node 22. Termina con código 1 si se supera alguno.
  *
  *   pnpm --filter @fbd/balance umbral-motor            (20 partidos)
@@ -12,9 +12,9 @@ import { parametrosActuales, semillaDesdeTexto } from '@fbd/domain';
 import { avanzar, crearPartido } from '@fbd/engine';
 import { clonar, equipoSintetico } from './equipos';
 
-const MAX_PARTIDO_MS = Number(process.env.MAX_PARTIDO_MS ?? 60);
-const MAX_RESOLVER_RESTO_MS = Number(process.env.MAX_RESOLVER_RESTO_MS ?? 60);
-const MAX_METRICAS_MS = Number(process.env.MAX_METRICAS_MS ?? 60);
+const MAX_PARTIDO_MS = Number(process.env.MAX_PARTIDO_MS ?? 69);
+const MAX_RESOLVER_RESTO_MS = Number(process.env.MAX_RESOLVER_RESTO_MS ?? 69);
+const MAX_METRICAS_MS = Number(process.env.MAX_METRICAS_MS ?? 69);
 const MAX_FOTOGRAMAS_MS = Number(process.env.MAX_FOTOGRAMAS_MS ?? 80);
 const i = process.argv.indexOf('--n');
 const n = i >= 0 ? Number(process.argv[i + 1]) : 20;

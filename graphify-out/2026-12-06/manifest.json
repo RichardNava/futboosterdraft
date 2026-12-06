@@ -5544,9 +5544,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/SelectorSobre.tsx": {
-    "mtime": 1795154545.1812878,
-    "seen": 1796252620.847715,
-    "ast_hash": "f8e566f2e6a220a784e157197ca9dc6f",
+    "mtime": 1796562496.7890081,
+    "seen": 1796563787.728772,
+    "ast_hash": "288b75b55eb7b310b6c47eab96ed3794",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/SobreDecorativo.tsx": {
@@ -5586,9 +5586,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/cosmeticos.spec.ts": {
-    "mtime": 1796562064.9363008,
-    "seen": 1796562389.9839082,
-    "ast_hash": "39280c8c2a1ae3f97e6e5e864881a798",
+    "mtime": 1796562595.3879616,
+    "seen": 1796563787.7400222,
+    "ast_hash": "8d8db357784b845848513adfdbd1e2bc",
     "semantic_hash": ""
   },
   "apps/web/tests/unit/chapa.test.ts": {
@@ -13128,8 +13128,8 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/plazos-inactividad.test.ts": {
-    "mtime": 1796408921.2112763,
-    "seen": 1796426766.9191084,
+    "mtime": 1796563755.1971173,
+    "seen": 1796563787.71381,
     "ast_hash": "48a16d50cbc9a4c31cc02cdb2d067ba0",
     "semantic_hash": ""
   },

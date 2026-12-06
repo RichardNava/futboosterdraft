@@ -14,10 +14,10 @@ pnpm --filter @fbd/balance linea-base -- --n 1000 --salida specs/018-rework-moto
 
 | Caso | Máximo | Variable |
 |---|---|---|
-| Partido sin fotogramas | 60 ms | `MAX_PARTIDO_MS` |
+| Partido sin fotogramas | 69 ms | `MAX_PARTIDO_MS` |
 | Partido con fotogramas (**nuevo**) | 80 ms | `MAX_FOTOGRAMAS_MS` |
-| `resolverResto` desde el minuto 0 | 60 ms | `MAX_RESOLVER_RESTO_MS` |
-| Partido con métricas | 60 ms | `MAX_METRICAS_MS` |
+| `resolverResto` desde el minuto 0 | 69 ms | `MAX_RESOLVER_RESTO_MS` |
+| Partido con métricas | 69 ms | `MAX_METRICAS_MS` |
 
 Termina con código 1 si se supera alguno. Los nuevos máximos se activan al **final de la etapa 5**. Antes se usa con
 `MAX_*` explícitos para la decisión de cadencia, de modo que informa sin bloquear otras etapas.

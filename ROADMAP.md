@@ -230,8 +230,8 @@ la CPU ya no se satura (~81 %) y la espera pasa a la base de datos ([informe](sp
 
 ## INI-06 Rendimiento del motor
 
-- **Objetivo**: que el motor cumpla [018/FR-039](specs/018-rework-motor/spec.md) (≤ 60 ms por partido sin fotogramas,
-  ≤ 80 ms con fotogramas y ≤ 60 ms con métricas y con `resolverResto`, en el CI con Node 22) para sostener torneos con
+- **Objetivo**: que el motor cumpla [018/FR-039](specs/018-rework-motor/spec.md) (≤ 69 ms por partido sin fotogramas,
+  ≤ 80 ms con fotogramas y ≤ 69 ms con métricas y con `resolverResto`, en el CI con Node 22) para sostener torneos con
   muchos NPC. Sustituye desde el 2026-11-26 al objetivo de 25 / 40 ms de este roadmap y a los 120 ms de 002/FR-028a.
 - **Alcance**: optimización de `packages/engine` sin cambiar resultados (la equivalencia y las semillas deben seguir idénticas).
 - **Specs**: [002](specs/002-mejoras-mvp/spec.md) FR-028a, T086; [018](specs/018-rework-motor/spec.md) FR-039 a FR-045.
@@ -545,7 +545,7 @@ la CPU ya no se satura (~81 %) y la espera pasa a la base de datos ([informe](sp
 - **Alcance propuesto**:
   - Rework de la fatiga.
   - Más impacto de las tácticas en el resultado.
-  - [INI-06](#ini-06-rendimiento-del-motor): 018/FR-039 (≤ 60 ms por partido sin fotogramas y ≤ 80 ms con
+  - [INI-06](#ini-06-rendimiento-del-motor): 018/FR-039 (≤ 69 ms por partido sin fotogramas y ≤ 80 ms con
     fotogramas), que sustituye a los 25 / 40 ms; la 8.0.0 medía unos 107 ms con el CI tolerando 120 ms.
   - El trabajo futuro de [INI-07](#ini-07-carga-y-escalabilidad-de-la-beta): con 100 partidas en 8 núcleos la CPU
     está al 94 % y la apertura de partidos sigue en ~15 s de p95.

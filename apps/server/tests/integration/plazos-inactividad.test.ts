@@ -70,16 +70,18 @@ describe('plazos e inactividad (spec 019)', () => {
     const { a, b, id } = await compartida(5);
     const ws = await ClienteWs.conectar(srv.urlWs, id, a.cookie);
     const parar = seguirSiempre(ws);
+    const primera = (await jornadaAbierta(id, a)).numero;
     srv.reloj.avanzar(5 * MIN + 1000);
-    await hasta(async () => (await torneo(srv, id, a)).plazosSinJugar === 1 && !!(await jornadaAbierta(id, a)));
+    // La cuenta sube antes de que cierre la primera jornada: se espera a que esté abierta la siguiente.
+    const siguiente = async () => {
+      const j = await jornadaAbierta(id, a);
+      return j && j.numero !== primera ? j : undefined;
+    };
+    await hasta(async () => (await torneo(srv, id, a)).plazosSinJugar === 1 && !!(await siguiente()));
     expect((await torneo(srv, id, a)).plazosSinJugar).toBe(1);
     expect((await torneo(srv, id, b)).plazosSinJugar).toBe(1);
     // A abre su partido de la jornada 2; B no hace nada.
-    let j = await jornadaAbierta(id, a);
-    for (let i = 0; i < 20 && !j; i++) {
-      await espera(100);
-      j = await jornadaAbierta(id, a);
-    }
+    const j = await siguiente();
     const c = await srv.gestor.obtenerOError(id);
     const pa = c.participanteDeUsuario(a.id)!.id;
     const pb = c.participanteDeUsuario(b.id)!;
