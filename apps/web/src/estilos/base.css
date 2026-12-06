@@ -4902,7 +4902,7 @@ html {
   aspect-ratio: 640 / 1000;
   max-height: 70vh;
   border-radius: var(--radio, 8px);
-  background: var(--color-cesped, #2f6b3a);
+  background: var(--cesped);
 }
 
 .ruleta-hueco {
@@ -4940,12 +4940,12 @@ html {
   --cesped-imagen: url(/cosmeticos/cespedes/cesped-original.webp);
   --cesped-imagen-h: url(/cosmeticos/cespedes/cesped-original-h.webp);
   --cesped-textura:
-    radial-gradient(ellipse 90% 70% at 50% 50%, transparent 40%, rgb(0 0 0 / 45%) 100%),
+    var(--cesped-vineta),
     var(--cesped-grano) 0 0 / 160px 160px,
     var(--cesped-briznas) 0 0 / 200px 200px,
     repeating-linear-gradient(0deg, var(--cesped) 0 8.33%, var(--cesped-franja) 8.33% 16.66%);
   --cesped-textura-horizontal:
-    radial-gradient(ellipse 70% 90% at 50% 50%, transparent 40%, rgb(0 0 0 / 45%) 100%),
+    var(--cesped-vineta-horizontal),
     var(--cesped-grano) 0 0 / 160px 160px,
     var(--cesped-briznas) 0 0 / 200px 200px,
     repeating-linear-gradient(90deg, var(--cesped) 0 8.33%, var(--cesped-franja) 8.33% 16.66%);

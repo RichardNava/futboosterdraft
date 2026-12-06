@@ -93,14 +93,17 @@
   /* Textura del césped (FR-050): grano fino y briznas alargadas en el sentido del corte, sobre las franjas. */
   --cesped-grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0.12 0 0 0 0 0 1.4 0 0 0 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   --cesped-briznas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.12 0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.78 0 0 0 0 0.95 0 0 0 0 0.7 0.7 0 0 0 -0.36'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+  /* Viñeta del césped, vertical y tumbada. */
+  --cesped-vineta: radial-gradient(ellipse 90% 70% at 50% 50%, transparent 40%, rgb(0 0 0 / 45%) 100%);
+  --cesped-vineta-horizontal: radial-gradient(ellipse 70% 90% at 50% 50%, transparent 40%, rgb(0 0 0 / 45%) 100%);
   --cesped-textura:
-    radial-gradient(ellipse 90% 70% at 50% 50%, transparent 40%, rgb(0 0 0 / 45%) 100%),
+    var(--cesped-vineta),
     var(--cesped-grano) 0 0 / 160px 160px,
     var(--cesped-briznas) 0 0 / 200px 200px,
     repeating-linear-gradient(0deg, var(--cesped) 0 8.33%, var(--cesped-franja) 8.33% 16.66%);
   /* El mismo césped con el campo tumbado: las franjas, en vertical. */
   --cesped-textura-horizontal:
-    radial-gradient(ellipse 70% 90% at 50% 50%, transparent 40%, rgb(0 0 0 / 45%) 100%),
+    var(--cesped-vineta-horizontal),
     var(--cesped-grano) 0 0 / 160px 160px,
     var(--cesped-briznas) 0 0 / 200px 200px,
     repeating-linear-gradient(90deg, var(--cesped) 0 8.33%, var(--cesped-franja) 8.33% 16.66%);

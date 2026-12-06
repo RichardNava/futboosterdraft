@@ -1388,7 +1388,7 @@
   display: inline-block;
   width: 48px;
   height: 72px;
-  border-radius: 6px;
+  border-radius: var(--radio);
   object-fit: cover;
 }
 
@@ -1398,12 +1398,12 @@
 }
 
 .miniatura-dorso.por-defecto {
-  background: linear-gradient(160deg, #1f5a3d, #0a1f15 60%, #05110b);
-  border: 2px solid #b7ff2c;
+  background: var(--color-panel);
+  border: 2px solid var(--color-accion);
 }
 
 .miniatura-marco.por-defecto {
-  border: 3px solid var(--color-borde-control, #707072);
+  border: 3px solid var(--color-borde-control);
 }
 
 .previsualizacion-dorso .carta-boca-abajo {
