@@ -7,11 +7,18 @@ import { iniciarServidorPruebas, type ServidorPruebas } from '../helpers/app';
 import { iniciarBdPruebas, type BdPruebas } from '../helpers/bd';
 import { ClienteWs } from '../helpers/clienteWs';
 import { espera } from '../helpers/torneo';
-import { crearRegistrado, peticion } from '../helpers/usuarios';
+import { darModo } from '../helpers/economia';
+import { crearRegistrado as registrar, peticion } from '../helpers/usuarios';
 
 describe('Modo Ruleta (spec 019)', () => {
   let bd: BdPruebas;
   let srv: ServidorPruebas;
+  /** Spec 019, ronda 4: la Ruleta se compra aparte; aquí cada cuenta la tiene. */
+  const crearRegistrado = async (url: string) => {
+    const u = await registrar(url);
+    await darModo(bd.db, u.id);
+    return u;
+  };
 
   beforeAll(async () => {
     bd = await iniciarBdPruebas();
@@ -65,7 +72,7 @@ describe('Modo Ruleta (spec 019)', () => {
     for (let i = 0; i < 40; i++) {
       const p = (await peticion(srv.url, `/api/partidas/${id}`, { cookie: a.cookie })).cuerpo;
       if (p.estado === 'en_torneo') break;
-      srv.reloj.avanzar(46_000);
+      srv.reloj.avanzar(40_000);
       await espera(150);
     }
     expect(ws.recibidos.some((m) => m.t === 'ruleta.eleccion_auto')).toBe(true);

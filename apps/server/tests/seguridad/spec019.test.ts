@@ -6,7 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { sql } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { iniciarBdPruebas, type BdPruebas } from '../helpers/bd';
-import { fijarSaldo } from '../helpers/economia';
+import { darModo, darPase, fijarSaldo } from '../helpers/economia';
 import { esperarEstado } from '../helpers/partidas';
 import { ClienteWs, crearRegistrado, iniciarServidorAtaque, peticion, type ServidorAtaque, type UsuarioPrueba } from './ayudas';
 
@@ -60,6 +60,7 @@ describe('spec 019: salas, apuestas, recompensas, Ruleta y copias', () => {
   it('SEG-000: apostar sin saldo suficiente', async () => {
     const a = await crearRegistrado(s.url);
     await peticion(s.url, '/api/coleccion', { cookie: a.cookie });
+    await darPase(bd.db, a.id);
     const r = await peticion(s.url, '/api/partidas', { cookie: a.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, plazasHumanas: 2, modalidad: 'compartida', apuesta: 20 } });
     expect(r.estado).toBe(422);
     expect(r.cuerpo.error.codigo).toBe('SALDO_INSUFICIENTE');
@@ -69,8 +70,14 @@ describe('spec 019: salas, apuestas, recompensas, Ruleta y copias', () => {
     const a = await crearRegistrado(s.url);
     await peticion(s.url, '/api/coleccion', { cookie: a.cookie });
     await fijarSaldo(bd.db, a.id, 100);
+    await darPase(bd.db, a.id);
     const p = await publica(a, { apuesta: 10, plazasHumanas: 2 });
     const b = await crearRegistrado(s.url);
+    // Spec 019, ronda 4: sin el pase premium no se entra en una sala con apuesta.
+    const sinPase = await peticion(s.url, `/api/partidas/${p.id}/unirse`, { metodo: 'POST', cookie: b.cookie, cuerpo: { apuestaAceptada: 10 } });
+    expect(sinPase.estado).toBe(403);
+    expect(sinPase.cuerpo.error.codigo).toBe('APUESTA_SOLO_PREMIUM');
+    await darPase(bd.db, b.id);
     for (const cuerpo of [undefined, { apuestaAceptada: 0 }, { apuestaAceptada: 1 }]) {
       const r = await peticion(s.url, `/api/partidas/${p.id}/unirse`, { metodo: 'POST', cookie: b.cookie, ...(cuerpo ? { cuerpo } : {}) });
       expect(r.estado).toBe(409);
@@ -93,8 +100,48 @@ describe('spec 019: salas, apuestas, recompensas, Ruleta y copias', () => {
     expect(movs).toEqual([{ motivo: 'bote', n: 1 }, { motivo: 'recompensa_torneo', n: 1 }]);
   });
 
+  it('SEG-000 (ronda 4): crear una Ruleta sin el modo, apostar sin pase o pagar un dorso con fragmentos', async () => {
+    const a = await crearRegistrado(s.url);
+    await peticion(s.url, '/api/coleccion', { cookie: a.cookie });
+    await fijarSaldo(bd.db, a.id, 5000);
+    const ruleta = await peticion(s.url, '/api/partidas', { cookie: a.cookie, cuerpo: { modo: 'ruleta', numParticipantes: 4, plazasHumanas: 1, ruleta: { tipo: 'comun', formacion: '4-3-3', estadoForma: true } } });
+    expect(ruleta.estado).toBe(403);
+    expect(ruleta.cuerpo.error.codigo).toBe('MODO_NO_ADQUIRIDO');
+    const apuesta = await peticion(s.url, '/api/partidas', { cookie: a.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, plazasHumanas: 2, modalidad: 'compartida', apuesta: 5 } });
+    expect(apuesta.estado).toBe(403);
+    expect(apuesta.cuerpo.error.codigo).toBe('APUESTA_SOLO_PREMIUM');
+    const catalogo = (await peticion(s.url, '/api/cosmeticos', { cookie: a.cookie })).cuerpo as { cosmeticos: { id: string; tipo: string; gratuito: boolean }[] };
+    const dorso = catalogo.cosmeticos.find((c) => c.tipo === 'dorso' && !c.gratuito);
+    if (dorso) {
+      const r = await peticion(s.url, `/api/tienda/cosmeticos/${dorso.id}/comprar`, { cookie: a.cookie, cuerpo: { idCompra: randomUUID(), moneda: 'fragmentos' } });
+      expect(r.estado).toBe(422);
+      expect(r.cuerpo.error.codigo).toBe('MONEDA_NO_ADMITIDA');
+    }
+    // Comprado el modo, la Ruleta se crea; una segunda compra no cobra.
+    const idCompra = randomUUID();
+    expect((await peticion(s.url, '/api/tienda/modos/ruleta/comprar', { cookie: a.cookie, cuerpo: { idCompra, moneda: 'fragmentos' } })).estado).toBe(200);
+    const otra = await peticion(s.url, '/api/tienda/modos/ruleta/comprar', { cookie: a.cookie, cuerpo: { idCompra: randomUUID(), moneda: 'fragmentos' } });
+    expect(otra.cuerpo.error.codigo).toBe('MODO_ADQUIRIDO');
+    const ok = await peticion(s.url, '/api/partidas', { cookie: a.cookie, cuerpo: { modo: 'ruleta', numParticipantes: 4, plazasHumanas: 1, ruleta: { tipo: 'comun', formacion: '4-3-3', estadoForma: true } } });
+    expect(ok.estado).toBe(201);
+  });
+
+  it('SEG-000 (ronda 4): cambiar la sala sin ser el anfitrión', async () => {
+    const [a, b] = [await crearRegistrado(s.url), await crearRegistrado(s.url)];
+    const p = (await peticion(s.url, '/api/partidas', { cookie: a.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, plazasHumanas: 2 } })).cuerpo;
+    await peticion(s.url, `/api/partidas/${p.id}/unirse`, { metodo: 'POST', cookie: b.cookie });
+    const r = await peticion(s.url, `/api/partidas/${p.id}/sala`, { metodo: 'PUT', cookie: b.cookie, cuerpo: { publica: true } });
+    expect(r.estado).toBe(403);
+    const mala = await peticion(s.url, `/api/partidas/${p.id}/sala`, { metodo: 'PUT', cookie: a.cookie, cuerpo: { plazoJornadaMin: 7 } });
+    expect(mala.estado).toBe(400);
+    const bien = await peticion(s.url, `/api/partidas/${p.id}/sala`, { metodo: 'PUT', cookie: a.cookie, cuerpo: { publica: true, modalidad: 'compartida', plazoJornadaMin: 15 } });
+    expect(bien.estado).toBe(200);
+    expect(bien.cuerpo).toMatchObject({ publica: true, modalidad: 'compartida', plazoJornadaMin: 15 });
+  });
+
   it('SEG-000: elegir en la Ruleta una carta no ofrecida o un hueco que no le corresponde', async () => {
     const a = await crearRegistrado(s.url);
+    await darModo(bd.db, a.id);
     const p = (await peticion(s.url, '/api/partidas', { cookie: a.cookie, cuerpo: { modo: 'ruleta', numParticipantes: 4, plazasHumanas: 1, ruleta: { tipo: 'comun', formacion: '4-3-3', estadoForma: true } } })).cuerpo;
     const ws = await ClienteWs.conectar(s.urlWs, p.id, a.cookie);
     await ws.esperar('estado');

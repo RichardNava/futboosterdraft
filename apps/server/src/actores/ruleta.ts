@@ -29,6 +29,7 @@ import {
   type FormacionId,
   type NivelNPC,
   type Tirada,
+  DURACION_RONDA_RULETA_MS,
 } from '@fbd/domain';
 import { inArray } from 'drizzle-orm';
 import { colecciones as tablaColecciones } from '../persistencia/esquema/index';
@@ -119,7 +120,8 @@ async function abrirRonda(c: ControladorPartida, ctx: ContextoComando): Promise<
   const { estado, tiradas } = tirarRonda(r.estado, r.pool, semillaRuleta(c));
   r.estado = estado;
   r.tiradas = tiradas;
-  r.venceEn = reloj.ahora() + (c.partida.tiempos as { turnoDraftS: number }).turnoDraftS * 1000;
+  // Spec 019, ronda 4: giro, lectura y volteo de las cartas, y después 30 s para elegir.
+  r.venceEn = reloj.ahora() + DURACION_RONDA_RULETA_MS;
   await db.transaction(async (tx) => {
     await repoDraft.guardarTiradas(
       c.id,

@@ -9,6 +9,7 @@ import { Icono } from '../componentes/Icono';
 import { Fragmentos } from '../componentes/Fragmentos';
 import { formatoFragmentos } from '../componentes/DialogoPagoPrueba';
 import { SelectorTramos } from '../componentes/SelectorTramos';
+import { Conmutador } from '../componentes/Conmutador';
 import { SobreDecorativo } from '../componentes/SobreDecorativo';
 import { mostrarAviso } from '../estado/avisos';
 import { useSesion } from '../estado/sesion';
@@ -24,7 +25,6 @@ import {
 } from '../textos/niveles';
 
 type Modo = 'liga' | 'playoff' | 'mixto' | 'duelos' | 'ruleta';
-type Modalidad = 'compartida' | 'independiente';
 
 const PARTICIPANTES: Record<Modo, number[]> = {
   liga: [4, 5, 6, 7, 8],
@@ -34,16 +34,6 @@ const PARTICIPANTES: Record<Modo, number[]> = {
   ruleta: [4],
 };
 
-/** Plazos por jornada de la modalidad compartida (spec 019, FR-041). */
-const PLAZOS: { min: number; etiqueta: string }[] = [
-  { min: 5, etiqueta: '5 min' },
-  { min: 15, etiqueta: '15 min' },
-  { min: 60, etiqueta: '1 h' },
-  { min: 240, etiqueta: '4 h' },
-  { min: 720, etiqueta: '12 h' },
-  { min: 1440, etiqueta: '24 h' },
-];
-
 /** Formulario de creación de partida (T052; FR-001). */
 export function CrearPartida() {
   const usuario = useSesion((s) => s.usuario);
@@ -51,10 +41,7 @@ export function CrearPartida() {
   const esInvitado = usuario?.tipo === 'invitado';
   const [modo, setModo] = useState<Modo>('liga');
   const [numParticipantes, setNumParticipantes] = useState(4);
-  const [plazo, setPlazo] = useState(60);
-  // Spec 019: sala pública, modalidad, apuesta y tipo de ruleta.
-  const [publica, setPublica] = useState(false);
-  const [modalidadElegida, setModalidad] = useState<Modalidad | null>(null);
+  // Spec 019: apuesta y tipo de ruleta. Ronda 4: «Jugar con personas» (pública, modalidad y plazo) pasa a la sala.
   const [apuesta, setApuesta] = useState(0);
   const [tipoRuleta, setTipoRuleta] = useState<'comun' | 'individual'>('comun');
   const [npc, setNpc] = useState<NivelNPC[]>([]);
@@ -81,6 +68,8 @@ export function CrearPartida() {
       ? `Para elegir la rareza del draft, paga ${costeRareza} fragmentos por este torneo o activa el pase premium, que desbloquea todos los niveles.`
       : 'Regístrate para elegir la rareza del draft: con una cuenta puedes pagarla por torneo o activar el pase premium.';
 
+  // Spec 019, ronda 4: la Ruleta se compra aparte en la tienda («Modos de juego»).
+  const ruletaBloqueada = esInvitado || (niveles !== null && !niveles.modos?.includes('ruleta'));
   const cambiarModo = (m: Modo) => {
     setModo(m);
     if (!PARTICIPANTES[m].includes(numParticipantes)) setNumParticipantes(PARTICIPANTES[m][0]!);
@@ -89,10 +78,9 @@ export function CrearPartida() {
   // Un invitado juega solo contra la IA: todas las demás plazas son NPC.
   const maxNpc = numParticipantes - 1;
   const plazasHumanas = esInvitado ? 1 : numParticipantes - Math.min(npc.length, maxNpc);
-  // FR-040: con una plaza humana no se elige; privada → independiente, pública → compartida; la apuesta obliga a compartida.
+  // FR-040: la modalidad se elige en la sala; la apuesta (solo con el pase premium) obliga a la compartida.
   const variasPersonas = plazasHumanas > 1;
   const conApuesta = variasPersonas && !!niveles?.apuestas && apuesta > 0;
-  const modalidad: Modalidad = conApuesta ? 'compartida' : (modalidadElegida ?? (publica ? 'compartida' : 'independiente'));
   const ruleta = modo === 'ruleta';
   const plazoInvalido = false;
 
@@ -108,9 +96,7 @@ export function CrearPartida() {
         cuerpo: {
           modo,
           numParticipantes,
-          ...(!esInvitado ? { plazoJornadaMin: plazo, publica } : {}),
-          ...(variasPersonas ? { modalidad } : {}),
-          ...(conApuesta && modalidad === 'compartida' ? { apuesta } : {}),
+          ...(conApuesta ? { modalidad: 'compartida', apuesta } : {}),
           ...(ruleta ? { ruleta: { tipo: tipoRuleta, formacion: '4-3-3', estadoForma: true } } : {}),
           npc: npc.slice(0, maxNpc).map((nivel) => ({ nivel })),
           dificultad,
@@ -129,6 +115,8 @@ export function CrearPartida() {
           ? `No tienes fragmentos suficientes para la apuesta y el nivel de rareza: te faltan ${String(d.faltan)}.`
           : err instanceof ErrorApi && err.codigo === 'SALDO_INSUFICIENTE'
           ? `Este nivel cuesta ${String(d.precio)} fragmentos y tienes ${String(d.saldo)}: te faltan ${String(d.faltan)}.`
+          : err instanceof ErrorApi && err.codigo === 'MODO_NO_ADQUIRIDO'
+            ? 'La Ruleta se compra en la tienda, en «Modos de juego».'
           : err instanceof ErrorApi
             ? err.message
             : 'No se ha podido crear la partida. Comprueba la conexión y vuelve a intentarlo.',
@@ -153,16 +141,27 @@ export function CrearPartida() {
           <div className="crear-columna">
             <fieldset className="losetas crear-modo">
               <legend>Modo de juego</legend>
-              {(['liga', 'playoff', 'mixto', 'duelos', 'ruleta'] as const).map((m) => (
-                <label key={m} className="loseta" data-ayuda={DETALLE_MODO[m]}>
-                  <input type="radio" name="modo" checked={modo === m} onChange={() => cambiarModo(m)} />
-                  <Icono nombre={ICONO_MODO[m]} tamano={26} className="loseta-icono" />
-                  <span className="loseta-texto">
-                    <strong>{ETIQUETA_MODO[m]}</strong>{' '}
-                    <span className="nota ayuda-en-sitio">{DETALLE_MODO[m]}</span>
-                  </span>
-                </label>
-              ))}
+              {(['liga', 'playoff', 'mixto', 'duelos', 'ruleta'] as const).map((m) => {
+                const bloqueado = m === 'ruleta' && ruletaBloqueada;
+                const ayuda = bloqueado
+                  ? `${DETALLE_MODO[m]} ${esInvitado ? 'Regístrate y cómpralo' : 'Cómpralo'} en la tienda, en «Modos de juego».`
+                  : DETALLE_MODO[m];
+                return (
+                  <label key={m} className="loseta" data-ayuda={ayuda} data-bloqueada={bloqueado || undefined}>
+                    <input type="radio" name="modo" checked={modo === m} disabled={bloqueado} onChange={() => cambiarModo(m)} />
+                    <Icono nombre={bloqueado ? 'candado' : ICONO_MODO[m]} tamano={26} className="loseta-icono" />
+                    <span className="loseta-texto">
+                      <strong>{ETIQUETA_MODO[m]}</strong>{' '}
+                      {bloqueado && !esInvitado && (
+                        <Link to="/tienda?seccion=modos" className="loseta-comprar">
+                          Desbloquear
+                        </Link>
+                      )}
+                      <span className="nota ayuda-en-sitio">{ayuda}</span>
+                    </span>
+                  </label>
+                );
+              })}
             </fieldset>
 
             <fieldset className="crear-rivales" data-ayuda={AYUDA_RIVALES}>
@@ -246,12 +245,11 @@ export function CrearPartida() {
               <fieldset className="crear-ruleta" data-ayuda={AYUDA_RULETA}>
                 <legend>Ruleta</legend>
                 <p className="nota ayuda-en-sitio">{AYUDA_RULETA}</p>
-                <SelectorTramos
-                  titulo="Tipo de ruleta"
-                  tramos={[
-                    { valor: 'comun', etiqueta: 'Común', descripcion: 'Todos giran la misma ruleta: lo que sale se quita para todos.' },
-                    { valor: 'individual', etiqueta: 'Individual', descripcion: 'Cada uno gira su copia de la ruleta: lo que sale solo se quita de la suya.' },
-                  ]}
+                {/* Ronda 4: interruptor en lugar del deslizador. */}
+                <Conmutador
+                  etiqueta="Tipo de ruleta"
+                  izquierda={{ valor: 'comun', etiqueta: 'Común', ayuda: 'Común: todos giran la misma ruleta y lo que sale se quita para todos.' }}
+                  derecha={{ valor: 'individual', etiqueta: 'Individual', ayuda: 'Individual: cada uno gira su copia de la ruleta y lo que sale solo se quita de la suya.' }}
                   valor={tipoRuleta}
                   onCambio={setTipoRuleta}
                 />
@@ -330,56 +328,24 @@ export function CrearPartida() {
             </fieldset>
             )}
 
-            <fieldset className="crear-ritmo" data-ayuda={AYUDA_RITMO}>
-              <legend>Jugar con personas</legend>
-              <p className="nota ayuda-en-sitio">{AYUDA_RITMO}</p>
-              {esInvitado ? (
-                <p className="nota">Regístrate para jugar torneos con otras personas.</p>
-              ) : (
-                <>
-                  <label className="crear-interruptor" data-ayuda="Tu torneo aparece en «Buscar torneos» para que se una cualquiera; empieza al llenarse o cuando pulses «Empezar».">
-                    <input type="checkbox" role="switch" checked={publica} onChange={(e) => setPublica(e.target.checked)} />
-                    Buscar jugadores
-                  </label>
-                  {variasPersonas && (
-                    <SelectorTramos
-                      titulo="Modalidad"
-                      tramos={[
-                        { valor: 'independiente', etiqueta: 'Independiente', descripcion: 'Tras el draft, cada uno juega su copia del torneo a su ritmo contra los equipos de los demás.', desactivado: conApuesta },
-                        { valor: 'compartida', etiqueta: 'Compartida', descripcion: 'Un solo torneo para todos, con un plazo para jugar cada jornada.' },
-                      ]}
-                      valor={modalidad}
-                      onCambio={setModalidad}
-                    />
+            {/* Ronda 4: «Jugar con personas» está en la sala; aquí solo queda la apuesta, que se retiene al crear (FR-031). */}
+            {!esInvitado && variasPersonas && niveles?.apuestas && (
+              <fieldset className="crear-ritmo" data-ayuda={AYUDA_APUESTA}>
+                <legend>Apuesta</legend>
+                <p className="nota ayuda-en-sitio">{AYUDA_APUESTA}</p>
+                <label className="crear-apuesta" data-ayuda={AYUDA_APUESTA}>
+                  <span className="crear-plazo-etiqueta">
+                    Apuesta: {apuesta > 0 ? <Fragmentos cantidad={apuesta} /> : 'sin apuesta'}
+                  </span>
+                  <input type="range" min={0} max={20} value={apuesta} onChange={(e) => setApuesta(Number(e.target.value))} aria-valuetext={`${apuesta} fragmentos`} />
+                  {niveles.saldo !== null && (
+                    <span className="nota ayuda-campo">
+                      Tienes <Fragmentos cantidad={niveles.saldo} />
+                    </span>
                   )}
-                  {variasPersonas && modalidad === 'compartida' && (
-                    <label className="crear-plazo">
-                      <span className="crear-plazo-etiqueta">Plazo por jornada</span>
-                      <select value={plazo} onChange={(e) => setPlazo(Number(e.target.value))}>
-                        {PLAZOS.map((p) => (
-                          <option key={p.min} value={p.min}>
-                            {p.etiqueta}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  )}
-                  {variasPersonas && niveles?.apuestas && (
-                    <label className="crear-apuesta" data-ayuda="Cada persona aporta lo mismo al unirse; el mejor humano del torneo se lleva el bote. Apostar obliga a la modalidad compartida.">
-                      <span className="crear-plazo-etiqueta">
-                        Apuesta: {apuesta > 0 ? <Fragmentos cantidad={apuesta} /> : 'sin apuesta'}
-                      </span>
-                      <input type="range" min={0} max={20} value={apuesta} onChange={(e) => setApuesta(Number(e.target.value))} aria-valuetext={`${apuesta} fragmentos`} />
-                      {niveles.saldo !== null && (
-                        <span className="nota ayuda-campo">
-                          Tienes <Fragmentos cantidad={niveles.saldo} />
-                        </span>
-                      )}
-                    </label>
-                  )}
-                </>
-              )}
-            </fieldset>
+                </label>
+              </fieldset>
+            )}
 
           </div>
 
@@ -414,10 +380,12 @@ export function CrearPartida() {
               <dt>Draft</dt>
               <dd>{ruleta ? '11 tiradas de ruleta' : '3 sobres de 8 cartas'}</dd>
             </div>
-            {variasPersonas && (
+            {conApuesta && (
               <div>
-                <dt>Modalidad</dt>
-                <dd>{modalidad === 'compartida' ? `Compartida · ${PLAZOS.find((p) => p.min === plazo)?.etiqueta ?? ''}` : 'Independiente'}</dd>
+                <dt>Apuesta</dt>
+                <dd>
+                  <Fragmentos cantidad={apuesta} /> · compartida
+                </dd>
               </div>
             )}
           </dl>
@@ -431,7 +399,7 @@ export function CrearPartida() {
           ayuda: 'Crea la partida y abre la sala, donde esperas a los demás o empiezas el draft.',
         }}
         estado={
-          <span className="solo-ancho">Pasa el cursor por cada opción o mueve los deslizadores para ver aquí qué significa.</span>
+          <span className="solo-ancho">Pasa el cursor por cada opción para ver aquí qué significa. Invitar a otras personas y la modalidad se eligen en la sala.</span>
         }
       />
     </main>
@@ -465,5 +433,5 @@ const AYUDA_RIVALES =
   'Decide el nivel de los NPC que rellenan plazas; los que añadas tú conservan su nivel. El relleno automático nunca usa el nivel PRO: solo tú, como anfitrión, puedes elegirlo.';
 const AYUDA_RAREZA =
   'Cuántas cartas de cada nivel lleva cada sobre del draft. Es igual para todos los equipos de la partida.';
-const AYUDA_RITMO =
-  'Solo el draft se juega a la vez. En la modalidad independiente cada persona juega su copia del torneo a su ritmo; en la compartida, cada jornada tiene un plazo para jugar tu partido.';
+const AYUDA_APUESTA =
+  'Con el pase premium: cada persona aporta lo mismo al unirse y el mejor humano del torneo se lleva el bote. Apostar obliga a la modalidad compartida. Invitar, publicar el torneo y la modalidad se eligen en la sala.';

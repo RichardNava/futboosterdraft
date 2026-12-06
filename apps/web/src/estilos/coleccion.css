@@ -541,6 +541,45 @@
   color: var(--color-oro);
 }
 
+/* Spec 019, ronda 4: modos de juego que se compran aparte (la Ruleta). */
+.tienda-modos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  gap: var(--espacio-4);
+}
+
+.tienda-modo {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--espacio-5);
+  border: 1px solid var(--color-accion);
+  background-image: var(--degradado-panel-destacado);
+}
+
+.tienda-modo-icono {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--color-accion-tenue);
+  color: var(--color-accion);
+}
+
+.tienda-modo-texto {
+  display: grid;
+  gap: var(--espacio-2);
+}
+
+.tienda-modo-texto :is(h3, p) {
+  margin: 0;
+}
+
+.tienda-modo-texto p {
+  max-width: 60ch;
+  color: var(--color-texto-suave);
+}
+
 .tienda-sobre {
   grid-template-columns: minmax(80px, 140px) minmax(0, 1fr);
   align-items: center;

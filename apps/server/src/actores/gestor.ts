@@ -15,6 +15,7 @@ import {
   parametrosActuales,
   plazasHumanasEfectivas,
   premiumActivo,
+  esModoDePago,
   repartoDe,
   rellenarConNPC,
   validarConfigPartida,
@@ -207,6 +208,12 @@ export class GestorPartidas {
     // Spec 019 (FR-036): con el ajuste apagado no se crean torneos con apuesta; los ya creados siguen sus reglas.
     const apuesta = config.apuesta ?? 0;
     if (apuesta > 0 && !(await ajustes.apuestasActivadas())) throw errores.conflicto('APUESTAS_APAGADAS', 'Las apuestas están desactivadas');
+    // Spec 019, ronda 4: apostar exige el pase premium; la Ruleta, haber comprado el modo en la tienda.
+    const conPase = async () => usuario.tipo === 'registrado' && premiumActivo(await economia.estadoPremium(usuario.id), this.servicios.reloj.ahora());
+    if (apuesta > 0 && !(await conPase())) throw errores.prohibido('APUESTA_SOLO_PREMIUM', 'Las apuestas son para cuentas con el pase premium');
+    if (esModoDePago(config.modo) && (usuario.tipo !== 'registrado' || !(await economia.modosDe(usuario.id)).has(config.modo))) {
+      throw errores.prohibido('MODO_NO_ADQUIRIDO', 'Este modo de juego se compra en la tienda, en «Modos de juego»');
+    }
 
     // Acceso al nivel (FR-019): el ajuste y el pase se leen ahora; lo que cambie después no afecta a esta partida.
     const acceso = accesoNivelRareza({

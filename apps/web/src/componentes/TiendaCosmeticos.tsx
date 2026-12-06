@@ -12,7 +12,7 @@ import { useAspecto } from '../estado/aspecto';
 import { mostrarAviso } from '../estado/avisos';
 import { reproducir } from '../sonido/sonido';
 import { useCatalogoCosmeticos, useCosmeticos } from '../estado/cosmeticos';
-import { NIVELES, type Nivel } from '@fbd/domain';
+import { NIVELES, TIPOS_SOLO_EUROS, type Nivel, type TipoCosmetico } from '@fbd/domain';
 import { ETIQUETA_NIVEL } from '../textos/niveles';
 import { estiloDatosCesped } from './aspectoCosmetico';
 import { useSaldo } from '../estado/saldo';
@@ -280,8 +280,11 @@ export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre',
   const comprarCosmetico = (c: Cosmetico) => {
     if (c.poseido) return <span className="sello-adquirida pequeno">Comprado</span>;
     const falta = invitado ? 0 : c.precioFragmentos! - saldo;
+    // Spec 019, ronda 4: los dorsos solo se venden en euros.
+    const soloEuros = TIPOS_SOLO_EUROS.has(c.tipo as TipoCosmetico);
     return (
       <span className="acciones">
+        {!soloEuros && (
         <button
           type="button"
           className="secundario precio-fragmentos"
@@ -299,6 +302,7 @@ export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre',
         >
           <Fragmentos cantidad={c.precioFragmentos!} />
         </button>
+        )}
         <BotonEuros pagoEuros={catalogo.pagoEuros} onClick={() => abrir({ tipo: 'cosmetico', cosmetico: c, moneda: 'eur' })}>
           {formatoEuros.format(c.precioCentimos! / 100)}
         </BotonEuros>

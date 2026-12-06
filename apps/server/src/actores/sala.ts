@@ -7,6 +7,8 @@ import {
   esModoDuelos,
   MINUTOS_ABANDONO_INVITADO,
   PARAMETROS_SALA_PUBLICA,
+  PLAZOS_JORNADA_MIN,
+  premiumActivo,
   rellenarConNPC,
   sortearAsientos,
   transicion,
@@ -85,6 +87,47 @@ export async function configurarDuelos(c: ControladorPartida, ctx: ContextoComan
   return { duelos: nueva };
 }
 
+/** Cambios de la sala que el anfitrión puede hacer antes de empezar (spec 019, ronda 4: «Jugar con personas» en la sala). */
+export interface CambiosSala {
+  /** Solo `true`: «Ser anfitrión» publica la sala en «Buscar torneos»; no se despublica. */
+  publica?: true;
+  modalidad?: 'compartida' | 'independiente';
+  plazoJornadaMin?: number;
+}
+
+/**
+ * El anfitrión publica la sala, cambia la modalidad («Modo de sincronía») o el plazo por jornada mientras la partida sigue
+ * en la sala (spec 019, ronda 4). La apuesta no cambia aquí: se retiene al crear y al unirse (FR-031). Publicar deja la
+ * búsqueda y programa la caducidad de 60 min y la ausencia del anfitrión (R4). Idempotente.
+ */
+export async function configurarSala(c: ControladorPartida, ctx: ContextoComando, usuarioId: string, cambios: CambiosSala): Promise<void> {
+  if (!c.esAnfitrion(usuarioId)) throw errores.prohibido('SOLO_ANFITRION', 'Solo el anfitrión puede cambiar la sala');
+  if (c.partida.estado !== 'buscando') throw errores.conflicto('PARTIDA_INICIADA', 'La partida ya ha empezado');
+  if (c.anfitrionEsInvitado) throw errores.prohibido('SOLO_REGISTRADOS', 'Regístrate para jugar torneos con otras personas');
+  if (cambios.modalidad === 'independiente' && c.partida.apuesta > 0) {
+    throw errores.validacion('APUESTA_SOLO_COMPARTIDA', 'Un torneo con apuesta solo puede jugarse en la modalidad compartida');
+  }
+  if (cambios.plazoJornadaMin !== undefined && !(PLAZOS_JORNADA_MIN as readonly number[]).includes(cambios.plazoJornadaMin)) {
+    throw errores.validacion('PLAZO_INVALIDO', 'Plazo por jornada no admitido');
+  }
+  const publicar = cambios.publica === true && !c.partida.publica;
+  const publicadaEn = publicar ? new Date(c.servicios.reloj.ahora()) : c.partida.publicadaEn;
+  const nueva = {
+    ...c.partida,
+    publica: c.partida.publica || publicar,
+    publicadaEn,
+    modalidad: cambios.modalidad ?? c.partida.modalidad,
+    plazoJornadaMin: cambios.plazoJornadaMin ?? c.partida.plazoJornadaMin,
+  };
+  await c.servicios.repoPartidas.guardarSala(c.id, nueva);
+  c.partida = nueva;
+  if (publicar) {
+    c.servicios.temporizadores.cancelar(c.clave('busqueda'));
+    programarBusqueda(c);
+  }
+  emitirSala(c, ctx);
+}
+
 /** Fin de los 60 min de una sala pública sin empezar (spec 019, FR-005). */
 function caducidadSala(c: ControladorPartida): number {
   return (c.partida.publicadaEn ?? c.partida.creadaEn).getTime() + PARAMETROS_SALA_PUBLICA.caducidadMin * 60_000;
@@ -145,6 +188,10 @@ export async function unirse(c: ControladorPartida, ctx: ContextoComando, usuari
   const humanos = c.humanos().length;
   if (c.participantes.length >= c.partida.numParticipantes || humanos >= c.partida.plazasHumanas) {
     throw errores.conflicto('PARTIDA_COMPLETA', 'No quedan plazas libres');
+  }
+  // Spec 019, ronda 4: las apuestas son para cuentas con el pase premium.
+  if (c.partida.apuesta > 0 && !premiumActivo(await c.servicios.economia.estadoPremium(usuarioId), c.servicios.reloj.ahora())) {
+    throw errores.prohibido('APUESTA_SOLO_PREMIUM', 'Este torneo tiene apuesta: para unirte necesitas el pase premium');
   }
   if (c.partida.apuesta > 0 && apuestaAceptada !== c.partida.apuesta) {
     throw errores.conflicto('APUESTA_NO_ACEPTADA', `Este torneo tiene una apuesta de ${c.partida.apuesta} fragmentos: acéptala para unirte`, { apuesta: c.partida.apuesta });

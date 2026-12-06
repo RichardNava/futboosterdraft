@@ -4,6 +4,7 @@
 import {
   ConsultaPublicas,
   CuerpoExpulsar,
+  CuerpoSala,
   CuerpoUnirse,
   type RespuestaPublicas,
   type RespuestaCopias,
@@ -14,7 +15,7 @@ import type { GestorPartidas } from '../actores/gestor';
 import { cambiarEscudo, cambiarNombreEquipo } from '../actores/identidad';
 import { misPartidas } from '../actores/misPartidas';
 import { resultadoEnCopia } from '../actores/copias';
-import { anadirNPC, configurarDuelos, expulsar, iniciar, salir, unirse } from '../actores/sala';
+import { anadirNPC, configurarDuelos, configurarSala, expulsar, iniciar, salir, unirse, type CambiosSala } from '../actores/sala';
 import type { Auth } from '../auth/auth';
 import { crearHooksSesion } from '../auth/rutas';
 import { errores } from './errores';
@@ -85,7 +86,9 @@ export function registrarRutasPartidas(app: FastifyInstance, auth: Auth, gestor:
     const premium = registrado ? await economia.premium(usuario.id) : { activo: false, cortesia: false, fin: null };
     return {
       acceso,
-      apuestas: registrado && (await ajustes.apuestasActivadas()),
+      // Spec 019, ronda 4: apostar exige el pase premium.
+      apuestas: registrado && premium.activo && (await ajustes.apuestasActivadas()),
+      modos: registrado ? [...(await economia.modosDe(usuario.id))] : [],
       premium,
       saldo: registrado ? await economia.saldoDe(usuario.id) : null,
       niveles: NIVELES_RAREZA.map((nivel) => {
@@ -166,6 +169,15 @@ export function registrarRutasPartidas(app: FastifyInstance, auth: Auth, gestor:
     const c = await gestor.obtenerOError(req.params.id);
     const cuerpo = ConfigDuelosEntrada.safeParse(req.body);
     return c.ejecutar((ctx) => configurarDuelos(c, ctx, req.usuario!.id, cuerpo.success ? cuerpo.data : null));
+  });
+
+  // Spec 019, ronda 4: «Jugar con personas» en la sala (publicar, modo de sincronía y plazo), solo el anfitrión.
+  app.put<{ Params: { id: string } }>('/api/partidas/:id/sala', { preHandler: requiereSesion }, async (req) => {
+    const cuerpo = CuerpoSala.safeParse(req.body);
+    if (!cuerpo.success) throw errores.validacion('CUERPO_INVALIDO', 'Cambios de la sala no válidos');
+    const c = await gestor.obtenerOError(req.params.id);
+    await c.ejecutar((ctx) => configurarSala(c, ctx, req.usuario!.id, cuerpo.data as CambiosSala));
+    return gestor.resumen(c, req.usuario!.id);
   });
 
   app.post<{ Params: { id: string } }>('/api/partidas/:id/iniciar', { preHandler: requiereSesion }, async (req) => {

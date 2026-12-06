@@ -27,6 +27,10 @@ import {
   type EstadoPremium as EstadoPremiumDominio,
   calcularRecompensas,
   type ParticipanteRecompensa,
+  esModoDePago,
+  MODOS_DE_PAGO,
+  TIPOS_SOLO_EUROS,
+  type ModoDePago,
 } from '@fbd/domain';
 import type {
   CartaPoseida,
@@ -40,6 +44,7 @@ import type {
   EstadoPremium,
   RespuestaCompraPase,
   RespuestaEntregaFragmentos,
+  RespuestaCompraModo,
 } from '@fbd/protocol';
 import { and, asc, desc, eq, gt, lt, sql } from 'drizzle-orm';
 import { anotarRegistro, conRegistro, type Actor } from '../admin/registro';
@@ -51,6 +56,7 @@ import {
   coleccionesUsuario,
   compras,
   cosmeticosUsuario,
+  modosUsuario,
   movimientosFragmentos,
   partidas,
   pasesPremium,
@@ -102,11 +108,13 @@ function descripcion(motivo: MotivoMovimiento, nombreCarta: string | undefined):
       return 'Apuesta devuelta';
     case 'bote':
       return 'Bote de torneo';
+    case 'compra_modo':
+      return 'Compra de un modo de juego';
   }
 }
 
-type TipoProducto = 'coleccion' | 'sobre' | 'fragmentos' | 'cosmetico' | 'pack_cosmeticos' | 'pase_premium';
-type MotivoCargo = 'compra_sobre' | 'compra_coleccion' | 'compra_cosmetico' | 'compra_pase_premium' | 'nivel_rareza' | 'apuesta_retenida';
+type TipoProducto = 'coleccion' | 'sobre' | 'fragmentos' | 'cosmetico' | 'pack_cosmeticos' | 'pase_premium' | 'modo';
+type MotivoCargo = 'compra_sobre' | 'compra_coleccion' | 'compra_cosmetico' | 'compra_pase_premium' | 'nivel_rareza' | 'apuesta_retenida' | 'compra_modo';
 
 /** Un humano que cobra recompensa: su participante, su cuenta y las cuentas de los rivales que cuentan como humanos. */
 export interface EntradaPagoTorneo {
@@ -458,6 +466,7 @@ export class ServicioEconomia {
       paquetes: p.paquetesFragmentos.map((x) => ({ id: x.id, fragmentos: x.fragmentos, precioCentimos: x.centimos })),
       pagoEuros: this.pagoSimulado,
       pasePremium: await this.productoPase(usuarioId),
+      modos: await this.productosModo(usuarioId),
     };
   }
 
@@ -528,6 +537,8 @@ export class ServicioEconomia {
     const c = this.cosmeticos.cosmetico(cosmeticoId);
     if (!c || !c.activo) throw errores.noEncontrado('PRODUCTO_NO_ENCONTRADO', `No existe el cosmético ${cosmeticoId}`);
     if (c.gratuito) throw errores.regla('COSMETICO_GRATUITO', 'Este cosmético es gratuito: ya lo tienes');
+    // Spec 019, ronda 4: los dorsos solo se venden en euros.
+    if (moneda === 'fragmentos' && TIPOS_SOLO_EUROS.has(c.tipo)) throw errores.regla('MONEDA_NO_ADMITIDA', 'Los dorsos solo se compran con euros');
     const importe = moneda === 'eur' ? c.precioCentimos! : c.precioFragmentos!;
     const r = await this.comprar(usuarioId, idCompra, { tipo: 'cosmetico', id: c.id, moneda, importe }, async (tx) => {
       if ((await this.cosmeticos.poseidos(usuarioId, tx)).has(c.id)) throw errores.conflicto('COSMETICO_POSEIDO', 'Ya tienes este cosmético');
@@ -582,6 +593,38 @@ export class ServicioEconomia {
       return { cartas: [], fragmentos: 0, duplicados: [] };
     });
     return { idCompra, saldo: r.saldo, premium: await this.premium(usuarioId) };
+  }
+
+  // ---------- Modos de juego de pago (spec 019, ronda 4) ----------
+
+  /** Modos de pago que tiene la cuenta. */
+  async modosDe(usuarioId: string, ejecutor: Ejecutor = this.db): Promise<Set<ModoDePago>> {
+    const filas = await ejecutor.select({ modo: modosUsuario.modo }).from(modosUsuario).where(eq(modosUsuario.usuarioId, usuarioId));
+    return new Set(filas.map((f) => f.modo));
+  }
+
+  /** Compra un modo de juego para siempre, con fragmentos o euros (idempotente por `idCompra`). */
+  async comprarModo(usuarioId: string, modo: string, moneda: Moneda, idCompra: string): Promise<RespuestaCompraModo> {
+    if (!esModoDePago(modo)) throw errores.noEncontrado('PRODUCTO_NO_ENCONTRADO', `No existe el modo ${modo}`);
+    const precio = PARAMETROS_ECONOMIA.modosDePago[modo];
+    const importe = moneda === 'eur' ? precio.centimos : precio.fragmentos;
+    const r = await this.comprar(usuarioId, idCompra, { tipo: 'modo', id: modo, moneda, importe }, async (tx) => {
+      if ((await this.modosDe(usuarioId, tx)).has(modo)) throw errores.conflicto('MODO_ADQUIRIDO', 'Ya tienes este modo de juego');
+      if (moneda === 'fragmentos') await this.cobrar(tx, usuarioId, importe, idCompra, 'compra_modo');
+      await tx.insert(modosUsuario).values({ usuarioId, modo, compraId: idCompra });
+      return { cartas: [], fragmentos: 0, duplicados: [] };
+    });
+    return { idCompra, saldo: r.saldo, modos: [...(await this.modosDe(usuarioId))] };
+  }
+
+  private async productosModo(usuarioId: string): Promise<RespuestaTienda['modos']> {
+    const tengo = await this.modosDe(usuarioId);
+    return MODOS_DE_PAGO.map((id) => ({
+      id,
+      precioFragmentos: PARAMETROS_ECONOMIA.modosDePago[id].fragmentos,
+      precioCentimos: PARAMETROS_ECONOMIA.modosDePago[id].centimos,
+      poseido: tengo.has(id),
+    }));
   }
 
   private async productoPase(usuarioId: string): Promise<RespuestaTienda['pasePremium']> {

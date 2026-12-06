@@ -1,17 +1,17 @@
-# Graph Report - futboosterdraft  (2026-12-06)
+# Graph Report - futboosterdraft  (2026-12-07)
 
 ## Corpus Check
-- 1189 files · ~3,497,615 words
+- 1195 files · ~3,503,018 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 24 file(s) not represented in the graph (top: (none) 9, .css 7, .woff2 5)
 
 ## Summary
-- 10731 nodes · 27263 edges · 417 communities (382 shown, 35 thin omitted)
-- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 2698 edges (avg confidence: 0.93)
+- 10777 nodes · 27410 edges · 404 communities (370 shown, 34 thin omitted)
+- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 2706 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5af6b197`
+- Built from commit: `2423595b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,9 +20,9 @@
 - partidoRapido.ts
 - RegistroActores
 - parametros/index.ts
-- juego.ts
+- api
 - Data Model spec 002 (cambios sobre 001)
-- receptor.ts
+- CartaJugador.tsx
 - actores/equipo.ts
 - numpy
 - avanzar modo 'ticks' con hastaTick
@@ -30,17 +30,17 @@
 - objetivos.ts
 - torneo/torneo.ts
 - Inicio.tsx
-- equipo/alineacion.ts
+- domain/src/index.ts
 - package.json
 - imagen
 - domain/src/index.ts
-- Contrato de interfaz — spec 004
+- Pruebas con personas (2026-10-19)
 - Speckit Scripts
-- partida/partida.ts
-- autoAlineacion
+- Ruleta.tsx
+- Research Fase 0 (R1-R17)
 - engine/src/index.ts
-- condiciones.ts
-- domain/src/index.ts
+- ReproduccionPartido.tsx
+- resolver.ts
 - bd.ts
 - Write Swift
 - Nivel
@@ -48,10 +48,10 @@
 - Expo Animation Recipes
 - economia/servicio.ts
 - Escenarios de validación manual
-- crearServidor
+- servicios.ts
 - impacto.ts
-- oferta.ts
-- aperturas.ts
+- equipaciones.ts
+- RepoPerfiles
 - Spec 003 NPC Difficulty
 - renderizador.ts
 - Hardening Controls
@@ -71,8 +71,8 @@
 - Tabla perfiles_usuario
 - expansiones.ts
 - Home — Style Reference
-- Implementation Plan: Virtudes, defectos y nuevo modo de juego
-- api
+- 005-virtudes-defectos/spec.md
+- react
 - Balance Package
 - Tasks: Últimas implementaciones pre-despliegue (fase 1)
 - Tasks: Peso individual de las estadísticas — duelos atacante contra defensor
@@ -84,10 +84,10 @@
 - Speckit Skills
 - crearServidor
 - User Scenarios & Testing *(mandatory)*
-- protocol/src/http/coleccion.ts
+- RelojReproduccion
 - partido003.ts
 - economia/servicio.ts
-- Specification Quality Checklist: Preparación de la base de datos de las cartas, colecciones, fragmentos y tienda
+- generador.ts
 - dependencies
 - opciones.ts
 - scripts
@@ -97,11 +97,11 @@
 - Research — spec 004: mejoras visuales y de diseño
 - sonda014.ts
 - AI Package
-- Checklist de requisitos: Simulación 2D y finalización
+- quite
 - User Scenarios & Testing *(mandatory)*
 - identidadGenerica.ts
 - Engine Package
-- SobreArte
+- `apps/web` (74)
 - ws/partido.ts
 - main
 - loteDecisiones.ts
@@ -109,14 +109,14 @@
 - visibilidad.test.ts
 - contexto.ts
 - Feature Specification: Latencia de apertura de partidos y de entrega de sobres
-- Implementation for User Story 5
+- Research — Fase 0: Retoques visuales
 - calibrarFatiga.ts
 - Resultado de prueba de carga — 1 partida
 - Domain Package
-- repaso-motor.test.ts
+- db.ts
 - motor015.ts
 - Alineacion.tsx
-- interpolacion.ts
+- Lienzo2D.tsx
 - Contrato HTTP y WS: Rework de la tienda
 - Code Review and Quality
 - Web TS Config
@@ -124,11 +124,11 @@
 - Feature Specification: Simulación de partidos en hilos de trabajo
 - server/package.json
 - Escenarios de validación manual
-- descripcion
+- resolverCruce
 - Feature Specification: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos
-- Marco.tsx
+- cliente.ts
 - Spec 002 Engine Ops
-- src/alineacion.ts
+- Rng
 - Server TS Config
 - comprobaciones.ts
 - cesped.ts
@@ -166,11 +166,11 @@
 - T086 Engine Perf
 - T159 Validation
 - actores/ruleta.ts
-- sala.ts
+- gestor.ts
 - Code Review and Quality
 - Fútboosterdraft README
 - Diagnóstico: latencia de apertura y de entrega de sobres
-- Tasks: Expansiones reales
+- Phase 2: Foundational (Blocking Prerequisites)
 - Animation Recipes
 - juego.ts
 - Test-Driven Development
@@ -180,17 +180,17 @@
 - Clarifications
 - Pasarela
 - Worst-Case Catalog
-- equipaciones.ts
+- repos/equipo.ts
 - lineaBase.ts
 - jugarHastaCaer
 - Frontend Design
-- desmarque.test.ts
+- 017-auditoria-seguridad-roles/spec.md
 - Frontend Design
-- ref_node_fs
+- generarCore.ts
 - Data Model — Mejoras de interfaz, simulación y experiencia de juego
 - User Scenarios & Testing *(mandatory)*
 - Feature Specification: Expansiones reales
-- Research: Expansiones reales
+- parametros.ts
 - Worst-Case Catalog
 - Git Workflow and Versioning
 - User Scenarios & Testing *(mandatory)*
@@ -201,7 +201,7 @@
 - Optimization Patterns
 - Contrato HTTP: cambios de la spec 019
 - Animation Audit Playbook
-- 012-mejoras-simulacion-2d/spec.md
+- ROADMAP.md
 - Animation Audit Playbook
 - http/aspecto.ts
 - Git Workflow and Versioning
@@ -236,7 +236,7 @@
 - Debugging and Error Recovery
 - Code Simplification
 - Debugging and Error Recovery
-- scripts
+- Data Model — Virtudes, defectos y nuevo modo de juego
 - Glossary
 - Interview Me
 - Planning and Task Breakdown
@@ -284,8 +284,8 @@
 - Component Building Principles
 - Component Building Principles
 - devDependencies
-- checks/partido.ts
-- celebraciones/tipos.ts
+- src/cli.ts
+- ResumenEventos.tsx
 - The Animation Decision Framework
 - clip-path for Animation
 - Performance Rules
@@ -296,14 +296,14 @@
 - Gesture and Drag Interactions
 - 009-simulacion-hilos-trabajo/spec.md
 - Resultado de prueba de carga — 10 partidas (entorno de referencia)
-- Research — Fase 0: Colecciones, fragmentos y tienda
+- Functional Requirements
 - CSS Transform Mastery
 - The Sonner Principles (Building Loved Components)
 - Spring Animations
 - CSS Transform Mastery
 - The Sonner Principles (Building Loved Components)
 - Spring Animations
-- Tanda 2: desmarque y control con presión (2026-11-15)
+- HTTP
 - Core Philosophy
 - Debugging Animations
 - Core Philosophy
@@ -316,13 +316,13 @@
 - 014-mejoras-motor-navegacion-refactor/spec.md
 - pesoStats.ts
 - Implementation Plan: Expansiones reales
-- Contrato — HTTP
+- Contrato de interfaz — spec 004
 - Feature Specification: Mejoras del motor, navegación sin pestañeo y refactorización
 - Resultado de prueba de carga — 1 partida (entorno de referencia)
 - Tienda.tsx
-- AlmacenPeticionesBD
+- Informe del motor 7.0.0 (spec 014, T055, T056 y T084)
 - web/package.json
-- main
+- Feature Specification: Datos reales de la colección Core (fase 0.1)
 - e2e/ayudas.ts
 - Quickstart: validar la spec 017
 - Investigación — Derechos de imagen de futbolistas (spec 011, apartado 0)
@@ -343,10 +343,10 @@
 - Implementation Plan: Mejoras del motor, navegación sin pestañeo y refactorización
 - Data Model: Expansiones reales
 - Quickstart: validar la spec 013
-- Tasks: Latencia de apertura de partidos y de entrega de sobres
+- informe-9.0.0.md
 - 007-retoques-visuales/tasks.md
 - Contrato HTTP: administración y cambios en la API
-- main.tsx
+- statsEfectivos.ts
 - Tasks: Simulación de partidos en hilos de trabajo
 - Functional Requirements
 - Implementation Plan: Últimas implementaciones pre-despliegue (fase 1)
@@ -354,91 +354,77 @@
 - actores/torneo.ts
 - Recompensa de fragmentos: propuestas
 - Roles y administración
-- ROADMAP.md
-- devDependencies
-- premium.test.ts
+- CLAUDE.md (instrucciones del proyecto)
+- 2. Dominio (`packages/domain`)
+- expansiones.test.ts
 - Feature Specification: Auditoría de seguridad y roles
 - Data Model (Fase 1): Rework de la tienda
-- decisiones.ts
-- Research: Mejora de cartas y nivel de rareza del draft
+- Contrato: herramientas de medida y CI
+- Política de privacidad
 - Tácticas y umbrales (T061, T062)
 - Recorridos manuales
 - Research: Latencia de apertura de partidos y de entrega de sobres
-- Implementation for User Story 4
+- scripts
 - dependencies
-- cansancio.ts
-- Cambios propuestos
+- virtudes.ts
 - Enfrentamientos del motor
-- Research: Rework del motor (spec 018)
+- Data Model: Latencia de apertura de partidos y de entrega de sobres
 - Research: Peso individual de las estadísticas (spec 015)
-- semillaDesdeTexto
-- Implementation Plan: Mejoras de la simulación 2D, control de bajas y retoques del torneo
+- User Scenarios & Testing *(mandatory)*
+- Specification Quality Checklist: Auditoría de seguridad y roles
 - Contrato de seguridad
-- Implementation Plan: Datos reales de la colección Core (fase 0.1)
-- Contrato de interfaz — spec 003
+- Quickstart — Validar la spec 008
+- partido-2d.test.ts
 - Informe del motor 7.0.0 (spec 014, T055, T056 y T084)
 - Tasks: Mejoras de la simulación 2D, control de bajas y retoques del torneo
 - User Scenarios & Testing *(mandatory)*
 - scripts
 - Sumario — Expansiones reales (spec 016)
-- Quickstart — Validar la spec 008
+- torneo-asincrono.spec.ts
 - Anexo: qué mide cada comprobación
-- BaseDatos
-- Tasks: Datos reales de la colección Core (fase 0.1)
+- Catalogo
+- Validación de la spec 007 (T052)
 - Informe de auditoría de seguridad
 - Contrato de interfaz
-- Migración de pruebas a la versión vigente
-- Data Model: Mejoras de la simulación 2D, control de bajas y retoques del torneo
+- Specification Quality Checklist: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos
+- avisos
 - Asincronía: planteamiento y dos modalidades de torneo
 - Implementation Plan: Simulación de partidos en hilos de trabajo
 - `PUT /api/partidas/:id/nombre-equipo` (✚)
 - Viabilidad: apuestas de espectadores en Twitch y Kick
 - Implementation Plan: Auditoría de seguridad y roles
-- Data Model — Datos reales de la colección Core
-- Specification Quality Checklist: Mejoras visuales y de diseño (GUI + UX)
+- Quickstart: validar el rework de la tienda
+- Cosméticos (US6; FR-080 a FR-090)
 - Validación de la spec 006
 - Data Model: Rework del motor (spec 018)
-- escudoAsignado
 - Contrato: HTTP y CLI
-- Implementation Plan: Preparación de la base de datos de las cartas, colecciones, fragmentos y tienda
 - @playwright/test
-- 2. Guion `pnpm --filter @fbd/fixtures expansiones`
-- Quickstart: validar la latencia de apertura y de entrega de sobres
 - protocol/src/index.ts
 - Implementation Plan: Mejora de cartas y nivel de rareza del draft
 - `partido.decisiones` (✚)
 - tema.spec.ts
 - R24 Equipaciones v2 (diseno + hasta 3 colores)
-- .cerrar
-- dependencias.test.ts
-- Implementation Plan: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos
-- Contrato — Ficheros de datos del catálogo
-- 3. Base de datos — migración `0011_colecciones`
-- Tanda 3: liderazgo (2026-11-16)
+- ref_node_fs
 - Contrato WebSocket: cambios de la spec 019
 - VersionNoSoportada
-- Phase 7: Polish & Cross-Cutting
 - Partidas
-- drizzle-kit
 - Validación de la spec 017
 - Contrato HTTP: Expansiones reales
-- tsup
 - Quickstart: validar la spec 018
 - comprobarDesglose
-- token
-- basico.ts
+- ref_vitest
 
 ## God Nodes (most connected - your core abstractions)
 1. `parametrosActuales()` - 160 edges
 2. `peticion()` - 114 edges
 3. `Jugador` - 102 edges
 4. `drizzle-orm` - 96 edges
-5. `avanzar()` - 95 edges
-6. `react` - 94 edges
+5. `react` - 95 edges
+6. `avanzar()` - 95 edges
 7. `crearPartido()` - 94 edges
 8. `EstadoMotor` - 92 edges
 9. `Rng` - 91 edges
-10. `semillaDesdeTexto()` - 87 edges
+10. `api()` - 87 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `API interna: buzón de aperturas (`actores/aperturas.ts`)` --references--> `ActorPartida`  [INFERRED]
@@ -479,155 +465,155 @@
 - **Identidad del equipo: nombre y equipacion v2** — specs_003_mejoras_ux_simulacion_data_model_nombreequipo, specs_003_mejoras_ux_simulacion_data_model_equipacion_v2, specs_003_mejoras_ux_simulacion_research_perfiles_usuario, specs_003_mejoras_ux_simulacion_contracts_http_api_put_api_partidas_id_nombre_equipo, specs_003_mejoras_ux_simulacion_contracts_http_api_perfil, specs_003_mejoras_ux_simulacion_contracts_ui_editorequipacion [INFERRED 0.85]
 - **Flujo de derrota, campeon y simular el resto** — specs_003_mejoras_ux_simulacion_data_model_eliminacion, specs_003_mejoras_ux_simulacion_data_model_vista_torneo_participante, specs_003_mejoras_ux_simulacion_contracts_http_api_post_api_partidas_id_simular_resto, specs_003_mejoras_ux_simulacion_contracts_http_api_post_api_partidas_id_pantalla_vista, specs_003_mejoras_ux_simulacion_plan_pantallas_derrota_campeon, specs_003_mejoras_ux_simulacion_contracts_realtime_protocol_torneo_actualizado [INFERRED 0.95]
 
-## Communities (417 total, 35 thin omitted)
+## Communities (404 total, 34 thin omitted)
 
 ### Community 0 - "engine/tests/ayudas.ts"
-Cohesion: 0.11
-Nodes (50): ACTUAL, corner(), contextoDe(), darBalon(), partido(), ponerRasgos(), situar(), soloEnCampo() (+42 more)
+Cohesion: 0.06
+Nodes (86): AccionIntensa, acumularCansancio(), contarMotivadores(), enTramo(), fijarEnergia(), gastarAccion(), indisciplinado(), inicioTramoS() (+78 more)
 
 ### Community 1 - "partidoRapido.ts"
-Cohesion: 0.05
-Nodes (95): Entrada, vistaCruce(), aplicarLote(), avanzar2D(), crearEstado2D(), Estado2D, Resultado, Tramo2D (+87 more)
+Cohesion: 0.04
+Nodes (108): abrirEntreHumanos(), Entrada, vistaCruce(), Precarga, aplicarLote(), avanzar2D(), crearEstado2D(), Estado2D (+100 more)
+
+### Community 2 - "RegistroActores"
+Cohesion: 0.14
+Nodes (5): RegistroActores, ok(), `ordenes_consola`, `registro_admin`, Tablas nuevas
 
 ### Community 3 - "parametros/index.ts"
-Cohesion: 0.04
-Nodes (65): aFormato004(), arrayPg(), baseDatos004, cartasCore004(), CLAVE_004, equipo(), RUTA_CORE_004, POSICIONES (+57 more)
+Cohesion: 0.07
+Nodes (27): POSICIONES, AccionCurva, AvanceTacticas, BloquesMotor, CARRILEROS_6_1, completos, DEFECTOS_NEUTROS, DUELOS_NEUTROS (+19 more)
 
-### Community 4 - "juego.ts"
-Cohesion: 0.05
-Nodes (95): Efecto, 4. Enfrentamientos por acción, Ajustes del duelo, Centro, Conducción, Liderazgo (8.0.0, spec 015, tanda 3), Pase corto, pase largo y pase al espacio, Regate (+87 more)
+### Community 4 - "api"
+Cohesion: 0.07
+Nodes (54): avisar(), caducar(), cargarApi(), enCache(), Entrada, entradas, errorDe(), invalidar() (+46 more)
 
 ### Community 5 - "Data Model spec 002 (cambios sobre 001)"
 Cohesion: 0.05
 Nodes (33): Alineacion.colocacion { jugadorId, x, y }, EstadisticasEquipo (pases, centros, precisionPase, secuencias), EstadoMotor: ancla, posicion, perfil, espacio, posesion, EstadoTorneo.aportaciones y tablaGoleadores/tablaAsistentes, Fotograma v2 y AccionVisible, MesaDraft.pausadaEn / restanteMs, ParametrosEquilibrado 2.0.0 (v2.json), Partido.resolucion ('directo'|'apertura'|'plazo'|'npc') y abiertoPorId (+25 more)
 
-### Community 6 - "receptor.ts"
+### Community 6 - "CartaJugador.tsx"
 Cohesion: 0.06
-Nodes (55): candidatoDefensivo(), holgura(), mejorDefensor(), radioDe(), radioIntervencion(), rivalCercano(), decidirManoAMano(), decisionManoAMano (+47 more)
+Nodes (51): useMarcoCarta(), Bandera(), CartaJugador(), colocarDescripcion(), ContenidoCompacto(), ContenidoCompleto(), desborda(), ETIQUETA_TIPO (+43 more)
 
 ### Community 7 - "actores/equipo.ts"
-Cohesion: 0.08
-Nodes (59): humanoActivo(), onceDe(), resolverCrucesDuelos(), alineacionAutomatica(), alineacionVigente(), avisosEquipo(), bajasActivas(), bloquearOnceDuelos() (+51 more)
+Cohesion: 0.06
+Nodes (80): finalizarDraft(), humanoActivo(), onceDe(), resolverCrucesDuelos(), alineacionAutomatica(), alineacionVigente(), avisosEquipo(), bajasActivas() (+72 more)
 
 ### Community 8 - "numpy"
-Cohesion: 0.10
-Nodes (22): Corrección a la spec, R10 — Pestañas del torneo y fondos, R1 — SVG con imagen incrustada y script de preparación de un solo uso, R2 — La carta compone sus datos sobre el marco, con proporción fija 2 : 3, R3 — Texto, contraste y carta compacta, R6 — Formato, recorte y volumen de los ficheros de audio, R7 — `sonido.ts`: solo ficheros y la reproducción se puede detener, Research — Fase 0: Retoques visuales (+14 more)
+Cohesion: 0.12
+Nodes (17): R7 — `sonido.ts`: solo ficheros y la reproducción se puede detener, 5. Métricas (`GET /metrics`), R7. Configuración y observabilidad, bucle(), fundidos(), guardar(), leer(), envolvente() (+9 more)
 
 ### Community 9 - "avanzar modo 'ticks' con hastaTick"
 Cohesion: 0.09
 Nodes (24): Simulación 2D en tiempo real, Simulación rápida, AccionVisible, avanzar modo 'ticks' con hastaTick, decidirNPCEnPausa, Invariante 6b: cortes por ticks inocuos, Invariante 5: finalizar es equivalente, Invariante 7: fotogramas inocuos (+16 more)
 
 ### Community 10 - "Partido2D.tsx"
-Cohesion: 0.03
-Nodes (109): marcarVisto(), obtenerReproduccion(), Fotograma, accionEn(), AccionVista, DatosReproduccion, ETIQUETA_ACCION, jugadoresDe() (+101 more)
+Cohesion: 0.10
+Nodes (44): cespedLienzo(), AvisoDorsales(), textoDorsalesNuevos(), chapasDelPartido(), equipoMarcador(), lisa(), coloresDe(), AlineacionPartido (+36 more)
 
 ### Community 11 - "objetivos.ts"
 Cohesion: 0.07
-Nodes (68): factorPericia(), FotoFuera, PlanPase, OpcionesReceptor, dividir(), colocarSaqueInicial(), colocarSubida(), objetivosBalonParado() (+60 more)
+Nodes (79): exposicionLinea(), factorPericia(), habilitadoEn(), habilitador(), ventanaRezagado(), acotar(), dividir(), escalar() (+71 more)
 
 ### Community 12 - "torneo/torneo.ts"
-Cohesion: 0.07
-Nodes (48): Modo, hash128(), semillaDesdeEstado(), aplicarConsecuencias(), autor(), bajasActivas(), EstadoBajas, estadoBajasVacio() (+40 more)
+Cohesion: 0.05
+Nodes (60): FilaCopia, resultadoEnCopia(), entradaRecompensas(), EntradaPagoTorneo, PARAMETROS_ECONOMIA, TipoRivalRecompensa, calcularRecompensas(), DesgloseRecompensa (+52 more)
 
 ### Community 13 - "Inicio.tsx"
-Cohesion: 0.05
-Nodes (39): Estadio(), AvisoAcceso(), textoAvisoAcceso(), Aviso, AvisosDelEquipo, BAJAS, BandejaAvisos(), ICONO_AVISO (+31 more)
+Cohesion: 0.07
+Nodes (27): enviar(), SinRespuesta, router, AvisoAcceso(), textoAvisoAcceso(), PieLegal(), EstadoSesion, cartasPortada() (+19 more)
 
-### Community 14 - "equipo/alineacion.ts"
-Cohesion: 0.04
-Nodes (72): Posicion, VERSION_CATALOGO_ACTUAL, VIRTUD_CEDIDA_015, CodigoErrorAlineacion, ErrorAlineacion, MAX_SUPLENTES, Previsualizacion, Titular (+64 more)
+### Community 14 - "domain/src/index.ts"
+Cohesion: 0.02
+Nodes (217): rehacer(), enHilos, enProceso, N, NIVELES, partido(), DEM, enDescanso() (+209 more)
 
 ### Community 15 - "package.json"
 Cohesion: 0.13
 Nodes (15): sinNoDeterminismo, engines, node, vitest, name, packageManager, private, type (+7 more)
 
 ### Community 16 - "imagen"
-Cohesion: 0.07
-Nodes (45): esSeleccion(), IdentidadAlternativa, esFechaIsoValida(), validarJugador(), coleccion(), JugadorResumen, Carta, Catálogo (+37 more)
+Cohesion: 0.02
+Nodes (124): informeColecciones(), informeDistribucion(), opciones(), CODIGOS_SELECCION, CodigoSeleccion, esSeleccion(), SELECCIONES, incluye() (+116 more)
 
 ### Community 17 - "domain/src/index.ts"
-Cohesion: 0.07
-Nodes (56): decidirAlineacion(), decidirAlineacionDetallada(), ErrorEleccion, jugarHastaElFinal(), equipoDesdeAlineacion(), enDescanso(), PARAMETROS_V9, parametrosActuales() (+48 more)
-
-### Community 18 - "Contrato de interfaz — spec 004"
 Cohesion: 0.08
-Nodes (25): Aclaraciones sobre la dificultad (H13, H14), Batería e2e tras los cambios (2026-10-20), Cambios de requisito H5, H6, H7 y H9, Correcciones de los defectos H1, H2 y H10, Correcciones de los hallazgos críticos, Criterios de éxito con personas, Decisiones sobre H11 y H14 (2026-10-20), H11 cerrado: llegada orgánica y regate hacia dentro (+17 more)
+Nodes (47): elegirCarta(), ErrorEleccion, equipoDesdeAlineacion(), PARAMETROS_V9, calendarioLiga(), huella, huella, ruta (+39 more)
+
+### Community 18 - "Pruebas con personas (2026-10-19)"
+Cohesion: 0.18
+Nodes (11): Aclaraciones sobre la dificultad (H13, H14), Correcciones de los defectos H1, H2 y H10, Correcciones de los hallazgos críticos, Criterios de éxito con personas, Decisiones sobre H11 y H14 (2026-10-20), H11 cerrado: llegada orgánica y regate hacia dentro, H11: llegada al área de extremos y mediapunta, H13: más errores de los NPC (+3 more)
 
 ### Community 19 - "Speckit Scripts"
 Cohesion: 0.11
 Nodes (30): check-prerequisites.sh script, check_dir(), check_file(), find_specify_root(), format_speckit_command(), get_current_branch(), get_feature_paths(), get_invoke_separator() (+22 more)
 
-### Community 20 - "partida/partida.ts"
-Cohesion: 0.07
-Nodes (43): Ejecutor, TOPE_PARTIDAS, Tx, Props, Identidad, ConfigDuelos, antelacionAvisoPlazoMs(), CONFIG_DUELOS_POR_DEFECTO (+35 more)
+### Community 20 - "Ruleta.tsx"
+Cohesion: 0.08
+Nodes (27): LineasCampo(), Casilla, casillaBajoIndicador(), frenada(), giroFinal(), Props, punto(), recortar() (+19 more)
 
-### Community 21 - "autoAlineacion"
-Cohesion: 0.07
-Nodes (40): OpcionesSoltar, DEM, inicial(), jugador(), o, p, plantilla, posicionDe() (+32 more)
+### Community 21 - "Research Fase 0 (R1-R17)"
+Cohesion: 0.08
+Nodes (28): POST /api/auth/invitado, Contrato HTTP/JSON, Cabecera Idempotency-Key, GET /api/partidas/:id/plantillas, POST /api/partidas, Protocolo en tiempo real (WebSocket), Mensaje draft.progreso, Mensaje draft.turno (+20 more)
 
 ### Community 22 - "engine/src/index.ts"
-Cohesion: 0.05
-Nodes (96): ResultadoResolverResto, comprobar(), conProrroga(), jugarHasta(), NIVELES, parada(), paso(), semilla (+88 more)
+Cohesion: 0.03
+Nodes (151): PartidoCalculado, aFormato004(), arrayPg(), baseDatos004, cartasCore004(), CLAVE_004, equipo(), RUTA_CORE_004 (+143 more)
 
-### Community 23 - "condiciones.ts"
-Cohesion: 0.16
-Nodes (17): CODIGOS_SELECCION, CodigoSeleccion, SELECCIONES, CartaRuleta, claveCondicion(), cumple(), DEMARCACION_TEXTO, ETIQUETA_STAT (+9 more)
+### Community 23 - "ReproduccionPartido.tsx"
+Cohesion: 0.09
+Nodes (33): marcarVisto(), obtenerReproduccion(), jugadoresDe(), Superposicion, datosVacios(), Lado, Estadisticas(), EstadisticasEquipo (+25 more)
 
-### Community 24 - "domain/src/index.ts"
-Cohesion: 0.07
-Nodes (43): elegirCarta(), decidirAlineacionDuelos(), ajustarAlineacionPorRasgos(), MARGEN_REVULSIVO, revulsivoParaEntrar(), tieneDefecto(), umbralEnergiaDe(), p (+35 more)
+### Community 24 - "resolver.ts"
+Cohesion: 0.22
+Nodes (11): PuntuacionBase, ORDEN_LINEA, validar(), CodigoErrorDuelos, Desempate, Duelo, ErrorDuelos, GanadorDuelo (+3 more)
 
 ### Community 25 - "bd.ts"
-Cohesion: 0.14
-Nodes (29): base, iniciarServidorPruebas(), ServidorPruebas, BdPruebas, iniciarBdPruebas(), cartasDePago(), ColeccionPrueba, crearRegistradoConColeccion() (+21 more)
+Cohesion: 0.15
+Nodes (23): base, iniciarServidorPruebas(), ServidorPruebas, BdPruebas, iniciarBdPruebas(), RAIZ, TABLAS_CATALOGO, cartasDePago() (+15 more)
 
 ### Community 26 - "Write Swift"
 Cohesion: 0.04
 Nodes (45): 10. ARC and object lifetime, 11. Testing — Swift Testing by default, 12. Macros, 13. Logging and debugging, 14. Unsafe code and interop, 15. Modern syntax you should be using, 16. Migrating an existing codebase to Swift 6, 1. Model data with value types (+37 more)
 
 ### Community 27 - "Nivel"
-Cohesion: 0.06
-Nodes (54): DISTRIBUCION_CORE, RecuentoCatalogo, recuentoPorDemarcacionYNivel(), Demarcacion, DEMARCACIONES, Nivel, NIVELES, incluye() (+46 more)
+Cohesion: 0.08
+Nodes (37): DISTRIBUCION_CORE, RecuentoCatalogo, recuentoPorDemarcacionYNivel(), Demarcacion, DEMARCACIONES, Nivel, proporcionDefectosPorNivel(), comprobarMinimoActivo() (+29 more)
 
 ### Community 28 - "sonido.ts"
-Cohesion: 0.12
-Nodes (22): buferes, cargar(), entre(), GRADA, iniciarAmbiente(), INTERVALOS, Momento, MOMENTOS (+14 more)
+Cohesion: 0.07
+Nodes (45): marcarPantallaVista(), Estadio(), DesgloseRecompensa(), PUESTO, RIVAL, NombreEntero(), RESULTADO, TablaCopias() (+37 more)
 
 ### Community 29 - "Expo Animation Recipes"
 Cohesion: 0.06
 Nodes (33): Bottom sheet you can drag to dismiss, Collapsing header on scroll, Expo Animation Recipes, Firing something once at a threshold, Keyboard-synced UI, List entrances, Press feedback, Screen transitions (Expo Router) (+25 more)
 
 ### Community 30 - "economia/servicio.ts"
-Cohesion: 0.07
-Nodes (46): Ejecutor, FilaCarta, Moneda, MotivoCargo, ResumenCompraInterno, TipoProducto, Tx, filaAJugador() (+38 more)
+Cohesion: 0.06
+Nodes (43): Ejecutor, FilaCarta, Moneda, MotivoCargo, ResumenCompraInterno, TipoProducto, Tx, CuerpoAvisosCorreo (+35 more)
 
 ### Community 31 - "Escenarios de validación manual"
 Cohesion: 0.07
 Nodes (29): Assumptions, Clarifications, Constitución, Contexto, Defectos, Documento de referencia e integración de futuros atributos, Edge Cases, Feature Specification: Virtudes, defectos y nuevo modo de juego (+21 more)
 
-### Community 32 - "crearServidor"
-Cohesion: 0.05
-Nodes (43): olvidarVistos(), procesarReproduccion(), procesarDecisionPartido(), configurarDesglose(), crearLogger(), crearMetricas(), Metricas, autorizado() (+35 more)
+### Community 32 - "servicios.ts"
+Cohesion: 0.04
+Nodes (50): Difusor, ServiciosPartida, LIMITE_WS, actual(), configurarDesglose(), contarConsulta(), Desglose, fase (+42 more)
 
 ### Community 33 - "impacto.ts"
 Cohesion: 0.17
-Nodes (22): proponerLanzadores(), `tools/balance` (39), comprobacion(), comprobarSC011Core(), comprobarSC011Sintetica(), frecuencias(), gruposDisciplina(), Magnitud (+14 more)
+Nodes (21): `tools/balance` (39), comprobacion(), comprobarSC011Core(), comprobarSC011Sintetica(), frecuencias(), gruposDisciplina(), Magnitud, OBJETIVOS_DISCIPLINA (+13 more)
 
-### Community 34 - "oferta.ts"
-Cohesion: 0.16
-Nodes (21): formacion, aplicarEleccion(), clave(), elegirOferta(), encaja(), ErrorEleccionRuleta, ErrorRuleta, estadoInicial() (+13 more)
-
-### Community 35 - "aperturas.ts"
-Cohesion: 0.07
-Nodes (28): abrirEntreHumanos(), Apertura, buzones, Grupo, resolverGrupo(), Salida, precargar(), AplicadoEntreHumanos (+20 more)
+### Community 34 - "equipaciones.ts"
+Cohesion: 0.10
+Nodes (33): dibujar(), Camiseta(), Props, COLOR_NUEVO, ETIQUETA_DISENO, Props, CodigoErrorEquipaciones, colorDeContraste() (+25 more)
 
 ### Community 36 - "Spec 003 NPC Difficulty"
 Cohesion: 0.08
 Nodes (26): Informe HTML de balance (informe.html), Guardarrail contra decisiones absurdas, Perfil 'automatico' (avanzado sin errores), R10 Peso medible de los specials, R12 Dificultad NPC por calidad de decision (PerfilNPC.errores), R13 Participante de referencia, R25 Verificacion de los criterios de exito, R2 Parametros 3.0.0 (v3.json) (+18 more)
 
 ### Community 37 - "renderizador.ts"
-Cohesion: 0.03
-Nodes (80): Posiciones, ANCHO, campo(), CESPED_POR_DEFECTO, chapaConRetrato(), chapasRetrato, ColoresInterfaz, dibujar() (+72 more)
+Cohesion: 0.05
+Nodes (46): ColoresChapa, colorToken(), contornoSobreLienzo(), contraste(), luminancia(), necesitaContorno(), TOKENS_SIN_DOCUMENTO, cartas (+38 more)
 
 ### Community 38 - "Hardening Controls"
 Cohesion: 0.05
@@ -635,47 +621,47 @@ Nodes (42): Broken Access Control, Broken Authentication, Cross-Site Scripting (
 
 ### Community 39 - "peticion"
 Cohesion: 0.10
-Nodes (47): ClienteWs, Mensaje, avanzarHasta(), espera(), jugarSolo(), mantenerActivos(), seguirSiempre(), torneo() (+39 more)
+Nodes (54): ClienteWs, Mensaje, espera(), esperarEstado(), partidaTrasDraft(), avanzarHasta(), espera(), jugarSolo() (+46 more)
 
 ### Community 40 - "seed.ts"
-Cohesion: 0.06
-Nodes (57): principal(), ruta, validarEntornoProduccion(), principal(), contarConsulta(), conectar(), medirConsultas(), urlBaseDatos() (+49 more)
+Cohesion: 0.08
+Nodes (36): cargarCatalogo(), cargarCosmeticos(), CatalogoCosmeticosJson, COLECCIONES_PRUEBA, EntregaSeed, ErrorSeed, esquemaColecciones, esquemaJugadores (+28 more)
 
 ### Community 41 - "catalogo/tipos.ts"
 Cohesion: 0.03
-Nodes (107): TextoRasgo, AMBITO, celda(), decimal(), generarDocumentoRasgos(), NIVEL, pct(), tabla() (+99 more)
+Nodes (89): TextoRasgo, TEXTOS_RASGOS, AMBITO, celda(), decimal(), generarDocumentoRasgos(), NIVEL, pct() (+81 more)
 
 ### Community 42 - "Tasks: Mejoras de interfaz, simulación y experiencia de juego"
-Cohesion: 0.06
-Nodes (36): Dependencies & Execution Order, Entrega incremental, Equipo en paralelo, Format: `[ID] [P?] [Story] Description`, Grafo de historias, Implementation for User Story 4, Implementation for User Story 7, Implementation for User Story 8 (+28 more)
+Cohesion: 0.05
+Nodes (40): Dependencies & Execution Order, Entrega incremental, Equipo en paralelo, Format: `[ID] [P?] [Story] Description`, Grafo de historias, Implementation for User Story 4, Implementation for User Story 7, Implementation for User Story 8 (+32 more)
 
 ### Community 43 - "Hardening Controls"
 Cohesion: 0.05
 Nodes (42): Broken Access Control, Broken Authentication, Cross-Site Scripting (XSS), Data Classification, Dependency Audit Triage, Destructive Operations on Derived Paths, File Upload Safety, Hardening Patterns (+34 more)
 
 ### Community 44 - "Duelos.tsx"
-Cohesion: 0.13
-Nodes (28): DURACION_FASE, DURACION_RULETA_MS, duracionDuelo(), FaseDuelo, FASES, FUNDIDO_REDUCIDO_MS, instante, marcadorEn() (+20 more)
+Cohesion: 0.15
+Nodes (25): DURACION_FASE, DURACION_RULETA_MS, duracionDuelo(), FaseDuelo, FASES, FUNDIDO_REDUCIDO_MS, instante, marcadorEn() (+17 more)
 
 ### Community 45 - "BdPruebas"
-Cohesion: 0.07
-Nodes (31): ConexionBD, bdHasta(), BdParcial, carpetaHasta(), crear(), EntradaInventario, inventario, MOTIVOS (+23 more)
+Cohesion: 0.10
+Nodes (22): EntradaInventario, inventario, conRecurso, Entrada, inventario, decodificarCorreo(), iniciarServidorAtaque(), OpcionesAtaque (+14 more)
 
 ### Community 46 - "Expo Animation Recipes"
 Cohesion: 0.06
 Nodes (33): Bottom sheet you can drag to dismiss, Collapsing header on scroll, Expo Animation Recipes, Firing something once at a threshold, Keyboard-synced UI, List entrances, Press feedback, Screen transitions (Expo Router) (+25 more)
 
 ### Community 47 - "Admin.tsx"
-Cohesion: 0.12
-Nodes (27): Admin, AccionCuenta, Admin(), DialogoAccion(), DialogoCuenta(), ERRORES, fecha(), numero (+19 more)
+Cohesion: 0.05
+Nodes (56): Admin, Esqueleto(), EstadoVacio(), MenuNavegacion(), DetectorPulsacion, NombreRecortado(), AccionCuenta, Admin() (+48 more)
 
 ### Community 48 - "checks/rasgos.ts"
 Cohesion: 0.09
-Nodes (46): Ambiente de público (spec 012, ronda 4), Celebraciones de gol, Reglas de la 2D, Sonidos actuales, casilla, penalizacionPorPosicion(), PerfilEnergia, Pruebas automáticas (+38 more)
+Nodes (42): Ambiente de público (spec 012, ronda 4), Celebraciones de gol, Reglas de la 2D, Sonidos actuales, casilla, Celebraciones: cliente, Celebraciones: datos y servidor, Phase 4: User Story 1 - Partido con sonido y celebración de gol (Priority: P1) (+34 more)
 
 ### Community 49 - "Load Test (k6)"
-Cohesion: 0.12
-Nodes (22): apertura, bloqueadas, cabeceras(), cookieDe(), descanso, enLotes(), entregaSobre, erroresWs (+14 more)
+Cohesion: 0.11
+Nodes (24): R14. Dependencias e imagen, Dependencias e imagen (R14, R15), apertura, bloqueadas, cabeceras(), cookieDe(), descanso, enLotes() (+16 more)
 
 ### Community 50 - "fixtures/package.json"
 Cohesion: 0.15
@@ -691,47 +677,47 @@ Nodes (11): POST /api/partidos/:id/abrir (modalidad), `preparacion.inicio` (✎)
 
 ### Community 53 - "expansiones.ts"
 Cohesion: 0.09
-Nodes (38): cajaContenido(), CARTEL, Celda, celdasDePagina(), Comprobacion, CROMA_POR_DEFECTO, enDisco(), EXPANSIONES (+30 more)
+Nodes (34): cajaContenido(), CARTEL, Celda, Comprobacion, CROMA_POR_DEFECTO, enDisco(), EXPANSIONES, FONDO (+26 more)
 
 ### Community 54 - "Home — Style Reference"
 Cohesion: 0.05
 Nodes (37): Agent Prompt Guide, Border Radius, Components, Cookie Settings Modal, CSS Custom Properties, Dark Card, Do, Do's and Don'ts (+29 more)
 
-### Community 55 - "Implementation Plan: Virtudes, defectos y nuevo modo de juego"
-Cohesion: 0.22
-Nodes (9): Complexity Tracking, Constitution Check, Documentation (this feature), Implementation Plan: Virtudes, defectos y nuevo modo de juego, Orden de entrega, Project Structure, Source Code (repository root), Summary (+1 more)
+### Community 55 - "005-virtudes-defectos/spec.md"
+Cohesion: 0.07
+Nodes (29): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Virtudes, defectos y nuevo modo de juego, Correcciones de las e2e, Pendiente o con observaciones, Pruebas automáticas (+21 more)
 
-### Community 56 - "api"
+### Community 56 - "react"
 Cohesion: 0.04
-Nodes (140): abrirPartido(), api(), marcarPantallaVista(), revelarResultado(), siguienteJornada(), simularResto(), cargar(), router (+132 more)
+Nodes (84): abrirPartido(), ErrorApi, Aviso(), ETIQUETA_TIPO, PantallaError(), Props, RegionAvisos(), TipoAviso (+76 more)
 
 ### Community 57 - "Balance Package"
 Cohesion: 0.10
 Nodes (19): bin, balance, dependencies, @fbd/ai, @fbd/domain, @fbd/engine, @fbd/ai, @fbd/domain (+11 more)
 
 ### Community 58 - "Tasks: Últimas implementaciones pre-despliegue (fase 1)"
-Cohesion: 0.10
-Nodes (21): Dependencias clave, Dependencies & Execution Order, Entrega incremental, Fase 11: Pulido, seguridad y cierre, Fase 3: User Story 3 - Más fragmentos por jugar con personas o en difícil (Priority: P1) 🎯 MVP, Fase 5: User Story 2 - Buscar torneos y unirse (Priority: P1), Fase 9: User Story 6 - Dorsos, marcos y césped en la tienda (Priority: P2), Formato: `[ID] [P?] [Historia] Descripción` (+13 more)
+Cohesion: 0.08
+Nodes (24): Dependencias clave, Dependencies & Execution Order, Entrega incremental, Fase 11: Pulido, seguridad y cierre, Fase 3: User Story 3 - Más fragmentos por jugar con personas o en difícil (Priority: P1) 🎯 MVP, Fase 5: User Story 2 - Buscar torneos y unirse (Priority: P1), Fase 7: User Story 4 - Apostar fragmentos entre jugadores (Priority: P2), Fase 9: User Story 6 - Dorsos, marcos y césped en la tienda (Priority: P2) (+16 more)
 
 ### Community 59 - "Tasks: Peso individual de las estadísticas — duelos atacante contra defensor"
-Cohesion: 0.08
-Nodes (25): Dependencies & Execution Order, Entrega incremental, Format: `[ID] [P?] [Story] Description`, Implementation for User Story 1, Implementation for User Story 2, Implementation Strategy, MVP (solo US1), Notes (+17 more)
+Cohesion: 0.07
+Nodes (28): Dependencies & Execution Order, Entrega incremental, Format: `[ID] [P?] [Story] Description`, Implementation for User Story 1, Implementation for User Story 2, Implementation for User Story 4, Implementation Strategy, MVP (solo US1) (+20 more)
 
 ### Community 60 - "server/src/http/partidas.ts"
-Cohesion: 0.05
-Nodes (55): FilaCopia, resultadoEnCopia(), accionYRival(), misPartidas(), entradaRecompensas(), pagarRecompensas(), EntradaPagoTorneo, PARAMETROS_ECONOMIA (+47 more)
+Cohesion: 0.07
+Nodes (37): accionYRival(), misPartidas(), CambiosSala, terminadas(), rotl(), AnadirNPC, ConfigDuelosEntrada, ConsultaMisPartidas (+29 more)
 
 ### Community 61 - "Research: Últimas implementaciones pre-despliegue (fase 1)"
-Cohesion: 0.10
-Nodes (20): Apuestas (US4; FR-030 a FR-037), Asincronía (US7; FR-040 a FR-047), Catálogo (INI-11; FR-100 a FR-104), Cosméticos (US6; FR-080 a FR-090), Decisiones de la persona responsable, R10. Modalidad independiente con partidas hijas, R11. Recompensa en la copia (decidido el 2026-12-04), R12. Plazos e inactividad en la compartida (+12 more)
+Cohesion: 0.12
+Nodes (17): Apuestas (US4; FR-030 a FR-037), Asincronía (US7; FR-040 a FR-047), Catálogo (INI-11; FR-100 a FR-104), Decisiones de la persona responsable, R10. Modalidad independiente con partidas hijas, R11. Recompensa en la copia (decidido el 2026-12-04), R12. Plazos e inactividad en la compartida, R13. Coste de la modalidad independiente (FR-046) (+9 more)
 
 ### Community 62 - "Coleccion.tsx"
-Cohesion: 0.06
-Nodes (62): avisar(), caducar(), cargarApi(), cargarRutas(), enCache(), Entrada, entradas, errorDe() (+54 more)
+Cohesion: 0.07
+Nodes (49): cambiarActiva(), desfragmentar(), obtenerMovimientos(), ContextoMarco, Dialogo(), Props, Props, FichaCartaColeccion() (+41 more)
 
 ### Community 63 - "Términos y condiciones"
-Cohesion: 0.06
-Nodes (28): Aviso legal y contacto, Contenido generado con inteligencia artificial, Licencias, Titular, Cookies y almacenamiento en tu navegador, Cuánto tiempo los guardamos, Edad mínima, Política de privacidad (+20 more)
+Cohesion: 0.08
+Nodes (20): Aviso legal y contacto, Contenido generado con inteligencia artificial, Licencias, Titular, Cómo se publican, Textos legales, Cuándo devolvemos el dinero, Cómo pedirlo (+12 more)
 
 ### Community 64 - "TS Base Config"
 Cohesion: 0.12
@@ -743,67 +729,67 @@ Nodes (11): speckit-analyze skill, speckit-checklist skill, speckit-clarify skil
 
 ### Community 66 - "crearServidor"
 Cohesion: 0.06
-Nodes (58): apodoValido(), aUsuarioSesion(), Auth, crearAuth(), CUENTA_SUSPENDIDA, MENSAJE_CUENTA_SUSPENDIDA, VERSION_TERMINOS, cabecerasWeb() (+50 more)
+Nodes (58): iniciarOrdenes(), apodoValido(), aUsuarioSesion(), Auth, crearAuth(), CUENTA_SUSPENDIDA, MENSAJE_CUENTA_SUSPENDIDA, UsuarioSesion (+50 more)
 
 ### Community 67 - "User Scenarios & Testing *(mandatory)*"
 Cohesion: 0.05
 Nodes (38): Apertura de los sobres (US8), Assumptions, Botones principales (US4), Clarifications, Dificultad de los NPC (US9), Diseño de las cartas (US7), Edge Cases, Feature Specification: Mejoras de interfaz, simulación y experiencia de juego (+30 more)
 
-### Community 68 - "protocol/src/http/coleccion.ts"
-Cohesion: 0.12
-Nodes (17): CartaResumen, CuerpoCambiarActiva, EstadoMinimo, MovimientoFragmentos, RespuestaCambiarActiva, RespuestaColeccion, RespuestaDesfragmentar, RespuestaMovimientos (+9 more)
+### Community 68 - "RelojReproduccion"
+Cohesion: 0.09
+Nodes (14): CLAVE_VELOCIDAD, EstadoReloj, guardarVelocidad(), MotivoPausa, OpcionesReloj, RelojReproduccion, TICKS_LANZAMIENTO, Velocidad (+6 more)
 
 ### Community 69 - "partido003.ts"
 Cohesion: 0.15
 Nodes (32): Efecto de sonido, Estado de partida (comprobado en el código), R5 — Origen de los sonidos (CC0), ambos(), cache, cacheCore, comprobarSC001(), comprobarSC001c() (+24 more)
 
 ### Community 70 - "economia/servicio.ts"
-Cohesion: 0.06
-Nodes (31): ServicioEconomia, registrarRutasColeccion(), cuerpo(), registrarRutasTienda(), ResultadoCompraGuardado, Catalogo, Props, Props (+23 more)
+Cohesion: 0.09
+Nodes (19): ServicioEconomia, registrarRutasColeccion(), registrarRutasTienda(), estadoMinimo, valorDesfragmentar(), RespuestaCompraCosmetico, RespuestaTienda, INI-11 Catálogo de cartas definitivo (+11 more)
 
-### Community 71 - "Specification Quality Checklist: Preparación de la base de datos de las cartas, colecciones, fragmentos y tienda"
-Cohesion: 0.33
-Nodes (5): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Preparación de la base de datos de las cartas, colecciones, fragmentos y tienda
+### Community 71 - "generador.ts"
+Cohesion: 0.11
+Nodes (26): Celda, conExistencias(), degradarUltimaAlta(), ErrorPoolInsuficiente, esAlta(), generarSobre(), intentarMesa(), mejorCruce() (+18 more)
 
 ### Community 72 - "dependencies"
 Cohesion: 0.10
 Nodes (20): dependencies, ajv, ajv-formats, better-auth, drizzle-orm, fastify, @fastify/compress, @fastify/cookie (+12 more)
 
 ### Community 73 - "opciones.ts"
-Cohesion: 0.14
-Nodes (26): CERCA_REMATE, factorConduccion(), factorPaseLargo(), factorStat(), lineaDeTiroDespejada(), MotivoPaseLargo, motivosPaseLargo(), pesosConEspacio() (+18 more)
+Cohesion: 0.07
+Nodes (45): radioDe(), radioIntervencion(), CERCA_REMATE, factorConduccion(), factorPaseLargo(), factorStat(), lineaDeTiroDespejada(), MotivoPaseLargo (+37 more)
 
 ### Community 74 - "scripts"
 Cohesion: 0.12
 Nodes (16): scripts, balance, build, datos, db:migrate, dev, e2e, generar-core (+8 more)
 
 ### Community 75 - "motor018.ts"
-Cohesion: 0.10
-Nodes (28): curvaEnergia(), `bench`, Calibración de las referencias, CI (`.github/workflows/ci.yml`), Contrato: herramientas de medida y CI, `linea-base` (nueva), `pnpm balance`, `pnpm test:equivalence` (+20 more)
+Cohesion: 0.20
+Nodes (17): comprobacionesMotor018(), conRasgo(), conSigno(), conSigno2(), EFECTO_800, gruposMotor018(), Medida, medir() (+9 more)
 
 ### Community 76 - "Protocol Package"
 Cohesion: 0.14
 Nodes (13): dependencies, @fbd/domain, zod, exports, ./schemas/*, @fbd/domain, zod, name (+5 more)
 
 ### Community 77 - "Spec 001: Fútboosterdraft MVP"
-Cohesion: 0.03
-Nodes (94): Clarificaciones y ajustes de la spec (2026-10-15), Checklist de calidad de la spec, Resultados balance --n 1000, Resultados de carga SC-017, Validación del MVP (T144), aplicarDecision(), avanzar(estado, modo), crearPartido() (+86 more)
+Cohesion: 0.04
+Nodes (73): Clarificaciones y ajustes de la spec (2026-10-15), Checklist de calidad de la spec, Resultados balance --n 1000, Resultados de carga SC-017, Validación del MVP (T144), aplicarDecision(), avanzar(estado, modo), crearPartido() (+65 more)
 
 ### Community 78 - "Research — spec 004: mejoras visuales y de diseño"
-Cohesion: 0.15
-Nodes (13): R10. Animación y movimiento reducido (FR-017, FR-028, FR-033), R11. Equipaciones oscuras sobre el lienzo (FR-034, Edge Cases), R14. Validación con personas (SC-003, SC-004, SC-010), R15. Textos de la interfaz (FR-035, FR-036), R1. Dirección de diseño (skill `frontend-design`), R2. Tipografías, R3. Carga de tipografías sin texto invisible ni saltos (SC-009, Edge Cases), R4. Paleta y contrastes (FR-001 a FR-004, FR-029; Clarifications) (+5 more)
+Cohesion: 0.08
+Nodes (23): comprobarDiseno(), rellenosLima(), Criterios, Escenarios concretos ([quickstart.md](../quickstart.md) §4), Hallazgos, Lista de verificación visual — spec 004 (SC-001), Pantallas, R10. Animación y movimiento reducido (FR-017, FR-028, FR-033) (+15 more)
 
 ### Community 79 - "sonda014.ts"
-Cohesion: 0.07
-Nodes (34): enCampo(), energiaDe(), Inicio, R12. Plantillas, Inicio y sesión (FR-026, FR-031), Phase 9: User Story 7 - Botones de sesión con presencia (Priority: P3), Contrato del protocolo (spec 014), `partido.pausa_decision` (servidor → cliente), 2.2 `JugadorEnPartido.cansancio` (sin cambio de forma) (+26 more)
+Cohesion: 0.08
+Nodes (33): enCampo(), energiaDe(), Contrato del protocolo (spec 014), `partido.pausa_decision` (servidor → cliente), 2.2 `JugadorEnPartido.cansancio` (sin cambio de forma), 2.3 Estado de energía del jugador (entidad de la spec), 2.5 `EstadoPosesion.ultimoPase` (sin cambio de forma), 2. Estado del motor (+25 more)
 
 ### Community 80 - "AI Package"
 Cohesion: 0.15
 Nodes (12): dependencies, @fbd/domain, @fbd/engine, exports, @fbd/domain, @fbd/engine, name, private (+4 more)
 
-### Community 81 - "Checklist de requisitos: Simulación 2D y finalización"
-Cohesion: 0.20
-Nodes (11): Checklist de requisitos: Simulación 2D y finalización, Presión coordinada (excepción a máx. 2 jugadores al balón), Prueba de carga k6 beta-100 (no validada), Desviación: motor ~80 ms por partido, no cumple FR-028a, Herramienta de equilibrado pnpm balance, Validación de la spec 002 (T159), Invariante 6: cinemática (sustituto automático de SC-007a), Presupuesto de rendimiento del motor (25/40/30 ms) (+3 more)
+### Community 81 - "quite"
+Cohesion: 0.14
+Nodes (18): base(), Marca, quite(), 1. Carta de jugador (`@fbd/domain`, `catalogo/tipos.ts`), 3. Versión del catálogo (`catalogo/versionCatalogo.ts`), 4. Atributo de partido (`@fbd/engine`, `modificadores/atributos.ts`), 5. Duelo (`acciones/duelo.ts`), 6. Estado del motor (+10 more)
 
 ### Community 82 - "User Scenarios & Testing *(mandatory)*"
 Cohesion: 0.12
@@ -817,9 +803,9 @@ Nodes (18): asignarGenericos(), CartaReparto, convertirFondos(), DatosGenericos,
 Cohesion: 0.17
 Nodes (11): dependencies, @fbd/domain, exports, @fbd/domain, name, private, scripts, bench (+3 more)
 
-### Community 85 - "SobreArte"
-Cohesion: 0.04
-Nodes (56): ConSesionRegistrada(), AperturaSobre(), calendarioApertura(), COLOR_PARTICULAS, DURACION_MAXIMA_MS, DURACION_SOBRE_MS, ESCALONADO_MS, especial() (+48 more)
+### Community 85 - "`apps/web` (74)"
+Cohesion: 0.07
+Nodes (29): calendarioApertura(), COLOR_PARTICULAS, DURACION_MAXIMA_MS, DURACION_SOBRE_MS, ESCALONADO_MS, especial(), EstadoCarta, Fase (+21 more)
 
 ### Community 86 - "ws/partido.ts"
 Cohesion: 0.03
@@ -827,7 +813,7 @@ Nodes (67): ESTADO_HTTP, RespuestaError, ConsultaReproduccion, CuerpoAbrir, Deta
 
 ### Community 87 - "main"
 Cohesion: 0.09
-Nodes (33): 1. Fichas (`data/expansiones-reales.json`), argumento(), CARPETA, CatalogoJson, coloresDeImagen(), completarPlaceholders(), CosmeticoJson, datosNuevo() (+25 more)
+Nodes (37): Cómo leerlo, INI-09 Gobernanza y documentación al día, 1. Fichas (`data/expansiones-reales.json`), argumento(), CARPETA, CatalogoJson, coloresDeImagen(), completarPlaceholders() (+29 more)
 
 ### Community 88 - "loteDecisiones.ts"
 Cohesion: 0.12
@@ -838,24 +824,24 @@ Cohesion: 0.18
 Nodes (11): Contrato HTTP/JSON — cambios de la spec 003, `GET /api/partidas/:id/alineacion` (✎), `GET /api/partidos/:id` (✎), `GET /api/partidos/:id/reproduccion?modalidad=rapida|2d` (✎), `GET /api/perfil`, Partidos, Perfil de usuario (✚), Plantilla, alineación y equipaciones (+3 more)
 
 ### Community 90 - "visibilidad.test.ts"
-Cohesion: 0.22
-Nodes (7): programarJornada(), comenzar(), espera(), hastaPreparacion(), claves(), Mensaje, TIPOS_DRAFT
+Cohesion: 0.24
+Nodes (6): programarJornada(), espera(), hastaPreparacion(), claves(), Mensaje, TIPOS_DRAFT
 
 ### Community 91 - "contexto.ts"
-Cohesion: 0.08
-Nodes (59): GravedadLesion, comprobarLesion(), ORDEN, sortearGravedad(), minutoDeJuego(), atributoConBonus(), cacheAtributos, entradaAtributos() (+51 more)
+Cohesion: 0.12
+Nodes (36): GravedadLesion, cacheAtributos, entradaAtributos(), media(), mediaEfectiva(), multQuite(), S, TIPO_ATRIBUTO (+28 more)
 
 ### Community 92 - "Feature Specification: Latencia de apertura de partidos y de entrega de sobres"
 Cohesion: 0.11
 Nodes (19): Apertura de partidos, Assumptions, Clarifications, Contexto, Diagnóstico, Edge Cases, Entrega del sobre y difusión, Feature Specification: Latencia de apertura de partidos y de entrega de sobres (+11 more)
 
-### Community 93 - "Implementation for User Story 5"
-Cohesion: 0.14
-Nodes (20): RuletaEnCurso, TipoRuleta, Condicion, eleccionNPC(), cartasPorId(), eleccionAutomatica(), EstadoRuleta, Tirada (+12 more)
+### Community 93 - "Research — Fase 0: Retoques visuales"
+Cohesion: 0.08
+Nodes (24): IdentidadAlternativa, tiradas(), Corrección a la spec, R1 — SVG con imagen incrustada y script de preparación de un solo uso, R2 — La carta compone sus datos sobre el marco, con proporción fija 2 : 3, R3 — Texto, contraste y carta compacta, R6 — Formato, recorte y volumen de los ficheros de audio, R9 — Ruleta del estado de forma (+16 more)
 
 ### Community 94 - "calibrarFatiga.ts"
-Cohesion: 0.16
-Nodes (17): RolFatiga, Accion, ACCIONES, BASE, calibrar(), Contadores, esPrincipal, informe() (+9 more)
+Cohesion: 0.05
+Nodes (46): centro(), ParametrosMotor, RolFatiga, PosicionMovil, curvaEnergia(), 1. Estado del motor, 3. Parámetros 9.0.0, `EquipoEstado` (+38 more)
 
 ### Community 95 - "Resultado de prueba de carga — 1 partida"
 Cohesion: 0.13
@@ -865,21 +851,21 @@ Nodes (14): Advertencia, Comando ejecutado, CUSTOM, Desglose por fases, Ejecuci�
 Cohesion: 0.22
 Nodes (8): exports, name, private, scripts, rasgos:doc, typecheck, type, version
 
-### Community 97 - "repaso-motor.test.ts"
-Cohesion: 0.06
-Nodes (28): cerrarPartidasMotor9(), MARCA_CIERRE_MOTOR_9, PARTIDOS_EN_JUEGO, ResultadoCierreMotor9, codigoSmtp(), ServicioAvisos, devolverCobroRarezaEn(), redact (+20 more)
+### Community 97 - "db.ts"
+Cohesion: 0.03
+Nodes (65): cerrarPartidasMotor9(), MARCA_CIERRE_MOTOR_9, PARTIDOS_EN_JUEGO, ResultadoCierreMotor9, informar(), ordenarCierre(), principal(), ACTOR_CONSOLA (+57 more)
 
 ### Community 98 - "motor015.ts"
-Cohesion: 0.15
-Nodes (42): comprobacionesColocacion(), comprobarSC011(), comprobarSC018(), pct(), cambiar(), casillasDe(), comprobarSC002a(), comprobarSC002b() (+34 more)
+Cohesion: 0.12
+Nodes (56): CASILLA_CENTRAL, partidoHuella, B1. Comprobaciones, comprobarSC011(), comprobarSC018(), pct(), cambiar(), casillasDe() (+48 more)
 
 ### Community 99 - "Alineacion.tsx"
-Cohesion: 0.03
-Nodes (133): useMarcoCarta(), Arrastre, CampoEquipo(), LineasCampo(), Props, acotar(), cambiarFormacion(), casillaDe() (+125 more)
+Cohesion: 0.04
+Nodes (96): BarraPrincipal(), BotonAvanzar(), Arrastre, CampoEquipo(), Props, acotar(), cambiarFormacion(), casillaDe() (+88 more)
 
-### Community 100 - "interpolacion.ts"
-Cohesion: 0.32
-Nodes (9): agregarFotogramas(), fuera(), hermite(), indiceFotograma(), parabola(), pendiente(), posicionesEn(), RADIO_CHAPA (+1 more)
+### Community 100 - "Lienzo2D.tsx"
+Cohesion: 0.07
+Nodes (44): agregarFotogramas(), Fotograma, fuera(), hermite(), indiceFotograma(), parabola(), pendiente(), Posiciones (+36 more)
 
 ### Community 101 - "Contrato HTTP y WS: Rework de la tienda"
 Cohesion: 0.14
@@ -902,44 +888,44 @@ Cohesion: 0.14
 Nodes (14): Assumptions, Clarifications, Edge Cases, Feature Specification: Simulación de partidos en hilos de trabajo, Functional Requirements, Key Entities, Measurable Outcomes, Requirements *(mandatory)* (+6 more)
 
 ### Community 106 - "server/package.json"
-Cohesion: 0.08
-Nodes (24): @fbd/ai, @fbd/domain, @fbd/engine, @fbd/protocol, vitest, zod, name, private (+16 more)
+Cohesion: 0.04
+Nodes (51): devDependencies, drizzle-kit, pino-pretty, testcontainers, @testcontainers/postgresql, tsup, @types/nodemailer, @types/pg (+43 more)
 
 ### Community 107 - "Escenarios de validación manual"
 Cohesion: 0.12
 Nodes (17): A. Simulación 2D que parece fútbol (US1; SC-001 a SC-008), B. «Formación» con un único campo (US2; SC-014, SC-015), C. Modo de simulación por partido (US3; SC-018), D. Botón principal (US4; SC-013), E. Gestión del equipo en el descanso y durante la 2D (US5; SC-016), Escenarios de validación manual, F. Finalizar partido (US6; SC-017), G. Cartas (US7; SC-012) (+9 more)
 
-### Community 108 - "descripcion"
-Cohesion: 0.11
-Nodes (19): descripcion(), Ajuste tras la medición (T099, 2026-10-22), Contrato — Tabla de rasgos (`packages/domain/src/catalogo/rasgos.ts`), Defectos, Forma, Impactos iniciales, Incompatibilidades (simétricas), Textos de las virtudes nuevas y de los defectos (+11 more)
+### Community 108 - "resolverCruce"
+Cohesion: 0.19
+Nodes (15): suma(), puntuacionEfectiva(), casillasEnOrden(), resolverCruce(), penalizacionPorPosicion(), PARAMETROS_V4, parametrosEfectivos(), CONFIG (+7 more)
 
 ### Community 109 - "Feature Specification: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos"
-Cohesion: 0.11
-Nodes (19): Assumptions, Clarifications, Contexto, Edge Cases, Feature Specification: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos, Functional Requirements, Key Entities, Measurable Outcomes (+11 more)
+Cohesion: 0.15
+Nodes (13): Assumptions, Clarifications, Contexto, Feature Specification: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos, Functional Requirements, Key Entities, Measurable Outcomes, Previsualización en la tienda (2026-11-08) (+5 more)
 
-### Community 110 - "Marco.tsx"
-Cohesion: 0.05
-Nodes (62): Ambiente(), AYUDA_ENLACE, ENLACES, fondoDeVista, fondoPantalla(), Marco(), partidaDeRuta(), Salida (+54 more)
+### Community 110 - "cliente.ts"
+Cohesion: 0.06
+Nodes (43): cargarRutas(), escucharSesionPerdida(), ESPERAS_MS, OpcionesPeticion, Ambiente(), AYUDA_ENLACE, Enlace, ENLACES (+35 more)
 
 ### Community 111 - "Spec 002 Engine Ops"
 Cohesion: 0.40
 Nodes (6): penalizacionPorPosicion(j, destino, p), previsualizar(alineacion) -> Previsualizacion, statsEfectivos(j, destino, p, ctx), zonaEn(x, y), POST /api/partidas/:id/alineacion/previsualizar, Colocación libre (FR-034)
 
-### Community 112 - "src/alineacion.ts"
-Cohesion: 0.07
-Nodes (72): Funciones, NombreCalculo, conErrores(), LIMITE_PRO_MS, OpcionesAlineacion, TACTICA_DEFENSIVA, TACTICA_OFENSIVA, elegirCartaDetallada() (+64 more)
+### Community 112 - "Rng"
+Cohesion: 0.05
+Nodes (67): conErrores(), elegirCartaDetallada(), formacionObjetivo(), inicioDudosa(), CRUCE_MAXIMO, errorAlineacion(), errorColocacion(), errorDraft() (+59 more)
 
 ### Community 113 - "Server TS Config"
 Cohesion: 0.40
 Nodes (4): compilerOptions, extends, include, ../../tsconfig.base.json
 
 ### Community 114 - "comprobaciones.ts"
-Cohesion: 0.11
-Nodes (12): ANCHOS, comprobarDiseno(), LIMA, OpcionesDiseno, rellenosLima(), ANCHOS, focoVisible(), tabHasta() (+4 more)
+Cohesion: 0.16
+Nodes (7): ANCHOS, LIMA, OpcionesDiseno, ANCHOS, focoVisible(), tabHasta(), @axe-core/playwright
 
 ### Community 115 - "cesped.ts"
 Cohesion: 0.24
-Nodes (11): validarDatosCosmetico(), validarDatosNuevos(), cespedLegible(), CONTRASTE_MINIMO, contrasteCesped(), FICHA_CAMPO, hex(), LINEA_CAMPO (+3 more)
+Nodes (12): validarDatosCosmetico(), validarDatosNuevos(), cespedLegible(), CONTRASTE_MINIMO, contrasteCesped(), FICHA_CAMPO, hex(), LINEA_CAMPO (+4 more)
 
 ### Community 116 - "AI TS Config"
 Cohesion: 0.40
@@ -970,16 +956,16 @@ Cohesion: 0.07
 Nodes (29): Browser Testing with DevTools, Common Rationalizations, DAMP Over DRY in Tests, Decision Guide, Discover the Stack First, Name Tests Descriptively, One Assertion Per Concept, Overview (+21 more)
 
 ### Community 125 - "Tasks: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos"
-Cohesion: 0.09
-Nodes (22): Dentro de cada historia, Dependencies & Execution Order, Entrega incremental, Equipo en paralelo, Format: `[ID] [P?] [Story] Description`, Implementation Strategy, MVP (solo US1), Parallel Example: User Story 1 (+14 more)
+Cohesion: 0.10
+Nodes (20): Dentro de cada historia, Dependencies & Execution Order, Entrega incremental, Equipo en paralelo, Format: `[ID] [P?] [Story] Description`, Implementación de US2, Implementation Strategy, MVP (solo US1) (+12 more)
 
 ### Community 126 - "Animation Recipes"
 Cohesion: 0.06
 Nodes (31): Accordion / collapse, Animation Recipes, Button press, Drag to dismiss, Drawer / sheet, Dropdown, popover, menu, select, Hold to confirm, Masking a crossfade that won't settle (+23 more)
 
 ### Community 127 - "003-mejoras-ux-simulacion/spec.md"
-Cohesion: 0.05
-Nodes (41): POST /api/auth/invitado, Contrato HTTP/JSON, GET /api/partidas/:id/plantillas, POST /api/partidas, Modo invitado (FR-000), Contrato del motor de simulación (spec 002), Contrato HTTP/JSON (spec 002), Protocolo en tiempo real (spec 002) (+33 more)
+Cohesion: 0.06
+Nodes (32): Checklist de requisitos: Simulación 2D y finalización, Presión coordinada (excepción a máx. 2 jugadores al balón), Prueba de carga k6 beta-100 (no validada), Desviación: motor ~80 ms por partido, no cumple FR-028a, Herramienta de equilibrado pnpm balance, Validación de la spec 002 (T159), Contrato del motor de simulación (spec 002), Invariante 6: cinemática (sustituto automático de SC-007a) (+24 more)
 
 ### Community 128 - "Pause & My Games"
 Cohesion: 0.67
@@ -998,16 +984,16 @@ Cohesion: 0.67
 Nodes (3): ResultadoPartido (resultado comun rapida/2D), R18 Pantalla de resultado al finalizar, US6 Finalizar el partido y ver resultado (P2)
 
 ### Community 149 - "TOTAL RESULTS"
-Cohesion: 0.13
-Nodes (13): CUSTOM, Desglose por fases, EXECUTION, HTTP, NETWORK, RESULTADO TEST K6 — 10 jugadores, THRESHOLDS, TOTAL RESULTS (+5 more)
+Cohesion: 0.22
+Nodes (9): CUSTOM, Desglose por fases, EXECUTION, HTTP, NETWORK, RESULTADO TEST K6 — 10 jugadores, THRESHOLDS, TOTAL RESULTS (+1 more)
 
 ### Community 153 - "actores/ruleta.ts"
-Cohesion: 0.20
-Nodes (28): abandonarRuleta(), abrirRonda(), anotar(), cargarRuleta(), cerrarRonda(), condicionVista(), emitirProgreso(), enCurso (+20 more)
+Cohesion: 0.07
+Nodes (77): abandonarRuleta(), abrirRonda(), anotar(), cargarRuleta(), cerrarRonda(), condicionVista(), emitirProgreso(), enCurso (+69 more)
 
-### Community 154 - "sala.ts"
-Cohesion: 0.06
-Nodes (67): aplicarEstado(), devolverApuestas(), EstadoApuesta, repartirBoteTorneo(), retenerApuesta(), aspectoConCarruseles(), cambiarEscudo(), cambiarNombreEquipo() (+59 more)
+### Community 154 - "gestor.ts"
+Cohesion: 0.04
+Nodes (115): aplicarEstado(), devolverApuestas(), EstadoApuesta, repartirBoteTorneo(), retenerApuesta(), iniciarDraft(), esClaveRepetida(), ESTADOS_ACTIVOS (+107 more)
 
 ### Community 155 - "Code Review and Quality"
 Cohesion: 0.07
@@ -1018,20 +1004,20 @@ Cohesion: 0.06
 Nodes (34): CI workflow (GitHub Actions), Paso pnpm balance --n 500, Paso umbral-motor (FR-028a, continue-on-error), Web index.html (entrada React main.tsx), docker-compose (dev services), Servicio db (postgres:16), Servicio mail (mailpit), Guía de despliegue (+26 more)
 
 ### Community 157 - "Diagnóstico: latencia de apertura y de entrega de sobres"
-Cohesion: 0.10
-Nodes (20): Apertura en el entorno de referencia (mediana / p95, ms), Apertura en el entorno de referencia (mediana / p95, ms), Apertura (`POST /api/partidos/:id/abrir`), Cobertura del desglose (FR-001, SC-004), Conclusión tras recortar el grupo, Conclusión tras US3, Decisión, Desglose por fases (mediana / p95, ms) (+12 more)
+Cohesion: 0.07
+Nodes (29): compartido(), Apertura con 10 partidas (Docker Desktop; mediana / p95, ms), Apertura en el entorno de referencia (mediana / p95, ms), Apertura en el entorno de referencia (mediana / p95, ms), Apertura en el entorno de referencia (mediana / p95, ms), Apertura (`POST /api/partidos/:id/abrir`), Cobertura del desglose (FR-001, SC-004), Conclusión tras recortar el grupo (+21 more)
 
-### Community 158 - "Tasks: Expansiones reales"
-Cohesion: 0.09
-Nodes (22): Componente compartido, Datos sin cartas de prueba, Dentro de cada historia, Dependencies & Execution Order, Economía (FR-018), Fases, Format: `[ID] [P?] [Story] Description`, Implementación de US3 (+14 more)
+### Community 158 - "Phase 2: Foundational (Blocking Prerequisites)"
+Cohesion: 0.40
+Nodes (5): Componente compartido, Datos sin cartas de prueba, Economía (FR-018), Phase 2: Foundational (Blocking Prerequisites), Pruebas que usaban las cartas de prueba (research R16)
 
 ### Community 159 - "Animation Recipes"
 Cohesion: 0.06
 Nodes (31): Accordion / collapse, Animation Recipes, Button press, Drag to dismiss, Drawer / sheet, Dropdown, popover, menu, select, Hold to confirm, Masking a crossfade that won't settle (+23 more)
 
 ### Community 160 - "juego.ts"
-Cohesion: 0.08
-Nodes (89): Desmarque y control con presión (8.0.0, spec 015, tanda 2), abrir(), BALON_DE, balonCon(), cerrar(), conducir(), controlar(), hasta() (+81 more)
+Cohesion: 0.04
+Nodes (200): Centro, Desmarque y control con presión (8.0.0, spec 015, tanda 2), gol(), abrir(), BALON_DE, balonCon(), cerrar(), conducir() (+192 more)
 
 ### Community 162 - "Test-Driven Development"
 Cohesion: 0.07
@@ -1054,20 +1040,20 @@ Cohesion: 0.06
 Nodes (31): Accesibilidad y adaptación (US4), Assumptions, Clarifications, Componentes comunes (US1, US2), Edge Cases, Estados y retroalimentación (US2), Feature Specification: Mejoras visuales y de diseño (GUI + UX), Functional Requirements (+23 more)
 
 ### Community 167 - "Pasarela"
-Cohesion: 0.16
-Nodes (7): OpcionesLimitador, ambitoWs(), OpcionesPasarela, Pasarela, pasarelaConectada(), socketFalso(), Inventario
+Cohesion: 0.07
+Nodes (20): OpcionesLimitador, Temporizadores, crearServidor(), ambitoWs(), OpcionesPasarela, Pasarela, pasarelaConectada(), socketFalso() (+12 more)
 
 ### Community 168 - "Worst-Case Catalog"
 Cohesion: 0.06
 Nodes (29): Collections, Emails, URLs, identifiers, Environment, Images and media, Labels, titles, and copy from data, Numbers and money, People and names, States (+21 more)
 
-### Community 169 - "equipaciones.ts"
-Cohesion: 0.06
-Nodes (38): Precarga, equipacionesDe(), alineaciones, AlineacionGuardada, Ejecutor, RepoEquipo, Tx, RepoTorneo (+30 more)
+### Community 169 - "repos/equipo.ts"
+Cohesion: 0.05
+Nodes (32): alineaciones, AlineacionGuardada, Ejecutor, RepoEquipo, Tx, RepoTorneo, Dorsales, JornadaTorneo (+24 more)
 
 ### Community 170 - "lineaBase.ts"
-Cohesion: 0.17
-Nodes (13): BASE, conSigno(), esPrincipal, FilaLineaBase, informe(), MetaLineaBase, Minuto, MOMENTOS (+5 more)
+Cohesion: 0.12
+Nodes (18): ALTURAS_BLOQUE, ESTILOS_CON_BALON, SISTEMAS_DEFENSIVOS, BASE, conSigno(), esPrincipal, FilaLineaBase, informe() (+10 more)
 
 ### Community 171 - "jugarHastaCaer"
 Cohesion: 0.16
@@ -1077,21 +1063,21 @@ Nodes (4): jugarHastaCaer(), sabotear(), sustituirBajas(), vistaTorneo
 Cohesion: 0.29
 Nodes (6): Design principles, Frontend Design, Ground your designs in the subject matter, More on writing in design, Process: plan, review against the brief, build, critique, Restraint and self-critique
 
-### Community 173 - "desmarque.test.ts"
-Cohesion: 0.17
-Nodes (13): probabilidadControl(), probabilidadDesmarque(), Duelo, probabilidad(), sigmoide(), atacante, defensor, e (+5 more)
+### Community 173 - "017-auditoria-seguridad-roles/spec.md"
+Cohesion: 0.19
+Nodes (6): Cumplimiento, Lista de seguridad y cumplimiento, Pendiente: motivo y requisito, Repaso sobre la spec 019 (2026-12-04), Seguridad, Verificación de seguridad
 
 ### Community 174 - "Frontend Design"
 Cohesion: 0.29
 Nodes (6): Design principles, Frontend Design, Ground your designs in the subject matter, More on writing in design, Process: plan, review against the brief, build, critique, Restraint and self-critique
 
-### Community 175 - "ref_node_fs"
-Cohesion: 0.03
-Nodes (82): FilaVerificacion, generarResumen(), principal(), ResultadoVitest, reglas, robots, CARPETAS_EXCEPTUADAS, EXCEPCIONES (+74 more)
+### Community 175 - "generarCore.ts"
+Cohesion: 0.07
+Nodes (44): VIRTUDES_GENERICAS, VIRTUDES_POR_DEMARCACION, validarColeccion(), cartas, { colecciones, errores }, deCore, IDS, porId (+36 more)
 
 ### Community 176 - "Data Model — Mejoras de interfaz, simulación y experiencia de juego"
-Cohesion: 0.12
-Nodes (17): 10. Resumen de relaciones (añadidos), 2. Partida (`ConfigPartida`, tabla `partidas`), 3.1 Nombre de equipo (regla de dominio), 3. Participante (tabla `participantes`), 4. Equipación (`Equipacion` v2), 5. Perfil de usuario (✚ tabla `perfiles_usuario`), 7.1 Partido (tabla `partidos`), 7.2 Estadísticas de equipo (`EstadisticasEquipo`) — añadidos (+9 more)
+Cohesion: 0.11
+Nodes (19): 10. Resumen de relaciones (añadidos), 1. Parámetros de equilibrado 3.0.0 (`ParametrosEquilibrado`), 2. Partida (`ConfigPartida`, tabla `partidas`), 3.1 Nombre de equipo (regla de dominio), 3. Participante (tabla `participantes`), 4. Equipación (`Equipacion` v2), 5. Perfil de usuario (✚ tabla `perfiles_usuario`), 6. Perfil de NPC (`PerfilNPC`, `@fbd/ai`) (+11 more)
 
 ### Community 177 - "User Scenarios & Testing *(mandatory)*"
 Cohesion: 0.12
@@ -1101,9 +1087,9 @@ Nodes (16): Assumptions, Clarifications, Edge Cases, Feature Specification: Últ
 Cohesion: 0.12
 Nodes (17): Assumptions, Clarifications, Contexto, Edge Cases, Feature Specification: Expansiones reales, Fuera de alcance, Functional Requirements, Key Entities *(include if feature involves data)* (+9 more)
 
-### Community 179 - "Research: Expansiones reales"
-Cohesion: 0.17
-Nodes (12): R11. Retirada de las colecciones de prueba dentro del seed, R13. Desfragmentar a 25 / 75 / 125 / 175, R14. Sobres: catálogo, regalo y packs, R1. Una expansión es una colección de pago; «expansión» es solo el nombre visible, R2. Ids de las cartas: 300 + 24 × (expansión − 1) + número, R3. Ficheros de datos: `core-real.json` sigue siendo el Core y nace `expansiones-reales.json`, R4. Datos de cada jugador: los mismos criterios que la 008, R6. Esquema: tres cambios pequeños en la migración `0017_spec016.sql` (+4 more)
+### Community 179 - "parametros.ts"
+Cohesion: 0.07
+Nodes (31): ModoDePago, MODOS_DE_PAGO, PaqueteFragmentos, ParametrosEconomia, ParametrosRecompensa, validarParametrosEconomia(), valorEsperadoSobre(), VENTA_CARTAS_CON_DINERO (+23 more)
 
 ### Community 180 - "Worst-Case Catalog"
 Cohesion: 0.06
@@ -1118,12 +1104,12 @@ Cohesion: 0.08
 Nodes (26): Arranque y "Mis partidas" (US4), Assumptions, Clarifications, Contexto: reparto de rareza actual, Edge Cases, Feature Specification: Mejora de cartas y nivel de rareza del draft, Fondos ilustrados (US1), Functional Requirements (+18 more)
 
 ### Community 183 - "Tasks: Mejoras del motor, navegación sin pestañeo y refactorización"
-Cohesion: 0.08
-Nodes (26): Cierre de la refactorización, Comentarios (FR-031), Dependencies & Execution Order, Entrega incremental, Equipo en paralelo, Format: `[ID] [P?] [Story] Description`, Herramientas de revisión, Huella de equivalencia (antes de tocar nada) (+18 more)
+Cohesion: 0.07
+Nodes (27): Cierre de la refactorización, Comentarios (FR-031), Dependencies & Execution Order, Entrega incremental, Equipo en paralelo, Format: `[ID] [P?] [Story] Description`, Herramientas de revisión, Huella de equivalencia (antes de tocar nada) (+19 more)
 
 ### Community 184 - "mesa.ts"
 Cohesion: 0.06
-Nodes (60): avisarCopias(), cerrarMadreSiToca(), crearCopias(), hijasDe(), repartiraCopias(), abandonarDraft(), abrirTurno(), anotarElecciones() (+52 more)
+Nodes (58): avisarCopias(), crearCopias(), abandonarDraft(), abrirTurno(), anotarElecciones(), aplicar(), dudosasHechas, eleccionNPC() (+50 more)
 
 ### Community 185 - "Animation Standards Reference"
 Cohesion: 0.07
@@ -1145,9 +1131,9 @@ Nodes (13): Consola, Contrato HTTP: cambios de la spec 019, `GET /api/mis-partid
 Cohesion: 0.08
 Nodes (22): 1. Purpose & frequency, 2. Easing & duration, 3. Physicality & origin, 4. Interruptibility, 5. Performance, 6. Accessibility, 7. Cohesion & tokens, 8. Missed opportunities (+14 more)
 
-### Community 190 - "012-mejoras-simulacion-2d/spec.md"
-Cohesion: 0.09
-Nodes (20): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Mejoras de la simulación 2D, control de bajas y retoques del torneo, Contrato cliente-servidor (spec 012), `GET /api/avisos` — amplía, `GET /api/cosmeticos` — amplía (+12 more)
+### Community 190 - "ROADMAP.md"
+Cohesion: 0.05
+Nodes (35): Pendientes (ideas para añadir), Sonidos del juego, Calibración de los errores de los NPC (T097), Ronda 1: valores iniciales de data-model §6 (30 torneos por nivel), Ronda 2: amateur 700 / 12, intermedio 450 / 9, avanzado 250 / 5, PRO 25 / 1,5 (100 torneos por nivel), Ronda 3: intermedio 500 / 10, Ronda 4 (valores finales): +100 milésimas por familia (H13), Sonda (`tools/balance/src/sondaNPC.ts`, 20 torneos) (+27 more)
 
 ### Community 191 - "Animation Audit Playbook"
 Cohesion: 0.08
@@ -1155,7 +1141,7 @@ Nodes (22): 1. Purpose & frequency, 2. Easing & duration, 3. Physicality & origi
 
 ### Community 192 - "http/aspecto.ts"
 Cohesion: 0.06
-Nodes (53): ASPECTO_INVITADO, carruselesVista(), Deps, leer(), registrarRutasAspecto(), respuesta(), perfilesUsuario, AspectoGuardado (+45 more)
+Nodes (52): ASPECTO_INVITADO, carruselesVista(), Deps, leer(), registrarRutasAspecto(), respuesta(), Ejecutor, perfilesUsuario (+44 more)
 
 ### Community 193 - "Git Workflow and Versioning"
 Cohesion: 0.07
@@ -1210,8 +1196,8 @@ Cohesion: 0.08
 Nodes (24): Accessibility (WCAG 2.1 AA), ARIA Labels, Avoid the AI Aesthetic, Color, Common Rationalizations, Component Architecture, Component Patterns, Design System Adherence (+16 more)
 
 ### Community 206 - "Tasks: Preparación de la base de datos de las cartas, colecciones, fragmentos y tienda"
-Cohesion: 0.07
-Nodes (28): ok(), Dentro de cada historia, Dependencies & Execution Order, Entrega incremental (plan, «Orden de entrega»), Format: `[ID] [P?] [Story] Description`, Grafo de historias, Implementation for User Story 6, Implementation Strategy (+20 more)
+Cohesion: 0.04
+Nodes (47): descripcion(), impacto(), Ajuste tras la medición (T099, 2026-10-22), Contrato — Tabla de rasgos (`packages/domain/src/catalogo/rasgos.ts`), Defectos, Forma, Impactos iniciales, Incompatibilidades (simétricas) (+39 more)
 
 ### Community 207 - "API and Interface Design"
 Cohesion: 0.08
@@ -1285,9 +1271,9 @@ Nodes (21): 1. Preserve Behavior Exactly, 2. Follow Project Conventions, 3. Pref
 Cohesion: 0.09
 Nodes (21): Build Failure Triage, Common Rationalizations, Debugging and Error Recovery, Error-Specific Patterns, Instrumentation Guidelines, Overview, Red Flags, Runtime Error Triage (+13 more)
 
-### Community 225 - "scripts"
+### Community 225 - "Data Model — Virtudes, defectos y nuevo modo de juego"
 Cohesion: 0.14
-Nodes (14): scripts, admin, ajuste, build, db:generate, db:migrate, dev, premium (+6 more)
+Nodes (14): 1.1 `Virtud` (antes `Special`), 1.2 `Defecto` (nuevo), 1.4 `REPARTO_DEFECTOS` (nuevo), 1. Rasgos (dominio), 2.1 Versión de catálogo, 2. Jugador (carta), 3. Persistencia (migración `0010_virtudes_defectos`), 5. Parámetros de equilibrado 4.0.0 (+6 more)
 
 ### Community 226 - "Glossary"
 Cohesion: 0.11
@@ -1351,7 +1337,7 @@ Nodes (14): 1. Surface Assumptions, 2. Manage Confusion Actively, 3. Push Back W
 
 ### Community 241 - "Tasks: Retoques visuales"
 Cohesion: 0.08
-Nodes (24): Convenciones que aplican a todas las tareas, Dentro de cada historia, Dependencias entre fases, Dependencias entre historias, Dependencies & Execution Order, Entrega incremental, Format: `[ID] [P?] [Story] Description`, Implementación de User Story 3 (+16 more)
+Nodes (26): Convenciones que aplican a todas las tareas, Dentro de cada historia, Dependencias entre fases, Dependencias entre historias, Dependencies & Execution Order, Entrega incremental, Format: `[ID] [P?] [Story] Description`, Implementación de User Story 3 (+18 more)
 
 ### Community 242 - "Spec-Driven Development"
 Cohesion: 0.14
@@ -1414,8 +1400,8 @@ Cohesion: 0.15
 Nodes (11): Functions, Sonner API Reference, `toast()` options, `<Toaster />`, Initial Response, Picking the right call, Recipes, Setup (+3 more)
 
 ### Community 257 - "Tasks: Virtudes, defectos y nuevo modo de juego"
-Cohesion: 0.09
-Nodes (22): Dependencies & Execution Order, Format: `[ID] [P?] [Story] Description`, Implementation Strategy, Incremental Delivery, MVP First (User Story 1), Notes, Orden especial de esta spec, Parallel Example: User Story 2 (+14 more)
+Cohesion: 0.11
+Nodes (18): Format: `[ID] [P?] [Story] Description`, Implementation Strategy, Incremental Delivery, MVP First (User Story 1), Notes, Orden especial de esta spec, Parallel Example: User Story 2, Parallel Example: User Story 3 (+10 more)
 
 ### Community 258 - "The list"
 Cohesion: 0.18
@@ -1426,12 +1412,12 @@ Cohesion: 0.18
 Nodes (10): Charts, Common mismatches to catch, How to use this, Initial Response, Interaction & performance, Motion & visuals, Picking The Right Library, State & styling (+2 more)
 
 ### Community 260 - "gestor.ts"
-Cohesion: 0.06
-Nodes (45): ActorPartida, ContextoComando, Destino, Difusor, MensajeSaliente, iniciarDraft(), pendientesDeMesa(), vistaDraft() (+37 more)
+Cohesion: 0.08
+Nodes (19): ActorPartida, ContextoComando, Destino, MensajeSaliente, cerrarMadreSiToca(), hijasDe(), repartiraCopias(), GestorPartidas (+11 more)
 
 ### Community 261 - "Data Model — Virtudes, defectos y nuevo modo de juego"
-Cohesion: 0.09
-Nodes (23): tactica(), Alineación (modo `duelos`), Catálogo, Contrato — HTTP, `GET /api/partidas/:id`, `GET /api/partidas/:id/alineacion`, `GET /api/partidos/:id`, `GET /api/partidos/:id/reproduccion` (+15 more)
+Cohesion: 0.13
+Nodes (15): tactica(), Alineación (modo `duelos`), Catálogo, Contrato — HTTP, `GET /api/partidas/:id`, `GET /api/partidas/:id/alineacion`, `GET /api/partidos/:id`, `GET /api/partidos/:id/reproduccion` (+7 more)
 
 ### Community 262 - "aperturas-grupo.test.ts"
 Cohesion: 0.33
@@ -1469,13 +1455,13 @@ Nodes (8): Animate enter states with @starting-style, Buttons must feel responsi
 Cohesion: 0.18
 Nodes (11): devDependencies, eslint, @eslint/js, fast-check, globals, prettier, tsx, @types/node (+3 more)
 
-### Community 273 - "checks/partido.ts"
-Cohesion: 0.08
-Nodes (44): AccionCurva, R1. Energía como única fuente, comprobarCurvas015(), curva(), FR002, gruposCurvas015(), Campo, col() (+36 more)
+### Community 273 - "src/cli.ts"
+Cohesion: 0.11
+Nodes (28): repartoDe(), generarMesa(), catalogo(), leer(), comprobacionesColocacion(), comprobarCurvas015(), curva(), FR002 (+20 more)
 
-### Community 274 - "celebraciones/tipos.ts"
-Cohesion: 0.09
-Nodes (32): CapaCelebracion(), movimientoReducido(), PropsCapaCelebracion, CELEBRACIONES_JUEGO, IDS_CELEBRACIONES_JUEGO, CelebracionElegida, duracionCelebracion(), EquipoCelebracion (+24 more)
+### Community 274 - "ResumenEventos.tsx"
+Cohesion: 0.19
+Nodes (7): DEFECTO_COLECTIVO, describirEvento(), GRAVEDAD, ICONO_EVENTO, Props, TIPO_GOL, tipoDeGol()
 
 ### Community 275 - "The Animation Decision Framework"
 Cohesion: 0.33
@@ -1517,9 +1503,9 @@ Nodes (15): Content Quality, Feature Readiness, Notes, Requirement Completeness,
 Cohesion: 0.15
 Nodes (13): Advertencia, Comando ejecutado, CUSTOM, Desglose por fases, Ejecución, EXECUTION, Finalización, HTTP (+5 more)
 
-### Community 285 - "Research — Fase 0: Colecciones, fragmentos y tienda"
-Cohesion: 0.14
-Nodes (14): R10. Persistencia e integridad de las operaciones (FR-017, FR-018, FR-032, SC-006, SC-007), R11. Mínimo de la colección activa (FR-012, FR-013, SC-004), R14. Recompensa de torneo (FR-019, SC-008), R15. Sección «Colección»: datos en el cliente (FR-035 a FR-038, SC-001, SC-002), R17. Pruebas y criterios estadísticos (constitución IX), R18. Constitución (FR-008), R1. Almacenamiento de la pertenencia a colecciones (FR-002, FR-007), R2. Versiones de carta (FR-003, FR-004, FR-010) (+6 more)
+### Community 285 - "Functional Requirements"
+Cohesion: 0.15
+Nodes (13): Auditoría, Autorización e integridad, Corrección, Cuentas y sesiones, Documentación, Functional Requirements, Key Entities *(include if feature involves data)*, Lista de seguridad y cumplimiento (añadida el 2026-12-03) (+5 more)
 
 ### Community 286 - "CSS Transform Mastery"
 Cohesion: 0.40
@@ -1545,9 +1531,9 @@ Nodes (5): Asymmetric enter/exit timing, Cohesion matters, Review your work the 
 Cohesion: 0.40
 Nodes (5): Interruptibility advantage, Spring Animations, Spring-based mouse interactions, Spring configuration, When to use springs
 
-### Community 292 - "Tanda 2: desmarque y control con presión (2026-11-15)"
-Cohesion: 0.29
-Nodes (7): 015/SC-012: de quién son los goles, Calibración, Los tiros: sondas de la serie de 002/SC-007a (los dos equipos, por partido), Pendiente de decisión tras la tanda 2, Serie de cierre de la tanda 2 (T061–T063, 2026-11-15), Tanda 2: desmarque y control con presión (2026-11-15), Valores de partida: 1.000 partidos, semilla 1
+### Community 292 - "HTTP"
+Cohesion: 0.17
+Nodes (11): Contrato cliente-servidor (spec 012), `GET /api/avisos` — amplía, `GET /api/cosmeticos` — amplía, `GET /api/partidas/:id/plantillas` — amplía, `GET/PUT /api/perfil/aspecto` — amplía (011), HTTP, `partido.inicio` (servidor → cliente) — amplía, `partido.modo_incidencias` (cliente → servidor) — nuevo (+3 more)
 
 ### Community 293 - "Core Philosophy"
 Cohesion: 0.50
@@ -1574,24 +1560,24 @@ Cohesion: 0.17
 Nodes (12): A. Buscar jugadores y buscar torneos (US1, US2; SC-001 a SC-004), B. Recompensas (US3; SC-005, SC-006), C. Apuestas (US4; SC-007), Cierre, D. Modalidades (US7; SC-016, SC-017), E. Modo Ruleta (US5; SC-008 a SC-010), Escenarios manuales, F. Cosméticos (US6; SC-011 a SC-014) (+4 more)
 
 ### Community 301 - "admin/servicio.ts"
-Cohesion: 0.05
-Nodes (74): informar(), ordenarCierre(), principal(), iniciarOrdenes(), Actor, ACTOR_CONSOLA, actorDe(), anotarRegistro() (+66 more)
+Cohesion: 0.06
+Nodes (62): Actor, actorDe(), anotarRegistro(), conRegistro(), Ejecutor, EntradaRegistro, fila(), RegistroAdmin (+54 more)
 
 ### Community 302 - "014-mejoras-motor-navegacion-refactor/spec.md"
-Cohesion: 0.07
-Nodes (25): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Mejoras del motor, navegación sin pestañeo y refactorización, Contrato de calidad de la refactorización (spec 014, US7), Límites, Regla de los comentarios (+17 more)
+Cohesion: 0.06
+Nodes (30): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Mejoras del motor, navegación sin pestañeo y refactorización, Contrato de calidad de la refactorización (spec 014, US7), Límites, Regla de los comentarios (+22 more)
 
 ### Community 303 - "pesoStats.ts"
-Cohesion: 0.11
-Nodes (25): EstadisticasEquipo, MetricasJugador, R10. Comprobaciones del informe y CI (FR-024, SC-001 a SC-008), CAMPOS, comprobacionesPesoStats(), conEstadistica(), ee(), Estadistica (+17 more)
+Cohesion: 0.12
+Nodes (21): CAMPOS, comprobacionesPesoStats(), conEstadistica(), ee(), Estadistica, gruposPesoStats(), medir(), pct() (+13 more)
 
 ### Community 304 - "Implementation Plan: Expansiones reales"
-Cohesion: 0.10
-Nodes (19): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Expansiones reales, Complexity Tracking, Constitution Check, Documentation (this feature) (+11 more)
+Cohesion: 0.18
+Nodes (10): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Expansiones reales, 0. Preparación, 1. Pruebas automáticas, 2. Recorridos a mano (+2 more)
 
-### Community 305 - "Contrato — HTTP"
-Cohesion: 0.33
-Nodes (6): Colección, Contrato — HTTP, Partidas, `POST /api/partidas`, Tienda, Vista del torneo
+### Community 305 - "Contrato de interfaz — spec 004"
+Cohesion: 0.18
+Nodes (11): 10. Nombres recortados (Edge Cases; research R9), 11. Textos renombrados durante la implementación (FR-035, FR-036), 1. Reglas globales (todas las pantallas del inventario), 2. Barra de navegación (FR-012a; research R8), 3. Inicio (FR-014, FR-015), 4. Marcadores (FR-016, FR-034), 5. Pantallas finales (FR-017), 7. Estados vacíos (FR-025) (+3 more)
 
 ### Community 306 - "Feature Specification: Mejoras del motor, navegación sin pestañeo y refactorización"
 Cohesion: 0.11
@@ -1602,20 +1588,20 @@ Cohesion: 0.14
 Nodes (13): Advertencia, Comando ejecutado, CUSTOM, Desglose por fases, Ejecución, EXECUTION, Finalización, HTTP (+5 more)
 
 ### Community 308 - "Tienda.tsx"
-Cohesion: 0.05
-Nodes (94): comprarColeccion(), comprarPase(), comprarSobre(), Enlace, Props, urlSobre(), Trofeo(), urlEscudo() (+86 more)
+Cohesion: 0.03
+Nodes (143): comprarColeccion(), comprarModo(), comprarPase(), comprarSobre(), AperturaSobre(), Escudo(), generador(), POLIGONO_ORIGINAL (+135 more)
 
-### Community 309 - "AlmacenPeticionesBD"
-Cohesion: 0.17
-Nodes (8): AlmacenPeticionesBD, Autorización, integridad y entradas (FR-021 a FR-024, FR-031, FR-032, FR-039), Cierre de la corrección, Dependencias e imagen (R14, R15), Idempotencia (FR-025, R3), Límites de uso e identificación del cliente (FR-013, FR-014, R4, R5), Phase 4: User Story 2 - Abrir la beta sin vulnerabilidades conocidas (Priority: P1), Superficie expuesta (FR-029, FR-030, FR-033 a FR-036, R7, R9 a R12)
+### Community 309 - "Informe del motor 7.0.0 (spec 014, T055, T056 y T084)"
+Cohesion: 0.18
+Nodes (11): Comprobaciones que fallan, Correcciones del motor durante la calibración, Criterios de la spec 014, Decisiones, Frente a la 6.3.0, Informe del motor 7.0.0 (spec 014, T055, T056 y T084), Parámetros finales, Pendiente (+3 more)
 
 ### Community 310 - "web/package.json"
-Cohesion: 0.08
-Nodes (24): devDependencies, @axe-core/playwright, @playwright/test, @types/react, @types/react-dom, vite, @vitejs/plugin-react, @fbd/domain (+16 more)
+Cohesion: 0.11
+Nodes (17): devDependencies, @axe-core/playwright, @playwright/test, @types/react, @types/react-dom, vite, @vitejs/plugin-react, @fbd/domain (+9 more)
 
-### Community 311 - "main"
-Cohesion: 0.07
-Nodes (32): Cómo leerlo, INI-09 Gobernanza y documentación al día, Corrección: contorno de foco en el draft, Criterios de éxito, Pendiente, Pruebas automáticas (T052), Validación de la spec 007 (T052), Assumptions (+24 more)
+### Community 311 - "Feature Specification: Datos reales de la colección Core (fase 0.1)"
+Cohesion: 0.09
+Nodes (20): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Datos reales de la colección Core (fase 0.1), Assumptions, Clarifications, Contexto (+12 more)
 
 ### Community 312 - "e2e/ayudas.ts"
 Cohesion: 0.10
@@ -1626,52 +1612,52 @@ Cohesion: 0.18
 Nodes (10): A. Informe (US1, SC-001), B. Ataques (US2, SC-002, SC-003, SC-005, SC-006, SC-007), C. Producción (FR-028, FR-033, FR-034, FR-036), D. Roles y panel (US3, SC-004, SC-008, SC-009), E. Suspensión y cierre (US3), F. robots.txt (US4, SC-010), G. Escaneo externo (FR-006), H. Calidad (SC-011, SC-012) (+2 more)
 
 ### Community 314 - "Investigación — Derechos de imagen de futbolistas (spec 011, apartado 0)"
-Cohesion: 0.09
-Nodes (19): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos, 1. Qué protege la ley (España, donde reside el desarrollador), 2. Cómo se licencia, 3. Riesgos que no son FIFPRO (y suelen llegar antes) (+11 more)
+Cohesion: 0.17
+Nodes (9): 1. Qué protege la ley (España, donde reside el desarrollador), 2. Cómo se licencia, 3. Riesgos que no son FIFPRO (y suelen llegar antes), 4. Evaluación de las propuestas, 5. Recomendación, Fuentes, Investigación — Derechos de imagen de futbolistas (spec 011, apartado 0), Formas de monetización a tener en cuenta (spec 011) (+1 more)
 
 ### Community 315 - "Research (Fase 0): Rework de la tienda"
-Cohesion: 0.18
-Nodes (11): R11. Fragmentos y venta de cartas tras Q4 = A (FR-002), R13. Identidad alternativa en los datos (FR-017, FR-020), R15. Registro de la decisión (FR-001, SC-009), R2. Catálogo de cosméticos: datos versionados y tabla, R3. Identificadores y rutas de imagen, R4. Adaptación de imágenes (FR-004, SC-005), R5. Retratos propios en estilo manga (FR-021), R7. Mismo escudo en un partido (FR-008) (+3 more)
+Cohesion: 0.20
+Nodes (10): R11. Fragmentos y venta de cartas tras Q4 = A (FR-002), R13. Identidad alternativa en los datos (FR-017, FR-020), R15. Registro de la decisión (FR-001, SC-009), R2. Catálogo de cosméticos: datos versionados y tabla, R3. Identificadores y rutas de imagen, R4. Adaptación de imágenes (FR-004, SC-005), R5. Retratos propios en estilo manga (FR-021), R8. Rasgadura propia de cada diseño (FR-004, US2-4) (+2 more)
 
 ### Community 316 - "diagnostico.md"
-Cohesion: 0.04
-Nodes (49): Calibración de los errores de los NPC (T097), Ronda 1: valores iniciales de data-model §6 (30 torneos por nivel), Ronda 2: amateur 700 / 12, intermedio 450 / 9, avanzado 250 / 5, PRO 25 / 1,5 (100 torneos por nivel), Ronda 3: intermedio 500 / 10, Ronda 4 (valores finales): +100 milésimas por familia (H13), Sonda (`tools/balance/src/sondaNPC.ts`, 20 torneos), Línea base del motor 2.0.0 (commit `c8a1627`), NPC (SC-010, T091) (+41 more)
+Cohesion: 0.05
+Nodes (46): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Latencia de apertura de partidos y de entrega de sobres, API interna: buzón de aperturas (`actores/aperturas.ts`), API interna: `observabilidad/desglose.ts`, Configuración (+38 more)
 
 ### Community 317 - "celebraciones/tipos.ts"
-Cohesion: 0.33
-Nodes (13): Clasica(), Bailarin(), Discoteca(), azar(), Ondas(), Particulas(), TituloLetras(), Estadio() (+5 more)
+Cohesion: 0.18
+Nodes (24): movimientoReducido(), PropsCapaCelebracion, Clasica(), Bailarin(), Discoteca(), azar(), Ondas(), Particulas() (+16 more)
 
 ### Community 318 - "Tasks: Auditoría de seguridad y roles"
-Cohesion: 0.11
-Nodes (19): Dependencias dentro de US2, Dependencias dentro de US3, Dependencies & Execution Order, Dominio, contrato y pruebas, Entrega incremental, Formato: `[ID] [P?] [Story] Descripción`, Implementation Strategy, MVP (US1 y US2) (+11 more)
+Cohesion: 0.07
+Nodes (30): ContextoConexion, token(), SEG-025. Login y registro devuelven el token en el cuerpo, Auditoría por áreas, Autorización, integridad y entradas (FR-021 a FR-024, FR-031, FR-032, FR-039), Cierre de la corrección, Cuentas y sesiones (FR-015 a FR-020, R6, R7, R8, R24), Dependencias dentro de US2 (+22 more)
 
 ### Community 319 - "Research — Fase 0: Datos reales de la colección Core"
-Cohesion: 0.06
-Nodes (27): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Datos reales de la colección Core (fase 0.1), Dudas — Datos reales de la colección Core (spec 008), R10 — Escudos de las selecciones nuevas, R11 — Contenido y cálculo del sumario (+19 more)
+Cohesion: 0.04
+Nodes (40): virtudesPermitidas(), R3. Estrategia de renombrado `specials` → `virtudes` (US1, FR-001 a FR-004), 1. Ficha de jugador real (`Jugador`, sin cambios de forma), 2. Retrato, 3. Selección, 4. Duda (`dudas.md`), 5. Sumario de la fase 0.1 (`sumario.md`, generado), 6. Transición del catálogo (+32 more)
 
 ### Community 320 - "Roles y administración"
-Cohesion: 0.12
-Nodes (16): Auditoría y verificación, Panel web, R16. Modelo de roles, R17. Último administrador, R18. Registro inalterable, R19. Suspensión, R1. Informe e inventario, R20. Entrega a betatesters (+8 more)
+Cohesion: 0.25
+Nodes (8): Panel web, R16. Modelo de roles, R17. Último administrador, R18. Registro inalterable, R19. Suspensión, R20. Entrega a betatesters, R21. Cierre de partidas y órdenes de consola, Roles y administración
 
 ### Community 321 - "Implementation Plan: Mejoras de interfaz, simulación y experiencia de juego"
 Cohesion: 0.16
 Nodes (15): Complexity Tracking, Constitution Check, Documentation (this feature), Implementation Plan: Mejoras de interfaz, simulación y experiencia de juego, Implementation Plan 003: Mejoras UX y simulacion, Project Structure, Riesgos y mitigaciones, Source Code (repository root) (+7 more)
 
 ### Community 322 - "fondosCore.ts"
-Cohesion: 0.19
-Nodes (13): R5. Guion `expansiones` en `@fbd/fixtures`, escribirImagenBg(), fondosCore(), ID_EN_NOMBRE, OpcionesFondos, PlanFondos, planificarFondos(), principal() (+5 more)
+Cohesion: 0.21
+Nodes (12): escribirImagenBg(), fondosCore(), ID_EN_NOMBRE, OpcionesFondos, PlanFondos, planificarFondos(), principal(), RAIZ (+4 more)
 
 ### Community 323 - "User Scenarios & Testing *(mandatory)*"
 Cohesion: 0.07
 Nodes (29): Assumptions, Barra superior y tarjetas (punto 3), Celebración de gol (punto 1), Clarifications, Contexto, Edge Cases, Feature Specification: Mejoras de la simulación 2D, control de bajas y retoques del torneo, Functional Requirements (+21 more)
 
 ### Community 324 - "Tasks: Rework del motor: fatiga, tácticas y rendimiento"
-Cohesion: 0.08
-Nodes (24): Dependencias clave, Dependencies & Execution Order, Entrega incremental, Fase 1: Preparación (Etapa 0), Fase 4: User Story 2 - Cada táctica tiene una ventaja y un coste reales (Priority: P1), Fase 5: User Story 3, parte 1 - Cadencia de movimiento (Priority: P1), Fase 6: User Story 4 - El equilibrio se decide con medidas (Priority: P1), Fase 7: User Story 3, parte 2 - Huellas y optimización (Priority: P1) (+16 more)
+Cohesion: 0.07
+Nodes (27): Dependencias clave, Dependencies & Execution Order, Entrega incremental, Fase 1: Preparación (Etapa 0), Fase 2: Fundacional (Etapa 1 y base de la etapa 2), Fase 4: User Story 2 - Cada táctica tiene una ventaja y un coste reales (Priority: P1), Fase 5: User Story 3, parte 1 - Cadencia de movimiento (Priority: P1), Fase 6: User Story 4 - El equilibrio se decide con medidas (Priority: P1) (+19 more)
 
 ### Community 325 - "Research — Fase 0: Mejoras de interfaz, simulación y experiencia de juego"
-Cohesion: 0.10
-Nodes (20): R10. Peso medible de los specials (FR-022, SC-007), R12. Dificultad de los NPC por calidad de decisión (FR-036 a FR-038, SC-010, SC-010a, SC-010b), R13. Participante de referencia y comprobación de SC-010, R14. «Formación» con un único campo (FR-001 a FR-003, FR-002a), R15. Vista ampliada de la carta (FR-004, FR-005, SC-015), R17. Gestión del equipo durante el partido (FR-027 a FR-031, SC-016), R18. Pantalla de resultado al finalizar (FR-024 a FR-026, SC-017), R1. Línea base del motor actual y diagnóstico (US1) (+12 more)
+Cohesion: 0.11
+Nodes (18): R10. Peso medible de los specials (FR-022, SC-007), R12. Dificultad de los NPC por calidad de decisión (FR-036 a FR-038, SC-010, SC-010a, SC-010b), R13. Participante de referencia y comprobación de SC-010, R14. «Formación» con un único campo (FR-001 a FR-003, FR-002a), R15. Vista ampliada de la carta (FR-004, FR-005, SC-015), R16. Botón principal fijo y común (FR-006, FR-007, SC-013), R1. Línea base del motor actual y diagnóstico (US1), R20. Diseño de las cartas (FR-008 a FR-010, SC-012) (+10 more)
 
 ### Community 327 - "comentarios.ts"
 Cohesion: 0.23
@@ -1690,12 +1676,12 @@ Cohesion: 0.18
 Nodes (11): 1.1 `expansiones-reales.json` (NUEVO), 1.2 `core-real.json` (cambia), 1.3 `colecciones.json` (cambia), 1.4 `cosmeticos.json` (cambia), 1.5 `cartas-prueba.json` (SE BORRA), 1. Ficheros de datos (`data/`), 3. Retirada de las colecciones de prueba (seed), 4. Dominio (`packages/domain`) (+3 more)
 
 ### Community 331 - "Quickstart: validar la spec 013"
-Cohesion: 0.06
-Nodes (33): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Mejora de cartas y nivel de rareza del draft, Contrato: generador de sobres por nivel de rareza, Invariantes, Cartas (US1, US2, US6) (+25 more)
+Cohesion: 0.09
+Nodes (21): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Mejora de cartas y nivel de rareza del draft, Cartas (US1, US2, US6), Contrato: interfaz, Crear partida (US3) (+13 more)
 
-### Community 332 - "Tasks: Latencia de apertura de partidos y de entrega de sobres"
-Cohesion: 0.07
-Nodes (20): RepoPartidos, Dependencies & Execution Order, Diagnóstico (FR-004, SC-004) — puerta de US2 y US3, Format: `[ID] [P?] [Story] Description`, Implementation Strategy, Incremental Delivery, MVP First (User Story 1 Only), Parallel Example: User Story 1 (+12 more)
+### Community 332 - "informe-9.0.0.md"
+Cohesion: 0.22
+Nodes (6): Energía media de los titulares en el campo, Goles, victorias y coste, Línea base del motor 8.0.0, Energía media de los titulares en el campo, Goles, victorias y coste, Línea base del motor 9.0.0
 
 ### Community 333 - "007-retoques-visuales/tasks.md"
 Cohesion: 0.09
@@ -1705,9 +1691,13 @@ Nodes (19): Content Quality, Feature Readiness, Notes, Requirement Completeness,
 Cohesion: 0.11
 Nodes (18): Ajustes, Cambios en la API actual, Consola, Contrato HTTP: administración y cambios en la API, Cuentas, `GET /api/admin/ajustes`, `GET /api/admin/cuentas?q=&cursor=&limite=`, `GET /api/admin/partidas?cursor=&limite=` (+10 more)
 
+### Community 335 - "statsEfectivos.ts"
+Cohesion: 0.27
+Nodes (9): POSICIONES_POR_DEMARCACION, claseDestino(), ContextoStats, DEMARCACION_DE, demarcacionDeRol(), DestinoPosicion, penalizacionBase(), rolOrigen() (+1 more)
+
 ### Community 336 - "Tasks: Simulación de partidos en hilos de trabajo"
-Cohesion: 0.18
-Nodes (11): Dependencies & Execution Order, Format: `[ID] [P?] [Story] Description`, Implementation Strategy, Incremental Delivery, MVP First (User Story 1 Only), Parallel Example: User Story 3, Parallel Opportunities, Phase 1: Setup (+3 more)
+Cohesion: 0.17
+Nodes (12): Dependencies & Execution Order, Format: `[ID] [P?] [Story] Description`, Implementation Strategy, Incremental Delivery, MVP First (User Story 1 Only), Parallel Example: User Story 3, Parallel Opportunities, Phase 1: Setup (+4 more)
 
 ### Community 337 - "Functional Requirements"
 Cohesion: 0.18
@@ -1722,44 +1712,44 @@ Cohesion: 0.15
 Nodes (13): `avisos`, Cambios en tablas existentes, Cuenta, Data Model: Auditoría de seguridad y roles, Entidades de la auditoría, `movimientos_fragmentos`, Orden de consola, Partida (+5 more)
 
 ### Community 340 - "actores/torneo.ts"
-Cohesion: 0.07
-Nodes (81): resolverAperturas(), perderApuesta(), cartasDelCruce(), aplicarEntreHumanos(), calcularEntreHumanos(), nivelNPCDe(), ResultadoComandoPartido, ResultadoLotePartido (+73 more)
+Cohesion: 0.05
+Nodes (101): Apertura, buzones, Grupo, resolverAperturas(), resolverGrupo(), Salida, perderApuesta(), cartasDelCruce() (+93 more)
 
 ### Community 341 - "Recompensa de fragmentos: propuestas"
 Cohesion: 0.22
 Nodes (9): Abuso (INI-17), Decisión (2026-12-04), Desfragmentar (INI-11, nota R13), Punto de partida, Recompensa de fragmentos: propuestas, Sistema 1: multiplicadores sobre el campeón, Sistema 2: valor de los rivales y reparto por puesto (valores de la propuesta inicial), Sistema 3: por partido ganado (+1 more)
 
 ### Community 342 - "Roles y administración"
-Cohesion: 0.15
-Nodes (13): Correcciones, R10. Métricas y salud, R11. Registros y errores, R12. Arranque seguro, R14. Dependencias e imagen, R15. Imagen, R3. Idempotencia por cuenta, R4. Identificar al cliente real (+5 more)
+Cohesion: 0.10
+Nodes (20): Auditoría y verificación, Correcciones, R10. Métricas y salud, R11. Registros y errores, R12. Arranque seguro, R15. Imagen, R1. Informe e inventario, R22. robots.txt (+12 more)
 
-### Community 343 - "ROADMAP.md"
-Cohesion: 0.04
-Nodes (40): Fútboosterdraft Constitution, CLAUDE.md (instrucciones del proyecto), Pendientes (ideas para añadir), Sonidos del juego, Contrato de interfaz (spec 002), Cambios propuestos, Propuesta de enmienda PATCH 1.0.5 de la constitución (T126), Sync Impact Report propuesto (+32 more)
+### Community 343 - "CLAUDE.md (instrucciones del proyecto)"
+Cohesion: 0.05
+Nodes (34): Fútboosterdraft Constitution, CLAUDE.md (instrucciones del proyecto), Contrato de interfaz (spec 002), Apertura de sobre (`AperturaSobre`, FR-011 a FR-015; research R21), Barra principal (`BarraPrincipal`, FR-006, FR-007; research R16), Carta de jugador (`CartaJugador`, FR-008 a FR-010; research R20), Contrato de interfaz — spec 003, Derrota y campeón (`PantallaDerrota`, `PantallaCampeon`, FR-039 a FR-041b; research R22) (+26 more)
 
-### Community 344 - "devDependencies"
+### Community 344 - "2. Dominio (`packages/domain`)"
 Cohesion: 0.20
-Nodes (10): devDependencies, drizzle-kit, pino-pretty, testcontainers, @testcontainers/postgresql, tsup, @types/nodemailer, @types/pg (+2 more)
+Nodes (10): 1. Migración `0016_spec013.sql`, 2.2 Parámetros de equilibrado — siguiente versión (`v7.json`), 2.3 Regla de acceso (FR-019), 2.5 Generador, 2.6 Pase premium — `economia/premium.ts` (nuevo), 2.7 Identidad (FR-006), 2. Dominio (`packages/domain`), 3. Datos (+2 more)
 
-### Community 345 - "premium.test.ts"
-Cohesion: 0.25
-Nodes (6): EstadoPremium, nuevoFin(), ahora, Paso (b): ajuste `restringido`, cobro, pase premium y tienda, Phase 6: User Story 3 - Nivel de rareza del draft (Priority: P2), Tests
+### Community 345 - "expansiones.test.ts"
+Cohesion: 0.28
+Nodes (5): FUNCIONES, celdasDePagina(), planificarExpansion(), rangoDePagina(), CROMA
 
 ### Community 346 - "Feature Specification: Auditoría de seguridad y roles"
-Cohesion: 0.07
-Nodes (28): Alcance y dependencias, Assumptions, Auditoría, Autorización e integridad, Clarifications, Corrección, Cuentas y sesiones, Decisiones confirmadas (+20 more)
+Cohesion: 0.13
+Nodes (15): Alcance y dependencias, Assumptions, Clarifications, Decisiones confirmadas, Edge Cases, Feature Specification: Auditoría de seguridad y roles, Measurable Outcomes, Puntos de partida observados (+7 more)
 
 ### Community 347 - "Data Model (Fase 1): Rework de la tienda"
-Cohesion: 0.07
-Nodes (28): valor(), 1. Catálogo de cosméticos (`data/cosmeticos.json` → tablas), 2. Posesión: `cosmeticos_usuario`, 3. Compras y movimientos (cambios en tablas de la 006), 4. Preferencias de aspecto: columnas nuevas de `perfiles_usuario`, 5. Escudo del participante: `participantes.escudo`, 6. Identidad de las cartas, 7. Parámetros de economía (cambios) (+20 more)
+Cohesion: 0.33
+Nodes (6): 2. Posesión: `cosmeticos_usuario`, 3. Compras y movimientos (cambios en tablas de la 006), 4. Preferencias de aspecto: columnas nuevas de `perfiles_usuario`, 5. Escudo del participante: `participantes.escudo`, 7. Parámetros de economía (cambios), Data Model (Fase 1): Rework de la tienda
 
-### Community 348 - "decisiones.ts"
-Cohesion: 0.11
-Nodes (40): validarColocacion(), esFormacionId(), anotarIncidencia(), cubrirPorteria(), expulsar(), lesionPendiente(), mejorSuplente(), MINIMO_JUGADORES (+32 more)
-
-### Community 349 - "Research: Mejora de cartas y nivel de rareza del draft"
+### Community 348 - "Contrato: herramientas de medida y CI"
 Cohesion: 0.22
-Nodes (9): R11. Tooltip que parpadea en la esquina (FR-029; SC-009), R12. Media del equipo cortada con zoom (FR-030), R13. «Mi perfil» (FR-031, FR-032; SC-010), R14. Pruebas, R1. Incorporación de las 300 ilustraciones (FR-001 a FR-004, FR-007; SC-001, SC-002), R3. Legibilidad de rasgos y stats (FR-008 a FR-010; SC-003), R4. Reparto por nivel y regresión exacta (FR-012 a FR-015; SC-004, SC-005), R7. Pase premium (FR-034 a FR-036) (+1 more)
+Nodes (8): `bench`, Calibración de las referencias, CI (`.github/workflows/ci.yml`), Contrato: herramientas de medida y CI, `linea-base` (nueva), `pnpm balance`, `pnpm test:equivalence`, `umbral-motor`
+
+### Community 349 - "Política de privacidad"
+Cohesion: 0.25
+Nodes (8): Cookies y almacenamiento en tu navegador, Cuánto tiempo los guardamos, Edad mínima, Política de privacidad, Quién más trata tus datos, Quién trata tus datos, Qué datos guardamos y para qué, Tus derechos
 
 ### Community 350 - "Tácticas y umbrales (T061, T062)"
 Cohesion: 0.09
@@ -1770,64 +1760,60 @@ Cohesion: 0.20
 Nodes (10): A. Virtudes en lugar de specials (US1), B. Defectos en las cartas (US2, FR-020 a FR-024), C. Torneo antiguo (FR-036), D. Duelo de jugadores (US3), E. Frecuencias en partidos reales (US4), F. Efectos colectivos visibles (FR-044), G. Documento de referencia (US6), Preparación (+2 more)
 
 ### Community 352 - "Research: Latencia de apertura de partidos y de entrega de sobres"
-Cohesion: 0.09
-Nodes (23): fase, Complexity Tracking, Constitution Check, Documentation (this feature), Implementation Plan: Latencia de apertura de partidos y de entrega de sobres, Orden de implementación sugerido, Project Structure, Source Code (repository root) (+15 more)
+Cohesion: 0.11
+Nodes (18): Complexity Tracking, Constitution Check, Documentation (this feature), Implementation Plan: Latencia de apertura de partidos y de entrega de sobres, Project Structure, Source Code (repository root), Summary, Technical Context (+10 more)
 
-### Community 353 - "Implementation for User Story 4"
-Cohesion: 0.43
-Nodes (6): terminadas(), rotl(), R9. «Mis partidas» lenta (FR-024, FR-025; SC-007), Implementation for User Story 4, Phase 5: User Story 4 - Arranque solo y «Mis partidas» rápida (Priority: P1), Tests for User Story 4
+### Community 353 - "scripts"
+Cohesion: 0.29
+Nodes (7): scripts, build, dev, e2e, lint:tokens, preview, typecheck
 
 ### Community 354 - "dependencies"
 Cohesion: 0.29
 Nodes (7): dependencies, @fbd/domain, @fbd/protocol, react, react-dom, react-router, zustand
 
-### Community 355 - "cansancio.ts"
-Cohesion: 0.11
-Nodes (35): atributo, AccionIntensa, acumularCansancio(), contarMotivadores(), enTramo(), fijarEnergia(), gastarAccion(), indisciplinado() (+27 more)
-
-### Community 356 - "Cambios propuestos"
-Cohesion: 0.25
-Nodes (8): 1. Vocabulario: «habilidades especiales» → «virtudes y defectos», 2. Principio V: alcance del motor único, 3. Decisiones resueltas, 4. Informe de impacto de la cabecera, Cambios propuestos, Propuesta de modificación de la constitución: 1.1.0 → 1.2.0, Razón, Tipo de cambio
+### Community 355 - "virtudes.ts"
+Cohesion: 0.10
+Nodes (32): 4. Enfrentamientos por acción, Ajustes del duelo, Conducción, Liderazgo (8.0.0, spec 015, tanda 3), Pase corto, pase largo y pase al espacio, Regate, Tiro (dos duelos seguidos), ajusteEstrella() (+24 more)
 
 ### Community 357 - "Enfrentamientos del motor"
 Cohesion: 0.11
 Nodes (18): 10. Lo que resolvió la 8.0.0, 1. Cómo se juega una acción, 2. La fórmula del duelo, 3. De la carta al atributo del partido, 5.1 Qué acción elige, 5.2 A quién pasa y quién defiende, 5.3 Movimiento y mano a mano, 5. Otros usos individuales de las stats (+10 more)
 
-### Community 358 - "Research: Rework del motor (spec 018)"
-Cohesion: 0.11
-Nodes (18): centro(), ParametrosMotor, Penalización física, R10. Tácticas, R11. Estrella y marcador, R12. Ventaja por la banda, R13. Versiones y retirada de ramas, R15. Integración con la spec 017 (+10 more)
+### Community 358 - "Data Model: Latencia de apertura de partidos y de entrega de sobres"
+Cohesion: 0.33
+Nodes (5): Data Model: Latencia de apertura de partidos y de entrega de sobres, Datos comunes de una emisión de `torneo.actualizado` (en memoria, por emisión), Desglose de una operación (en memoria, por petición), Grupo de aperturas (en memoria, por partida), Transiciones de un partido entre humanos (sin cambios en sus estados)
 
 ### Community 359 - "Research: Peso individual de las estadísticas (spec 015)"
 Cohesion: 0.04
-Nodes (61): base(), exposicionLinea(), habilitadoEn(), habilitador(), ventanaRezagado(), Marca, quite(), M2. Invariantes (+53 more)
+Nodes (46): 002/SC-008: por qué no llega al +10 % (2026-11-16), 015/SC-012: de quién son los goles, Ajustes tras la serie de cierre (2026-11-15), Añadidos (tanda 1b): comprobaciones con 1.000 partidos, Añadidos (tanda 1b): serie completa de 1.000 partidos (portero solo en la última jugada), Añadidos (tanda 1b): sonda de 200 partidos, Balones fuera (2026-11-15), Calibración (+38 more)
 
-### Community 360 - "semillaDesdeTexto"
-Cohesion: 0.06
-Nodes (46): enHilos, enProceso, N, NIVELES, partido(), DEM, enDescanso(), equipo() (+38 more)
+### Community 360 - "User Scenarios & Testing *(mandatory)*"
+Cohesion: 0.33
+Nodes (6): Edge Cases, User Scenarios & Testing *(mandatory)*, User Story 1 - Elegir escudo y verlo en el partido (Priority: P1), User Story 2 - Elegir el diseño del sobre (favorito o carrusel) (Priority: P1), User Story 3 - Comprar escudos y sobres en la tienda (Priority: P2), User Story 4 - Plan B de identidad de las cartas (Priority: P2)
 
-### Community 361 - "Implementation Plan: Mejoras de la simulación 2D, control de bajas y retoques del torneo"
-Cohesion: 0.29
-Nodes (7): Complexity Tracking, Documentation (this feature), Implementation Plan: Mejoras de la simulación 2D, control de bajas y retoques del torneo, Project Structure, Riesgos, Source Code (repository root), Technical Context
+### Community 361 - "Specification Quality Checklist: Auditoría de seguridad y roles"
+Cohesion: 0.33
+Nodes (5): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Auditoría de seguridad y roles
 
 ### Community 362 - "Contrato de seguridad"
 Cohesion: 0.17
 Nodes (11): Cabeceras, Contrato de seguridad, Idempotencia, Informe (`auditoria.md`), Inventario (`inventario.json`), Límites, Origen, Registros (+3 more)
 
-### Community 363 - "Implementation Plan: Datos reales de la colección Core (fase 0.1)"
-Cohesion: 0.25
-Nodes (8): Complexity Tracking, Constitution Check, Documentation (this feature), Implementation Plan: Datos reales de la colección Core (fase 0.1), Project Structure, Source Code (repository root), Summary, Technical Context
+### Community 363 - "Quickstart — Validar la spec 008"
+Cohesion: 0.07
+Nodes (25): Dudas — Datos reales de la colección Core (spec 008), Complexity Tracking, Constitution Check, Documentation (this feature), Implementation Plan: Datos reales de la colección Core (fase 0.1), Project Structure, Source Code (repository root), Summary (+17 more)
 
-### Community 364 - "Contrato de interfaz — spec 003"
-Cohesion: 0.18
-Nodes (11): Apertura de sobre (`AperturaSobre`, FR-011 a FR-015; research R21), Barra principal (`BarraPrincipal`, FR-006, FR-007; research R16), Carta de jugador (`CartaJugador`, FR-008 a FR-010; research R20), Contrato de interfaz — spec 003, Derrota y campeón (`PantallaDerrota`, `PantallaCampeon`, FR-039 a FR-041b; research R22), «Formación» (`Alineacion` sobre `CampoEquipo`, FR-001 a FR-003; research R14), Gestión del equipo durante el partido (`GestionEquipo`, FR-027 a FR-031; research R17), Nombre y equipación (`Sala`, `EditorEquipacion`, `Perfil`, FR-042 a FR-047; research R23, R24) (+3 more)
+### Community 364 - "partido-2d.test.ts"
+Cohesion: 0.70
+Nodes (4): espera(), hastaTick(), partidoEnDirecto(), reproducirHasta()
 
 ### Community 365 - "Informe del motor 7.0.0 (spec 014, T055, T056 y T084)"
 Cohesion: 0.06
-Nodes (29): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Peso individual de las estadísticas — duelos atacante contra defensor, B2. Retiradas y lista de pendientes, B3. Siguen en verde (SC-008, FR-021), B4. Rendimiento (SC-009) (+21 more)
+Nodes (28): Magnitudes de partido (serie sintética, 1.000 partidos), Referencia 6.3.0 (spec 014, T001 y T002), Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Peso individual de las estadísticas — duelos atacante contra defensor, B2. Retiradas y lista de pendientes (+20 more)
 
 ### Community 366 - "Tasks: Mejoras de la simulación 2D, control de bajas y retoques del torneo"
-Cohesion: 0.13
-Nodes (15): Dependencies & Execution Order, Entrega incremental, Ficheros compartidos (no paralelizar entre sí), Format: `[ID] [P?] [Story] Description`, Implementation Strategy, MVP, Parallel Example, Phase 10: Polish & cierre (+7 more)
+Cohesion: 0.11
+Nodes (18): Inicio, R12. Plantillas, Inicio y sesión (FR-026, FR-031), Dependencies & Execution Order, Entrega incremental, Ficheros compartidos (no paralelizar entre sí), Format: `[ID] [P?] [Story] Description`, Implementation Strategy, MVP (+10 more)
 
 ### Community 367 - "User Scenarios & Testing *(mandatory)*"
 Cohesion: 0.22
@@ -1841,173 +1827,125 @@ Nodes (12): scripts, asignar-rasgos, core-real, expansiones, fondos-core, genera
 Cohesion: 0.25
 Nodes (7): A. Remontada Histórica (`remontada-historica`, regala `sobre-7`), B. Ídolos Dorados (`idolos-dorados`, regala `sobre-1`), C. Saque Ardiente (`saque-ardiente`, regala `sobre-4`), Comprobaciones, D. Estrellas Fulgurantes (`estrellas-fulgurantes`, regala `sobre-28`), Nombres de la lista corregidos, Sumario — Expansiones reales (spec 016)
 
-### Community 370 - "Quickstart — Validar la spec 008"
-Cohesion: 0.25
-Nodes (8): 1. Retratos (US2; SC-004, SC-005), 2. Datos y fusión (US1; SC-001, SC-003, SC-004), 3. Pruebas automáticas (SC-007), 4. Seed y juego (SC-007, SC-008), 5. Revisión de datos (SC-002), 6. Sumario (US3; SC-006), Quickstart — Validar la spec 008, Requisitos
-
 ### Community 371 - "Anexo: qué mide cada comprobación"
-Cohesion: 0.22
-Nodes (9): Anexo: qué mide cada comprobación, De la spec 015, fuera de `pnpm balance`, Draft, colecciones y tienda (no dependen del motor), Goles: cuántos, de qué tipo y de quién, La estrategia pesa (y el fútbol sigue siendo incierto), Las estadísticas de cada jugador se notan, Reglas del motor: mano a mano, fuera de juego y cansancio, Un partido normal parece fútbol (+1 more)
+Cohesion: 0.13
+Nodes (15): Anexo: qué mide cada comprobación, Criterios de la spec 015, Cómo leer este informe, De la spec 015, fuera de `pnpm balance`, Draft, colecciones y tienda (no dependen del motor), Frente a la tanda 2, Goles: cuántos, de qué tipo y de quién, Informe del motor 8.0.0 (spec 015, T075, T076, T079 y decisiones del 2026-11-17) (+7 more)
 
-### Community 372 - "BaseDatos"
+### Community 372 - "Catalogo"
 Cohesion: 0.06
-Nodes (25): ServicioAjustes, BaseDatos, Ejecutor, visionados, RepoCosmeticos, Ejecutor, EstadoVisionado, RepoVisionados (+17 more)
+Nodes (34): ServicioAjustes, filaAJugador(), pertenencia(), registrarRutasCatalogo(), versionPedida(), idCarta(), jugadores, coleccionesCartas (+26 more)
 
-### Community 373 - "Tasks: Datos reales de la colección Core (fase 0.1)"
-Cohesion: 0.25
-Nodes (8): Dependencies & Execution Order, Format: `[ID] [P?] [Story] Description`, Implementation Strategy, Parallel Examples, Phase 1: Setup, Phase 3: User Story 2 - Retratos listos para las cartas (Priority: P2) — se hace primero, Phase 6: Polish & Cross-Cutting, Tasks: Datos reales de la colección Core (fase 0.1)
+### Community 373 - "Validación de la spec 007 (T052)"
+Cohesion: 0.40
+Nodes (5): Corrección: contorno de foco en el draft, Criterios de éxito, Pendiente, Pruebas automáticas (T052), Validación de la spec 007 (T052)
 
 ### Community 374 - "Informe de auditoría de seguridad"
-Cohesion: 0.10
-Nodes (20): Criterios de severidad (FR-002), Cómo se ha comprobado, Decisiones de diseño revisadas, Decisiones de la persona responsable (2026-11-21 y 2026-12-02), Decisiones de riesgo, Dependencias, El cierre del motor 9.0.0 y el registro de administración, Escaneo externo (OWASP ZAP) (+12 more)
+Cohesion: 0.12
+Nodes (17): Criterios de severidad (FR-002), Cómo se ha comprobado, Decisiones de diseño revisadas, Decisiones de la persona responsable (2026-11-21 y 2026-12-02), Decisiones de riesgo, Dependencias, Escaneo externo (OWASP ZAP), Informe de auditoría de seguridad (+9 more)
 
 ### Community 375 - "Contrato de interfaz"
 Cohesion: 0.25
 Nodes (8): Acceso, Avisos, Contrato de interfaz, Diálogos de confirmación, Errores, Panel de administración (`/admin`), Pestañas, Tienda
 
-### Community 376 - "Migración de pruebas a la versión vigente"
-Cohesion: 0.29
-Nodes (7): opciones(), reglas(), Fase 2: Fundacional (Etapa 1 y base de la etapa 2), Línea base, Migración de pruebas a la versión vigente, Parámetros 9.0.0, Retirada de ramas con la huella 015 como red
+### Community 376 - "Specification Quality Checklist: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos"
+Cohesion: 0.40
+Nodes (5): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos
 
-### Community 377 - "Data Model: Mejoras de la simulación 2D, control de bajas y retoques del torneo"
-Cohesion: 0.17
-Nodes (12): controlTotal(), Contrato del motor: incidencias (spec 012), Decisiones, Estado, Invariantes (pruebas), 2. Celebración de gol (cosmético), 3. Modo de gestión de incidencias, 4. Incidencia de partido (motor) (+4 more)
+### Community 377 - "avisos"
+Cohesion: 0.20
+Nodes (10): avisos(), 1. Migración `0015_spec012.sql`, 2. Celebración de gol (cosmético), 3. Modo de gestión de incidencias, 5. Alineación confirmada y bajas pendientes, 6. Aviso guardado nuevo, 7. Plantillas, Data Model: Mejoras de la simulación 2D, control de bajas y retoques del torneo (+2 more)
 
 ### Community 378 - "Asincronía: planteamiento y dos modalidades de torneo"
 Cohesion: 0.13
 Nodes (13): Asincronía: planteamiento y dos modalidades de torneo, Cómo sería la modalidad compartida con tiempos acotados, Cómo sería la modalidad independiente, El problema: universos alternativos y apuestas, La intención original, Lo que se implementó: una sola realidad compartida, Preguntas, Propuesta: dos modalidades (+5 more)
 
 ### Community 379 - "Implementation Plan: Simulación de partidos en hilos de trabajo"
-Cohesion: 0.25
-Nodes (8): Complexity Tracking, Constitution Check, Documentation (this feature), Implementation Plan: Simulación de partidos en hilos de trabajo, Project Structure, Source Code (repository root), Summary, Technical Context
+Cohesion: 0.29
+Nodes (7): Complexity Tracking, Documentation (this feature), Implementation Plan: Simulación de partidos en hilos de trabajo, Project Structure, Source Code (repository root), Summary, Technical Context
 
 ### Community 380 - "`PUT /api/partidas/:id/nombre-equipo` (✚)"
 Cohesion: 0.22
 Nodes (10): GET/PUT /api/perfil, `PUT /api/partidas/:id/nombre-equipo` (✚), PUT /api/partidas/:id/equipaciones (v2), `partido.inicio` (✎), Sala, EditorEquipacion y Perfil (nombre y equipacion), desdeV1 (conversion equipaciones v1 a v2), Equipacion v2 (diseno, colores), equipacionEnPartido (resolucion de choque de colores) (+2 more)
 
 ### Community 381 - "Viabilidad: apuestas de espectadores en Twitch y Kick"
-Cohesion: 0.25
-Nodes (8): 1. Encaje legal (España), 2. Encaje en las plataformas, 3. Opciones, 4. Recomendación, Fuentes, Kick, Twitch, Viabilidad: apuestas de espectadores en Twitch y Kick
+Cohesion: 0.22
+Nodes (9): 1. Encaje legal (España), 2. Encaje en las plataformas, 3. Opciones, 4. Recomendación, 5. Decisión (2026-12-06), Fuentes, Kick, Twitch (+1 more)
 
 ### Community 382 - "Implementation Plan: Auditoría de seguridad y roles"
 Cohesion: 0.20
 Nodes (10): Complexity Tracking, Constitution Check, Documentation (this feature), Implementation Plan: Auditoría de seguridad y roles, Orden de implementación, Project Structure, Riesgos, Source Code (repository root) (+2 more)
 
-### Community 383 - "Data Model — Datos reales de la colección Core"
-Cohesion: 0.29
-Nodes (7): 1. Ficha de jugador real (`Jugador`, sin cambios de forma), 2. Retrato, 3. Selección, 4. Duda (`dudas.md`), 5. Sumario de la fase 0.1 (`sumario.md`, generado), 6. Transición del catálogo, Data Model — Datos reales de la colección Core
+### Community 383 - "Quickstart: validar el rework de la tienda"
+Cohesion: 0.40
+Nodes (5): Cierre, Pruebas automáticas, Quickstart: validar el rework de la tienda, Recorridos manuales (criterios de éxito), Requisitos previos
 
-### Community 384 - "Specification Quality Checklist: Mejoras visuales y de diseño (GUI + UX)"
-Cohesion: 0.33
-Nodes (5): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Mejoras visuales y de diseño (GUI + UX)
+### Community 384 - "Cosméticos (US6; FR-080 a FR-090)"
+Cohesion: 0.50
+Nodes (4): Cosméticos (US6; FR-080 a FR-090), R17. Tres tipos nuevos sobre el catálogo de la 011, R18. Contraste del césped y rareza con marco, R19. Placeholders e importación
 
 ### Community 385 - "Validación de la spec 006"
 Cohesion: 0.33
 Nodes (6): Criterios de éxito, Escenarios manuales A–O (T103), Pendiente fuera de esta validación, Pruebas automáticas, SC-007: idempotencia de las compras, Validación de la spec 006
 
 ### Community 386 - "Data Model: Rework del motor (spec 018)"
-Cohesion: 0.12
-Nodes (17): avisos(), 1. Migración `0015_spec012.sql`, Phase 2: Foundational (bloquea las historias), Migración 0018, 2. Reglas de energía, 3. Parámetros 9.0.0, 4. Perfil de los NPC, 5. Persistencia (+9 more)
-
-### Community 387 - "escudoAsignado"
-Cohesion: 0.20
-Nodes (13): generador(), POLIGONO_ORIGINAL, rasgaduraDe(), redondear(), catalogo, sobres, escudoAsignado(), escudoNpc() (+5 more)
+Cohesion: 0.17
+Nodes (12): 2. Reglas de energía, 4. Perfil de los NPC, 5. Persistencia, 6. Informes, Data Model: Rework del motor (spec 018), Línea base (`linea-base-8.0.0.md`), Partidos de una partida cerrada, Recuperación (+4 more)
 
 ### Community 388 - "Contrato: HTTP y CLI"
 Cohesion: 0.22
 Nodes (8): CLI, Contrato: HTTP y CLI, Crear partida — `POST /api/partidas` (cambia), Mis partidas — `GET /api/mis-partidas?antes=<cursor>&limite=5` (cambia), Movimientos de fragmentos, Niveles disponibles — `GET /api/partidas/niveles-rareza` (nuevo, `requiereSesion`), Pase premium, Sala y resumen
 
-### Community 389 - "Implementation Plan: Preparación de la base de datos de las cartas, colecciones, fragmentos y tienda"
-Cohesion: 0.33
-Nodes (6): Complexity Tracking, Constitution Check, Documentation (this feature), Implementation Plan: Preparación de la base de datos de las cartas, colecciones, fragmentos y tienda, Project Structure, Source Code (repository root)
-
-### Community 390 - "@playwright/test"
-Cohesion: 0.06
-Nodes (3): PartidoTorneo, Torneo, @playwright/test
-
-### Community 391 - "2. Guion `pnpm --filter @fbd/fixtures expansiones`"
-Cohesion: 0.14
-Nodes (12): 1. `data/core-real.json`, 2. Comando `pnpm --filter @fbd/fixtures core-real`, 3. Cambio en la validación del dominio, 4. Selecciones, 5. Retrato en la carta (UI), Contrato — Datos reales de Core y comando `core-real`, 2. Guion `pnpm --filter @fbd/fixtures expansiones`, Contrato de datos y del guion `expansiones` (+4 more)
-
-### Community 392 - "Quickstart: validar la latencia de apertura y de entrega de sobres"
-Cohesion: 0.25
-Nodes (8): 1. Sin regresiones (FR-014, FR-015, SC-006), 2. Desglose por fases (US1, FR-001 a FR-003), 3. Diagnóstico (FR-004, SC-004) — antes de US2 y US3, 4. Grupo de aperturas (US2, SC-002, SC-005), 5. Entrega del sobre (US3), 6. Tres máquinas (SC-001, SC-003), Quickstart: validar la latencia de apertura y de entrega de sobres, Requisitos
-
 ### Community 393 - "protocol/src/index.ts"
-Cohesion: 0.08
-Nodes (55): poner(), cespedLienzo(), ContextoMarco, Datos, datosDe(), estiloCesped(), estiloDatosCesped(), imagenCosmetico() (+47 more)
+Cohesion: 0.05
+Nodes (80): poner(), Datos, datosDe(), estiloCesped(), estiloDatosCesped(), imagenCosmetico(), imagenHorizontal(), MarcoNiveles (+72 more)
 
 ### Community 394 - "Implementation Plan: Mejora de cartas y nivel de rareza del draft"
 Cohesion: 0.25
 Nodes (8): Complexity Tracking, Documentation (this feature), Implementation Plan: Mejora de cartas y nivel de rareza del draft, Orden de entrega, Project Structure, Source Code (repository root), Summary, Technical Context
 
 ### Community 395 - "`partido.decisiones` (✚)"
-Cohesion: 0.20
-Nodes (9): Cliente → servidor, `estado` (✎), Garantías de orden (añadidas), `partido.decision_aplicada` (sin cambios de forma), `partido.decisiones` (✚), `partido.reproduccion` (sin cambios), Protocolo en tiempo real — cambios de la spec 003, Servidor → cliente (+1 more)
+Cohesion: 0.18
+Nodes (10): Cliente → servidor, `estado` (✎), Garantías de orden (añadidas), `partido.decision_aplicada` (sin cambios de forma), `partido.decisiones` (✚), `partido.reproduccion` (sin cambios), Protocolo en tiempo real — cambios de la spec 003, Servidor → cliente (+2 more)
 
 ### Community 397 - "R24 Equipaciones v2 (diseno + hasta 3 colores)"
 Cohesion: 0.33
 Nodes (6): EditorEquipacion y Camiseta SVG, Regla de parecido de equipaciones (umbral 0,45), patronDiseno(diseno, colores), R23 Nombre del equipo y perfil de la cuenta, R24 Equipaciones v2 (diseno + hasta 3 colores), US11 Nombre y equipacion a mi gusto (P3)
 
-### Community 398 - ".cerrar"
-Cohesion: 0.50
-Nodes (3): `ordenes_consola`, `registro_admin`, Tablas nuevas
-
-### Community 399 - "dependencias.test.ts"
-Cohesion: 0.32
-Nodes (5): alMenos(), comprobarMinima(), lockfile, RAIZ, versiones()
-
-### Community 400 - "Implementation Plan: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos"
-Cohesion: 0.25
-Nodes (8): Complexity Tracking, Constitution Check, Documentation (this feature), Implementation Plan: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos, Project Structure, Riesgos, Source Code (repository root), Technical Context
-
-### Community 401 - "Contrato — Ficheros de datos del catálogo"
-Cohesion: 0.50
-Nodes (3): Colecciones, Comando de carga, Contrato — Ficheros de datos del catálogo
-
-### Community 402 - "3. Base de datos — migración `0011_colecciones`"
-Cohesion: 0.50
-Nodes (4): 3.1 Tablas modificadas, 3.2 Tablas nuevas, 3.3 Invariantes, 3. Base de datos — migración `0011_colecciones`
-
-### Community 403 - "Tanda 3: liderazgo (2026-11-16)"
-Cohesion: 0.25
-Nodes (8): Dónde está el defensa rezagado (sonda por tick, 250 partidos), Fuerza de la corrección, Pendiente de decisión tras la tanda 3, Portero líder: poco efecto entre porteros, mucho sobre todos, Radio (T072), Rendimiento (T076), Serie final (T075, 2026-11-16), Tanda 3: liderazgo (2026-11-16)
+### Community 399 - "ref_node_fs"
+Cohesion: 0.05
+Nodes (39): alMenos(), comprobarMinima(), lockfile, RAIZ, versiones(), FilaVerificacion, generarResumen(), principal() (+31 more)
 
 ### Community 404 - "Contrato WebSocket: cambios de la spec 019"
 Cohesion: 0.50
 Nodes (4): Contrato WebSocket: cambios de la spec 019, Ruleta, Sala, Torneo (compartida)
 
 ### Community 405 - "VersionNoSoportada"
-Cohesion: 0.09
-Nodes (21): VersionNoSoportada, 1. Parámetros de equilibrado 3.0.0 (`ParametrosEquilibrado`), R2. Parámetros 3.0.0 y partidos de la versión 2 (FR-016 a FR-023), Comprobaciones que fallan, Correcciones del motor durante la calibración, Criterios de la spec 014, Decisiones, Frente a la 6.3.0 (+13 more)
-
-### Community 406 - "Phase 7: Polish & Cross-Cutting"
-Cohesion: 0.67
-Nodes (3): Lista de seguridad y cumplimiento (FR-054 a FR-058, 2026-12-03), Phase 7: Polish & Cross-Cutting, Tercera pasada: lo integrado por la 018 (FR-007)
+Cohesion: 0.17
+Nodes (10): VersionNoSoportada, R2. Parámetros 3.0.0 y partidos de la versión 2 (FR-016 a FR-023), Tests actualizados (T016, T056), API pública de `@fbd/engine`, Contrato: motor 9.0.0, Elección de estrella y marcador, Invariantes, Paso espacial (+2 more)
 
 ### Community 407 - "Partidas"
-Cohesion: 0.32
-Nodes (8): `GET /api/partidas/:id/torneo` (✎), Partidas, `POST /api/partidas` (✎), `POST /api/partidas/:id/pantalla-vista` (✚), `POST /api/partidas/:id/simular-resto` (✚), Eliminacion (eliminaciones, humanosEnCompeticion), Vista del torneo por participante (miEliminacion, puedeSimularResto, pantallas), PantallaDerrota y PantallaCampeon
+Cohesion: 0.38
+Nodes (7): `GET /api/partidas/:id/torneo` (✎), Partidas, `POST /api/partidas` (✎), `POST /api/partidas/:id/pantalla-vista` (✚), `POST /api/partidas/:id/simular-resto` (✚), Eliminacion (eliminaciones, humanosEnCompeticion), PantallaDerrota y PantallaCampeon
 
 ### Community 409 - "Validación de la spec 017"
 Cohesion: 0.15
 Nodes (12): Cronometraje y aprobación (T110, 2026-12-01), Cuarta ronda: tercera pasada sobre lo integrado por la 018 (T117 y T118, 2026-12-02), Escenarios del quickstart contra la imagen final, Escenarios del quickstart (T109), Fallo de partida en los e2e, Línea base antes de corregir (T001, 2026-11-21), Pruebas intermitentes, Quinta ronda: lista de seguridad y cumplimiento (T127, 2026-12-03) (+4 more)
 
 ### Community 410 - "Contrato HTTP: Expansiones reales"
-Cohesion: 0.29
+Cohesion: 0.22
 Nodes (7): Contrato HTTP: Expansiones reales, `GET /api/cosmeticos` (público), `GET /api/tienda` (registrados), Historial de fragmentos, `POST /api/coleccion/cartas/:id/desfragmentar` (registrados), `POST /api/tienda/colecciones/:id/comprar` (registrados), `POST /api/tienda/cosmeticos/:id/comprar` (registrados)
 
 ### Community 418 - "Quickstart: validar la spec 018"
 Cohesion: 0.06
-Nodes (32): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Rework del motor: fatiga, tácticas y rendimiento, Algoritmo, Aviso, Contrato: cierre de partidas al desplegar la 9.0.0 (+24 more)
+Nodes (31): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Rework del motor: fatiga, tácticas y rendimiento, Algoritmo, Aviso, Contrato: cierre de partidas al desplegar la 9.0.0 (+23 more)
 
 ### Community 419 - "comprobarDesglose"
 Cohesion: 0.36
 Nodes (7): comprobarDesglose(), consultas(), cuantil(), desglose(), FASES, servidor(), 4. Recompensas (`recompensas_torneo`, nueva)
 
-### Community 431 - "token"
-Cohesion: 0.29
-Nodes (6): css, fondos, token(), SEG-025. Login y registro devuelven el token en el cuerpo, Auditoría por áreas, Phase 3: User Story 1 - Saber con certeza cómo de seguro es el sistema (Priority: P1) 🎯 MVP
+### Community 432 - "ref_vitest"
+Cohesion: 0.15
+Nodes (12): ConexionBD, aplicarMigraciones(), CARPETA_MIGRACIONES, bdHasta(), BdParcial, carpetaHasta(), crear(), MOTIVOS (+4 more)
 
 ## Ambiguous Edges - Review These
 - `Guardarrail esErrorAdmisible` → `equipacionEnPartido (resolucion de choque de colores)`  [AMBIGUOUS]
@@ -2015,22 +1953,22 @@ Nodes (6): css, fondos, token(), SEG-025. Login y registro devuelven el token en
 
 ## Knowledge Gaps
 - **131 isolated node(s):** `@fbd/ai`, `@fbd/domain`, `@fbd/engine`, `@fbd/protocol`, `zod` (+126 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4737 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **35 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4745 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **34 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `main()` connect `main` to `Validación de la spec 006`, `receptor.ts`, `Implementation Plan: Mejora de cartas y nivel de rareza del draft`, `Implementation Plan: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos`, `Validación de la spec 017`, `Clarifications`, `Tasks: Mejora de cartas y nivel de rareza del draft`, `Feature Specification: Mejoras del motor, navegación sin pestañeo y refactorización`, `Git Workflow and Versioning`, `Tasks: Mejoras del motor, navegación sin pestañeo y refactorización`, `Git Workflow and Versioning`, `User Scenarios & Testing *(mandatory)*`, `Implementation Plan: Mejoras del motor, navegación sin pestañeo y refactorización`, `Implementation Plan: Últimas implementaciones pre-despliegue (fase 1)`, `main`, `Feature Specification: Latencia de apertura de partidos y de entrega de sobres`, `Research: Mejora de cartas y nivel de rareza del draft`, `Tácticas y umbrales (T061, T062)`, `Research: Latencia de apertura de partidos y de entrega de sobres`, `Research: Rework del motor (spec 018)`, `Feature Specification: Simulación de partidos en hilos de trabajo`, `Implementation Plan: Mejoras de la simulación 2D, control de bajas y retoques del torneo`, `Implementation Plan: Datos reales de la colección Core (fase 0.1)`, `Feature Specification: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos`, `Informe de auditoría de seguridad`, `Implementation Plan: Simulación de partidos en hilos de trabajo`, `Implementation Plan: Auditoría de seguridad y roles`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+- **Why does `main()` connect `main` to `Validación de la spec 006`, `actores/equipo.ts`, `Implementation Plan: Mejora de cartas y nivel de rareza del draft`, `Validación de la spec 017`, `Clarifications`, `Tasks: Mejora de cartas y nivel de rareza del draft`, `017-auditoria-seguridad-roles/spec.md`, `Feature Specification: Mejoras del motor, navegación sin pestañeo y refactorización`, `parametros.ts`, `Git Workflow and Versioning`, `Feature Specification: Datos reales de la colección Core (fase 0.1)`, `Tasks: Mejoras del motor, navegación sin pestañeo y refactorización`, `Git Workflow and Versioning`, `User Scenarios & Testing *(mandatory)*`, `Implementation Plan: Mejoras del motor, navegación sin pestañeo y refactorización`, `opciones.ts`, `Implementation Plan: Últimas implementaciones pre-despliegue (fase 1)`, `Feature Specification: Latencia de apertura de partidos y de entrega de sobres`, `Tácticas y umbrales (T061, T062)`, `calibrarFatiga.ts`, `Research: Latencia de apertura de partidos y de entrega de sobres`, `Feature Specification: Simulación de partidos en hilos de trabajo`, `Quickstart — Validar la spec 008`, `Feature Specification: Rework de la tienda — derechos de imagen, escudos y sobres cosméticos`, `Informe del motor 7.0.0 (spec 014, T055, T056 y T084)`, `Catalogo`, `Validación de la spec 007 (T052)`, `Informe de auditoría de seguridad`, `Implementation Plan: Simulación de partidos en hilos de trabajo`, `Implementation Plan: Auditoría de seguridad y roles`?**
+  _High betweenness centrality (0.045) - this node is a cross-community bridge._
 - **Are the 14 inferred relationships involving `parametrosActuales()` (e.g. with `Implementation` and `R7. Parámetros 4.0.0 y reproducibilidad (FR-017, FR-072, SC-003)`) actually correct?**
   _`parametrosActuales()` has 14 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `@fbd/ai`, `@fbd/domain`, `@fbd/engine` to the rest of the system?**
   _131 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `engine/tests/ayudas.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.10538218000904569 - nodes in this community are weakly interconnected._
-- **Why does `parametrosActuales()` connect `domain/src/index.ts` to `engine/tests/ayudas.ts`, `partidoRapido.ts`, `parametros/index.ts`, `gestor.ts`, `juego.ts`, `receptor.ts`, `actores/equipo.ts`, `protocol/src/index.ts`, `Partido2D.tsx`, `equipo/alineacion.ts`, `checks/partido.ts`, `autoAlineacion`, `engine/src/index.ts`, `domain/src/index.ts`, `actores/ruleta.ts`, `Nivel`, `economia/servicio.ts`, `impacto.ts`, `oferta.ts`, `renderizador.ts`, `peticion`, `equipaciones.ts`, `catalogo/tipos.ts`, `lineaBase.ts`, `desmarque.test.ts`, `ref_node_fs`, `checks/rasgos.ts`, `pesoStats.ts`, `Tasks: Mejoras del motor, navegación sin pestañeo y refactorización`, `mesa.ts`, `Tasks: Peso individual de las estadísticas — duelos atacante contra defensor`, `crearServidor`, `partido003.ts`, `opciones.ts`, `motor018.ts`, `actores/torneo.ts`, `Data Model (Fase 1): Rework de la tienda`, `calibrarFatiga.ts`, `motor015.ts`, `Alineacion.tsx`, `cansancio.ts`, `Research: Peso individual de las estadísticas (spec 015)`, `semillaDesdeTexto`, `src/alineacion.ts`, `Migración de pruebas a la versión vigente`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+  _Cohesion score 0.058020989505247374 - nodes in this community are weakly interconnected._
+- **Why does `parametrosActuales()` connect `domain/src/index.ts` to `engine/tests/ayudas.ts`, `partidoRapido.ts`, `parametros/index.ts`, `CartaJugador.tsx`, `actores/equipo.ts`, `protocol/src/index.ts`, `Partido2D.tsx`, `objetivos.ts`, `imagen`, `domain/src/index.ts`, `src/cli.ts`, `engine/src/index.ts`, `bd.ts`, `actores/ruleta.ts`, `gestor.ts`, `Nivel`, `economia/servicio.ts`, `juego.ts`, `impacto.ts`, `equipaciones.ts`, `peticion`, `lineaBase.ts`, `014-mejoras-motor-navegacion-refactor/spec.md`, `pesoStats.ts`, `checks/rasgos.ts`, `generarCore.ts`, `parametros.ts`, `mesa.ts`, `Tasks: Peso individual de las estadísticas — duelos atacante contra defensor`, `crearServidor`, `partido003.ts`, `opciones.ts`, `motor018.ts`, `quite`, `actores/torneo.ts`, `calibrarFatiga.ts`, `motor015.ts`, `Alineacion.tsx`, `Research: Peso individual de las estadísticas (spec 015)`, `Rng`?**
+  _High betweenness centrality (0.032) - this node is a cross-community bridge._
 - **Are the 5 inferred relationships involving `Jugador` (e.g. with `2. Dominio (`packages/domain`)` and `Datos`) actually correct?**
   _`Jugador` has 5 INFERRED edges - model-reasoned connections that need verification._
 

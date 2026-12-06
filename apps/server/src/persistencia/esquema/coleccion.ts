@@ -91,7 +91,7 @@ export const compras = pgTable(
     usuarioId: text('usuario_id')
       .notNull()
       .references(() => usuarios.id, { onDelete: 'cascade' }),
-    productoTipo: text('producto_tipo').$type<'coleccion' | 'sobre' | 'fragmentos' | 'cosmetico' | 'pack_cosmeticos' | 'pase_premium'>().notNull(),
+    productoTipo: text('producto_tipo').$type<'coleccion' | 'sobre' | 'fragmentos' | 'cosmetico' | 'pack_cosmeticos' | 'pase_premium' | 'modo'>().notNull(),
     productoId: text('producto_id').notNull(),
     moneda: text('moneda').$type<'eur' | 'fragmentos'>().notNull(),
     /** Céntimos o fragmentos. */
@@ -103,7 +103,7 @@ export const compras = pgTable(
   },
   (t) => [
     index('compras_usuario_idx').on(t.usuarioId, t.creadaEn.desc()),
-    check('compras_producto_tipo_ck', sql`${t.productoTipo} in ('coleccion','sobre','fragmentos','cosmetico','pack_cosmeticos','pase_premium')`),
+    check('compras_producto_tipo_ck', sql`${t.productoTipo} in ('coleccion','sobre','fragmentos','cosmetico','pack_cosmeticos','pase_premium','modo')`),
     check('compras_moneda_ck', sql`${t.moneda} in ('eur','fragmentos')`),
     check('compras_estado_ck', sql`${t.estado} in ('completada')`),
   ],
@@ -162,7 +162,7 @@ export const movimientosFragmentos = pgTable(
     check('movimientos_fragmentos_importe_ck', sql`${t.importe} <> 0`),
     check(
       'movimientos_fragmentos_motivo_ck',
-      sql`${t.motivo} in ('recompensa_torneo','desfragmentacion','duplicado','compra_fragmentos','compra_sobre','compra_cosmetico','compra_coleccion','nivel_rareza','devolucion_nivel_rareza','compra_pase_premium','entrega_betatester','apuesta_retenida','apuesta_devuelta','bote')`,
+      sql`${t.motivo} in ('recompensa_torneo','desfragmentacion','duplicado','compra_fragmentos','compra_sobre','compra_cosmetico','compra_coleccion','nivel_rareza','devolucion_nivel_rareza','compra_pase_premium','entrega_betatester','apuesta_retenida','apuesta_devuelta','bote','compra_modo')`,
     ),
     uniqueIndex('movimientos_devolucion_rareza_uq').on(t.referencia).where(sql`${t.motivo} = 'devolucion_nivel_rareza'`),
     uniqueIndex('movimientos_entrega_betatester_uq').on(t.referencia).where(sql`${t.motivo} = 'entrega_betatester'`),
@@ -208,6 +208,20 @@ export const recompensasTorneo = pgTable(
 );
 
 /** Pase premium de la cuenta (spec 013, FR-035, FR-036). */
+/** Spec 019, ronda 4: modos de juego comprados (para siempre). `compraId` null en las entregas de cortesía. */
+export const modosUsuario = pgTable(
+  'modos_usuario',
+  {
+    usuarioId: text('usuario_id')
+      .notNull()
+      .references(() => usuarios.id, { onDelete: 'cascade' }),
+    modo: text('modo').$type<'ruleta'>().notNull(),
+    compraId: uuid('compra_id').references(() => compras.id),
+    adquiridoEn: timestamp('adquirido_en', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ name: 'modos_usuario_pk', columns: [t.usuarioId, t.modo] }), check('modos_usuario_modo_ck', sql`${t.modo} in ('ruleta')`)],
+);
+
 export const pasesPremium = pgTable('pases_premium', {
   usuarioId: text('usuario_id')
     .primaryKey()

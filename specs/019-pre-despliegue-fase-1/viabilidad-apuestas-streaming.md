@@ -110,6 +110,17 @@ pesaría en la imagen del juego. **No es una base fiable hoy**; se revisa cuando
 3. **Más adelante**: opción B o C solo si (a) los fragmentos siguen sin venderse con dinero, (b) un abogado lo
    revisa y (c) se mide antes el abuso con las apuestas entre jugadores. Kick, cuando tenga una API estable.
 
+## 5. Decisión (2026-12-06)
+
+Aceptada la recomendación. Richard decide:
+
+- **Apuestas entre jugadores**: se activan, pero solo para quien tenga el pase premium activo (el «pase de
+  temporada»). El servidor rechaza con `APUESTA_SOLO_PREMIUM` crear o unirse a una partida con apuesta sin él. El
+  ajuste `apuestas` sigue **apagado** por defecto hasta la revisión legal; en desarrollo se enciende con
+  `pnpm --filter @fbd/server ajuste apuestas activadas`.
+- **Apuestas de espectadores en Twitch**: de momento, opción **A** (Predicciones de Twitch con los puntos del canal),
+  en una spec posterior a la beta. Nada de bote de fragmentos de espectadores (B y C) en esta spec.
+
 ## Fuentes
 
 - [Ley 13/2011, de 27 de mayo, de regulación del juego (BOE)](https://www.boe.es/boe/dias/2011/05/28/pdfs/BOE-A-2011-9280.pdf)

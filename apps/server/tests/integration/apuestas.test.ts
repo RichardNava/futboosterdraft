@@ -9,7 +9,7 @@ import { repartirBoteTorneo } from '../../src/actores/apuestas';
 import { iniciarServidorPruebas, type ServidorPruebas } from '../helpers/app';
 import { iniciarBdPruebas, type BdPruebas } from '../helpers/bd';
 import { ClienteWs } from '../helpers/clienteWs';
-import { fijarSaldo, saldoYSuma } from '../helpers/economia';
+import { darPase, fijarSaldo, saldoYSuma } from '../helpers/economia';
 import { esperarEstado } from '../helpers/partidas';
 import { espera, seguirSiempre, torneo } from '../helpers/torneo';
 import { crearRegistrado, peticion, type UsuarioPrueba } from '../helpers/usuarios';
@@ -39,6 +39,8 @@ describe('apuestas (spec 019)', () => {
     const u = await crearRegistrado(srv.url);
     await peticion(srv.url, '/api/coleccion', { cookie: u.cookie });
     await fijarSaldo(bd.db, u.id, saldo);
+    // Spec 019, ronda 4: apostar exige el pase premium.
+    await darPase(bd.db, u.id);
     return u;
   }
   const crear = (u: UsuarioPrueba, cuerpo: Record<string, unknown> = {}) =>

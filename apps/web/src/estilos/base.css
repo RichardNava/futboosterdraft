@@ -362,9 +362,18 @@ html {
   }
 
   .portada {
+    flex-grow: 1;
     min-height: 0;
     gap: var(--espacio-6);
     padding-block: var(--espacio-4);
+  }
+
+  /* Ronda 4 de la spec 019: el pie legal, abajo del todo de la ventana. */
+  .pantalla.inicio > .pie-legal {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    padding-top: var(--espacio-2);
   }
 
   .portada-texto {
@@ -2041,6 +2050,24 @@ html {
   padding-block: var(--espacio-3);
 }
 
+/* Spec 019, ronda 4: la Ruleta sin comprar, con el candado y el enlace a la tienda. */
+.crear-modo .loseta[data-bloqueada] {
+  cursor: not-allowed;
+}
+
+.crear-modo .loseta[data-bloqueada] .loseta-icono {
+  color: var(--color-texto-suave);
+}
+
+.loseta-comprar {
+  position: relative;
+  z-index: 1;
+  margin-left: var(--espacio-2);
+  color: var(--color-accion);
+  font-size: var(--texto-pequeno);
+  font-weight: 700;
+}
+
 /*
  * Explicaciones en su sitio solo en estrecho (sin cursor no hay ayuda en la barra); desde 720 px, para los lectores de
  * pantalla, y la barra las muestra al pasar por encima.
@@ -2579,8 +2606,140 @@ html {
   font-weight: 800;
 }
 
-.sala-mesa .estado-vacio {
-  margin-bottom: var(--espacio-4);
+/* Ronda 4: ficha compacta del torneo (chips con icono, etiqueta y valor) en lugar de párrafos apilados. */
+.sala-titulo {
+  display: grid;
+  gap: var(--espacio-3);
+}
+
+.sala-ficha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sala-dato {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: 36px;
+  padding: var(--espacio-1) var(--espacio-3);
+  border: 1px solid var(--borde-vidrio);
+  border-radius: var(--radio-pildora);
+  background-color: var(--vidrio);
+  background-image: var(--brillo-superior);
+  font-size: var(--texto-pequeno);
+  transition: border-color var(--duracion-corta) var(--curva-salida);
+}
+
+.sala-dato:is(:hover, :focus-visible) {
+  border-color: var(--borde-vidrio-fuerte);
+}
+
+.sala-dato .icono {
+  color: var(--color-accion);
+}
+
+.sala-dato-etiqueta {
+  color: var(--color-texto-suave);
+}
+
+.sala-dato-valor {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.sala-dato-publica {
+  padding-inline: var(--espacio-1);
+  border: 0;
+  background: none;
+}
+
+.sala-mesa {
+  display: grid;
+  gap: var(--espacio-4);
+  padding: var(--espacio-5);
+}
+
+.sala-mesa-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.sala-mesa-cabecera h2 {
+  margin: 0;
+}
+
+.sala-mesa .lista-participantes {
+  margin: 0;
+}
+
+.sala-npc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+/* «Jugar con personas»: acciones en fila y, debajo, el modo de sincronía (ronda 4). */
+.sala-personas {
+  display: grid;
+  gap: var(--espacio-3);
+  padding-top: var(--espacio-4);
+  border-top: 1px solid var(--borde-vidrio);
+}
+
+.sala-personas h3 {
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-pequeno);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sala-personas-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+.sala-personas-acciones :is(button, .boton) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+.sala-personas-acciones [aria-pressed='true'] {
+  border-color: var(--color-accion);
+  color: var(--color-accion);
+}
+
+.sala-sincronia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2) var(--espacio-4);
+}
+
+.sala-sincronia-etiqueta {
+  font-weight: 700;
+}
+
+.sala-plazo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin-left: auto;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-pequeno);
 }
 
 .lista-participantes {
@@ -2686,25 +2845,40 @@ html {
 
 .sala-lateral {
   display: grid;
-  justify-items: center;
   gap: var(--espacio-4);
 }
 
+.sala-equipo {
+  padding: var(--espacio-5);
+}
+
 .sala-lateral .campo-nombre {
-  justify-self: stretch;
   margin: 0;
 }
 
+.sala-lateral .campo-nombre h2 {
+  margin-top: 0;
+}
+
+/* El sobre y la explicación del draft, en una línea discreta al pie del lateral (ronda 4). */
+.sala-explicacion {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--espacio-4);
+  padding-inline: var(--espacio-2);
+}
+
 .sala-sobre {
-  width: 112px;
+  width: 64px;
   height: auto;
   rotate: 6deg;
   filter: var(--sombra-pieza);
 }
 
-.sala-lateral > .nota {
+.sala-explicacion > .nota {
   margin: 0;
-  text-align: center;
+  text-wrap: pretty;
 }
 
 @media (max-width: 899.98px) {
@@ -3463,6 +3637,18 @@ html {
   border-radius: var(--radio-panel);
   background: var(--color-panel);
   box-shadow: var(--sombra-elevada);
+}
+
+/* Ronda 4 de la spec 019: en Inicio el botón está a la izquierda; anclada a su derecha, la lista se salía por la
+   izquierda de la portada y se cortaba. Ahí se abre hacia la derecha. */
+@media (min-width: 720px) {
+  .inicio .lista-avisos {
+    right: auto;
+    bottom: 100%;
+    left: 0;
+    max-height: min(60dvh, 520px);
+    margin: 0 0 var(--espacio-2);
+  }
 }
 
 /* En móvil el botón puede quedar en cualquier punto de la fila y, anclada a él, la lista se salía de la pantalla:
@@ -4405,7 +4591,19 @@ html {
 .perfil-rejilla {
   display: grid;
   gap: var(--espacio-4);
-  grid-template-areas: 'equipaciones' 'escudo' 'sobre' 'celebracion';
+  grid-template-areas: 'equipaciones' 'escudo' 'sobre' 'celebracion' 'dorso' 'marco' 'cesped';
+}
+
+.perfil-dorso {
+  grid-area: dorso;
+}
+
+.perfil-marco {
+  grid-area: marco;
+}
+
+.perfil-cesped {
+  grid-area: cesped;
 }
 
 .perfil-equipaciones {
@@ -4459,10 +4657,15 @@ html {
 @media (min-width: 760px) {
   .perfil-rejilla {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    /* Ronda 4 de la spec 019: todos los cosméticos a la derecha, debajo del escudo y el sobre. */
     grid-template-areas:
       'equipaciones escudo'
       'equipaciones sobre'
-      'celebracion celebracion';
+      'equipaciones celebracion'
+      'equipaciones dorso'
+      'equipaciones marco'
+      'equipaciones cesped';
+    grid-template-rows: repeat(5, auto) 1fr;
     align-items: start;
   }
 }
@@ -4823,111 +5026,335 @@ html {
   gap: var(--espacio-1);
 }
 
-/* Spec 019: Modo Ruleta en tres columnas sin desplazamiento (contracts/ui.md). */
+/*
+ * Spec 019, ronda 4: Modo Ruleta. A la izquierda la mesa (ronda, tiempo, condición, las cuatro cartas y las condiciones
+ * ya usadas); a la derecha el once en el mismo campo de Formación. El giro se ve en grande sobre un velo. Sin
+ * desplazamiento (Principio XI).
+ */
 .ruleta {
   display: grid;
-  grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr) minmax(16rem, 1.2fr);
-  gap: var(--espacio-4);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--espacio-5);
   align-items: start;
 }
 
-.ruleta-rueda {
+.ruleta-mesa {
   display: grid;
-  justify-items: center;
-  gap: var(--espacio-2);
+  gap: var(--espacio-3);
+  min-width: 0;
 }
 
-.ruleta-disco {
-  width: 9rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 3px solid var(--color-borde, currentColor);
-  background: conic-gradient(var(--color-accion) 0 25%, var(--color-oro) 0 50%, var(--color-accion) 0 75%, var(--color-oro) 0);
-  animation: ruleta-giro 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+.ruleta-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
 }
 
-@keyframes ruleta-giro {
-  from {
-    transform: rotate(0);
-  }
-  to {
-    transform: rotate(1080deg);
+.ruleta-cabecera h1 {
+  margin: 0;
+}
+
+.ruleta-reloj {
+  min-width: 4.5ch;
+  padding: var(--espacio-1) var(--espacio-3);
+  border: 1px solid var(--borde-vidrio-fuerte);
+  border-radius: var(--radio-panel);
+  background: var(--color-ficha-campo);
+  font-family: var(--letra-cartel);
+  font-size: var(--texto-subtitulo);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.ruleta-reloj.urgente {
+  border-color: var(--color-error);
+  color: var(--color-error);
+  animation: ruleta-latido 1s ease-in-out infinite;
+}
+
+@keyframes ruleta-latido {
+  50% {
+    transform: scale(1.08);
   }
 }
 
 .ruleta-condicion {
   margin: 0;
+  padding: var(--espacio-2) var(--espacio-3);
+  border-left: 4px solid var(--color-oro);
+  border-radius: var(--radio);
+  background: var(--color-oro-tenue);
+  font-family: var(--letra-cartel);
   font-size: var(--texto-subtitulo);
   font-weight: 700;
-  text-align: center;
-  animation: ruleta-aparece 0.4s ease-out 1.1s both;
-}
-
-@keyframes ruleta-aparece {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ruleta-disco {
-    animation: none;
-  }
-
-  .ruleta-condicion {
-    animation-delay: 0s;
-  }
-}
-
-.ruleta-usadas {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  max-height: 14rem;
-  overflow: auto;
-  font-size: 0.9em;
+  text-wrap: balance;
 }
 
 .ruleta-cartas {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espacio-3);
+  /* Las cartas caben en la ventana junto a la cabecera y la barra. */
+  max-width: calc((100dvh - 19rem) * 4 * 0.72);
+}
+
+.ruleta-carta .apertura-carta-dorso {
+  border-radius: var(--radio);
+}
+
+.ruleta-mensajes:empty {
+  display: none;
+}
+
+.ruleta-usadas ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ruleta-usadas h2 {
+  margin: 0 0 var(--espacio-1);
+}
+
+.ruleta-usadas li {
+  padding: 2px var(--espacio-2);
+  border: 1px solid var(--borde-vidrio-fuerte);
+  border-radius: var(--radio);
+  color: var(--color-texto-suave);
+  font-size: 0.8rem;
+  text-decoration: line-through;
+  text-decoration-color: var(--color-texto-suave);
+}
+
+.ruleta-once {
+  display: grid;
+  justify-items: center;
   gap: var(--espacio-2);
 }
 
-.ruleta-campo {
-  position: relative;
-  aspect-ratio: 640 / 1000;
-  max-height: 70vh;
-  border-radius: var(--radio, 8px);
-  background: var(--cesped);
+.campo-unico.ruleta-campo {
+  width: clamp(240px, calc((100dvh - 12rem) * 64 / 100), 34vw);
+  touch-action: auto;
+}
+
+.ruleta-ficha,
+.ruleta-ficha:hover {
+  cursor: default;
+  transform: translate(-50%, 50%);
+}
+
+.ruleta-ficha > .chapa {
+  background: var(--color-ficha-campo);
+  color: var(--color-texto);
 }
 
 .ruleta-hueco {
   position: absolute;
+  z-index: 1;
   transform: translate(-50%, 50%);
   display: grid;
-  min-width: 3.5rem;
-  padding: 2px 4px;
-  font-size: 0.75em;
-  text-align: center;
-  opacity: 0.9;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px dashed var(--borde-vidrio-fuerte);
+  border-radius: 50%;
+  background: var(--color-ficha-campo);
+  color: var(--color-texto-suave);
+  font-family: var(--letra-cartel);
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: none;
+  transition:
+    border-color var(--duracion-corta) var(--curva-salida),
+    transform var(--duracion-corta) var(--curva-salida);
 }
 
-.ruleta-hueco.libre {
-  outline: 2px dashed currentColor;
+.ruleta-hueco:disabled {
+  opacity: 1;
+  cursor: default;
 }
 
 .ruleta-hueco.resaltado {
-  outline: 3px solid var(--color-accion);
-  opacity: 1;
+  border: 3px solid var(--color-accion);
+  color: var(--color-texto);
+  cursor: pointer;
+  animation: ruleta-hueco-pulso 1.2s ease-in-out infinite;
+}
+
+.ruleta-hueco.resaltado:hover {
+  transform: translate(-50%, 50%) scale(1.1);
+}
+
+@keyframes ruleta-hueco-pulso {
+  50% {
+    box-shadow: var(--ruleta-pulso);
+  }
+}
+
+/* Velo del giro: la rueda en grande y, al pararse, la condición. */
+.ruleta-velo {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--espacio-4);
+  padding: var(--espacio-4);
+  background: var(--velo-modal);
+  backdrop-filter: blur(6px);
+  animation: ruleta-velo-entra 0.3s var(--curva-salida) both;
+}
+
+@keyframes ruleta-velo-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+.rueda-ruleta {
+  position: relative;
+  width: min(72dvh, 92vw, 640px);
+  aspect-ratio: 1;
+  animation: ruleta-rueda-entra 0.45s var(--curva-salida) both;
+}
+
+@keyframes ruleta-rueda-entra {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+.rueda-ruleta-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: var(--ruleta-sombra);
+}
+
+.rueda-ruleta-aro {
+  fill: var(--ruleta-borde);
+}
+
+.rueda-ruleta-svg g[style],
+.rueda-ruleta-svg > g {
+  will-change: transform;
+}
+
+.rueda-casilla path,
+.rueda-casilla circle {
+  stroke: var(--ruleta-borde);
+  stroke-width: 0.6;
+  transition: opacity 0.4s ease;
+}
+
+.rueda-casilla text {
+  fill: var(--ruleta-texto);
+  font-family: var(--letra-cartel);
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--ruleta-trazo);
+  stroke-width: 0.6;
+  transition: opacity 0.4s ease;
+}
+
+.rueda-ruleta.detenida .rueda-casilla:not(.ganadora) path,
+.rueda-ruleta.detenida .rueda-casilla:not(.ganadora) text {
+  opacity: 0.35;
+}
+
+.rueda-ruleta-centro {
+  fill: var(--color-ficha-campo);
+  stroke: var(--ruleta-borde);
+  stroke-width: 2;
+}
+
+.rueda-ruleta-eje {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-oro);
+  pointer-events: none;
+}
+
+/* Indicador arriba, apuntando hacia dentro de la rueda. */
+.rueda-ruleta-indicador {
+  position: absolute;
+  top: -2%;
+  left: 50%;
+  z-index: 1;
+  width: 8%;
+  aspect-ratio: 0.8;
+  translate: -50% 0;
+  background: var(--color-oro);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: var(--ruleta-sombra-indicador);
+}
+
+.ruleta-velo-condicion {
+  max-width: 32ch;
+  min-height: 2.4em;
+  margin: 0;
+  font-family: var(--letra-cartel);
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
+  font-style: var(--inclinacion-cartel);
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+}
+
+.ruleta-velo-condicion.visible {
+  color: var(--color-oro-claro);
+  animation: ruleta-condicion-entra 0.35s var(--curva-salida) both;
+}
+
+@keyframes ruleta-condicion-entra {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruleta-reloj.urgente,
+  .ruleta-hueco.resaltado,
+  .ruleta-velo,
+  .rueda-ruleta {
+    animation: none;
+  }
+
+  .ruleta-velo-condicion.visible {
+    animation: none;
+    opacity: 1;
+  }
 }
 
 @media (max-width: 899px) {
   .ruleta {
     grid-template-columns: 1fr;
+  }
+
+  .ruleta-cartas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
+
+  .campo-unico.ruleta-campo {
+    width: min(100%, 360px);
   }
 }
 

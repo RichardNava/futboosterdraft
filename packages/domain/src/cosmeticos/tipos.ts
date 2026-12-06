@@ -49,6 +49,9 @@ export const DORSO_ORIGINAL = 'dorso-original';
 export const MARCO_ORIGINAL = 'marco-original';
 export const CESPED_ORIGINAL = 'cesped-original';
 
+/** Spec 019, ronda 4: los dorsos sueltos solo se venden en euros (como sus packs). */
+export const TIPOS_SOLO_EUROS: ReadonlySet<TipoCosmetico> = new Set<TipoCosmetico>(['dorso']);
+
 /** Celebración por defecto, la de los NPC y la de quien no ha elegido (FR-012). */
 export const CELEBRACION_DEL_JUEGO = 'celebracion-clasica';
 

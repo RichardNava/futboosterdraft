@@ -27,7 +27,7 @@ describe('dorsos, marcos y césped (spec 019)', () => {
   });
 
   const comprar = (u: UsuarioPrueba, id: string) =>
-    peticion(srv.url, `/api/tienda/cosmeticos/${id}/comprar`, { cookie: u.cookie, cuerpo: { idCompra: randomUUID(), moneda: 'fragmentos' } });
+    peticion(srv.url, `/api/tienda/cosmeticos/${id}/comprar`, { cookie: u.cookie, cuerpo: { idCompra: randomUUID(), moneda: id.startsWith('dorso-') ? 'eur' : 'fragmentos' } });
   const aspecto = (u: UsuarioPrueba, cuerpo: Record<string, unknown>) => peticion(srv.url, '/api/perfil/aspecto', { metodo: 'PUT', cookie: u.cookie, cuerpo });
 
   it('el catálogo trae los tres tipos con sus datos y la marca de placeholder', async () => {

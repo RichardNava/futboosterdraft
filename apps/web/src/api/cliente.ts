@@ -7,6 +7,7 @@ import type {
   RespuestaDesfragmentar,
   RespuestaMovimientos,
   RespuestaCompraPase,
+  RespuestaCompraModo,
   ResumenCompra,
 } from '@fbd/protocol';
 import { marcarConectando } from '../estado/conexionServidor';
@@ -192,6 +193,11 @@ export function comprarSobre(idCompra: string): Promise<ResumenCompra> {
 /** Pase premium (spec 013, FR-034): idempotente por `idCompra`. */
 export function comprarPase(moneda: 'fragmentos' | 'eur', idCompra: string): Promise<RespuestaCompraPase> {
   return api('/api/tienda/pase-premium', { cuerpo: { idCompra, moneda } });
+}
+
+/** Compra un modo de juego de pago, la Ruleta (spec 019, ronda 4; idempotente por `idCompra`). */
+export function comprarModo(modo: string, moneda: 'fragmentos' | 'eur', idCompra: string): Promise<RespuestaCompraModo> {
+  return api(`/api/tienda/modos/${modo}/comprar`, { cuerpo: { idCompra, moneda } });
 }
 
 /** Compra una colección de la tienda (idempotente por `idCompra`). */

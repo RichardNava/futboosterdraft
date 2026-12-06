@@ -73,6 +73,18 @@ export class RepoPartidas {
   }
 
   /** Formación común y Estado de forma del modo duelos (spec 005, FR-061). */
+  /** Spec 019, ronda 4: pública, modalidad y plazo que el anfitrión cambia en la sala. */
+  async guardarSala(
+    partidaId: string,
+    sala: { publica: boolean; publicadaEn: Date | null; modalidad: 'compartida' | 'independiente'; plazoJornadaMin: number },
+    ejecutor: Ejecutor = this.db,
+  ): Promise<void> {
+    await ejecutor
+      .update(partidas)
+      .set({ publica: sala.publica, publicadaEn: sala.publicadaEn, modalidad: sala.modalidad, plazoJornadaMin: sala.plazoJornadaMin })
+      .where(eq(partidas.id, partidaId));
+  }
+
   async guardarConfigDuelos(partidaId: string, duelos: ConfigDuelos, ejecutor: Ejecutor = this.db): Promise<void> {
     await ejecutor.update(partidas).set({ configDuelos: duelos }).where(eq(partidas.id, partidaId));
   }

@@ -9,11 +9,11 @@
  * Tras un sobre, la apertura del draft y la revelación de las 8 cartas; tras una colección, su confirmación.
  */
 import { cargarApi, enCache, poner } from '../api/cache';
-import type { ProductoColeccion, RespuestaCompraPase, RespuestaTienda, ResumenCompra } from '@fbd/protocol';
+import type { ProductoColeccion, ProductoModo, RespuestaCompraModo, RespuestaCompraPase, RespuestaTienda, ResumenCompra } from '@fbd/protocol';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
 import { Icono, type NombreIcono } from '../componentes/Icono';
-import { comprarColeccion, comprarPase, comprarSobre, ErrorApi } from '../api/cliente';
+import { comprarColeccion, comprarModo, comprarPase, comprarSobre, ErrorApi } from '../api/cliente';
 import { reproducir } from '../sonido/sonido';
 import { AperturaSobre } from '../componentes/AperturaSobre';
 import { CartaJugador } from '../componentes/CartaJugador';
@@ -33,7 +33,10 @@ import { useEscalaRejilla } from '../componentes/useEscalaRejilla';
 import { mostrarAviso } from '../estado/avisos';
 import { useSaldo } from '../estado/saldo';
 
-type Pago = { tipo: 'coleccion'; producto: ProductoColeccion } | { tipo: 'pase'; moneda: 'fragmentos' | 'eur' };
+type Pago =
+  | { tipo: 'coleccion'; producto: ProductoColeccion }
+  | { tipo: 'pase'; moneda: 'fragmentos' | 'eur' }
+  | { tipo: 'modo'; modo: ProductoModo; moneda: 'fragmentos' | 'eur' };
 
 type Resultado =
   | { tipo: 'sobre'; resumen: ResumenCompra; abierto: boolean; diseno: string }
@@ -202,8 +205,8 @@ function CabeceraSeccion({ id, titulo, descripcion, enTodo, ruta }: PropsCabecer
   );
 }
 
-/** Funcionalidades y modos de juego: aún sin productos (se ven como «Próximamente»). */
-function SeccionesFuturas({ seccion, ruta, premium }: Navegacion & { premium?: ReactNode }) {
+/** Funcionalidades y modos de juego (spec 019, ronda 4: la Ruleta); sin productos, «Próximamente». */
+function SeccionesFuturas({ seccion, ruta, premium, modos }: Navegacion & { premium?: ReactNode; modos?: ReactNode }) {
   const enTodo = seccion === 'todo';
   return (
     <>
@@ -234,11 +237,13 @@ function SeccionesFuturas({ seccion, ruta, premium }: Navegacion & { premium?: R
             enTodo={enTodo}
             ruta={ruta}
           />
-          <Proximamente
-            titulo="Nuevos modos"
-            icono="duelo"
-            texto="Modos de juego que podrás desbloquear para tus partidas. Muy pronto, aquí."
-          />
+          {modos ?? (
+            <Proximamente
+              titulo="Nuevos modos"
+              icono="duelo"
+              texto="Modos de juego que podrás desbloquear para tus partidas. Muy pronto, aquí."
+            />
+          )}
         </section>
       )}
     </>
@@ -461,6 +466,13 @@ function TiendaRegistrado({ navegacion }: { navegacion: Navegacion }) {
       <SeccionesFuturas
         {...navegacion}
         premium={seccion === 'todo' ? false : tarjetaPase}
+        modos={
+          <div className="tienda-modos">
+            {(tienda.modos ?? []).map((m) => (
+              <TarjetaModo key={m.id} modo={m} saldo={tienda.saldo} pagoEuros={tienda.pagoEuros} onComprar={(moneda) => setPago({ tipo: 'modo', modo: m, moneda })} />
+            ))}
+          </div>
+        }
       />
 
       {detalleAbierto && (
@@ -507,6 +519,21 @@ function TiendaRegistrado({ navegacion }: { navegacion: Navegacion }) {
             reproducir('cajaRegistradora');
             setTienda((t) => (t ? { ...t, saldo: r.saldo, pasePremium: { ...t.pasePremium, estado: r.premium } } : t));
             mostrarAviso('exito', `Pase premium activo hasta el ${fechaCorta(r.premium.fin)}.`);
+          }}
+          onCancelar={() => setPago(null)}
+        />
+      )}
+      {pago?.tipo === 'modo' && (
+        <DialogoPagoPrueba
+          titulo={`Modo ${TEXTO_MODO[pago.modo.id].nombre}`}
+          resumen={<p>{TEXTO_MODO[pago.modo.id].descripcion} Es para siempre: podrás crear partidas de este modo cuando quieras.</p>}
+          {...(pago.moneda === 'eur' ? { precioCentimos: pago.modo.precioCentimos } : { precioFragmentos: pago.modo.precioFragmentos })}
+          comprar={(id) => comprarModo(pago.modo.id, pago.moneda, id)}
+          onHecho={(r: RespuestaCompraModo) => {
+            setPago(null);
+            reproducir('cajaRegistradora');
+            setTienda((t) => (t ? { ...t, saldo: r.saldo, modos: t.modos.map((x) => ({ ...x, poseido: r.modos.includes(x.id) })) } : t));
+            mostrarAviso('exito', `Modo ${TEXTO_MODO[pago.modo.id].nombre} desbloqueado: ya puedes elegirlo en «Nueva partida»`);
           }}
           onCancelar={() => setPago(null)}
         />
@@ -605,6 +632,69 @@ function CartasDelSobre({ resumen, onSeguir }: { resumen: ResumenCompra; onSegui
 const fechaCorta = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '');
 
 /** Pase premium (spec 013, FR-034): precio en fragmentos y en euros, y su estado si está activo. */
+/** Nombre y descripción de cada modo de pago (spec 019, ronda 4). */
+const TEXTO_MODO: Record<ProductoModo['id'], { nombre: string; descripcion: string }> = {
+  ruleta: {
+    nombre: 'Ruleta',
+    descripcion: 'Arma tu once girando una ruleta de condiciones («Jugador inglés», «Regate 85 o más»…) y elige entre 4 cartas en cada tirada; después, duelos.',
+  },
+};
+
+/** Un modo de juego que se compra aparte, con fragmentos o euros; comprado, «Desbloqueado» y el acceso a crear partida. */
+function TarjetaModo({
+  modo,
+  saldo,
+  pagoEuros,
+  onComprar,
+}: {
+  modo: ProductoModo;
+  saldo: number;
+  pagoEuros: boolean;
+  onComprar: (moneda: 'fragmentos' | 'eur') => void;
+}) {
+  const faltan = modo.precioFragmentos - saldo;
+  const texto = TEXTO_MODO[modo.id];
+  return (
+    <article className="panel tienda-producto tienda-modo" aria-labelledby={`titulo-modo-${modo.id}`} data-modo={modo.id}>
+      <span className="tienda-modo-icono" aria-hidden="true">
+        <Icono nombre="ruleta" tamano={56} />
+      </span>
+      <div className="tienda-modo-texto">
+        <h3 id={`titulo-modo-${modo.id}`}>Modo {texto.nombre}</h3>
+        <p>{texto.descripcion}</p>
+        {modo.poseido ? (
+          <div className="acciones">
+            <span className="sello-adquirida pequeno">Desbloqueado</span>
+            <Link className="boton secundario" to="/partidas/nueva">
+              Crear partida
+            </Link>
+          </div>
+        ) : (
+          <div className="acciones">
+            <button
+              type="button"
+              className="boton-principal"
+              aria-disabled={faltan > 0 || undefined}
+              aria-describedby={faltan > 0 ? `faltan-modo-${modo.id}` : undefined}
+              onClick={() => (faltan > 0 ? undefined : onComprar('fragmentos'))}
+            >
+              Comprar por <Fragmentos cantidad={modo.precioFragmentos} />
+            </button>
+            <BotonEuros pagoEuros={pagoEuros} onClick={() => onComprar('eur')}>
+              {formatoEuros.format(modo.precioCentimos / 100)}
+            </BotonEuros>
+            {faltan > 0 && (
+              <span id={`faltan-modo-${modo.id}`} className="motivo">
+                Te faltan <Fragmentos cantidad={faltan} />
+              </span>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
 function TarjetaPase({
   pase,
   saldo,

@@ -43,7 +43,14 @@ export interface ParametrosEconomia {
   precioNivelRareza: number;
   /** Spec 013 (FR-034): pase premium de `dias` días. */
   pasePremium: { dias: number; fragmentos: number; centimos: number };
+  /** Spec 019, ronda 4: modos de juego que se compran aparte en la tienda («Modos de juego»), para siempre. */
+  modosDePago: Readonly<Record<ModoDePago, { fragmentos: number; centimos: number }>>;
 }
+
+/** Modos que no vienen de serie: hay que comprarlos para crear partidas con ellos (spec 019, ronda 4). */
+export const MODOS_DE_PAGO = ['ruleta'] as const;
+export type ModoDePago = (typeof MODOS_DE_PAGO)[number];
+export const esModoDePago = (modo: string): modo is ModoDePago => (MODOS_DE_PAGO as readonly string[]).includes(modo);
 
 export const PARAMETROS_ECONOMIA: Readonly<ParametrosEconomia> = {
   recompensa: {
@@ -66,6 +73,8 @@ export const PARAMETROS_ECONOMIA: Readonly<ParametrosEconomia> = {
   paquetesFragmentos: [],
   precioNivelRareza: 100,
   pasePremium: { dias: 30, fragmentos: 2990, centimos: 299 },
+  // Propuesta de la ronda 4 (entre el sobre y el pase): la persona responsable fija el precio definitivo.
+  modosDePago: { ruleta: { fragmentos: 1500, centimos: 199 } },
 };
 
 /**

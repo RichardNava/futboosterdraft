@@ -98,3 +98,13 @@ export async function cartasCore(db: BaseDatos): Promise<Set<number>> {
   const r = await db.execute<{ id: number }>(sql`select jugador_id as id from colecciones_cartas where coleccion_id = 'core'`);
   return new Set(r.rows.map((f) => f.id));
 }
+
+/** Spec 019, ronda 4: modo de juego de pago entregado sin compra (la Ruleta). */
+export async function darModo(db: BaseDatos, usuarioId: string, modo = 'ruleta'): Promise<void> {
+  await db.execute(sql`insert into modos_usuario (usuario_id, modo) values (${usuarioId}, ${modo}) on conflict do nothing`);
+}
+
+/** Spec 019, ronda 4: pase premium de cortesía (las apuestas lo exigen). */
+export async function darPase(db: BaseDatos, usuarioId: string): Promise<void> {
+  await db.execute(sql`insert into pases_premium (usuario_id, cortesia) values (${usuarioId}, true) on conflict (usuario_id) do update set cortesia = true`);
+}

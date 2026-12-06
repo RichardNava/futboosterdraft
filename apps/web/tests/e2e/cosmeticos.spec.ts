@@ -191,8 +191,10 @@ test.describe('dorsos, marcos y césped (spec 019, T091)', () => {
     test.setTimeout(120_000);
     await registrar(page);
     await darFragmentos(page, 2000);
+    // Ronda 4: los dorsos solo se venden en euros (pago de prueba).
     for (const id of ['dorso-golden', 'marco-comic', 'cesped-neon']) {
-      const r = await page.request.post(`/api/tienda/cosmeticos/${id}/comprar`, { data: { idCompra: crypto.randomUUID(), moneda: 'fragmentos' } });
+      const moneda = id.startsWith('dorso-') ? 'eur' : 'fragmentos';
+      const r = await page.request.post(`/api/tienda/cosmeticos/${id}/comprar`, { data: { idCompra: crypto.randomUUID(), moneda } });
       expect(r.status()).toBe(200);
     }
     await page.goto('/perfil');
@@ -216,9 +218,8 @@ test.describe('dorsos, marcos y césped (spec 019, T091)', () => {
 
   test('carrusel de dorsos en el perfil: se marcan varios y se guardan (spec 019, ronda 3)', async ({ page }) => {
     await registrar(page);
-    await darFragmentos(page, 1000);
     for (const id of ['dorso-golden', 'dorso-anime']) {
-      const r = await page.request.post(`/api/tienda/cosmeticos/${id}/comprar`, { data: { idCompra: crypto.randomUUID(), moneda: 'fragmentos' } });
+      const r = await page.request.post(`/api/tienda/cosmeticos/${id}/comprar`, { data: { idCompra: crypto.randomUUID(), moneda: 'eur' } });
       expect(r.status()).toBe(200);
     }
     await page.goto('/perfil');

@@ -1,41 +1,86 @@
-import { FORMACIONES, type FormacionId } from '@fbd/domain';
+import { ANCHO_CAMPO, FORMACIONES, LARGO_CAMPO, TIEMPOS_RULETA, type FormacionId } from '@fbd/domain';
 import type { CondicionVista, MsgRuletaEstado, MsgRuletaTirada } from '@fbd/protocol';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useConexion, useCuentaAtras } from '../conexion/useConexion';
 import { Aviso } from '../componentes/Aviso';
 import { BarraPrincipal } from '../componentes/BarraPrincipal';
+import { LineasCampo } from '../componentes/CampoEquipo';
 import { CartaMesa } from '../componentes/CartaMesa';
 import { PantallaCargando } from '../componentes/Esqueleto';
+import { RuedaRuleta, type Casilla } from '../componentes/RuedaRuleta';
+import { Escudo } from '../componentes/arte/Escudo';
+import { useMisCosmeticos } from '../componentes/aspectoCosmetico';
 import { reproducir } from '../sonido/sonido';
 
 type Estado = Omit<MsgRuletaEstado, 't'>;
 type TiradaVista = Omit<MsgRuletaTirada, 't'>;
+/** Secuencia de cada ronda (spec 019, ronda 4): giro → lectura de la condición → volteo de las cartas → elección. */
+type Fase = 'girando' | 'leyendo' | 'volteando' | 'eligiendo';
+
+interface Giro {
+  clave: string;
+  casillas: Casilla[];
+  ganadora: number;
+  animar: boolean;
+}
+
+/** Casillas de la rueda: las condiciones que quedan más la que sale, sin repetir y en el orden de la partida. */
+function casillasDe(estado: Estado | null, condicion: CondicionVista): Casilla[] {
+  const todas = new Map<number, Casilla>();
+  for (const c of [...(estado?.condicionesRestantes ?? []), condicion]) todas.set(c.indice, { indice: c.indice, texto: c.texto });
+  return [...todas.values()].sort((a, b) => a.indice - b.indice);
+}
+
+const sitio = (x: number, y: number): CSSProperties => ({ left: `${(y / ANCHO_CAMPO) * 100}%`, bottom: `${(x / LARGO_CAMPO) * 100}%` });
 
 /**
- * Modo Ruleta (spec 019, US5; FR-063 a FR-073; contracts/ui.md): a la izquierda la ruleta con su giro, la condición que
- * sale y las ya usadas; en el centro las 4 cartas; a la derecha el once en construcción con los huecos libres resaltados y
- * el tiempo. Si la carta cabe en varios huecos, se resaltan y se toca el hueco. Sin desplazamiento (Principio XI). Con
- * `prefers-reduced-motion`, la condición aparece con un fundido en lugar del giro (CSS).
+ * Modo Ruleta (spec 019, US5; FR-063 a FR-073; ronda 4): la rueda aparece en grande con todas las condiciones que quedan,
+ * gira con su sonido y se detiene en la que manda el servidor; tras una pausa para leerla, las cuatro cartas se voltean
+ * una a una y quedan 30 s para elegir. El once se coloca en el mismo campo de Formación. Sin desplazamiento (Principio XI).
  */
 export function Ruleta() {
   const { partidaId } = useParams();
   const navegar = useNavigate();
+  const { dorso, cesped } = useMisCosmeticos();
   const [estado, setEstado] = useState<Estado | null>(null);
   const [tirada, setTirada] = useState<TiradaVista | null>(null);
+  const [giro, setGiro] = useState<Giro | null>(null);
+  const [fase, setFase] = useState<Fase>('eligiendo');
+  const [volteadas, setVolteadas] = useState(4);
   const [elegida, setElegida] = useState<number | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const ultimoEstado = useRef<Estado | null>(null);
+  ultimoEstado.current = estado;
+
+  /** Empieza la secuencia de una tirada; `animar` es false si la ronda ya iba por la elección (reconexión). */
+  const empezar = (t: TiradaVista, animar: boolean) => {
+    setTirada(t);
+    setElegida(null);
+    setAviso(null);
+    setError(null);
+    if (!animar || t.elegida) {
+      setGiro(null);
+      setVolteadas(4);
+      setFase('eligiendo');
+      return;
+    }
+    setVolteadas(0);
+    if (!t.condicion) {
+      setGiro(null);
+      setFase('volteando');
+      return;
+    }
+    const casillas = casillasDe(ultimoEstado.current, t.condicion);
+    setGiro({ clave: `${t.ronda}-${t.giro}`, casillas, ganadora: casillas.findIndex((c) => c.indice === t.condicion!.indice), animar: true });
+    setFase('girando');
+  };
 
   const { conexion, estado: instantanea, conectada } = useConexion(partidaId, (m) => {
     if (m.t === 'ruleta.estado') setEstado(m as unknown as Estado);
-    else if (m.t === 'ruleta.tirada') {
-      setTirada(m as unknown as TiradaVista);
-      setElegida(null);
-      setAviso(null);
-      // Salen las 4 cartas de la tirada (docs/juego/sonidos.md).
-      reproducir('volteo');
-    } else if (m.t === 'ruleta.eleccion_auto') setAviso('Se acabó el tiempo: se ha elegido automáticamente la carta de más media que encaja.');
+    else if (m.t === 'ruleta.tirada') empezar(m as unknown as TiradaVista, true);
+    else if (m.t === 'ruleta.eleccion_auto') setAviso('Se acabó el tiempo: se ha elegido automáticamente la carta de más media que encaja.');
     else if (m.t === 'ruleta.terminada') navegar(`/partidas/${partidaId}/plantillas`, { replace: true });
   });
 
@@ -45,11 +90,38 @@ export function Ruleta() {
     else if (instantanea.fase === 'ruleta') {
       const v = instantanea.vista as { ruleta: Estado | null; tirada: TiradaVista | null };
       setEstado(v.ruleta);
-      setTirada(v.tirada);
+      ultimoEstado.current = v.ruleta;
+      if (!v.tirada) return;
+      // Recién empezada la ronda (al llegar de la sala), con la animación; si ya iba por la elección, directa a ella.
+      const quedaMs = v.ruleta?.venceEn ? Date.parse(v.ruleta.venceEn) - (conexion?.ahoraServidor() ?? Date.now()) : 0;
+      empezar(v.tirada, quedaMs > TIEMPOS_RULETA.eleccionS * 1000 + 1000);
     } else navegar(`/partidas/${partidaId}/plantillas`, { replace: true });
+    // `empezar` y `conexion` no cambian el sentido de la instantánea.
   }, [instantanea, navegar, partidaId]);
 
-  const restante = useCuentaAtras(estado?.venceEn, conexion);
+  // Tras el giro, la condición se queda a la vista lo justo para leerla.
+  useEffect(() => {
+    if (fase !== 'leyendo') return;
+    reproducir('revelacion');
+    const t = window.setTimeout(() => setFase('volteando'), TIEMPOS_RULETA.lecturaMs);
+    return () => window.clearTimeout(t);
+  }, [fase]);
+
+  // Las cartas se voltean una a una.
+  useEffect(() => {
+    if (fase !== 'volteando') return;
+    if (volteadas >= 4) {
+      setFase('eligiendo');
+      return;
+    }
+    const t = window.setTimeout(() => {
+      reproducir('volteo');
+      setVolteadas((v) => v + 1);
+    }, TIEMPOS_RULETA.volteoMs);
+    return () => window.clearTimeout(t);
+  }, [fase, volteadas]);
+
+  const restante = useCuentaAtras(fase === 'eligiendo' ? estado?.venceEn : null, conexion);
 
   const elegir = async (jugadorId: number, hueco: string) => {
     if (!conexion || !tirada) return;
@@ -66,79 +138,134 @@ export function Ruleta() {
 
   if (!estado || !tirada) return <PantallaCargando forma="filas" texto={conectada ? 'Girando la ruleta…' : 'Conectando…'} />;
   const yaElegida = tirada.elegida;
+  const puedeElegir = fase === 'eligiendo' && !yaElegida;
   const resaltados = new Set(elegida !== null ? (tirada.huecosPosibles[String(elegida)] ?? []) : []);
-  const casillas = FORMACIONES[estado.formacion as FormacionId]?.casillas ?? [];
+  const posiciones = FORMACIONES[estado.formacion as FormacionId]?.casillas ?? [];
+  const condicion = tirada.condicion?.texto ?? 'Sin condición: cartas que encajan en tu once';
+  const urgente = restante !== null && restante <= 10;
+  const estiloDorso = dorso ? ({ '--dorso-imagen': `url(${dorso})` } as CSSProperties) : undefined;
 
   return (
     <main className="pantalla ruleta">
-      <section className="ruleta-rueda" aria-label="Ruleta">
-        <h1>
-          Ronda {estado.ronda} de 11
-        </h1>
-        <div className="ruleta-disco" key={`${tirada.ronda}-${tirada.giro}`} aria-hidden="true" />
-        <p className="ruleta-condicion" aria-live="polite" key={`c-${tirada.ronda}-${tirada.giro}`}>
-          {tirada.condicion ? tirada.condicion.texto : 'Sin condición: cartas que encajan en tu once'}
+      <section className="ruleta-mesa" aria-label="Tirada">
+        <header className="ruleta-cabecera">
+          <h1>
+            Ronda {estado.ronda} de 11
+          </h1>
+          <span
+            className={urgente ? 'ruleta-reloj urgente' : 'ruleta-reloj'}
+            data-ayuda-titulo="Tiempo para elegir"
+            data-ayuda="Si se acaba, se elige sola la carta de más media que encaja en tu once."
+          >
+            {restante !== null ? `${restante} s` : '—'}
+          </span>
+        </header>
+        <p className="ruleta-condicion" aria-live="polite" data-ayuda-titulo="Condición de la ronda" data-ayuda="Las cuatro cartas cumplen esta condición.">
+          {fase === 'girando' ? 'Girando…' : condicion}
         </p>
-        <h2 className="nota">Ya salieron</h2>
-        <ul className="ruleta-usadas">
-          {estado.condicionesUsadas.map((c: CondicionVista) => (
-            <li key={c.indice}>{c.texto}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="ruleta-ofertas" aria-label="Cartas de la tirada">
-        <div className="ruleta-cartas">
-          {tirada.ofertas.map((j) => (
-            <CartaMesa key={j.id} jugador={j} seleccionada={elegida === j.id || yaElegida?.jugadorId === j.id} onClick={yaElegida ? undefined : () => tocarCarta(j.id)} />
-          ))}
+        <div className="ruleta-cartas" aria-label="Cartas de la tirada">
+          {tirada.ofertas.map((j, i) => {
+            const visible = i < volteadas;
+            return (
+              <div key={`${tirada.ronda}-${tirada.giro}-${j.id}`} className={`apertura-carta ruleta-carta ${visible ? 'girada' : 'salida'}`}>
+                <div className="apertura-carta-dorso" style={estiloDorso} aria-hidden="true">
+                  {!dorso && <Escudo tamano={56} />}
+                </div>
+                <div className="apertura-carta-frente" inert={!visible} aria-hidden={!visible}>
+                  <CartaMesa jugador={j} seleccionada={elegida === j.id || yaElegida?.jugadorId === j.id} onClick={puedeElegir ? () => tocarCarta(j.id) : undefined} />
+                </div>
+              </div>
+            );
+          })}
         </div>
-        {elegida !== null && <p className="nota">Toca el hueco del once donde la quieres.</p>}
-        {aviso && (
-          <Aviso tipo="informacion">
-            <p>{aviso}</p>
-          </Aviso>
-        )}
-        {error && (
-          <Aviso tipo="error">
-            <p>{error}</p>
-          </Aviso>
+        <div className="ruleta-mensajes">
+          {elegida !== null && <p className="nota">Toca el hueco resaltado del once donde la quieres.</p>}
+          {aviso && (
+            <Aviso tipo="informacion">
+              <p>{aviso}</p>
+            </Aviso>
+          )}
+          {error && (
+            <Aviso tipo="error">
+              <p>{error}</p>
+            </Aviso>
+          )}
+        </div>
+        {estado.condicionesUsadas.length > 0 && (
+          <div className="ruleta-usadas" data-ayuda-titulo="Ya salieron" data-ayuda={estado.tipo === 'comun' ? 'Ruleta común: estas condiciones ya no vuelven a salir para nadie.' : 'Tu ruleta: estas condiciones ya no te vuelven a salir.'}>
+            <h2 className="nota">Ya salieron</h2>
+            <ul>
+              {estado.condicionesUsadas.map((c: CondicionVista) => (
+                <li key={c.indice}>{c.texto}</li>
+              ))}
+            </ul>
+          </div>
         )}
       </section>
 
       <section className="ruleta-once" aria-label="Tu once">
-        <div className="ruleta-campo">
-          {casillas.map((c) => {
+        <div className="campo campo-unico ruleta-campo" style={cesped} data-ayuda-titulo="Tu once" data-ayuda={`Formación ${estado.formacion}. Cada ronda llenas un hueco.`}>
+          <LineasCampo />
+          {posiciones.map((c) => {
             const carta = estado.once[c.id];
-            const libre = !carta;
+            if (carta)
+              return (
+                <span key={c.id} className="ficha-equipo ruleta-ficha" style={sitio(c.zona.x, c.zona.y)}>
+                  <span className="chapa">{carta.imagen.includes('/retratos') ? <img src={carta.imagen} alt="" /> : carta.media}</span>
+                  <span className="ficha-equipo-media">{Math.round(carta.media)}</span>
+                  <span className="ficha-equipo-posicion">{c.etiqueta}</span>
+                  <span className="ficha-equipo-nombre">{carta.nombreCarta}</span>
+                </span>
+              );
             return (
               <button
                 key={c.id}
                 type="button"
-                className={['ruleta-hueco', libre ? 'libre' : '', resaltados.has(c.id) ? 'resaltado' : ''].filter(Boolean).join(' ')}
-                style={{ left: `${(c.zona.y / 640) * 100}%`, bottom: `${(c.zona.x / 1000) * 100}%` }}
+                className={resaltados.has(c.id) ? 'ruleta-hueco libre resaltado' : 'ruleta-hueco libre'}
+                style={sitio(c.zona.x, c.zona.y)}
                 disabled={!resaltados.has(c.id)}
+                aria-label={`Hueco ${c.etiqueta}`}
                 onClick={() => elegida !== null && void elegir(elegida, c.id)}
               >
-                <span className="ruleta-hueco-etiqueta">{c.etiqueta}</span>
-                {carta && <span className="ruleta-hueco-nombre">{carta.nombreCarta}</span>}
+                {c.etiqueta}
               </button>
             );
           })}
         </div>
-        <p className="nota">
+        <p className="nota ruleta-rivales">
           {estado.rivales.eligieron} de {estado.rivales.total} rivales han elegido
         </p>
       </section>
 
+      {giro && (fase === 'girando' || fase === 'leyendo') && (
+        <div className="ruleta-velo" role="dialog" aria-modal="true" aria-label="Giro de la ruleta">
+          <RuedaRuleta
+            key={giro.clave}
+            casillas={giro.casillas}
+            ganadora={giro.ganadora}
+            duracionMs={TIEMPOS_RULETA.giroMs}
+            girar={giro.animar}
+            detenida={fase === 'leyendo'}
+            onFin={() => setFase('leyendo')}
+          />
+          <p className={fase === 'leyendo' ? 'ruleta-velo-condicion visible' : 'ruleta-velo-condicion'} aria-live="assertive">
+            {fase === 'leyendo' ? condicion : ' '}
+          </p>
+        </div>
+      )}
+
       <BarraPrincipal
         principal={null}
         estado={
-          restante !== null
-            ? `Quedan ${Math.floor(restante / 60)}:${String(restante % 60).padStart(2, '0')} para elegir`
-            : yaElegida
-              ? 'Esperando a los demás…'
-              : 'Elige una carta'
+          fase === 'girando'
+            ? 'Girando la ruleta…'
+            : fase === 'leyendo' || fase === 'volteando'
+              ? 'Repartiendo las cartas…'
+              : yaElegida
+                ? 'Esperando a los demás…'
+                : elegida !== null
+                  ? 'Toca el hueco del once'
+                  : 'Elige una carta'
         }
       />
     </main>

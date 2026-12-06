@@ -156,8 +156,10 @@ export interface RespuestaNivelesRareza {
   /** null para invitados. */
   saldo: number | null;
   niveles: { nivel: NivelRareza; estado: 'gratis' | 'pago' | 'no_disponible'; coste?: number; motivo?: 'INVITADO' }[];
-  /** Spec 019 (FR-036): se pueden crear torneos con apuesta. */
+  /** Spec 019 (FR-036): se pueden crear torneos con apuesta (ronda 4: solo con el pase premium). */
   apuestas: boolean;
+  /** Spec 019, ronda 4: modos de pago comprados (la Ruleta); vacío para invitados. */
+  modos: string[];
 }
 
 /** `POST /api/partidas/:id/simular-resto` (spec 003, FR-041a). */
@@ -194,6 +196,16 @@ export type CuerpoUnirse = z.infer<typeof CuerpoUnirse>;
 
 /** `POST /api/partidas/:id/expulsar` (spec 019, FR-004). */
 export const CuerpoExpulsar = z.object({ participanteId: z.string().uuid() }).strict();
+
+/** `PUT /api/partidas/:id/sala` (spec 019, ronda 4): «Ser anfitrión», modo de sincronía y plazo, solo el anfitrión. */
+export const CuerpoSala = z
+  .object({
+    publica: z.literal(true).optional(),
+    modalidad: z.enum(['compartida', 'independiente']).optional(),
+    plazoJornadaMin: z.union([z.literal(5), z.literal(15), z.literal(60), z.literal(240), z.literal(720), z.literal(1440)]).optional(),
+  })
+  .strict();
+export type CuerpoSala = z.infer<typeof CuerpoSala>;
 export type CuerpoExpulsar = z.infer<typeof CuerpoExpulsar>;
 
 /** `GET /api/partidas/publicas?modo=` (spec 019, FR-002). */

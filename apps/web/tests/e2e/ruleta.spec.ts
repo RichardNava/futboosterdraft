@@ -7,7 +7,8 @@ import { registrar } from './ayudas';
  */
 async function elegirRonda(p: Page): Promise<void> {
   const carta = p.locator('.ruleta-cartas .carta-cuerpo[role="button"]').first();
-  if (!(await carta.isVisible().catch(() => false))) return;
+  // Ronda 4: la ruleta gira y las cartas se voltean antes de poder elegir (unos 9 s).
+  if (!(await carta.waitFor({ timeout: 15_000 }).then(() => true, () => false))) return;
   await carta.click();
   // Si la carta cabe en varios huecos, se resaltan y se toca uno.
   const hueco = p.locator('.ruleta-hueco.resaltado').first();
@@ -19,6 +20,9 @@ test('una Ruleta de 4 humanos de punta a punta (SC-010)', async ({ browser }) =>
   const paginas = await Promise.all(Array.from({ length: 4 }, async () => (await browser.newContext()).newPage()));
   for (const p of paginas) await registrar(p);
   const [a, ...otros] = paginas as [Page, ...Page[]];
+  // Ronda 4: la Ruleta se compra en «Modos de juego» (aquí, con fragmentos de prueba).
+  expect((await a.request.post('/api/dev/fragmentos', { data: { fragmentos: 2000 } })).ok()).toBe(true);
+  expect((await a.request.post('/api/tienda/modos/ruleta/comprar', { data: { idCompra: crypto.randomUUID(), moneda: 'fragmentos' } })).ok()).toBe(true);
   const r = await a.request.post('/api/partidas', {
     data: { modo: 'ruleta', numParticipantes: 4, plazasHumanas: 4, modalidad: 'compartida', ruleta: { tipo: 'comun', formacion: '4-3-3', estadoForma: true } },
   });

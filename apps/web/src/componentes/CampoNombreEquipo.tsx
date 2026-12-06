@@ -61,7 +61,10 @@ export function CampoNombreEquipo({ partidaId, actual, otros, ajustado, deseado 
           <p>Tu nombre «{deseado ?? actual}» ya lo usa otro equipo; puedes elegir otro.</p>
         </Aviso>
       )}
-      <label htmlFor={`${id}-nombre`}>Nombre del equipo</label>
+      {/* Ronda 4: el título ya lo dice; la etiqueta queda para los lectores de pantalla. */}
+      <label htmlFor={`${id}-nombre`} className="solo-lectores">
+        Nombre del equipo
+      </label>
       <div className="fila-nombre">
         <input
           id={`${id}-nombre`}

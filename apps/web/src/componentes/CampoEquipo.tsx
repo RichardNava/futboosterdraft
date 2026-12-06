@@ -442,7 +442,7 @@ export function CampoEquipo(props: Props) {
  * Líneas de cal del campo en vertical, con la portería propia abajo (spec 004, FR-043): banda, medio campo, círculo
  * central, áreas, puntos de penalti y medias lunas, a escala reglamentaria sobre 64 × 100. Decorativas.
  */
-function LineasCampo({ horizontal = false }: { horizontal?: boolean }) {
+export function LineasCampo({ horizontal = false }: { horizontal?: boolean }) {
   return (
     <svg
       className="campo-lineas"
