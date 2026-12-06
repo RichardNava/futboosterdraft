@@ -777,13 +777,14 @@
       "orden": 0,
       "datos": {
         "colores": [
-          "#2a7a3d",
-          "#24703a"
+          "#153d05",
+          "#0a2d01"
         ],
         "contraste": {
-          "texto": 16.12,
-          "graficos": 3.06
-        }
+          "texto": 18.35,
+          "graficos": 5.72
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-original.webp"
       }
     },
     {
@@ -826,108 +827,606 @@
       }
     },
     {
-      "id": "marco-oro-liso",
-      "tipo": "marco",
-      "nombre": "Oro liso",
+      "id": "cesped-bauhaus",
+      "tipo": "cesped",
+      "nombre": "Bauhaus",
       "gratuito": false,
-      "precio_centimos": 25,
-      "precio_fragmentos": 250,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
       "orden": 1,
       "datos": {
-        "estilo": "oro",
-        "imagen": "/cosmeticos/marcos/marco-oro-liso.svg",
-        "placeholder": true
+        "lineas": true,
+        "colores": [
+          "#322b27",
+          "#000000"
+        ],
+        "contraste": {
+          "texto": 18.65,
+          "graficos": 6.31
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-bauhaus.webp"
       }
     },
     {
-      "id": "marco-plata-doble",
-      "tipo": "marco",
-      "nombre": "Plata doble",
+      "id": "cesped-plano-azul",
+      "tipo": "cesped",
+      "nombre": "Plano azul",
       "gratuito": false,
-      "precio_centimos": 25,
-      "precio_fragmentos": 250,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
       "orden": 2,
       "datos": {
-        "estilo": "plata",
-        "imagen": "/cosmeticos/marcos/marco-plata-doble.svg",
-        "placeholder": true
+        "lineas": true,
+        "colores": [
+          "#0b4278",
+          "#002763"
+        ],
+        "contraste": {
+          "texto": 17.97,
+          "graficos": 4.93
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-plano-azul.webp"
       }
     },
     {
-      "id": "marco-neon",
-      "tipo": "marco",
+      "id": "cesped-cuadros-azules",
+      "tipo": "cesped",
+      "nombre": "Cuadros azules",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 3,
+      "datos": {
+        "colores": [
+          "#001337",
+          "#000f30"
+        ],
+        "contraste": {
+          "texto": 19.42,
+          "graficos": 7.39
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-cuadros-azules.webp"
+      }
+    },
+    {
+      "id": "cesped-pizarra-del-mister",
+      "tipo": "cesped",
+      "nombre": "Pizarra del míster",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 4,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#323b34",
+          "#111c15"
+        ],
+        "contraste": {
+          "texto": 18.13,
+          "graficos": 5.59
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-pizarra-del-mister.webp"
+      }
+    },
+    {
+      "id": "cesped-tierra-verde",
+      "tipo": "cesped",
+      "nombre": "Tierra verde",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 5,
+      "datos": {
+        "colores": [
+          "#344608",
+          "#1d2f00"
+        ],
+        "contraste": {
+          "texto": 17.92,
+          "graficos": 5.11
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-tierra-verde.webp"
+      }
+    },
+    {
+      "id": "cesped-neon",
+      "tipo": "cesped",
       "nombre": "Neón",
       "gratuito": false,
-      "precio_centimos": 25,
-      "precio_fragmentos": 250,
-      "orden": 3,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 6,
       "datos": {
-        "estilo": "neon",
-        "imagen": "/cosmeticos/marcos/marco-neon.svg",
-        "placeholder": true
+        "lineas": true,
+        "colores": [
+          "#122c34",
+          "#0a040c"
+        ],
+        "contraste": {
+          "texto": 18.67,
+          "graficos": 6.53
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-neon.webp"
       }
     },
     {
-      "id": "cesped-noche",
+      "id": "cesped-neon-multicolor",
       "tipo": "cesped",
-      "nombre": "Noche",
+      "nombre": "Neón multicolor",
       "gratuito": false,
-      "precio_centimos": 25,
-      "precio_fragmentos": 250,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 7,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#261c25",
+          "#000000"
+        ],
+        "contraste": {
+          "texto": 19.07,
+          "graficos": 7.09
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-neon-multicolor.webp"
+      }
+    },
+    {
+      "id": "cesped-hierba-vieja",
+      "tipo": "cesped",
+      "nombre": "Hierba vieja",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 8,
+      "datos": {
+        "colores": [
+          "#5a5f19",
+          "#34400a"
+        ],
+        "contraste": {
+          "texto": 16.82,
+          "graficos": 3.73
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-hierba-vieja.webp"
+      }
+    },
+    {
+      "id": "cesped-oleo",
+      "tipo": "cesped",
+      "nombre": "Óleo",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 9,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#457a29",
+          "#004800"
+        ],
+        "contraste": {
+          "texto": 16.03,
+          "graficos": 3.02
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-oleo.webp"
+      }
+    },
+    {
+      "id": "cesped-psicodelico",
+      "tipo": "cesped",
+      "nombre": "Psicodélico",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 10,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#ce7c5b",
+          "#ac5437"
+        ],
+        "contraste": {
+          "texto": 14.8,
+          "graficos": 2.11
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-psicodelico.webp"
+      }
+    },
+    {
+      "id": "cesped-corte-circular",
+      "tipo": "cesped",
+      "nombre": "Corte circular",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 12,
+      "datos": {
+        "colores": [
+          "#044612",
+          "#00380e"
+        ],
+        "contraste": {
+          "texto": 18.14,
+          "graficos": 5.28
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-corte-circular.webp"
+      }
+    },
+    {
+      "id": "cesped-cuadros-rojos",
+      "tipo": "cesped",
+      "nombre": "Cuadros rojos",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 13,
+      "datos": {
+        "colores": [
+          "#50020a",
+          "#410005"
+        ],
+        "contraste": {
+          "texto": 19.38,
+          "graficos": 6.38
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-cuadros-rojos.webp"
+      }
+    },
+    {
+      "id": "cesped-patio-del-colegio",
+      "tipo": "cesped",
+      "nombre": "Patio del colegio",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 14,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#746a60",
+          "#554b42"
+        ],
+        "contraste": {
+          "texto": 16.18,
+          "graficos": 3.12
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-patio-del-colegio.webp"
+      }
+    },
+    {
+      "id": "cesped-patio-sepia",
+      "tipo": "cesped",
+      "nombre": "Patio sepia",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 15,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#856443",
+          "#6a4a2c"
+        ],
+        "contraste": {
+          "texto": 16.27,
+          "graficos": 3.15
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-patio-sepia.webp"
+      }
+    },
+    {
+      "id": "cesped-escarcha",
+      "tipo": "cesped",
+      "nombre": "Escarcha",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 16,
+      "datos": {
+        "colores": [
+          "#123d22",
+          "#002208"
+        ],
+        "contraste": {
+          "texto": 18.32,
+          "graficos": 5.71
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-escarcha.webp"
+      }
+    },
+    {
+      "id": "cesped-nieve-ukiyo-e",
+      "tipo": "cesped",
+      "nombre": "Nieve ukiyo-e",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 17,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#d1d1cd",
+          "#9ba7a3"
+        ],
+        "contraste": {
+          "texto": 11.9,
+          "graficos": 1.32
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-nieve-ukiyo-e.webp"
+      }
+    },
+    {
+      "id": "cesped-steampunk",
+      "tipo": "cesped",
+      "nombre": "Steampunk",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 18,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#473a2b",
+          "#27221d"
+        ],
+        "contraste": {
+          "texto": 18.01,
+          "graficos": 5.35
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-steampunk.webp"
+      }
+    },
+    {
+      "id": "cesped-arte-de-hilos",
+      "tipo": "cesped",
+      "nombre": "Arte de hilos",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 19,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#583623",
+          "#290a00"
+        ],
+        "contraste": {
+          "texto": 18.05,
+          "graficos": 5.23
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-arte-de-hilos.webp"
+      }
+    },
+    {
+      "id": "cesped-parque",
+      "tipo": "cesped",
+      "nombre": "Parqué",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 20,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#b67231",
+          "#a35910"
+        ],
+        "contraste": {
+          "texto": 15.4,
+          "graficos": 2.44
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-parque.webp"
+      }
+    },
+    {
+      "id": "marco-bauhaus",
+      "tipo": "marco",
+      "nombre": "Bauhaus",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
       "orden": 1,
       "datos": {
-        "colores": [
-          "#1d5a2c",
-          "#184f26"
-        ],
-        "contraste": {
-          "texto": 17.26,
-          "graficos": 4.25
+        "estilo": "bauhaus",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-bauhaus-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-bauhaus-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-bauhaus-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-bauhaus-superclase.webp"
         },
-        "imagen": "/cosmeticos/cespedes/cesped-noche.svg",
-        "placeholder": true
+        "imagen": "/cosmeticos/marcos/marco-bauhaus-goat.webp"
       }
     },
     {
-      "id": "cesped-ajedrez",
-      "tipo": "cesped",
-      "nombre": "Ajedrez",
+      "id": "marco-comic",
+      "tipo": "marco",
+      "nombre": "Cómic",
       "gratuito": false,
-      "precio_centimos": 25,
-      "precio_fragmentos": 250,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
       "orden": 2,
       "datos": {
-        "colores": [
-          "#2a7a3d",
-          "#1f6631"
-        ],
-        "contraste": {
-          "texto": 16.12,
-          "graficos": 3.06
+        "estilo": "comic",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-comic-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-comic-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-comic-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-comic-superclase.webp"
         },
-        "imagen": "/cosmeticos/cespedes/cesped-ajedrez.svg",
-        "placeholder": true
+        "imagen": "/cosmeticos/marcos/marco-comic-goat.webp"
       }
     },
     {
-      "id": "cesped-azul",
-      "tipo": "cesped",
-      "nombre": "Pista azul",
+      "id": "marco-gouache",
+      "tipo": "marco",
+      "nombre": "Gouache",
       "gratuito": false,
-      "precio_centimos": 25,
-      "precio_fragmentos": 250,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
       "orden": 3,
       "datos": {
+        "estilo": "gouache",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-gouache-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-gouache-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-gouache-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-gouache-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-gouache-goat.webp"
+      }
+    },
+    {
+      "id": "marco-hilos",
+      "tipo": "marco",
+      "nombre": "Arte de hilos",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 4,
+      "datos": {
+        "estilo": "hilos",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-hilos-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-hilos-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-hilos-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-hilos-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-hilos-goat.webp"
+      }
+    },
+    {
+      "id": "marco-low-poly",
+      "tipo": "marco",
+      "nombre": "Low poly",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 5,
+      "datos": {
+        "estilo": "low-poly",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-low-poly-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-low-poly-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-low-poly-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-low-poly-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-low-poly-goat.webp"
+      }
+    },
+    {
+      "id": "marco-papiroflexia",
+      "tipo": "marco",
+      "nombre": "Papiroflexia",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 6,
+      "datos": {
+        "estilo": "papiroflexia",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-papiroflexia-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-papiroflexia-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-papiroflexia-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-papiroflexia-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-papiroflexia-goat.webp"
+      }
+    },
+    {
+      "id": "marco-pixel",
+      "tipo": "marco",
+      "nombre": "Píxel",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 7,
+      "datos": {
+        "estilo": "pixel",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-pixel-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-pixel-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-pixel-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-pixel-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-pixel-goat.webp"
+      }
+    },
+    {
+      "id": "marco-plastilina",
+      "tipo": "marco",
+      "nombre": "Plastilina",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 8,
+      "datos": {
+        "estilo": "plastilina",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-plastilina-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-plastilina-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-plastilina-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-plastilina-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-plastilina-goat.webp"
+      }
+    },
+    {
+      "id": "marco-surrealismo",
+      "tipo": "marco",
+      "nombre": "Surrealismo",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 9,
+      "datos": {
+        "estilo": "surrealismo",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-surrealismo-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-surrealismo-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-surrealismo-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-surrealismo-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-surrealismo-goat.webp"
+      }
+    },
+    {
+      "id": "marco-ukiyo-e",
+      "tipo": "marco",
+      "nombre": "Ukiyo-e",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 10,
+      "datos": {
+        "estilo": "ukiyo-e",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-ukiyo-e-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-ukiyo-e-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-ukiyo-e-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-ukiyo-e-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-ukiyo-e-goat.webp"
+      }
+    },
+    {
+      "id": "cesped-clasico",
+      "tipo": "cesped",
+      "nombre": "Césped clásico",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 11,
+      "datos": {
         "colores": [
-          "#1d4f7a",
-          "#184569"
+          "#154e03",
+          "#063600"
         ],
         "contraste": {
-          "texto": 17.47,
-          "graficos": 4.39
+          "texto": 17.8,
+          "graficos": 4.86
         },
-        "imagen": "/cosmeticos/cespedes/cesped-azul.svg",
-        "placeholder": true
+        "imagen": "/cosmeticos/cespedes/cesped-clasico.webp"
       }
     }
   ],

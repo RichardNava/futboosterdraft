@@ -46,8 +46,11 @@ export function contrasteCesped(colores: readonly string[]): { texto: number; gr
   return { texto: Math.round(texto * 100) / 100, graficos: Math.round(graficos * 100) / 100 };
 }
 
-/** El césped cumple los mínimos de FR-087. */
-export function cespedLegible(colores: readonly string[]): boolean {
+/**
+ * El césped cumple los mínimos de FR-087. Con `lineasPropias` (la imagen trae sus líneas y el juego no pinta la cal)
+ * solo cuenta el texto de las fichas.
+ */
+export function cespedLegible(colores: readonly string[], lineasPropias = false): boolean {
   const c = contrasteCesped(colores);
-  return c.texto >= CONTRASTE_MINIMO.texto && c.graficos >= CONTRASTE_MINIMO.graficos;
+  return c.texto >= CONTRASTE_MINIMO.texto && (lineasPropias || c.graficos >= CONTRASTE_MINIMO.graficos);
 }

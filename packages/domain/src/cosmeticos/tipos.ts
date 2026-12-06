@@ -1,6 +1,7 @@
 /**
  * Cosméticos: escudos y diseños de sobre (spec 011, data-model §1 y §4). Solo presentación: no cambian el juego (FR-016).
  */
+import type { Nivel } from '../catalogo/tipos';
 
 /** Añadir un tipo nuevo (FR-022) solo exige ampliar esta unión, el check de la BD y su selector. */
 export type TipoCosmetico = 'escudo' | 'sobre' | 'celebracion' | 'dorso' | 'marco' | 'cesped';
@@ -19,12 +20,20 @@ export interface DatosCelebracion {
 export interface DatosCesped {
   colores: string[];
   contraste: { texto: number; graficos: number };
+  /** Imagen vertical del campo (640 × 1000); la horizontal es la misma ruta con `-h` antes de la extensión. */
+  imagen?: string;
+  /** La imagen trae sus propias líneas: el juego no pinta las suyas y no se mide su contraste (solo el del texto). */
+  lineas?: true;
   placeholder?: true;
 }
 
-/** Datos de un marco de carta (spec 019): estilo de la capa exterior. */
+/** Datos de un marco de carta (spec 019): estilo y, en los de la tienda, el marco ilustrado de cada nivel. */
 export interface DatosMarco {
   estilo: string;
+  /** Sustituye a `/cartas/marcos/<nivel>.svg`: los cuatro niveles van juntos (un marco se compra entero). */
+  niveles?: Record<Nivel, string>;
+  /** Previsualización en la tienda y el perfil. */
+  imagen?: string;
   placeholder?: true;
 }
 

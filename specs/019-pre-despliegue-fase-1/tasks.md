@@ -307,6 +307,12 @@ Salen de contrastar el plan con el código. Prevalecen sobre el texto de `resear
 - [ ] T112 **Persona:** con cada marco definitivo a la venta, identificar la rareza de 20 cartas de los cuatro niveles (SC-012)
 - [ ] T118 Repetir la prueba visual de marcos de T091 y los pasos F.3, F.4 y G.1 a G.4 del quickstart con las imágenes definitivas (G con `identidad_cartas = alternativa` solo durante la prueba y de vuelta a `real`); cerrar INI-11 en `ROADMAP.md` (FR-100) y marcar la spec 019 como cerrada en `CLAUDE.md`
 
+Ronda del 2026-12-05: importados 10 marcos (`marco-<estilo>`, los cuatro niveles juntos, 400 fragmentos), 20 céspedes
+a la venta (500 fragmentos) y el de por defecto (`cesped-original`, ahora con imagen), y la identidad alternativa con 54
+jugadores genéricos repartidos entre las 396 cartas (`pnpm --filter @fbd/fixtures identidad-generica`, datos en
+`data/identidad-generica.json`). Los placeholders de marco y césped se retiran del catálogo. Quedan los dorsos (T111) y
+las revisiones de la persona (T107, T112).
+
 Los ID de esta fase conservan su número original para no reordenar la lista; lo mismo T119, añadida en la fase 10.
 
 ---

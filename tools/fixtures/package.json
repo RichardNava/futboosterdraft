@@ -16,6 +16,7 @@
     "imagenes": "tsx src/cosmeticos.ts",
     "fondos-core": "tsx src/fondosCore.ts",
     "identidad-alternativa": "tsx src/identidadAlternativa.ts",
+    "identidad-generica": "tsx src/identidadGenerica.ts",
     "expansiones": "tsx src/expansiones.ts"
   },
   "dependencies": {

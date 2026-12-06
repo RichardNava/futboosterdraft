@@ -4,6 +4,7 @@
  */
 import { cespedLegible, contrasteCesped } from './cesped';
 import { DURACION_MAXIMA_CELEBRACION_JUEGO_MS, type TipoCosmetico } from './tipos';
+import { NIVELES } from '../catalogo/tipos';
 
 /** Devuelve los problemas encontrados (vacío si es válido). */
 export function validarDatosCosmetico(tipo: TipoCosmetico, datos: unknown): string[] {
@@ -28,11 +29,18 @@ function validarDatosNuevos(tipo: 'dorso' | 'marco' | 'cesped', datos: unknown):
   const errores: string[] = [];
   if (d.placeholder !== undefined && d.placeholder !== true) errores.push('`placeholder` solo puede ser true');
   if (tipo === 'marco' && typeof d.estilo !== 'string') errores.push('Un marco necesita su estilo');
+  if (tipo === 'marco' && d.niveles !== undefined) {
+    const n = d.niveles as Record<string, unknown> | null;
+    if (!n || typeof n !== 'object' || !NIVELES.every((x) => typeof n[x] === 'string') || Object.keys(n).length !== NIVELES.length) {
+      errores.push(`Un marco con niveles los necesita todos: ${NIVELES.join(', ')}`);
+    }
+  }
+  if (d.lineas !== undefined && (tipo !== 'cesped' || d.lineas !== true)) errores.push('`lineas` solo puede ser true y solo en un césped');
   if (tipo === 'cesped') {
     const colores = d.colores;
     if (!Array.isArray(colores) || colores.length === 0 || !colores.every((c) => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c))) {
       errores.push('Un césped necesita sus colores de referencia (#rrggbb)');
-    } else if (!cespedLegible(colores as string[])) {
+    } else if (!cespedLegible(colores as string[], d.lineas === true)) {
       const c = contrasteCesped(colores as string[]);
       errores.push(`El césped no llega al contraste mínimo (texto ${c.texto}:1 de 4,5; gráficos ${c.graficos}:1 de 3)`);
     }

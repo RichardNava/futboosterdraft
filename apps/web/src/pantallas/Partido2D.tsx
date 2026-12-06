@@ -25,7 +25,7 @@ import { efectoDeEvento, goleadorDe } from '../componentes/sonidosPartido';
 import { reproducir } from '../sonido/sonido';
 import { usePartidaActiva } from '../estado/partidaActiva';
 import { useCatalogoCosmeticos } from '../estado/cosmeticos';
-import { coloresCesped } from '../componentes/aspectoCosmetico';
+import { cespedLienzo } from '../componentes/aspectoCosmetico';
 import { useAmbiente } from '../sonido/ambiente';
 import { SelectorModoIncidencias } from '../componentes/SelectorModoIncidencias';
 import { iconosParada, textoParada, type IncidenciaVista } from '../componentes/textoParada';
@@ -275,7 +275,7 @@ export function Partido2D() {
 
   const miLado = miId === inicio.local.id ? 'local' : miId === inicio.visitante.id ? 'visitante' : null;
   const nombresEquipo = { local: inicio.local.nombre, visitante: inicio.visitante.nombre };
-  const cespedLocal = coloresCesped(catalogoCosmeticos?.cosmeticos, participantesActivos.find((p) => p.id === inicio.local.id)?.cosmeticos?.cesped);
+  const cespedLocal = cespedLienzo(catalogoCosmeticos?.cosmeticos, participantesActivos.find((p) => p.id === inicio.local.id)?.cosmeticos?.cesped);
   const nombre = (id: number) => {
     const j = jugadores.get(id);
     return j ? `${j.dorsal ? `${j.dorsal}. ` : ''}${j.nombre}` : String(id);

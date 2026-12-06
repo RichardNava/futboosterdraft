@@ -73,19 +73,11 @@ interface Props {
  * Carta de jugador (FR-001 a FR-005; contracts/ui.md): imagen, media y nombre arriba; posiciones resaltadas
  * justo debajo del nombre; los seis stats, las virtudes y los defectos en el pie. El acabado depende del nivel.
  */
-export function CartaJugador(props: Props) {
-  // Spec 019 (FR-084, FR-086): el marco de la tienda va por fuera de la carta, así el color de su nivel (la rareza) sigue
-  // a la vista; solo en las cartas propias (lo da `ContextoMarco`) y nunca en las compactas.
-  const marco = useMarcoCarta();
-  if (!marco || props.compacta) return <CartaBase {...props} />;
-  return (
-    <span className="carta-con-marco" style={{ '--marco-imagen': `url(${marco})` } as CSSProperties}>
-      <CartaBase {...props} />
-    </span>
-  );
-}
-
-function CartaBase({ jugador, compacta, seleccionada, dorsal, onClick, onDobleClick, onVerFicha }: Props) {
+export function CartaJugador({ jugador, compacta, seleccionada, dorsal, onClick, onDobleClick, onVerFicha }: Props) {
+  // Spec 019 (FR-084, FR-086): el marco de la tienda sustituye al marco ilustrado del nivel, con su mismo color de rareza;
+  // solo en las cartas propias (lo da `ContextoMarco`) y nunca en las compactas.
+  const marco = useMarcoCarta()?.[jugador.nivel];
+  const estiloMarco = marco && !compacta ? ({ '--carta-marco-img': `url(${marco})` } as CSSProperties) : undefined;
   const clases = ['carta', compacta ? 'compacta' : 'completa', `nivel-${jugador.nivel.toLowerCase()}`, seleccionada ? 'seleccionada' : '']
     .filter(Boolean)
     .join(' ');
@@ -112,6 +104,8 @@ function CartaBase({ jugador, compacta, seleccionada, dorsal, onClick, onDobleCl
       data-nivel={jugador.nivel}
       data-virtudes={jugador.virtudes.length}
       data-defectos={jugador.defectos.length}
+      data-marco={estiloMarco ? 'propio' : undefined}
+      style={estiloMarco}
       title={compacta ? ETIQUETA_NIVEL[jugador.nivel] : undefined}
     >
       {!compacta && <ImagenCarta key={fondoDe(jugador)} tipo="fondo" ruta={fondoDe(jugador)} generica={generica('fondos', jugador)} />}

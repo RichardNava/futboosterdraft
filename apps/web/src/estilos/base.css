@@ -986,7 +986,8 @@ html {
   position: relative;
   aspect-ratio: 64 / 100;
   border-radius: var(--radio-panel);
-  background: var(--cesped-textura);
+  /* Spec 019: la imagen del césped (la del juego o la de la tienda) sobre la textura, que queda de reserva si no carga. */
+  background: var(--cesped-imagen) center / 100% 100% no-repeat, var(--cesped-textura);
   box-shadow: var(--sombra-elevada);
   overflow: hidden;
 }
@@ -1001,6 +1002,7 @@ html {
   stroke-width: 0.35;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
+  opacity: var(--cesped-lineas, 1);
 }
 
 .campo-lineas * {
@@ -1667,7 +1669,7 @@ html {
 
 .campo-unico.horizontal {
   aspect-ratio: 100 / 64;
-  background: var(--cesped-textura-horizontal);
+  background: var(--cesped-imagen-h) center / 100% 100% no-repeat, var(--cesped-textura-horizontal);
 }
 
 .avisos-colocacion {
@@ -4929,8 +4931,14 @@ html {
   }
 }
 
-/* Spec 019 (FR-084): la textura se redeclara en el campo para que use el `--cesped` del propio campo (un césped de la tienda). */
+/*
+ * Spec 019 (FR-084): la textura se redeclara en el campo para que use el `--cesped` del propio campo (un césped de la
+ * tienda). Sin césped elegido, la imagen del de por defecto; `--cesped-lineas: 0` (césped con sus propias líneas)
+ * oculta las del juego.
+ */
 .campo {
+  --cesped-imagen: url(/cosmeticos/cespedes/cesped-original.webp);
+  --cesped-imagen-h: url(/cosmeticos/cespedes/cesped-original-h.webp);
   --cesped-textura:
     radial-gradient(ellipse 90% 70% at 50% 50%, transparent 40%, rgb(0 0 0 / 45%) 100%),
     var(--cesped-grano) 0 0 / 160px 160px,

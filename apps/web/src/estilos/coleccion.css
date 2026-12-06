@@ -1406,17 +1406,32 @@
   border: 3px solid var(--color-borde-control, #707072);
 }
 
-.previsualizacion-dorso .carta-boca-abajo,
-.previsualizacion-marco .carta-muestra {
+.previsualizacion-dorso .carta-boca-abajo {
   display: block;
   width: 200px;
   aspect-ratio: 2 / 3;
 }
 
-.carta-muestra {
-  border: 3px solid var(--nivel-legendario);
-  border-radius: 8px;
-  background: var(--color-card-charcoal, #1f1f21);
+/* Los cuatro niveles del marco, juntos como se venden. */
+.marco-niveles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 120px));
+  gap: var(--espacio-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marco-niveles img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.marco-niveles figcaption,
+.marco-niveles span {
+  display: block;
+  text-align: center;
 }
 
 .previsualizacion-cesped .campo {

@@ -3,7 +3,7 @@ import { firmaPatron } from '@fbd/domain';
 import { nombreCartaDe } from '../componentes/CartaJugador';
 import type { Inicio, Marcador } from '../pantallas/PartidoRapido';
 import { posicionesEn, type Fotograma } from './interpolacion';
-import { ANCHO, dibujar, LARGO, leerColoresInterfaz, type JugadorDibujo, type Lanzamiento } from './renderizador';
+import { ANCHO, dibujar, LARGO, leerColoresInterfaz, type CespedLienzo, type JugadorDibujo, type Lanzamiento } from './renderizador';
 import type { RelojReproduccion } from './relojReproduccion';
 import { TICKS_LANZAMIENTO } from './relojReproduccion';
 
@@ -90,7 +90,7 @@ function ordenDe(inicio: Inicio): number[] {
 
 interface Props {
   /** Spec 019: césped del equipo local. */
-  cesped?: readonly [string, string];
+  cesped?: CespedLienzo;
   inicio: Inicio;
   reloj: RelojReproduccion;
   datos: MutableRefObject<DatosReproduccion>;

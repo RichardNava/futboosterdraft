@@ -3,9 +3,9 @@
  * primero el elegido y los disponibles; después los bloqueados, con candado y «Ver en la tienda».
  */
 import type { Cosmetico } from '@fbd/protocol';
-import type { CSSProperties } from 'react';
 import { Link } from 'react-router';
 import { useCatalogoCosmeticos } from '../estado/cosmeticos';
+import { estiloDatosCesped } from './aspectoCosmetico';
 import { Icono } from './Icono';
 import { moverFoco, ordenarCosmeticos } from './SelectorEscudo';
 
@@ -21,11 +21,8 @@ interface Props {
 }
 
 function Muestra({ c, tipo }: { c: Cosmetico; tipo: Tipo }) {
-  const d = (c.datos ?? {}) as { imagen?: string; colores?: string[] };
-  if (tipo === 'cesped') {
-    const estilo = d.colores?.length ? ({ '--cesped': d.colores[0], '--cesped-franja': d.colores[1] ?? d.colores[0] } as CSSProperties) : undefined;
-    return <span className="miniatura-cesped campo" style={estilo} />;
-  }
+  const d = (c.datos ?? {}) as { imagen?: string };
+  if (tipo === 'cesped') return <span className="miniatura-cesped campo" style={estiloDatosCesped(c.datos)} />;
   return d.imagen ? <img src={d.imagen} alt="" width={48} height={72} loading="lazy" className={`miniatura-${tipo}`} /> : <span className={`miniatura-${tipo} por-defecto`} />;
 }
 

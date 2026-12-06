@@ -34,30 +34,32 @@ describe('dorsos, marcos y césped (spec 019)', () => {
     const lista = (await peticion(srv.url, '/api/cosmeticos')).cuerpo.cosmeticos as { id: string; tipo: string; datos?: { colores?: string[] }; placeholder?: boolean; gratuito: boolean }[];
     for (const tipo of ['dorso', 'marco', 'cesped']) {
       expect(lista.find((c) => c.id === `${tipo}-original`)).toMatchObject({ tipo, gratuito: true });
-      expect(lista.filter((c) => c.tipo === tipo && c.placeholder)).toHaveLength(3);
+      // Los marcos y céspedes ya tienen sus imágenes; los dorsos siguen con placeholders hasta la próxima ronda.
+      expect(lista.filter((c) => c.tipo === tipo && c.placeholder)).toHaveLength(tipo === 'dorso' ? 3 : 0);
     }
-    expect(lista.find((c) => c.id === 'cesped-noche')!.datos!.colores).toHaveLength(2);
+    expect(lista.find((c) => c.id === 'cesped-neon')!.datos!.colores).toHaveLength(2);
+    expect(Object.keys((lista.find((c) => c.id === 'marco-comic')!.datos as { niveles: object }).niveles)).toHaveLength(4);
   });
 
   it('comprar y elegir los tres; no se puede elegir uno no poseído; el participante los copia al unirse', async () => {
     const u = await crearRegistradoConColeccion(srv);
-    await fijarSaldo(bd.db, u.id, 1000);
-    const noPoseido = await aspecto(u, { marco: 'marco-neon' });
+    await fijarSaldo(bd.db, u.id, 2000);
+    const noPoseido = await aspecto(u, { marco: 'marco-comic' });
     expect(noPoseido.estado).toBe(422);
     expect(noPoseido.cuerpo.error.codigo).toBe('COSMETICO_NO_DISPONIBLE');
-    for (const id of ['dorso-rayas-lima', 'marco-neon', 'cesped-noche']) expect((await comprar(u, id)).estado).toBe(200);
-    const r = await aspecto(u, { dorso: 'dorso-rayas-lima', marco: 'marco-neon', cesped: 'cesped-noche' });
+    for (const id of ['dorso-rayas-lima', 'marco-comic', 'cesped-neon']) expect((await comprar(u, id)).estado).toBe(200);
+    const r = await aspecto(u, { dorso: 'dorso-rayas-lima', marco: 'marco-comic', cesped: 'cesped-neon' });
     expect(r.estado).toBe(200);
-    expect(r.cuerpo).toMatchObject({ dorso: 'dorso-rayas-lima', marco: 'marco-neon', cesped: 'cesped-noche' });
+    expect(r.cuerpo).toMatchObject({ dorso: 'dorso-rayas-lima', marco: 'marco-comic', cesped: 'cesped-neon' });
     // Un tipo cambiado de sitio no vale: un marco como dorso.
-    expect((await aspecto(u, { dorso: 'marco-neon' })).estado).toBe(422);
+    expect((await aspecto(u, { dorso: 'marco-comic' })).estado).toBe(422);
     const p = await peticion(srv.url, '/api/partidas', { cookie: u.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, plazasHumanas: 2, modalidad: 'compartida' } });
     const propio = p.cuerpo.participantes.find((x: { id: string }) => x.id === p.cuerpo.miParticipanteId);
-    expect(propio.cosmeticos).toEqual({ dorso: 'dorso-rayas-lima', marco: 'marco-neon', cesped: 'cesped-noche' });
+    expect(propio.cosmeticos).toEqual({ dorso: 'dorso-rayas-lima', marco: 'marco-comic', cesped: 'cesped-neon' });
     // El rival lo ve igual; un NPC lleva los de por defecto.
     const otro = await crearRegistradoConColeccion(srv);
     const unido = await peticion(srv.url, `/api/partidas/${p.cuerpo.id}/unirse`, { metodo: 'POST', cookie: otro.cookie });
-    expect(unido.cuerpo.participantes.find((x: { id: string }) => x.id === propio.id).cosmeticos.cesped).toBe('cesped-noche');
+    expect(unido.cuerpo.participantes.find((x: { id: string }) => x.id === propio.id).cosmeticos.cesped).toBe('cesped-neon');
     expect(unido.cuerpo.participantes.find((x: { id: string }) => x.id === unido.cuerpo.miParticipanteId).cosmeticos).toEqual({ dorso: null, marco: null, cesped: null });
   });
 

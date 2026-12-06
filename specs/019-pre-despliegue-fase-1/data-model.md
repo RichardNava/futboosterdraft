@@ -108,8 +108,11 @@ La plantilla final (11 cartas) va a `plantillas` y el once a la alineación de D
 
 - `cosmeticos.tipo` admite `dorso`, `marco`, `cesped` (check y `TipoCosmetico`).
 - `cosmeticos.datos` (jsonb):
-  - césped: `{ colores: string[], contraste: { texto: number, graficos: number } }`;
-  - marco: `{ estilo: string }`;
+  - césped: `{ colores: string[], contraste: { texto: number, graficos: number }, imagen?: string, lineas?: true }`;
+    `imagen` es la vertical (640 × 1000) y la horizontal lleva `-h` antes de la extensión; con `lineas` (la imagen trae
+    sus líneas) el juego no pinta la cal y el contraste de FR-087 solo exige el del texto;
+  - marco: `{ estilo: string, niveles?: Record<Nivel, string>, imagen?: string }`; `niveles` sustituye al marco ilustrado
+    de cada nivel (`/cartas/marcos/<nivel>.svg`) y se vende con los cuatro (un solo cosmético, 400 fragmentos);
   - todos: `placeholder?: true` hasta la importación definitiva (R19).
 - Gratuitos por defecto: `dorso-original`, `marco-original`, `cesped-original`.
 - `perfiles_usuario` añade `dorso`, `marco`, `cesped` (text null, FK) y `apuestas_explicadas_en` (timestamptz null,

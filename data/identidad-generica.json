@@ -1,0 +1,881 @@
+{
+  "_comentario": "Spec 019 (FR-104): los 54 jugadores genéricos de la identidad alternativa. rasgos: aspecto del retrato, para el último criterio del reparto; fondos: cada versión del fondo de acción (variante = letra del fichero jugador_<n><variante>.png), con la selección a la que se parece su equipación (null si a ninguna) y si es de portero. regiones: aspectos que encajan con cada selección (por defecto, todos). Lo usa pnpm --filter @fbd/fixtures identidad-generica.",
+  "genericos": [
+    {
+      "n": 1,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ENG",
+          "portero": false
+        },
+        {
+          "variante": "b",
+          "pais": "ENG",
+          "portero": false
+        },
+        {
+          "variante": "c",
+          "pais": null,
+          "portero": false
+        },
+        {
+          "variante": "d",
+          "pais": "ENG",
+          "portero": false
+        },
+        {
+          "variante": "e",
+          "pais": "ENG",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ARG",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "rasgos": "mediterraneo",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "BEL",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "rasgos": "africa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "BRA",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "NLD",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "rasgos": "latinoamerica",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "MEX",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "rasgos": "asia-oriental",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "JPN",
+          "portero": false
+        },
+        {
+          "variante": "b",
+          "pais": "JPN",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "rasgos": "africa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "NLD",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "DEU",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "rasgos": "mediterraneo",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ITA",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": null,
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "rasgos": "latinoamerica",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "PRT",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "rasgos": "africa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "URY",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "FRA",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "rasgos": "mediterraneo",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": null,
+          "portero": true
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "rasgos": "latinoamerica",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "BRA",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "rasgos": "latinoamerica",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ARG",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "rasgos": "mediterraneo",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ESP",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": null,
+          "portero": true
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "rasgos": "africa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "DEU",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "rasgos": "mediterraneo",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "PRT",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "rasgos": "latinoamerica",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "COL",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "rasgos": "asia-oriental",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": null,
+          "portero": true
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "rasgos": "mediterraneo",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": null,
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "rasgos": "mediterraneo",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ITA",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": null,
+          "portero": true
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "rasgos": "africa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "NLD",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "rasgos": "latinoamerica",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "URY",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "rasgos": "latinoamerica",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ENG",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "DNK",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 31,
+      "rasgos": "africa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "FRA",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "rasgos": "latinoamerica",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ARG",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 33,
+      "rasgos": "mediterraneo",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ITA",
+          "portero": false
+        },
+        {
+          "variante": "b",
+          "pais": null,
+          "portero": true
+        }
+      ]
+    },
+    {
+      "n": 34,
+      "rasgos": "asia-sur",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "CAN",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 35,
+      "rasgos": "latinoamerica",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "PRT",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 36,
+      "rasgos": "africa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "BRA",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 37,
+      "rasgos": "latinoamerica",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ESP",
+          "portero": false
+        },
+        {
+          "variante": "b",
+          "pais": "MEX",
+          "portero": false
+        },
+        {
+          "variante": "c",
+          "pais": null,
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 38,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ESP",
+          "portero": false
+        },
+        {
+          "variante": "b",
+          "pais": null,
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 39,
+      "rasgos": "africa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": null,
+          "portero": true
+        },
+        {
+          "variante": "b",
+          "pais": null,
+          "portero": true
+        },
+        {
+          "variante": "c",
+          "pais": "NLD",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "rasgos": "mediterraneo",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ITA",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 41,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ESP",
+          "portero": false
+        },
+        {
+          "variante": "b",
+          "pais": null,
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 42,
+      "rasgos": "latinoamerica",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ESP",
+          "portero": false
+        },
+        {
+          "variante": "b",
+          "pais": null,
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 43,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ITA",
+          "portero": false
+        },
+        {
+          "variante": "b",
+          "pais": "FRA",
+          "portero": false
+        },
+        {
+          "variante": "c",
+          "pais": "FRA",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 44,
+      "rasgos": "africa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "BRA",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 45,
+      "rasgos": "latinoamerica",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ARG",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 46,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "DEU",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 47,
+      "rasgos": "asia-oriental",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "JPN",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "ITA",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 49,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "DNK",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 50,
+      "rasgos": "africa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "NLD",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 51,
+      "rasgos": "mediterraneo",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "PRT",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 52,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "IRL",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 53,
+      "rasgos": "africa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "BEL",
+          "portero": false
+        },
+        {
+          "variante": "b",
+          "pais": "BEL",
+          "portero": false
+        }
+      ]
+    },
+    {
+      "n": 54,
+      "rasgos": "europa",
+      "fondos": [
+        {
+          "variante": "",
+          "pais": "URY",
+          "portero": false
+        }
+      ]
+    }
+  ],
+  "regiones": {
+    "ENG": [
+      "europa",
+      "africa",
+      "latinoamerica"
+    ],
+    "FRA": [
+      "europa",
+      "africa",
+      "mediterraneo"
+    ],
+    "ESP": [
+      "mediterraneo",
+      "europa",
+      "latinoamerica"
+    ],
+    "DEU": [
+      "europa",
+      "africa",
+      "mediterraneo"
+    ],
+    "BRA": [
+      "latinoamerica",
+      "africa"
+    ],
+    "PRT": [
+      "mediterraneo",
+      "latinoamerica",
+      "africa"
+    ],
+    "ARG": [
+      "latinoamerica",
+      "europa",
+      "mediterraneo"
+    ],
+    "NLD": [
+      "europa",
+      "africa"
+    ],
+    "ITA": [
+      "mediterraneo",
+      "europa"
+    ],
+    "BEL": [
+      "europa",
+      "africa"
+    ],
+    "CHE": [
+      "europa",
+      "africa"
+    ],
+    "SWE": [
+      "europa",
+      "africa"
+    ],
+    "USA": [
+      "europa",
+      "africa",
+      "latinoamerica"
+    ],
+    "CAN": [
+      "europa",
+      "africa",
+      "latinoamerica",
+      "asia-sur"
+    ],
+    "URY": [
+      "latinoamerica",
+      "europa"
+    ],
+    "COL": [
+      "latinoamerica",
+      "africa"
+    ],
+    "ECU": [
+      "latinoamerica",
+      "africa"
+    ],
+    "TUR": [
+      "mediterraneo",
+      "europa"
+    ],
+    "GRC": [
+      "mediterraneo",
+      "europa"
+    ],
+    "GEO": [
+      "europa",
+      "mediterraneo"
+    ],
+    "MAR": [
+      "mediterraneo"
+    ],
+    "DZA": [
+      "mediterraneo"
+    ],
+    "EGY": [
+      "mediterraneo"
+    ],
+    "JPN": [
+      "asia-oriental"
+    ],
+    "KOR": [
+      "asia-oriental"
+    ],
+    "UZB": [
+      "asia-oriental",
+      "mediterraneo"
+    ],
+    "SEN": [
+      "africa"
+    ],
+    "CMR": [
+      "africa"
+    ],
+    "CIV": [
+      "africa"
+    ],
+    "GHA": [
+      "africa"
+    ],
+    "NGA": [
+      "africa"
+    ],
+    "MLI": [
+      "africa"
+    ],
+    "GMB": [
+      "africa"
+    ],
+    "COD": [
+      "africa"
+    ],
+    "MEX": [
+      "latinoamerica"
+    ],
+    "CHL": [
+      "latinoamerica"
+    ],
+    "PRY": [
+      "latinoamerica"
+    ],
+    "PER": [
+      "latinoamerica"
+    ],
+    "CRI": [
+      "latinoamerica"
+    ],
+    "HRV": [
+      "europa"
+    ],
+    "SRB": [
+      "europa"
+    ],
+    "NOR": [
+      "europa"
+    ],
+    "DNK": [
+      "europa"
+    ],
+    "POL": [
+      "europa"
+    ],
+    "SVK": [
+      "europa"
+    ],
+    "SVN": [
+      "europa"
+    ],
+    "HUN": [
+      "europa"
+    ],
+    "AUT": [
+      "europa"
+    ],
+    "RUS": [
+      "europa"
+    ],
+    "UKR": [
+      "europa"
+    ],
+    "ISL": [
+      "europa"
+    ],
+    "SCO": [
+      "europa"
+    ],
+    "IRL": [
+      "europa"
+    ],
+    "XKX": [
+      "europa"
+    ]
+  },
+  "regiones_por_defecto": [
+    "europa",
+    "africa",
+    "latinoamerica",
+    "mediterraneo",
+    "asia-oriental",
+    "asia-sur"
+  ]
+}

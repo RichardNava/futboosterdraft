@@ -1077,18 +1077,3 @@ img.carta-fondo-accion {
 .sobre-arte.rasgado {
   clip-path: polygon(0% 16%, 5% 9%, 9% 19%, 14% 11%, 19% 22%, 25% 12%, 30% 18%, 36% 8%, 42% 20%, 48% 13%, 53% 21%, 59% 10%, 65% 19%, 70% 12%, 76% 22%, 82% 9%, 87% 18%, 93% 11%, 100% 17%, 100% 100%, 0 100%);
 }
-
-/* Spec 019 (FR-086): marco de la tienda como capa exterior; el borde de color del nivel queda dentro, a la vista. */
-.carta-con-marco {
-  /* Ocupa el sitio que tenía la carta en su rejilla; la carta, dentro, a todo el ancho. */
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: 6px;
-  background: var(--marco-imagen) center / 100% 100% no-repeat;
-  border-radius: 12px;
-}
-
-.carta-con-marco > .carta {
-  width: 100%;
-}

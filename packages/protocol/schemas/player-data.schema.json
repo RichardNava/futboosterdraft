@@ -84,7 +84,8 @@
             "nombre": { "type": "string", "minLength": 1 },
             "apellidos": { "type": "string", "minLength": 1 },
             "nombre_carta": { "type": "string", "minLength": 1, "maxLength": 24 },
-            "imagen": { "$ref": "#/$defs/rutaImagen" }
+            "imagen": { "$ref": "#/$defs/rutaImagen" },
+            "imagen_bg": { "$ref": "#/$defs/rutaImagen" }
           }
         }
       },

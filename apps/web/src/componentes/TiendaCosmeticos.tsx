@@ -12,6 +12,9 @@ import { useAspecto } from '../estado/aspecto';
 import { mostrarAviso } from '../estado/avisos';
 import { reproducir } from '../sonido/sonido';
 import { useCatalogoCosmeticos, useCosmeticos } from '../estado/cosmeticos';
+import { NIVELES, type Nivel } from '@fbd/domain';
+import { ETIQUETA_NIVEL } from '../textos/niveles';
+import { estiloDatosCesped } from './aspectoCosmetico';
 import { useSaldo } from '../estado/saldo';
 import { SobreArte } from './arte/SobreArte';
 import { urlEscudo } from './chapa';
@@ -52,11 +55,9 @@ const NUEVOS = new Set<TipoTienda>(['dorso', 'marco', 'cesped']);
 /** Spec 019: dorso, marco o césped en pequeño; los de por defecto, con su aspecto del juego. */
 function MiniaturaNueva({ tipo, datos }: { tipo: TipoTienda; datos?: Cosmetico['datos'] }) {
   const d = (datos ?? {}) as { imagen?: string; colores?: string[] };
-  if (tipo === 'cesped') return <span className="miniatura-cesped campo" style={estiloCespedDe(d.colores)} />;
+  if (tipo === 'cesped') return <span className="miniatura-cesped campo" style={estiloDatosCesped(datos)} />;
   return d.imagen ? <img src={d.imagen} alt="" width={48} height={72} loading="lazy" className={`miniatura-${tipo}`} /> : <span className={`miniatura-${tipo} por-defecto`} />;
 }
-
-const estiloCespedDe = (colores?: string[]) => (colores?.length ? ({ '--cesped': colores[0], '--cesped-franja': colores[1] ?? colores[0] } as CSSProperties) : undefined);
 
 function Miniatura({ id, tipo, datos }: { id: string; tipo: TipoTienda; datos?: Cosmetico['datos'] }) {
   if (NUEVOS.has(tipo)) return <MiniaturaNueva tipo={tipo} {...(datos ? { datos } : {})} />;
@@ -125,11 +126,11 @@ function PreviaCelebracion({ celebracion }: { celebracion: CelebracionElegida })
 export function ArteGrande({ id, tipo, datos }: { id: string; tipo: TipoTienda; datos?: Cosmetico['datos'] }) {
   // Spec 019 (contracts/ui.md): dorso sobre una carta boca abajo, marco alrededor de una carta, césped con su campo.
   if (NUEVOS.has(tipo)) {
-    const d = (datos ?? {}) as { imagen?: string; colores?: string[] };
+    const d = (datos ?? {}) as { imagen?: string; niveles?: Record<Nivel, string> };
     if (tipo === 'cesped') {
       return (
         <figure className="previsualizacion-cesped">
-          <div className="campo" style={estiloCespedDe(d.colores)} />
+          <div className="campo" style={estiloDatosCesped(datos)} />
           <figcaption className="nota">Así se ve tu campo en la Formación y en el 2D cuando juegas en casa.</figcaption>
         </figure>
       );
@@ -139,11 +140,18 @@ export function ArteGrande({ id, tipo, datos }: { id: string; tipo: TipoTienda; 
         {tipo === 'dorso' ? (
           <div className="apertura-carta-dorso carta-boca-abajo" style={d.imagen ? ({ '--dorso-imagen': `url(${d.imagen})` } as CSSProperties) : undefined} />
         ) : (
-          <span className="carta-con-marco" style={d.imagen ? ({ '--marco-imagen': `url(${d.imagen})` } as CSSProperties) : undefined}>
-            <span className="carta-muestra" />
-          </span>
+          d.niveles && (
+            <ul className="marco-niveles">
+              {NIVELES.map((n) => (
+                <li key={n}>
+                  <img src={d.niveles![n]} alt="" width={120} height={180} loading="lazy" />
+                  <span className={`texto-nivel nivel-${n.toLowerCase()}`}>{ETIQUETA_NIVEL[n]}</span>
+                </li>
+              ))}
+            </ul>
+          )
         )}
-        <figcaption className="nota">{tipo === 'dorso' ? 'Tus cartas boca abajo.' : 'Alrededor de tus cartas; el color de su nivel sigue a la vista.'}</figcaption>
+        <figcaption className="nota">{tipo === 'dorso' ? 'Tus cartas boca abajo.' : 'Los cuatro niveles van juntos; cada uno conserva el color de su rareza.'}</figcaption>
       </figure>
     );
   }

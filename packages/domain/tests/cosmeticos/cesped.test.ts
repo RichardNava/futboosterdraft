@@ -32,4 +32,15 @@ describe('contrasteCesped', () => {
     expect(validarDatosCosmetico('marco', {})).not.toEqual([]);
     expect(validarDatosCosmetico('dorso', null)).toEqual([]);
   });
+
+  it('con líneas propias solo cuenta el texto; un marco con niveles los trae todos', () => {
+    // Madera clara: la cal blanca no se vería, pero la imagen trae sus líneas.
+    expect(cespedLegible(['#b67231'])).toBe(false);
+    expect(cespedLegible(['#b67231'], true)).toBe(true);
+    expect(validarDatosCosmetico('cesped', { colores: ['#b67231'], lineas: true })).toEqual([]);
+    expect(validarDatosCosmetico('marco', { estilo: 'x', lineas: true })).not.toEqual([]);
+    const niveles = { Crack: 'a', Superclase: 'b', Legendario: 'c', GOAT: 'd' };
+    expect(validarDatosCosmetico('marco', { estilo: 'comic', niveles })).toEqual([]);
+    expect(validarDatosCosmetico('marco', { estilo: 'comic', niveles: { ...niveles, GOAT: undefined } })).not.toEqual([]);
+  });
 });

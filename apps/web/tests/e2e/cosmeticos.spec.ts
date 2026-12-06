@@ -190,27 +190,27 @@ test.describe('dorsos, marcos y césped (spec 019, T091)', () => {
   test('comprar y elegir dorso, marco y césped; el marco envuelve las cartas propias y el césped tiñe la Formación', async ({ page }) => {
     test.setTimeout(120_000);
     await registrar(page);
-    await darFragmentos(page, 1000);
-    for (const id of ['dorso-rayas-lima', 'marco-neon', 'cesped-azul']) {
+    await darFragmentos(page, 2000);
+    for (const id of ['dorso-rayas-lima', 'marco-comic', 'cesped-neon']) {
       const r = await page.request.post(`/api/tienda/cosmeticos/${id}/comprar`, { data: { idCompra: crypto.randomUUID(), moneda: 'fragmentos' } });
       expect(r.status()).toBe(200);
     }
     await page.goto('/perfil');
     for (const [grupo, nombre] of [
       ['Dorso de las cartas', 'Rayas lima'],
-      ['Marco de las cartas', 'Neón'],
-      ['Césped', 'Pista azul'],
+      ['Marco de las cartas', 'Cómic'],
+      ['Césped', 'Neón'],
     ] as const) {
       const g = page.getByRole('group', { name: grupo });
       await g.getByRole('button', { name: nombre }).click();
       await expect(g.getByRole('button', { name: nombre })).toHaveAttribute('aria-pressed', 'true');
     }
-    // Marco: capa exterior alrededor de las cartas propias, con la carta (y su color de nivel) dentro (FR-086).
+    // Marco: el marco del nivel de cada carta propia, con su color de rareza (FR-086).
     await page.goto('/coleccion');
-    await expect(page.locator('.carta-con-marco .carta').first()).toBeVisible();
-    // Césped: la Formación usa sus colores.
+    await expect(page.locator('.carta[data-marco="propio"]').first()).toHaveAttribute('style', /\/cosmeticos\/marcos\/marco-comic-/);
+    // Césped: la Formación usa su imagen.
     const id = await completarDraft(page);
     await page.goto(`/partidas/${id}/alineacion`);
-    await expect(page.getByTestId('campo-equipo')).toHaveAttribute('style', /--cesped: #1d4f7a/);
+    await expect(page.getByTestId('campo-equipo')).toHaveAttribute('style', /cesped-neon\.webp/);
   });
 });

@@ -12,17 +12,20 @@
  * Uso: `pnpm --filter @fbd/fixtures imagenes -- --escudos <dir> --sobres <dir>`.
  *
  * Spec 019 (R19): dorsos, marcos y césped.
- * - `--placeholders`: escribe los placeholders SVG propios (3 por tipo) y añade al catálogo los de por defecto y los
+ * - `--placeholders`: escribe los placeholders SVG propios (3 dorsos) y añade al catálogo los de por defecto y los
  *   placeholders que falten, con `datos.placeholder: true`.
  * - `--dorsos <dir> --marcos <dir> --cespedes <dir>`: `<id>.png` → `apps/web/public/cosmeticos/{dorsos,marcos,cespedes}/<id>.webp`;
  *   un id que ya existe cambia de imagen y pierde `placeholder`; uno nuevo se añade con los precios por defecto. Los
- *   colores de referencia del césped salen de la imagen y debe pasar el contraste de FR-087.
+ *   colores de referencia del césped salen de la imagen y debe pasar el contraste de FR-087 (si en el catálogo lleva
+ *   `lineas: true`, solo el del texto); cada césped lleva además su versión horizontal (`<id>-h.webp`) para el partido 2D.
+ *   Los marcos llegan como `<estilo>_<nivel>.png` (crack, superclase, legendaria, goat): un solo cosmético `marco-<estilo>`
+ *   con los cuatro niveles, que se compra entero; si una imagen no trae alfa, las esquinas negras se vuelven transparentes.
  * - `--comprobar-cierre`: falla si queda algún placeholder activo y a la venta (SC-014).
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cespedLegible, contrasteCesped } from '@fbd/domain';
+import { cespedLegible, contrasteCesped, NIVELES, type Nivel } from '@fbd/domain';
 import sharp from 'sharp';
 
 const RAIZ = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
@@ -155,20 +158,21 @@ function argumento(nombre: string): string | undefined {
 // ---------- Spec 019: dorsos, marcos y césped ----------
 
 const CARPETA: Record<TipoNuevo, string> = { dorso: 'dorsos', marco: 'marcos', cesped: 'cespedes' };
-const TAMANO: Record<TipoNuevo, [number, number]> = { dorso: [400, 600], marco: [400, 600], cesped: [640, 1000] };
-const PRECIO_NUEVO = { centimos: 25, fragmentos: 250 };
+const TAMANO: Record<TipoNuevo, [number, number]> = { dorso: [400, 600], marco: [600, 900], cesped: [640, 1000] };
+/** Un marco son cuatro (100 fragmentos cada uno); los céspedes, 500. En euros, al cambio de 10 fragmentos por céntimo. */
+const PRECIOS_NUEVOS: Record<TipoNuevo, { centimos: number; fragmentos: number }> = {
+  dorso: { centimos: 25, fragmentos: 250 },
+  marco: { centimos: 40, fragmentos: 400 },
+  cesped: { centimos: 50, fragmentos: 500 },
+};
+/** Nombre del nivel en los ficheros de marcos → nivel del juego. */
+const NIVEL_FICHERO: Record<string, Nivel> = { crack: 'Crack', superclase: 'Superclase', legendaria: 'Legendario', legendario: 'Legendario', goat: 'GOAT' };
 
-/** Placeholders propios, sencillos y sin derechos de nadie: tres por tipo. */
+/** Placeholders propios, sencillos y sin derechos de nadie: tres dorsos (los marcos y céspedes ya tienen sus imágenes). */
 const PLACEHOLDERS: { tipo: TipoNuevo; id: string; nombre: string; colores: [string, string]; estilo?: string }[] = [
   { tipo: 'dorso', id: 'dorso-rayas-lima', nombre: 'Rayas lima', colores: ['#1f1f21', '#b7ff2c'] },
   { tipo: 'dorso', id: 'dorso-rombos-azules', nombre: 'Rombos azules', colores: ['#10203a', '#4aa3ff'] },
   { tipo: 'dorso', id: 'dorso-ajedrez-granate', nombre: 'Ajedrez granate', colores: ['#2b0b12', '#c23a52'] },
-  { tipo: 'marco', id: 'marco-oro-liso', nombre: 'Oro liso', colores: ['#e0a82e', '#7a5a14'], estilo: 'oro' },
-  { tipo: 'marco', id: 'marco-plata-doble', nombre: 'Plata doble', colores: ['#c9d1da', '#5b6570'], estilo: 'plata' },
-  { tipo: 'marco', id: 'marco-neon', nombre: 'Neón', colores: ['#b7ff2c', '#2a4a00'], estilo: 'neon' },
-  { tipo: 'cesped', id: 'cesped-noche', nombre: 'Noche', colores: ['#1d5a2c', '#184f26'] },
-  { tipo: 'cesped', id: 'cesped-ajedrez', nombre: 'Ajedrez', colores: ['#2a7a3d', '#1f6631'] },
-  { tipo: 'cesped', id: 'cesped-azul', nombre: 'Pista azul', colores: ['#1d4f7a', '#184569'] },
 ];
 
 /** SVG del placeholder: dorso con su patrón, marco como borde grueso con el centro transparente, césped a franjas. */
@@ -210,8 +214,8 @@ export function completarPlaceholders(catalogo: CatalogoJson): void {
       tipo: p.tipo,
       nombre: p.nombre,
       gratuito: false,
-      precio_centimos: PRECIO_NUEVO.centimos,
-      precio_fragmentos: PRECIO_NUEVO.fragmentos,
+      precio_centimos: PRECIOS_NUEVOS[p.tipo].centimos,
+      precio_fragmentos: PRECIOS_NUEVOS[p.tipo].fragmentos,
       orden: (i % 3) + 1,
       datos: datosNuevo(p.tipo, p.colores, `/cosmeticos/${CARPETA[p.tipo]}/${p.id}.svg`, p.estilo, true),
     });
@@ -234,40 +238,101 @@ async function coloresDeImagen(fichero: string): Promise<string[]> {
   return [hex(r!.mean, g!.mean, b!.mean), hex(r!.mean - r!.stdev, g!.mean - g!.stdev, b!.mean - b!.stdev)];
 }
 
+/** Píxeles negros unidos a las esquinas → transparentes (marcos entregados sin alfa). */
+export function transparentarEsquinas(px: Uint8Array, w: number, h: number, umbral = 24): void {
+  const visto = new Uint8Array(w * h);
+  const pila = [0, w - 1, (h - 1) * w, h * w - 1];
+  while (pila.length) {
+    const i = pila.pop()!;
+    if (visto[i]) continue;
+    visto[i] = 1;
+    const o = i * 4;
+    if (px[o]! > umbral || px[o + 1]! > umbral || px[o + 2]! > umbral) continue;
+    px[o + 3] = 0;
+    const x = i % w;
+    if (x > 0) pila.push(i - 1);
+    if (x < w - 1) pila.push(i + 1);
+    if (i >= w) pila.push(i - w);
+    if (i < (h - 1) * w) pila.push(i + w);
+  }
+}
+
+async function webpMarco(origen: string, destino: string): Promise<void> {
+  const [w, h] = TAMANO.marco;
+  const { hasAlpha } = await sharp(origen).metadata();
+  let img = sharp(origen);
+  if (!hasAlpha) {
+    const { data, info } = await sharp(origen).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    transparentarEsquinas(data, info.width, info.height);
+    img = sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } });
+  }
+  await img.resize(w, h, { fit: 'fill' }).webp({ quality: CALIDAD, alphaQuality: 90, effort: 6 }).toFile(destino);
+}
+
+/** Alta o actualización de un cosmético nuevo: el que ya existe conserva nombre, precio y orden, y pierde `placeholder`. */
+function guardarNuevo(catalogo: CatalogoJson, tipo: TipoNuevo, id: string, nombre: string, datos: Record<string, unknown>): void {
+  const previo = catalogo.cosmeticos.find((c) => c.id === id);
+  if (previo) {
+    const { placeholder: _fuera, ...resto } = previo.datos ?? {};
+    previo.datos = { ...resto, ...datos };
+    return;
+  }
+  catalogo.cosmeticos.push({
+    id,
+    tipo,
+    nombre,
+    gratuito: false,
+    precio_centimos: PRECIOS_NUEVOS[tipo].centimos,
+    precio_fragmentos: PRECIOS_NUEVOS[tipo].fragmentos,
+    orden: catalogo.cosmeticos.filter((c) => c.tipo === tipo).length,
+    datos: { ...(tipo === 'marco' ? { estilo: id.slice('marco-'.length) } : {}), ...datos },
+  });
+}
+
+const nombreDe = (base: string) => base.replace(/[_-]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
+
 /** Importa las imágenes definitivas de un tipo nuevo; quita `placeholder` de los ids que ya existían. */
 async function importarNuevos(tipo: TipoNuevo, dir: string, catalogo: CatalogoJson): Promise<number> {
   const salida = resolve(PUBLICO, CARPETA[tipo]);
   mkdirSync(salida, { recursive: true });
   const [w, h] = TAMANO[tipo];
   const ficheros = readdirSync(dir).filter((f) => extname(f).toLowerCase() === '.png');
+  if (tipo === 'marco') {
+    const estilos = new Map<string, Partial<Record<Nivel, string>>>();
+    for (const f of ficheros) {
+      const m = /^(.+)_([a-z]+)$/i.exec(basename(f, extname(f)));
+      const nivel = m && NIVEL_FICHERO[m[2]!.toLowerCase()];
+      if (!m || !nivel) throw new Error(`Marco sin nivel reconocible (<estilo>_<crack|superclase|legendaria|goat>.png): ${f}`);
+      const estilo = slug(m[1]!);
+      const id = `marco-${estilo}-${nivel.toLowerCase()}`;
+      await webpMarco(join(dir, f), join(salida, `${id}.webp`));
+      estilos.set(estilo, { ...estilos.get(estilo), [nivel]: `/cosmeticos/marcos/${id}.webp` });
+    }
+    for (const [estilo, niveles] of estilos) {
+      const faltan = NIVELES.filter((n) => !niveles[n]);
+      if (faltan.length) throw new Error(`marco-${estilo}: faltan los niveles ${faltan.join(', ')} (se venden los cuatro juntos)`);
+      guardarNuevo(catalogo, tipo, `marco-${estilo}`, nombreDe(estilo), { estilo, niveles, imagen: niveles.GOAT });
+    }
+    return estilos.size;
+  }
   for (const f of ficheros) {
     const base = slug(basename(f, extname(f)));
     const id = base.startsWith(`${tipo}-`) ? base : `${tipo}-${base}`;
     const origen = join(dir, f);
     await sharp(origen).resize(w, h, { fit: 'cover' }).webp({ quality: CALIDAD, alphaQuality: 90, effort: 6 }).toFile(join(salida, `${id}.webp`));
-    const colores = tipo === 'cesped' ? await coloresDeImagen(origen) : [];
-    if (tipo === 'cesped' && !cespedLegible(colores)) {
-      const c = contrasteCesped(colores);
-      throw new Error(`${id}: el césped no llega al contraste (texto ${c.texto}:1, gráficos ${c.graficos}:1); oscurécelo y vuelve a importarlo`);
-    }
     const imagen = `/cosmeticos/${CARPETA[tipo]}/${id}.webp`;
-    const previo = catalogo.cosmeticos.find((c) => c.id === id);
-    if (previo) {
-      const { placeholder: _fuera, ...resto } = previo.datos ?? {};
-      previo.datos = { ...resto, imagen, ...(tipo === 'cesped' ? { colores, contraste: contrasteCesped(colores) } : {}) };
-    } else {
-      const orden = catalogo.cosmeticos.filter((c) => c.tipo === tipo).length + 1;
-      catalogo.cosmeticos.push({
-        id,
-        tipo,
-        nombre: basename(f, extname(f)).replace(/[_-]+/g, ' '),
-        gratuito: false,
-        precio_centimos: PRECIO_NUEVO.centimos,
-        precio_fragmentos: PRECIO_NUEVO.fragmentos,
-        orden,
-        datos: datosNuevo(tipo, colores, imagen),
-      });
+    if (tipo !== 'cesped') {
+      guardarNuevo(catalogo, tipo, id, nombreDe(basename(f, extname(f))), { imagen });
+      continue;
     }
+    await sharp(origen).rotate(90).resize(h, w, { fit: 'cover' }).webp({ quality: CALIDAD, effort: 6 }).toFile(join(salida, `${id}-h.webp`));
+    const colores = await coloresDeImagen(origen);
+    const lineas = catalogo.cosmeticos.find((c) => c.id === id)?.datos?.lineas === true;
+    if (!cespedLegible(colores, lineas)) {
+      const c = contrasteCesped(colores);
+      throw new Error(`${id}: el césped no llega al contraste (texto ${c.texto}:1, gráficos ${c.graficos}:1); oscurécelo o, si trae sus líneas, márcalo con "lineas": true`);
+    }
+    guardarNuevo(catalogo, tipo, id, nombreDe(basename(f, extname(f))), { colores, contraste: contrasteCesped(colores), imagen });
   }
   return ficheros.length;
 }

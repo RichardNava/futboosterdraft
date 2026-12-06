@@ -38,7 +38,9 @@
       "identidad_alternativa": {
         "nombre": "Matteo",
         "apellidos": "Roseri",
-        "nombre_carta": "Roseri"
+        "nombre_carta": "Roseri",
+        "imagen": "/cartas/retratos-alternativos/generico-25.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-25.webp"
       }
     },
     {
@@ -78,7 +80,9 @@
       "identidad_alternativa": {
         "nombre": "Niklas",
         "apellidos": "Lintbach",
-        "nombre_carta": "Lintbach"
+        "nombre_carta": "Lintbach",
+        "imagen": "/cartas/retratos-alternativos/generico-9.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-9.webp"
       }
     },
     {
@@ -118,7 +122,9 @@
       "identidad_alternativa": {
         "nombre": "Bastian",
         "apellidos": "Zeidorf",
-        "nombre_carta": "Zeidorf"
+        "nombre_carta": "Zeidorf",
+        "imagen": "/cartas/retratos-alternativos/generico-33.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-33b.webp"
       }
     },
     {
@@ -157,7 +163,9 @@
       "identidad_alternativa": {
         "nombre": "Renan",
         "apellidos": "Alães",
-        "nombre_carta": "Alães"
+        "nombre_carta": "Alães",
+        "imagen": "/cartas/retratos-alternativos/generico-44.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-44.webp"
       }
     },
     {
@@ -199,7 +207,9 @@
       "identidad_alternativa": {
         "nombre": "Pascal",
         "apellidos": "Morner",
-        "nombre_carta": "Morner"
+        "nombre_carta": "Morner",
+        "imagen": "/cartas/retratos-alternativos/generico-2.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-2.webp"
       }
     },
     {
@@ -238,7 +248,9 @@
       "identidad_alternativa": {
         "nombre": "Étienne",
         "apellidos": "Garoulé",
-        "nombre_carta": "Garoulé"
+        "nombre_carta": "Garoulé",
+        "imagen": "/cartas/retratos-alternativos/generico-43.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-43b.webp"
       }
     },
     {
@@ -281,7 +293,9 @@
       "identidad_alternativa": {
         "nombre": "Joaquín",
         "apellidos": "Alorena",
-        "nombre_carta": "Alorena"
+        "nombre_carta": "Alorena",
+        "imagen": "/cartas/retratos-alternativos/generico-6.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-6.webp"
       }
     },
     {
@@ -322,7 +336,9 @@
       "identidad_alternativa": {
         "nombre": "Gael",
         "apellidos": "Ferido",
-        "nombre_carta": "Ferido"
+        "nombre_carta": "Ferido",
+        "imagen": "/cartas/retratos-alternativos/generico-18.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-18.webp"
       }
     },
     {
@@ -363,7 +379,9 @@
       "identidad_alternativa": {
         "nombre": "Joaquín",
         "apellidos": "Reegui",
-        "nombre_carta": "Reegui"
+        "nombre_carta": "Reegui",
+        "imagen": "/cartas/retratos-alternativos/generico-22.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-22.webp"
       }
     },
     {
@@ -400,7 +418,9 @@
       "identidad_alternativa": {
         "nombre": "Yohan",
         "apellidos": "Arard",
-        "nombre_carta": "Arard"
+        "nombre_carta": "Arard",
+        "imagen": "/cartas/retratos-alternativos/generico-19.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-19.webp"
       }
     },
     {
@@ -437,7 +457,9 @@
       "identidad_alternativa": {
         "nombre": "Darío",
         "apellidos": "Baravia",
-        "nombre_carta": "Baravia"
+        "nombre_carta": "Baravia",
+        "imagen": "/cartas/retratos-alternativos/generico-37.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-37.webp"
       }
     },
     {
@@ -474,7 +496,9 @@
       "identidad_alternativa": {
         "nombre": "Rafael",
         "apellidos": "Palido",
-        "nombre_carta": "Palido"
+        "nombre_carta": "Palido",
+        "imagen": "/cartas/retratos-alternativos/generico-35.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-35.webp"
       }
     },
     {
@@ -513,7 +537,9 @@
       "identidad_alternativa": {
         "nombre": "Niklas",
         "apellidos": "Falke",
-        "nombre_carta": "Falke"
+        "nombre_carta": "Falke",
+        "imagen": "/cartas/retratos-alternativos/generico-20.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-20.webp"
       }
     },
     {
@@ -549,7 +575,9 @@
       "identidad_alternativa": {
         "nombre": "Jacinto",
         "apellidos": "Palines",
-        "nombre_carta": "Palines"
+        "nombre_carta": "Palines",
+        "imagen": "/cartas/retratos-alternativos/generico-22.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-22.webp"
       }
     },
     {
@@ -588,7 +616,9 @@
       "identidad_alternativa": {
         "nombre": "Octavio",
         "apellidos": "Sanuelo",
-        "nombre_carta": "Sanuelo"
+        "nombre_carta": "Sanuelo",
+        "imagen": "/cartas/retratos-alternativos/generico-45.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-45.webp"
       }
     },
     {
@@ -625,7 +655,9 @@
       "identidad_alternativa": {
         "nombre": "Edmilson",
         "apellidos": "Norota",
-        "nombre_carta": "Norota"
+        "nombre_carta": "Norota",
+        "imagen": "/cartas/retratos-alternativos/generico-21.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-21.webp"
       }
     },
     {
@@ -663,7 +695,9 @@
       "identidad_alternativa": {
         "nombre": "Gonzalo",
         "apellidos": "Feregui",
-        "nombre_carta": "Feregui"
+        "nombre_carta": "Feregui",
+        "imagen": "/cartas/retratos-alternativos/generico-26.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-26.webp"
       }
     },
     {
@@ -700,7 +734,9 @@
       "identidad_alternativa": {
         "nombre": "Darío",
         "apellidos": "Receda",
-        "nombre_carta": "Receda"
+        "nombre_carta": "Receda",
+        "imagen": "/cartas/retratos-alternativos/generico-38.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-38.webp"
       }
     },
     {
@@ -738,7 +774,9 @@
       "identidad_alternativa": {
         "nombre": "Saúl",
         "apellidos": "Galido",
-        "nombre_carta": "Galido"
+        "nombre_carta": "Galido",
+        "imagen": "/cartas/retratos-alternativos/generico-41.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-41.webp"
       }
     },
     {
@@ -774,7 +812,9 @@
       "identidad_alternativa": {
         "nombre": "Henrik",
         "apellidos": "Viksen",
-        "nombre_carta": "Viksen"
+        "nombre_carta": "Viksen",
+        "imagen": "/cartas/retratos-alternativos/generico-11.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-11.webp"
       }
     },
     {
@@ -810,7 +850,9 @@
       "identidad_alternativa": {
         "nombre": "Jasper",
         "apellidos": "Bakstra",
-        "nombre_carta": "Bakstra"
+        "nombre_carta": "Bakstra",
+        "imagen": "/cartas/retratos-alternativos/generico-50.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-50.webp"
       }
     },
     {
@@ -847,7 +889,9 @@
       "identidad_alternativa": {
         "nombre": "Sacha",
         "apellidos": "Chameau",
-        "nombre_carta": "Chameau"
+        "nombre_carta": "Chameau",
+        "imagen": "/cartas/retratos-alternativos/generico-39.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-39.webp"
       }
     },
     {
@@ -883,7 +927,9 @@
       "identidad_alternativa": {
         "nombre": "Yanis",
         "apellidos": "Peleau",
-        "nombre_carta": "Peleau"
+        "nombre_carta": "Peleau",
+        "imagen": "/cartas/retratos-alternativos/generico-14.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-14.webp"
       }
     },
     {
@@ -920,7 +966,9 @@
       "identidad_alternativa": {
         "nombre": "Malte",
         "apellidos": "Falbach",
-        "nombre_carta": "Falbach"
+        "nombre_carta": "Falbach",
+        "imagen": "/cartas/retratos-alternativos/generico-30.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-30.webp"
       }
     },
     {
@@ -956,7 +1004,9 @@
       "identidad_alternativa": {
         "nombre": "Lucio",
         "apellidos": "Beruelo",
-        "nombre_carta": "Beruelo"
+        "nombre_carta": "Beruelo",
+        "imagen": "/cartas/retratos-alternativos/generico-22.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-22.webp"
       }
     },
     {
@@ -998,7 +1048,9 @@
       "identidad_alternativa": {
         "nombre": "Nahuel",
         "apellidos": "Ibaondo",
-        "nombre_carta": "Ibaondo"
+        "nombre_carta": "Ibaondo",
+        "imagen": "/cartas/retratos-alternativos/generico-17.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-17.webp"
       }
     },
     {
@@ -1038,7 +1090,9 @@
       "identidad_alternativa": {
         "nombre": "Ignacio",
         "apellidos": "Torines",
-        "nombre_carta": "Torines"
+        "nombre_carta": "Torines",
+        "imagen": "/cartas/retratos-alternativos/generico-22.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-22.webp"
       }
     },
     {
@@ -1079,7 +1133,9 @@
       "identidad_alternativa": {
         "nombre": "Oliver",
         "apellidos": "Presridge",
-        "nombre_carta": "Presridge"
+        "nombre_carta": "Presridge",
+        "imagen": "/cartas/retratos-alternativos/generico-6.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-6.webp"
       }
     },
     {
@@ -1117,7 +1173,9 @@
       "identidad_alternativa": {
         "nombre": "Emilio",
         "apellidos": "Alillas",
-        "nombre_carta": "Alillas"
+        "nombre_carta": "Alillas",
+        "imagen": "/cartas/retratos-alternativos/generico-23.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-23.webp"
       }
     },
     {
@@ -1157,7 +1215,9 @@
       "identidad_alternativa": {
         "nombre": "Matthias",
         "apellidos": "Walke",
-        "nombre_carta": "Walke"
+        "nombre_carta": "Walke",
+        "imagen": "/cartas/retratos-alternativos/generico-46.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-46.webp"
       }
     },
     {
@@ -1197,7 +1257,9 @@
       "identidad_alternativa": {
         "nombre": "Étienne",
         "apellidos": "Durain",
-        "nombre_carta": "Durain"
+        "nombre_carta": "Durain",
+        "imagen": "/cartas/retratos-alternativos/generico-31.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-31.webp"
       }
     },
     {
@@ -1238,7 +1300,9 @@
       "identidad_alternativa": {
         "nombre": "Davi",
         "apellidos": "Beleira",
-        "nombre_carta": "Beleira"
+        "nombre_carta": "Beleira",
+        "imagen": "/cartas/retratos-alternativos/generico-4.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-4.webp"
       }
     },
     {
@@ -1277,7 +1341,9 @@
       "identidad_alternativa": {
         "nombre": "Davi",
         "apellidos": "Alalves",
-        "nombre_carta": "Alalves"
+        "nombre_carta": "Alalves",
+        "imagen": "/cartas/retratos-alternativos/generico-51.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-51.webp"
       }
     },
     {
@@ -1316,7 +1382,9 @@
       "identidad_alternativa": {
         "nombre": "Saúl",
         "apellidos": "Aluelo",
-        "nombre_carta": "Aluelo"
+        "nombre_carta": "Aluelo",
+        "imagen": "/cartas/retratos-alternativos/generico-42.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-42.webp"
       }
     },
     {
@@ -1353,7 +1421,9 @@
       "identidad_alternativa": {
         "nombre": "Ignacio",
         "apellidos": "Galegui",
-        "nombre_carta": "Galegui"
+        "nombre_carta": "Galegui",
+        "imagen": "/cartas/retratos-alternativos/generico-23.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-23.webp"
       }
     },
     {
@@ -1391,7 +1461,9 @@
       "identidad_alternativa": {
         "nombre": "Bastien",
         "apellidos": "Belard",
-        "nombre_carta": "Belard"
+        "nombre_carta": "Belard",
+        "imagen": "/cartas/retratos-alternativos/generico-43.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-43c.webp"
       }
     },
     {
@@ -1431,7 +1503,9 @@
       "identidad_alternativa": {
         "nombre": "Bastien",
         "apellidos": "Lamaby",
-        "nombre_carta": "Lamaby"
+        "nombre_carta": "Lamaby",
+        "imagen": "/cartas/retratos-alternativos/generico-14.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-14.webp"
       }
     },
     {
@@ -1468,7 +1542,9 @@
       "identidad_alternativa": {
         "nombre": "Jamie",
         "apellidos": "Halton",
-        "nombre_carta": "Halton"
+        "nombre_carta": "Halton",
+        "imagen": "/cartas/retratos-alternativos/generico-48.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-48.webp"
       }
     },
     {
@@ -1507,7 +1583,9 @@
       "identidad_alternativa": {
         "nombre": "Vasco",
         "apellidos": "Goualves",
-        "nombre_carta": "Goualves"
+        "nombre_carta": "Goualves",
+        "imagen": "/cartas/retratos-alternativos/generico-12.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-12.webp"
       }
     },
     {
@@ -1546,7 +1624,9 @@
       "identidad_alternativa": {
         "nombre": "Zeca",
         "apellidos": "Liminho",
-        "nombre_carta": "Liminho"
+        "nombre_carta": "Liminho",
+        "imagen": "/cartas/retratos-alternativos/generico-16.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-16.webp"
       }
     },
     {
@@ -1582,7 +1662,9 @@
       "identidad_alternativa": {
         "nombre": "Bojan",
         "apellidos": "Radak",
-        "nombre_carta": "Radak"
+        "nombre_carta": "Radak",
+        "imagen": "/cartas/retratos-alternativos/generico-19.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-19.webp"
       }
     },
     {
@@ -1620,7 +1702,9 @@
       "identidad_alternativa": {
         "nombre": "Rogério",
         "apellidos": "Alota",
-        "nombre_carta": "Alota"
+        "nombre_carta": "Alota",
+        "imagen": "/cartas/retratos-alternativos/generico-21.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-21.webp"
       }
     },
     {
@@ -1657,7 +1741,9 @@
       "identidad_alternativa": {
         "nombre": "Niels",
         "apellidos": "Kolhuis",
-        "nombre_carta": "Kolhuis"
+        "nombre_carta": "Kolhuis",
+        "imagen": "/cartas/retratos-alternativos/generico-53.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-53b.webp"
       }
     },
     {
@@ -1695,7 +1781,9 @@
       "identidad_alternativa": {
         "nombre": "Thijs",
         "apellidos": "Kolstra",
-        "nombre_carta": "Kolstra"
+        "nombre_carta": "Kolstra",
+        "imagen": "/cartas/retratos-alternativos/generico-53.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-53.webp"
       }
     },
     {
@@ -1730,7 +1818,9 @@
       "identidad_alternativa": {
         "nombre": "Andrej",
         "apellidos": "Kovczyk",
-        "nombre_carta": "Kovczyk"
+        "nombre_carta": "Kovczyk",
+        "imagen": "/cartas/retratos-alternativos/generico-49.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-49.webp"
       }
     },
     {
@@ -1766,7 +1856,9 @@
       "identidad_alternativa": {
         "nombre": "Kieran",
         "apellidos": "Morby",
-        "nombre_carta": "Morby"
+        "nombre_carta": "Morby",
+        "imagen": "/cartas/retratos-alternativos/generico-28.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-28.webp"
       }
     },
     {
@@ -1801,7 +1893,9 @@
       "identidad_alternativa": {
         "nombre": "Vuk",
         "apellidos": "Vukski",
-        "nombre_carta": "Vukski"
+        "nombre_carta": "Vukski",
+        "imagen": "/cartas/retratos-alternativos/generico-52.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-52.webp"
       }
     },
     {
@@ -1838,7 +1932,9 @@
       "identidad_alternativa": {
         "nombre": "Adrián",
         "apellidos": "Valuelo",
-        "nombre_carta": "Valuelo"
+        "nombre_carta": "Valuelo",
+        "imagen": "/cartas/retratos-alternativos/generico-18.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-18.webp"
       }
     },
     {
@@ -1874,7 +1970,9 @@
       "identidad_alternativa": {
         "nombre": "Loïc",
         "apellidos": "Aroulé",
-        "nombre_carta": "Aroulé"
+        "nombre_carta": "Aroulé",
+        "imagen": "/cartas/retratos-alternativos/generico-31.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-31.webp"
       }
     },
     {
@@ -1916,7 +2014,9 @@
       "identidad_alternativa": {
         "nombre": "Rafael",
         "apellidos": "Aldóniz",
-        "nombre_carta": "Aldóniz"
+        "nombre_carta": "Aldóniz",
+        "imagen": "/cartas/retratos-alternativos/generico-37.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-37.webp"
       }
     },
     {
@@ -1958,7 +2058,9 @@
       "identidad_alternativa": {
         "nombre": "Gael",
         "apellidos": "Esuelo",
-        "nombre_carta": "Esuelo"
+        "nombre_carta": "Esuelo",
+        "imagen": "/cartas/retratos-alternativos/generico-32.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-32.webp"
       }
     },
     {
@@ -1996,7 +2098,9 @@
       "identidad_alternativa": {
         "nombre": "Étienne",
         "apellidos": "Valaby",
-        "nombre_carta": "Valaby"
+        "nombre_carta": "Valaby",
+        "imagen": "/cartas/retratos-alternativos/generico-15.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-15.webp"
       }
     },
     {
@@ -2034,7 +2138,9 @@
       "identidad_alternativa": {
         "nombre": "Teo",
         "apellidos": "Corancos",
-        "nombre_carta": "Corancos"
+        "nombre_carta": "Corancos",
+        "imagen": "/cartas/retratos-alternativos/generico-35.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-35.webp"
       }
     },
     {
@@ -2074,7 +2180,9 @@
       "identidad_alternativa": {
         "nombre": "Nikos",
         "apellidos": "Yiloglu",
-        "nombre_carta": "Yiloglu"
+        "nombre_carta": "Yiloglu",
+        "imagen": "/cartas/retratos-alternativos/generico-7.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-7.webp"
       }
     },
     {
@@ -2117,7 +2225,9 @@
       "identidad_alternativa": {
         "nombre": "Nahuel",
         "apellidos": "Barines",
-        "nombre_carta": "Barines"
+        "nombre_carta": "Barines",
+        "imagen": "/cartas/retratos-alternativos/generico-45.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-45.webp"
       }
     },
     {
@@ -2156,7 +2266,9 @@
       "identidad_alternativa": {
         "nombre": "Gonzalo",
         "apellidos": "Valurrieta",
-        "nombre_carta": "Valurrieta"
+        "nombre_carta": "Valurrieta",
+        "imagen": "/cartas/retratos-alternativos/generico-38.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-38.webp"
       }
     },
     {
@@ -2195,7 +2307,9 @@
       "identidad_alternativa": {
         "nombre": "Mathis",
         "apellidos": "Garelle",
-        "nombre_carta": "Garelle"
+        "nombre_carta": "Garelle",
+        "imagen": "/cartas/retratos-alternativos/generico-43.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-43b.webp"
       }
     },
     {
@@ -2234,7 +2348,9 @@
       "identidad_alternativa": {
         "nombre": "Ethan",
         "apellidos": "Fairwick",
-        "nombre_carta": "Fairwick"
+        "nombre_carta": "Fairwick",
+        "imagen": "/cartas/retratos-alternativos/generico-54.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-54.webp"
       }
     },
     {
@@ -2273,7 +2389,9 @@
       "identidad_alternativa": {
         "nombre": "Octavio",
         "apellidos": "Feravia",
-        "nombre_carta": "Feravia"
+        "nombre_carta": "Feravia",
+        "imagen": "/cartas/retratos-alternativos/generico-41.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-41.webp"
       }
     },
     {
@@ -2311,7 +2429,9 @@
       "identidad_alternativa": {
         "nombre": "Tiago",
         "apellidos": "Xaoso",
-        "nombre_carta": "Xaoso"
+        "nombre_carta": "Xaoso",
+        "imagen": "/cartas/retratos-alternativos/generico-51.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-51.webp"
       }
     },
     {
@@ -2348,7 +2468,9 @@
       "identidad_alternativa": {
         "nombre": "Dylan",
         "apellidos": "Thornwick",
-        "nombre_carta": "Thornwick"
+        "nombre_carta": "Thornwick",
+        "imagen": "/cartas/retratos-alternativos/generico-26.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-26.webp"
       }
     },
     {
@@ -2386,7 +2508,9 @@
       "identidad_alternativa": {
         "nombre": "Kieran",
         "apellidos": "Bradwell",
-        "nombre_carta": "Bradwell"
+        "nombre_carta": "Bradwell",
+        "imagen": "/cartas/retratos-alternativos/generico-2.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-2.webp"
       }
     },
     {
@@ -2424,7 +2548,9 @@
       "identidad_alternativa": {
         "nombre": "Yohan",
         "apellidos": "Kouaby",
-        "nombre_carta": "Kouaby"
+        "nombre_carta": "Kouaby",
+        "imagen": "/cartas/retratos-alternativos/generico-14.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-14.webp"
       }
     },
     {
@@ -2463,7 +2589,9 @@
       "identidad_alternativa": {
         "nombre": "Liam",
         "apellidos": "Morfield",
-        "nombre_carta": "Morfield"
+        "nombre_carta": "Morfield",
+        "imagen": "/cartas/retratos-alternativos/generico-5.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-5.webp"
       }
     },
     {
@@ -2500,7 +2628,9 @@
       "identidad_alternativa": {
         "nombre": "Ciro",
         "apellidos": "Quinarro",
-        "nombre_carta": "Quinarro"
+        "nombre_carta": "Quinarro",
+        "imagen": "/cartas/retratos-alternativos/generico-28.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-28.webp"
       }
     },
     {
@@ -2537,7 +2667,9 @@
       "identidad_alternativa": {
         "nombre": "Amadou",
         "apellidos": "Bouot",
-        "nombre_carta": "Bouot"
+        "nombre_carta": "Bouot",
+        "imagen": "/cartas/retratos-alternativos/generico-31.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-31.webp"
       }
     },
     {
@@ -2575,7 +2707,9 @@
       "identidad_alternativa": {
         "nombre": "Connor",
         "apellidos": "Stanmore",
-        "nombre_carta": "Stanmore"
+        "nombre_carta": "Stanmore",
+        "imagen": "/cartas/retratos-alternativos/generico-6.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-6.webp"
       }
     },
     {
@@ -2612,7 +2746,9 @@
       "identidad_alternativa": {
         "nombre": "Yanis",
         "apellidos": "Cheard",
-        "nombre_carta": "Cheard"
+        "nombre_carta": "Cheard",
+        "imagen": "/cartas/retratos-alternativos/generico-24.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-24.webp"
       }
     },
     {
@@ -2648,7 +2784,9 @@
       "identidad_alternativa": {
         "nombre": "Koen",
         "apellidos": "Bakker",
-        "nombre_carta": "Bakker"
+        "nombre_carta": "Bakker",
+        "imagen": "/cartas/retratos-alternativos/generico-8.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-8.webp"
       }
     },
     {
@@ -2683,7 +2821,9 @@
       "identidad_alternativa": {
         "nombre": "Stefan",
         "apellidos": "Novenko",
-        "nombre_carta": "Novenko"
+        "nombre_carta": "Novenko",
+        "imagen": "/cartas/retratos-alternativos/generico-11.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-11.webp"
       }
     },
     {
@@ -2719,7 +2859,9 @@
       "identidad_alternativa": {
         "nombre": "Minho",
         "apellidos": "Saroglu",
-        "nombre_carta": "Saroglu"
+        "nombre_carta": "Saroglu",
+        "imagen": "/cartas/retratos-alternativos/generico-47.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-47.webp"
       }
     },
     {
@@ -2754,7 +2896,9 @@
       "identidad_alternativa": {
         "nombre": "Damir",
         "apellidos": "Milski",
-        "nombre_carta": "Milski"
+        "nombre_carta": "Milski",
+        "imagen": "/cartas/retratos-alternativos/generico-19.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-19.webp"
       }
     },
     {
@@ -2791,7 +2935,9 @@
       "identidad_alternativa": {
         "nombre": "Valentin",
         "apellidos": "Morstein",
-        "nombre_carta": "Morstein"
+        "nombre_carta": "Morstein",
+        "imagen": "/cartas/retratos-alternativos/generico-9.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-9.webp"
       }
     },
     {
@@ -2831,7 +2977,9 @@
       "identidad_alternativa": {
         "nombre": "Sander",
         "apellidos": "Henens",
-        "nombre_carta": "Henens"
+        "nombre_carta": "Henens",
+        "imagen": "/cartas/retratos-alternativos/generico-53.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-53b.webp"
       }
     },
     {
@@ -2873,7 +3021,9 @@
       "identidad_alternativa": {
         "nombre": "Quentin",
         "apellidos": "Chamard",
-        "nombre_carta": "Chamard"
+        "nombre_carta": "Chamard",
+        "imagen": "/cartas/retratos-alternativos/generico-43.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-43c.webp"
       }
     },
     {
@@ -2912,7 +3062,9 @@
       "identidad_alternativa": {
         "nombre": "Taro",
         "apellidos": "Yilar",
-        "nombre_carta": "Yilar"
+        "nombre_carta": "Yilar",
+        "imagen": "/cartas/retratos-alternativos/generico-7.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-7b.webp"
       }
     },
     {
@@ -2952,7 +3104,9 @@
       "identidad_alternativa": {
         "nombre": "Gilberto",
         "apellidos": "Braonho",
-        "nombre_carta": "Braonho"
+        "nombre_carta": "Braonho",
+        "imagen": "/cartas/retratos-alternativos/generico-36.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-36.webp"
       }
     },
     {
@@ -2991,7 +3145,9 @@
       "identidad_alternativa": {
         "nombre": "Connor",
         "apellidos": "Halford",
-        "nombre_carta": "Halford"
+        "nombre_carta": "Halford",
+        "imagen": "/cartas/retratos-alternativos/generico-12.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-12.webp"
       }
     },
     {
@@ -3031,7 +3187,9 @@
       "identidad_alternativa": {
         "nombre": "Tyler",
         "apellidos": "Preston",
-        "nombre_carta": "Preston"
+        "nombre_carta": "Preston",
+        "imagen": "/cartas/retratos-alternativos/generico-13.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-13.webp"
       }
     },
     {
@@ -3069,7 +3227,9 @@
       "identidad_alternativa": {
         "nombre": "Vuk",
         "apellidos": "Radczyk",
-        "nombre_carta": "Radczyk"
+        "nombre_carta": "Radczyk",
+        "imagen": "/cartas/retratos-alternativos/generico-30.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-30.webp"
       }
     },
     {
@@ -3110,7 +3270,9 @@
       "identidad_alternativa": {
         "nombre": "Dylan",
         "apellidos": "Okwell",
-        "nombre_carta": "Okwell"
+        "nombre_carta": "Okwell",
+        "imagen": "/cartas/retratos-alternativos/generico-17.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-17.webp"
       }
     },
     {
@@ -3147,7 +3309,9 @@
       "identidad_alternativa": {
         "nombre": "Kieran",
         "apellidos": "Dalade",
-        "nombre_carta": "Dalade"
+        "nombre_carta": "Dalade",
+        "imagen": "/cartas/retratos-alternativos/generico-39.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-39b.webp"
       }
     },
     {
@@ -3185,7 +3349,9 @@
       "identidad_alternativa": {
         "nombre": "Matthias",
         "apellidos": "Kramke",
-        "nombre_carta": "Kramke"
+        "nombre_carta": "Kramke",
+        "imagen": "/cartas/retratos-alternativos/generico-46.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-46.webp"
       }
     },
     {
@@ -3223,7 +3389,9 @@
       "identidad_alternativa": {
         "nombre": "Cédric",
         "apellidos": "Boueau",
-        "nombre_carta": "Boueau"
+        "nombre_carta": "Boueau",
+        "imagen": "/cartas/retratos-alternativos/generico-27.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-27.webp"
       }
     },
     {
@@ -3261,7 +3429,9 @@
       "identidad_alternativa": {
         "nombre": "Nahuel",
         "apellidos": "Esurrieta",
-        "nombre_carta": "Esurrieta"
+        "nombre_carta": "Esurrieta",
+        "imagen": "/cartas/retratos-alternativos/generico-32.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-32.webp"
       }
     },
     {
@@ -3298,7 +3468,9 @@
       "identidad_alternativa": {
         "nombre": "Callum",
         "apellidos": "Cartwick",
-        "nombre_carta": "Cartwick"
+        "nombre_carta": "Cartwick",
+        "imagen": "/cartas/retratos-alternativos/generico-35.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-35.webp"
       }
     },
     {
@@ -3335,7 +3507,9 @@
       "identidad_alternativa": {
         "nombre": "Damien",
         "apellidos": "Diaeau",
-        "nombre_carta": "Diaeau"
+        "nombre_carta": "Diaeau",
+        "imagen": "/cartas/retratos-alternativos/generico-14.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-14.webp"
       }
     },
     {
@@ -3372,7 +3546,9 @@
       "identidad_alternativa": {
         "nombre": "Harvey",
         "apellidos": "Dalwick",
-        "nombre_carta": "Dalwick"
+        "nombre_carta": "Dalwick",
+        "imagen": "/cartas/retratos-alternativos/generico-45.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-45.webp"
       }
     },
     {
@@ -3412,7 +3588,9 @@
       "identidad_alternativa": {
         "nombre": "Jonas",
         "apellidos": "Walberg",
-        "nombre_carta": "Walberg"
+        "nombre_carta": "Walberg",
+        "imagen": "/cartas/retratos-alternativos/generico-9.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-9.webp"
       }
     },
     {
@@ -3449,7 +3627,9 @@
       "identidad_alternativa": {
         "nombre": "Connor",
         "apellidos": "Ashade",
-        "nombre_carta": "Ashade"
+        "nombre_carta": "Ashade",
+        "imagen": "/cartas/retratos-alternativos/generico-48.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-48.webp"
       }
     },
     {
@@ -3485,7 +3665,9 @@
       "identidad_alternativa": {
         "nombre": "Gaël",
         "apellidos": "Kouain",
-        "nombre_carta": "Kouain"
+        "nombre_carta": "Kouain",
+        "imagen": "/cartas/retratos-alternativos/generico-50.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-50.webp"
       }
     },
     {
@@ -3522,7 +3704,9 @@
       "identidad_alternativa": {
         "nombre": "Edmilson",
         "apellidos": "Xainho",
-        "nombre_carta": "Xainho"
+        "nombre_carta": "Xainho",
+        "imagen": "/cartas/retratos-alternativos/generico-44.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-44.webp"
       }
     },
     {
@@ -3558,7 +3742,9 @@
       "identidad_alternativa": {
         "nombre": "Davide",
         "apellidos": "Galeri",
-        "nombre_carta": "Galeri"
+        "nombre_carta": "Galeri",
+        "imagen": "/cartas/retratos-alternativos/generico-40.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-40.webp"
       }
     },
     {
@@ -3594,7 +3780,9 @@
       "identidad_alternativa": {
         "nombre": "Stefan",
         "apellidos": "Borić",
-        "nombre_carta": "Borić"
+        "nombre_carta": "Borić",
+        "imagen": "/cartas/retratos-alternativos/generico-49.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-49.webp"
       }
     },
     {
@@ -3629,7 +3817,9 @@
       "identidad_alternativa": {
         "nombre": "Niklas",
         "apellidos": "Falhoff",
-        "nombre_carta": "Falhoff"
+        "nombre_carta": "Falhoff",
+        "imagen": "/cartas/retratos-alternativos/generico-33.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-33b.webp"
       }
     },
     {
@@ -3665,7 +3855,9 @@
       "identidad_alternativa": {
         "nombre": "Bastian",
         "apellidos": "Alberg",
-        "nombre_carta": "Alberg"
+        "nombre_carta": "Alberg",
+        "imagen": "/cartas/retratos-alternativos/generico-20.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-20.webp"
       }
     }
   ]
