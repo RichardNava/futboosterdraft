@@ -11,6 +11,10 @@
  *
  * Uso: `pnpm --filter @fbd/fixtures imagenes -- --escudos <dir> --sobres <dir>`.
  *
+ * Spec 019, ronda 3: los sobres se renombraron a mano como los dorsos (`sobre-<estilo>`, nombre en inglés y packs por
+ * tema; migración 0021). `--sobres` sigue leyendo la entrega antigua (`NN_nombre.png`, `sobre_N.png`): con un material
+ * nuevo, conviene entregarlo como los dorsos y extender `importarDorsos`.
+ *
  * Spec 019 (R19): dorsos, marcos y césped.
  * - `--placeholders`: escribe los placeholders SVG propios (3 dorsos) y añade al catálogo los de por defecto y los
  *   placeholders que falten, con `datos.placeholder: true`.
@@ -25,7 +29,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cespedLegible, contrasteCesped, NIVELES, type Nivel } from '@fbd/domain';
+import { cespedLegible, contrasteCesped, DORSO_ORIGINAL, NIVELES, type Nivel } from '@fbd/domain';
 import sharp from 'sharp';
 
 const RAIZ = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
@@ -159,21 +163,20 @@ function argumento(nombre: string): string | undefined {
 
 const CARPETA: Record<TipoNuevo, string> = { dorso: 'dorsos', marco: 'marcos', cesped: 'cespedes' };
 const TAMANO: Record<TipoNuevo, [number, number]> = { dorso: [400, 600], marco: [600, 900], cesped: [640, 1000] };
-/** Un marco son cuatro (100 fragmentos cada uno); los céspedes, 500. En euros, al cambio de 10 fragmentos por céntimo. */
+/**
+ * Un marco son cuatro (100 fragmentos cada uno); los céspedes, 500. En euros, al cambio de 10 fragmentos por céntimo.
+ * Los dorsos cuestan lo mismo que los sobres, sueltos y en packs (spec 019, ronda 3).
+ */
 const PRECIOS_NUEVOS: Record<TipoNuevo, { centimos: number; fragmentos: number }> = {
-  dorso: { centimos: 25, fragmentos: 250 },
+  dorso: { centimos: PRECIOS.sobre.centimos, fragmentos: PRECIOS.sobre.fragmentos },
   marco: { centimos: 40, fragmentos: 400 },
   cesped: { centimos: 50, fragmentos: 500 },
 };
 /** Nombre del nivel en los ficheros de marcos → nivel del juego. */
 const NIVEL_FICHERO: Record<string, Nivel> = { crack: 'Crack', superclase: 'Superclase', legendaria: 'Legendario', legendario: 'Legendario', goat: 'GOAT' };
 
-/** Placeholders propios, sencillos y sin derechos de nadie: tres dorsos (los marcos y céspedes ya tienen sus imágenes). */
-const PLACEHOLDERS: { tipo: TipoNuevo; id: string; nombre: string; colores: [string, string]; estilo?: string }[] = [
-  { tipo: 'dorso', id: 'dorso-rayas-lima', nombre: 'Rayas lima', colores: ['#1f1f21', '#b7ff2c'] },
-  { tipo: 'dorso', id: 'dorso-rombos-azules', nombre: 'Rombos azules', colores: ['#10203a', '#4aa3ff'] },
-  { tipo: 'dorso', id: 'dorso-ajedrez-granate', nombre: 'Ajedrez granate', colores: ['#2b0b12', '#c23a52'] },
-];
+/** Placeholders propios (`--placeholders`): ya no queda ninguno, todos los tipos tienen sus imágenes definitivas. */
+const PLACEHOLDERS: { tipo: TipoNuevo; id: string; nombre: string; colores: [string, string]; estilo?: string }[] = [];
 
 /** SVG del placeholder: dorso con su patrón, marco como borde grueso con el centro transparente, césped a franjas. */
 export function svgPlaceholder(tipo: TipoNuevo, [a, b]: readonly [string, string]): string {
@@ -291,8 +294,64 @@ function guardarNuevo(catalogo: CatalogoJson, tipo: TipoNuevo, id: string, nombr
 
 const nombreDe = (base: string) => base.replace(/[_-]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
 
+/** Carpeta de un pack: `pack <n> - <nombre>` (el nombre es el que se ve en la tienda). */
+const PACK_CARPETA = /^pack\s*(\d+)\s*-\s*(.+)$/i;
+
+/**
+ * Dorsos (spec 019, ronda 3): `core.png` en la raíz es el dorso básico (`dorso-original`, gratuito); cada subcarpeta
+ * `pack <n> - <nombre>` es el pack `pack-dorsos-<n>` con sus cinco dorsos, que se venden también sueltos. El nombre del
+ * pack y el de cada fichero son los que se ven en la tienda. Las imágenes llegan a 2:3, como la carta: se recortan al
+ * centro por si no y se comprimen a 400 × 600.
+ */
+async function importarDorsos(dir: string, catalogo: CatalogoJson): Promise<number> {
+  const salida = resolve(PUBLICO, CARPETA.dorso);
+  mkdirSync(salida, { recursive: true });
+  const [w, h] = TAMANO.dorso;
+  const webp = (origen: string, id: string) =>
+    sharp(origen).resize(w, h, { fit: 'cover' }).webp({ quality: CALIDAD, effort: 6 }).toFile(join(salida, `${id}.webp`));
+  let n = 0;
+  for (const f of readdirSync(dir).filter((x) => extname(x).toLowerCase() === '.png')) {
+    if (slug(basename(f, extname(f))) !== 'core') throw new Error(`Dorso fuera de un pack que no es core.png: ${f}`);
+    await webp(join(dir, f), DORSO_ORIGINAL);
+    const original = catalogo.cosmeticos.find((c) => c.id === DORSO_ORIGINAL);
+    if (!original) throw new Error(`Falta ${DORSO_ORIGINAL} en el catálogo (ejecuta antes --placeholders)`);
+    original.datos = { ...original.datos, imagen: `/cosmeticos/dorsos/${DORSO_ORIGINAL}.webp` };
+    n++;
+  }
+  const packs = readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .map((e) => {
+      const m = PACK_CARPETA.exec(e.name);
+      if (!m) throw new Error(`Carpeta de dorsos que no es un pack (pack <n> - <nombre>): ${e.name}`);
+      return { n: Number(m[1]), nombre: nombreDe(m[2]!.trim()), dir: join(dir, e.name) };
+    })
+    .sort((a, b) => a.n - b.n);
+  const vistos = new Set<string>();
+  for (const pack of packs) {
+    const ids: string[] = [];
+    for (const f of readdirSync(pack.dir).filter((x) => extname(x).toLowerCase() === '.png').sort()) {
+      const id = `dorso-${slug(basename(f, extname(f)))}`;
+      if (vistos.has(id)) throw new Error(`Dorso repetido en dos packs: ${f}`);
+      vistos.add(id);
+      await webp(join(pack.dir, f), id);
+      guardarNuevo(catalogo, 'dorso', id, nombreDe(basename(f, extname(f))), { imagen: `/cosmeticos/dorsos/${id}.webp` });
+      const c = catalogo.cosmeticos.find((x) => x.id === id)!;
+      c.orden = pack.n * 10 + ids.length;
+      ids.push(id);
+      n++;
+    }
+    if (ids.length !== 5) throw new Error(`El pack «${pack.nombre}» tiene ${ids.length} dorsos; un pack lleva 5`);
+    const fila: PackJson = { id: `pack-dorsos-${pack.n}`, tipo: 'dorso', nombre: pack.nombre, precio_centimos: PRECIOS.sobre.pack, cosmeticos: ids };
+    const i = catalogo.packs.findIndex((p) => p.id === fila.id);
+    if (i >= 0) catalogo.packs[i] = fila;
+    else catalogo.packs.push(fila);
+  }
+  return n;
+}
+
 /** Importa las imágenes definitivas de un tipo nuevo; quita `placeholder` de los ids que ya existían. */
 async function importarNuevos(tipo: TipoNuevo, dir: string, catalogo: CatalogoJson): Promise<number> {
+  if (tipo === 'dorso') return importarDorsos(dir, catalogo);
   const salida = resolve(PUBLICO, CARPETA[tipo]);
   mkdirSync(salida, { recursive: true });
   const [w, h] = TAMANO[tipo];

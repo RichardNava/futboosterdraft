@@ -150,9 +150,9 @@
     "semantic_hash": "36421750385f4073f056a6151f3f3711"
   },
   "apps/server/drizzle/meta/_journal.json": {
-    "mtime": 1796364129.7692409,
-    "seen": 1796407867.898786,
-    "ast_hash": "02943dc9648d4d5b61c3f082b8bef92e",
+    "mtime": 1796561799.6974354,
+    "seen": 1796562389.941369,
+    "ast_hash": "84cd21cb63dd50e58a6c514b33bb3e33",
     "semantic_hash": ""
   },
   "apps/server/package.json": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/persistencia/esquema/base.ts": {
-    "mtime": 1796406460.0987058,
-    "seen": 1796407867.9046092,
-    "ast_hash": "bef93bbe01baaee0b7d997ac16deb5ef",
+    "mtime": 1796561856.39352,
+    "seen": 1796562389.9487295,
+    "ast_hash": "1f170cb2e990168a179d0012d2ead915",
     "semantic_hash": ""
   },
   "apps/server/src/persistencia/esquema/draft.ts": {
@@ -642,9 +642,9 @@
     "semantic_hash": "06a2cf72424d65fa5a47f3c083f31d25"
   },
   "apps/server/tests/unit/seed.test.ts": {
-    "mtime": 1795154545.0621777,
-    "seen": 1796252620.8476074,
-    "ast_hash": "eee1571e771777808630af3d817e796b",
+    "mtime": 1796562051.4331183,
+    "seen": 1796562389.9646597,
+    "ast_hash": "350499cff361058ccbf41ac39a2f13d4",
     "semantic_hash": ""
   },
   "apps/server/tsconfig.json": {
@@ -696,9 +696,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/campo2d/Lienzo2D.tsx": {
-    "mtime": 1796406153.9215121,
-    "seen": 1796407867.922083,
-    "ast_hash": "46281d4d1f7c645e9bdb995d234884a3",
+    "mtime": 1796491686.1230214,
+    "seen": 1796491863.6987453,
+    "ast_hash": "74aa54c11ff0d27fe460ca4e24905e00",
     "semantic_hash": ""
   },
   "apps/web/src/campo2d/interpolacion.ts": {
@@ -714,9 +714,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/campo2d/renderizador.ts": {
-    "mtime": 1796406147.8787053,
-    "seen": 1796407867.9225,
-    "ast_hash": "45c0201d0ce0a9698f9edb6b782f3f91",
+    "mtime": 1796491686.1240213,
+    "seen": 1796491863.7010276,
+    "ast_hash": "8ce9adbf72824996fe9bd0ceccc8d45a",
     "semantic_hash": ""
   },
   "apps/web/src/campo2d/tramos.ts": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/CartaJugador.tsx": {
-    "mtime": 1796406207.093307,
-    "seen": 1796407867.924455,
-    "ast_hash": "e4517958292d9196de7973a7722b0258",
+    "mtime": 1796491686.1250594,
+    "seen": 1796491863.7269852,
+    "ast_hash": "4d654d422b9e5df0552ee73d1eb67e9e",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/DistintivoBaja.tsx": {
@@ -876,9 +876,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/Partido2D.tsx": {
-    "mtime": 1796406166.6164114,
-    "seen": 1796407867.9382992,
-    "ast_hash": "d41ecb7a38e6ed29b420cf6a459f4d67",
+    "mtime": 1796491686.131031,
+    "seen": 1796491863.877551,
+    "ast_hash": "e25340f058a273b20edc044ca87cc90a",
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/PartidoRapido.tsx": {
@@ -1326,9 +1326,9 @@
     "semantic_hash": ""
   },
   "packages/domain/tests/catalogo/validar.test.ts": {
-    "mtime": 1795154545.3897848,
-    "seen": 1796252620.848101,
-    "ast_hash": "0995c30c6ed7cbe8bb0af6444515b34c",
+    "mtime": 1796562029.5768788,
+    "seen": 1796562390.0044494,
+    "ast_hash": "9d34eefc499e06f03473eb1258b4a795",
     "semantic_hash": ""
   },
   "packages/domain/tests/draft/mesa.test.ts": {
@@ -1710,9 +1710,9 @@
     "semantic_hash": ""
   },
   "packages/protocol/schemas/player-data.schema.json": {
-    "mtime": 1795154545.392786,
-    "seen": 1796252620.8483386,
-    "ast_hash": "2b76e0981a5b5463eae5573e48d052c1",
+    "mtime": 1796491947.7920039,
+    "seen": 1796562390.023422,
+    "ast_hash": "15db09b0db9419264242c56719fba1ee",
     "semantic_hash": ""
   },
   "packages/protocol/src/http/alineacion.ts": {
@@ -1878,9 +1878,9 @@
     "semantic_hash": ""
   },
   "tools/fixtures/package.json": {
-    "mtime": 1796406655.445915,
-    "seen": 1796407867.9877315,
-    "ast_hash": "ee4a3cfc06913d649d0310dad565463b",
+    "mtime": 1796491686.1437826,
+    "seen": 1796491864.0507553,
+    "ast_hash": "2877a30487782a4ce5fcd97756861a1d",
     "semantic_hash": ""
   },
   "tools/fixtures/src/escenarios.ts": {
@@ -2046,9 +2046,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796406968.686902,
-    "seen": 1796407868.0191698,
-    "ast_hash": "88011f023ece6ce208fd750ccdade907",
+    "mtime": 1796562339.938126,
+    "seen": 1796562390.0532439,
+    "ast_hash": "5641be6b8e020840f748cf4cd1aad58e",
     "semantic_hash": ""
   },
   "README.md": {
@@ -2304,9 +2304,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/actores/identidad.ts": {
-    "mtime": 1796406000.5992208,
-    "seen": 1796407867.8994389,
-    "ast_hash": "f0ab3f4f01e72fe1a30da320f3433bce",
+    "mtime": 1796561892.6276124,
+    "seen": 1796562389.942671,
+    "ast_hash": "5778453d216f4363238d2e9819550e30",
     "semantic_hash": ""
   },
   "apps/server/src/actores/loteDecisiones.ts": {
@@ -2322,9 +2322,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/persistencia/repos/perfiles.ts": {
-    "mtime": 1796406000.5992208,
-    "seen": 1796407867.9066973,
-    "ast_hash": "a561fa4817d91aabe55b03c72fa2019b",
+    "mtime": 1796561853.6737041,
+    "seen": 1796562389.9504895,
+    "ast_hash": "17037c6d0f6f4ff762ac6d993e84f64e",
     "semantic_hash": ""
   },
   "apps/server/tests/contract/perfil.test.ts": {
@@ -2472,9 +2472,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/Perfil.tsx": {
-    "mtime": 1796406321.3466196,
-    "seen": 1796407867.9384303,
-    "ast_hash": "90cd30e71730d462dbe931366297d893",
+    "mtime": 1796561947.906073,
+    "seen": 1796562389.980737,
+    "ast_hash": "c64c15b5a1a7bd213aa7197c267fe510",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/boton-principal.spec.ts": {
@@ -3546,9 +3546,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/tienda.test.ts": {
-    "mtime": 1795154545.0611775,
-    "seen": 1796252620.8475518,
-    "ast_hash": "d5714734ef4d7393ba1a4a90c3907278",
+    "mtime": 1796562029.5371878,
+    "seen": 1796562389.9602983,
+    "ast_hash": "fcfacb112f1411ef7a51916d935d3e89",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/ConfirmacionCompra.tsx": {
@@ -3606,9 +3606,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/tienda.spec.ts": {
-    "mtime": 1795154545.191577,
-    "seen": 1796252620.8479002,
-    "ast_hash": "ab2b48a535af5bc7e053212677f23e82",
+    "mtime": 1796562029.5556905,
+    "seen": 1796562389.9878922,
+    "ast_hash": "e14b35891fc4a80197f13ca1c9b773a8",
     "semantic_hash": ""
   },
   "apps/web/tests/unit/filtradoColeccion.test.ts": {
@@ -3618,9 +3618,9 @@
     "semantic_hash": ""
   },
   "data/colecciones.json": {
-    "mtime": 1795154545.194577,
-    "seen": 1796252620.8479588,
-    "ast_hash": "3060f4a8e6d099f1d8dd647d1af57bb6",
+    "mtime": 1796561769.901328,
+    "seen": 1796562389.9922678,
+    "ast_hash": "6bb630fa666dda2a89f43c068fa4d8aa",
     "semantic_hash": ""
   },
   "packages/domain/src/catalogo/selecciones.ts": {
@@ -4902,9 +4902,9 @@
     "semantic_hash": ""
   },
   "data/core-real.json": {
-    "mtime": 1796406724.6558187,
-    "seen": 1796407867.9484859,
-    "ast_hash": "52c63486e043447d03db6328333ab8e5",
+    "mtime": 1796491686.1360602,
+    "seen": 1796491863.9588416,
+    "ast_hash": "5ef5082d1c68df8709a32c2317a3824f",
     "semantic_hash": ""
   },
   "tools/fixtures/src/coreReal.ts": {
@@ -4974,9 +4974,9 @@
     "semantic_hash": ""
   },
   "specs/008-datos-reales-core/sumario.md": {
-    "mtime": 1796406752.3778658,
-    "seen": 1796407868.0387955,
-    "ast_hash": "9469235c294747ca9ff4008b3b611ed5",
+    "mtime": 1796491686.142387,
+    "seen": 1796491864.3681564,
+    "ast_hash": "cfd811f686fa818dd528427afca1703d",
     "semantic_hash": ""
   },
   "specs/008-datos-reales-core/tasks.md": {
@@ -5484,9 +5484,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/http/aspecto.ts": {
-    "mtime": 1796406000.5992208,
-    "seen": 1796407867.9018054,
-    "ast_hash": "cf01991a7190885619fd1f9695acaba3",
+    "mtime": 1796561874.2677262,
+    "seen": 1796562389.9462774,
+    "ast_hash": "f627213d5b480df71c93a7bfb5e996ba",
     "semantic_hash": ""
   },
   "apps/server/src/http/cosmeticos.ts": {
@@ -5496,9 +5496,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/persistencia/esquema/cosmeticos.ts": {
-    "mtime": 1796364167.683772,
-    "seen": 1796407867.904618,
-    "ast_hash": "cd435bab0ab0470657fafb96704bf893",
+    "mtime": 1796561853.6737041,
+    "seen": 1796562389.948858,
+    "ast_hash": "675326ba1877124fa5b8e40f25f98f76",
     "semantic_hash": ""
   },
   "apps/server/src/persistencia/repos/cosmeticos.ts": {
@@ -5508,15 +5508,15 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/aspecto.test.ts": {
-    "mtime": 1796408921.2107694,
-    "seen": 1796426766.906422,
-    "ast_hash": "830eb6784a78339a5d521629db8e0483",
+    "mtime": 1796562273.140309,
+    "seen": 1796562389.9543014,
+    "ast_hash": "2d9628c3aab0bbfddc84c17642b3cc6f",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/cosmeticos.test.ts": {
-    "mtime": 1796406365.1838057,
-    "seen": 1796407867.91255,
-    "ast_hash": "cb99caa0702acfad6778f4b4d5a7584f",
+    "mtime": 1796562273.1399472,
+    "seen": 1796562389.955305,
+    "ast_hash": "11f2cac5d9167f8bcfeec04bb34e085e",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/escudo-partida.test.ts": {
@@ -5538,15 +5538,15 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/SelectorEscudo.tsx": {
-    "mtime": 1794550600.0903842,
-    "seen": 1796252620.8477101,
-    "ast_hash": "e453d81958ef3b0fc53beeac82bc416b",
+    "mtime": 1796561930.0751925,
+    "seen": 1796562389.9728029,
+    "ast_hash": "00c6ceee551c837814861841986b4ac6",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/SelectorSobre.tsx": {
-    "mtime": 1795154545.1812878,
-    "seen": 1796252620.847715,
-    "ast_hash": "f8e566f2e6a220a784e157197ca9dc6f",
+    "mtime": 1796562496.7890081,
+    "seen": 1796563787.728772,
+    "ast_hash": "288b75b55eb7b310b6c47eab96ed3794",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/SobreDecorativo.tsx": {
@@ -5556,9 +5556,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/TiendaCosmeticos.tsx": {
-    "mtime": 1796406291.3609939,
-    "seen": 1796407867.9309092,
-    "ast_hash": "4063bb60d1083e8da5936f0a1d17f361",
+    "mtime": 1796561979.5727687,
+    "seen": 1796562389.9737258,
+    "ast_hash": "1e9e6e58ee49e7593935b6dd350a22ca",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/arte/rasgadura.ts": {
@@ -5586,9 +5586,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/cosmeticos.spec.ts": {
-    "mtime": 1796407009.9533067,
-    "seen": 1796407867.940647,
-    "ast_hash": "f824d1fd6592dcbf55c8497246eda9d3",
+    "mtime": 1796562595.3879616,
+    "seen": 1796563787.7400222,
+    "ast_hash": "8d8db357784b845848513adfdbd1e2bc",
     "semantic_hash": ""
   },
   "apps/web/tests/unit/chapa.test.ts": {
@@ -5598,15 +5598,15 @@
     "semantic_hash": ""
   },
   "apps/web/tests/unit/rasgadura.test.ts": {
-    "mtime": 1795154545.1935766,
-    "seen": 1796252620.8479428,
-    "ast_hash": "bf8b2518aa96f8d71fa0ab1690dae858",
+    "mtime": 1796562029.5626912,
+    "seen": 1796562389.9910457,
+    "ast_hash": "403327aaf993681b8393ff6808ac66ec",
     "semantic_hash": ""
   },
   "data/cosmeticos.json": {
-    "mtime": 1796405962.242013,
-    "seen": 1796407867.9484887,
-    "ast_hash": "1d83381abe3731ad0d1237e3c84dc295",
+    "mtime": 1796561783.517949,
+    "seen": 1796562389.9923909,
+    "ast_hash": "1145aaaafe8a0af87fbfb1a1013f8dcb",
     "semantic_hash": ""
   },
   "packages/domain/src/catalogo/identidad.ts": {
@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "packages/domain/src/cosmeticos/carrusel.ts": {
-    "mtime": 1793872140.003056,
-    "seen": 1796252620.848022,
-    "ast_hash": "89c744febd6322e53003f5f1b0646bb8",
+    "mtime": 1796561819.0760837,
+    "seen": 1796562389.9970238,
+    "ast_hash": "000beaf1d870bbc835d262584671f914",
     "semantic_hash": ""
   },
   "packages/domain/src/cosmeticos/escudos.ts": {
@@ -5634,9 +5634,9 @@
     "semantic_hash": ""
   },
   "packages/domain/src/cosmeticos/tipos.ts": {
-    "mtime": 1796364186.1999118,
-    "seen": 1796407867.9531868,
-    "ast_hash": "730f0bbef4426765dab8a1c6ba1c78b5",
+    "mtime": 1796491686.1411178,
+    "seen": 1796491863.9731686,
+    "ast_hash": "2858f1c494e020e2dde8b14e36fd6007",
     "semantic_hash": ""
   },
   "packages/domain/tests/catalogo/identidad.test.ts": {
@@ -5646,9 +5646,9 @@
     "semantic_hash": ""
   },
   "packages/domain/tests/cosmeticos/carrusel.test.ts": {
-    "mtime": 1793872141.679672,
-    "seen": 1796252620.8481054,
-    "ast_hash": "cb33f4ad60cbecb054c37b4a2ed1991f",
+    "mtime": 1796561826.8023894,
+    "seen": 1796562390.0047176,
+    "ast_hash": "0bb442e4c2339f7389b1ec60dadee064",
     "semantic_hash": ""
   },
   "packages/domain/tests/cosmeticos/escudos.test.ts": {
@@ -5658,15 +5658,15 @@
     "semantic_hash": ""
   },
   "packages/protocol/src/http/cosmeticos.ts": {
-    "mtime": 1796406000.598011,
-    "seen": 1796407867.9783125,
-    "ast_hash": "b3cb0692d8fb2174609f15b545104120",
+    "mtime": 1796561845.8381426,
+    "seen": 1796562390.023948,
+    "ast_hash": "79ccd2889f85fae52d2fe823219edb5a",
     "semantic_hash": ""
   },
   "tools/fixtures/src/cosmeticos.ts": {
-    "mtime": 1796405896.6363919,
-    "seen": 1796407867.9879825,
-    "ast_hash": "62bffd0e95b59f8479b248f5ec3f2896",
+    "mtime": 1796562163.1709876,
+    "seen": 1796562390.032303,
+    "ast_hash": "7c1802af3372c1109eb79c21590bc97e",
     "semantic_hash": ""
   },
   "specs/011-rework-tienda/checklists/requirements.md": {
@@ -7991,342 +7991,6 @@
     "ast_hash": "40a690e05668c89c25cc44ac5361c0fc",
     "semantic_hash": ""
   },
-  "apps/web/public/cosmeticos/sobres/sobre-1-mini.webp": {
-    "mtime": 1793872204.6,
-    "seen": 1796252620.850813,
-    "ast_hash": "f84cb6d63b955cb12a31b6ab33686b27",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-1.webp": {
-    "mtime": 1793872204.517,
-    "seen": 1796252620.850815,
-    "ast_hash": "f10510a51355c6b06a193ba2b3edf931",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-10-mini.webp": {
-    "mtime": 1793872207.441,
-    "seen": 1796252620.8508165,
-    "ast_hash": "f6859cc20ed6c2da6b020297e91158b6",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-10.webp": {
-    "mtime": 1793872207.339,
-    "seen": 1796252620.8508182,
-    "ast_hash": "f64cc29006d4dd972ccc2f5d14072023",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-11-mini.webp": {
-    "mtime": 1793872207.796,
-    "seen": 1796252620.8508196,
-    "ast_hash": "cba1e934543170096b528d20d1cd7513",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-11.webp": {
-    "mtime": 1793872207.691,
-    "seen": 1796252620.850821,
-    "ast_hash": "991682256d1beadaccbed7363166747a",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-12-mini.webp": {
-    "mtime": 1793872208.15,
-    "seen": 1796252620.850823,
-    "ast_hash": "c4a9603e5f0b3c7abf88bf42f7e35d71",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-12.webp": {
-    "mtime": 1793872208.048,
-    "seen": 1796252620.8508244,
-    "ast_hash": "94c40ac25ac3f208e63eb8192a37d7b8",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-13-mini.webp": {
-    "mtime": 1793872208.493,
-    "seen": 1796252620.850826,
-    "ast_hash": "159485b6dc2fcf2eff12e8771dcc29f5",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-13.webp": {
-    "mtime": 1793872208.396,
-    "seen": 1796252620.8508277,
-    "ast_hash": "98f97be9ee93e4d47a95a26fb0e410ab",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-14-mini.webp": {
-    "mtime": 1793872208.843,
-    "seen": 1796252620.8508294,
-    "ast_hash": "ae7987691c8a10b6fc13b0395896aeae",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-14.webp": {
-    "mtime": 1793872208.742,
-    "seen": 1796252620.850831,
-    "ast_hash": "bb5283cbd178fdc9b4b1f690a216ec46",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-15-mini.webp": {
-    "mtime": 1793872209.194,
-    "seen": 1796252620.8508327,
-    "ast_hash": "91b7f9ff6070c001c5976a6378383cb0",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-15.webp": {
-    "mtime": 1793872209.096,
-    "seen": 1796252620.8508341,
-    "ast_hash": "3fb3599b5b930b1945037788464a667f",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-16-mini.webp": {
-    "mtime": 1793872209.55,
-    "seen": 1796252620.8508358,
-    "ast_hash": "841b4f2f16638d4fe99dd1c1a6306808",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-16.webp": {
-    "mtime": 1793872209.452,
-    "seen": 1796252620.8508372,
-    "ast_hash": "54b6ea0922aa23299ecf3fdde0d89b1a",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-17-mini.webp": {
-    "mtime": 1793872209.877,
-    "seen": 1796252620.850839,
-    "ast_hash": "b231dffd1c8b515174d72ded45caac4d",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-17.webp": {
-    "mtime": 1793872209.78,
-    "seen": 1796252620.8508403,
-    "ast_hash": "d8b7bcc501dfeed14c381828b7e5ee2f",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-18-mini.webp": {
-    "mtime": 1793872210.193,
-    "seen": 1796252620.850842,
-    "ast_hash": "23fe5ebb45644f2ae8d12082482e35fa",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-18.webp": {
-    "mtime": 1793872210.096,
-    "seen": 1796252620.8508434,
-    "ast_hash": "9b4490a86e5e3831db259626999723b7",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-19-mini.webp": {
-    "mtime": 1793872210.517,
-    "seen": 1796252620.850845,
-    "ast_hash": "0c6bda908fa75a3988979550a0d6ec0d",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-19.webp": {
-    "mtime": 1793872210.418,
-    "seen": 1796252620.8508468,
-    "ast_hash": "bf0bc3ccebaca994dae1a306e7c9d31a",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-2-mini.webp": {
-    "mtime": 1793872204.923,
-    "seen": 1796252620.8508484,
-    "ast_hash": "2536c000d758a5901a8e9e876f0bd310",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-2.webp": {
-    "mtime": 1793872204.824,
-    "seen": 1796252620.85085,
-    "ast_hash": "ada12f7648d7c05e5175313ff3d3a98c",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-20-mini.webp": {
-    "mtime": 1793872210.874,
-    "seen": 1796252620.8508515,
-    "ast_hash": "a9947765c33b611279a46cd4e193b89f",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-20.webp": {
-    "mtime": 1793872210.768,
-    "seen": 1796252620.8508532,
-    "ast_hash": "9ca015e8f1bf9d3632b1b23f4b631546",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-21-mini.webp": {
-    "mtime": 1793872211.203,
-    "seen": 1796252620.8508546,
-    "ast_hash": "e59ebc6d6341694792db3476ac4e73fe",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-21.webp": {
-    "mtime": 1793872211.114,
-    "seen": 1796252620.8508563,
-    "ast_hash": "4061c2c95912c2e57af574556cf676c3",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-22-mini.webp": {
-    "mtime": 1793872211.564,
-    "seen": 1796252620.850858,
-    "ast_hash": "c25b4831e1e6e3f931b6af410166dac7",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-22.webp": {
-    "mtime": 1793872211.468,
-    "seen": 1796252620.8508599,
-    "ast_hash": "cce1dd087f2557d69a195f9e93d8f373",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-23-mini.webp": {
-    "mtime": 1793872211.851,
-    "seen": 1796252620.8508613,
-    "ast_hash": "323c5ee5d7c1c57cf89b01e2537c32dd",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-23.webp": {
-    "mtime": 1793872211.764,
-    "seen": 1796252620.8508625,
-    "ast_hash": "e8ce6d301d8ecfd05d682f25ca1428fc",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-24-mini.webp": {
-    "mtime": 1793872212.197,
-    "seen": 1796252620.8508644,
-    "ast_hash": "58ad3e9616eb2c577604147cac3c4b46",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-24.webp": {
-    "mtime": 1793872212.098,
-    "seen": 1796252620.8508658,
-    "ast_hash": "bcc85bd467cdef4e51dedfb11763a369",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-3-mini.webp": {
-    "mtime": 1793872205.225,
-    "seen": 1796252620.8508832,
-    "ast_hash": "7661f1c01ed848206e5e9cef0680d59e",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-3.webp": {
-    "mtime": 1793872205.136,
-    "seen": 1796252620.8508852,
-    "ast_hash": "51a0e7d45cc8739a4ba6850ab63c3278",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-4-mini.webp": {
-    "mtime": 1793872205.529,
-    "seen": 1796252620.8509004,
-    "ast_hash": "94100b314dd5df44f976bbc1dc087073",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-4.webp": {
-    "mtime": 1793872205.437,
-    "seen": 1796252620.850902,
-    "ast_hash": "ab2e955d62d92d6cf25d9747d5d87cec",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-5-mini.webp": {
-    "mtime": 1793872205.85,
-    "seen": 1796252620.8509035,
-    "ast_hash": "92e7b81d3e438d4445f08cca52d263d9",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-5.webp": {
-    "mtime": 1793872205.756,
-    "seen": 1796252620.8509052,
-    "ast_hash": "26f408ce275fb13c422dd8c0863ad477",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-6-mini.webp": {
-    "mtime": 1793872206.202,
-    "seen": 1796252620.8509066,
-    "ast_hash": "ae38d659d15c9ada27ce045b0451dd72",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-6.webp": {
-    "mtime": 1793872206.106,
-    "seen": 1796252620.850908,
-    "ast_hash": "151b13c75c6cf290ab7f5c9749471e2b",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-7-mini.webp": {
-    "mtime": 1793872206.565,
-    "seen": 1796252620.85091,
-    "ast_hash": "4e8019d81f32d249546fbde877ba1b8b",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-7.webp": {
-    "mtime": 1793872206.464,
-    "seen": 1796252620.8509114,
-    "ast_hash": "7cf101730f21301de0b76b1fdf105a91",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-8-mini.webp": {
-    "mtime": 1793872206.804,
-    "seen": 1796252620.8509133,
-    "ast_hash": "ce3b1b41d261fd904c63e4a92dcbde5e",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-8.webp": {
-    "mtime": 1793872206.728,
-    "seen": 1796252620.8509147,
-    "ast_hash": "7a3f8d2b26e706eeede2c7bf96095003",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-9-mini.webp": {
-    "mtime": 1793872207.097,
-    "seen": 1796252620.8509164,
-    "ast_hash": "d677473f10de14c748d4bec390c97ce9",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-9.webp": {
-    "mtime": 1793872207.005,
-    "seen": 1796252620.8509178,
-    "ast_hash": "efbd27980044c3150da119c75a01a4d0",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-ciberpunk-mini.webp": {
-    "mtime": 1793872203.651,
-    "seen": 1796252620.8509197,
-    "ast_hash": "51ae8031146d77628d56d663f21d8f0e",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-ciberpunk.webp": {
-    "mtime": 1793872203.559,
-    "seen": 1796252620.8509212,
-    "ast_hash": "0b5d5825f7eb2c485c5ce10116e3e609",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-cubismo-mini.webp": {
-    "mtime": 1793872202.703,
-    "seen": 1796252620.8509233,
-    "ast_hash": "94a15b01368459cd9210332b60136fbf",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-cubismo.webp": {
-    "mtime": 1793872202.61,
-    "seen": 1796252620.8509247,
-    "ast_hash": "7915955de4c3e5b9f9675f09a25cd308",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-futbol-chibi-mini.webp": {
-    "mtime": 1793872203.982,
-    "seen": 1796252620.8509264,
-    "ast_hash": "f0b30c341e14930a45e6e7adb6a52348",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-futbol-chibi.webp": {
-    "mtime": 1793872203.893,
-    "seen": 1796252620.850928,
-    "ast_hash": "992b0f6549f4bf54bc003445274ea858",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-motivos-marinos-mini.webp": {
-    "mtime": 1793872203.341,
-    "seen": 1796252620.8509295,
-    "ast_hash": "ab54b4d73e232df7b5ee362fc76ae262",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-motivos-marinos.webp": {
-    "mtime": 1793872203.24,
-    "seen": 1796252620.8509312,
-    "ast_hash": "9cf61d280ef2d948ee200247cf9fcc3d",
-    "semantic_hash": ""
-  },
   "apps/web/public/cosmeticos/sobres/sobre-synthwave-mini.webp": {
     "mtime": 1793872203.007,
     "seen": 1796252620.8509328,
@@ -8337,18 +8001,6 @@
     "mtime": 1793872202.913,
     "seen": 1796252620.8509343,
     "ast_hash": "a489e461dce5209084ced4c780d3e808",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-tinta-y-trama-mini.webp": {
-    "mtime": 1793872204.3,
-    "seen": 1796252620.8509357,
-    "ast_hash": "00afca4922e4856912b0ee6c08c0f8f3",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-tinta-y-trama.webp": {
-    "mtime": 1793872204.212,
-    "seen": 1796252620.8509376,
-    "ast_hash": "782c37cab5f3287970f72e947527efcf",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/bajas-pendientes.test.ts": {
@@ -8388,9 +8040,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/SelectorCelebracion.tsx": {
-    "mtime": 1796364485.933452,
-    "seen": 1796407867.9299364,
-    "ast_hash": "49059b4f31d4ae4db08a1fcf4143aae5",
+    "mtime": 1796561930.0760834,
+    "seen": 1796562389.9728003,
+    "ast_hash": "cb15e1e8dd965510fbf80bae487ded1b",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/SelectorModoIncidencias.tsx": {
@@ -8490,9 +8142,9 @@
     "semantic_hash": ""
   },
   "packages/domain/src/cosmeticos/celebraciones.ts": {
-    "mtime": 1796405822.9306512,
-    "seen": 1796407867.9530437,
-    "ast_hash": "4398810c47955b2a1e2aac86dc2b0d70",
+    "mtime": 1796491686.1395874,
+    "seen": 1796491863.9723413,
+    "ast_hash": "b79c789436d10b98d2724330ea50b499",
     "semantic_hash": ""
   },
   "packages/domain/src/equipo/bajas.ts": {
@@ -11364,9 +11016,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/unit/detalleExpansion.test.ts": {
-    "mtime": 1795154545.1925764,
-    "seen": 1796252620.8479228,
-    "ast_hash": "6078af807380d4ee5944d057b62af7be",
+    "mtime": 1796562163.0552218,
+    "seen": 1796562389.9896355,
+    "ast_hash": "eacbdf19d981f9f444ed78e6bae902b2",
     "semantic_hash": ""
   },
   "apps/web/tests/unit/fragmentos.test.ts": {
@@ -11376,15 +11028,15 @@
     "semantic_hash": ""
   },
   "data/expansiones-reales.json": {
-    "mtime": 1796406724.65933,
-    "seen": 1796407867.948491,
-    "ast_hash": "16d52930d72472122fc00449dc4aceb5",
+    "mtime": 1796491686.1383154,
+    "seen": 1796491863.9588528,
+    "ast_hash": "06228db2b227599033aa62aa9f51b21b",
     "semantic_hash": ""
   },
   "packages/domain/tests/catalogo/datos016.test.ts": {
-    "mtime": 1795154545.3897848,
-    "seen": 1796252620.8480933,
-    "ast_hash": "19fc7ae1b499ed280bce9105bf5de6f7",
+    "mtime": 1796562029.5666525,
+    "seen": 1796562390.0035026,
+    "ast_hash": "c2b70b61b7df47e37b0cc016d677406d",
     "semantic_hash": ""
   },
   "specs/016-expansiones-reales/fuentes/jugadores_expansionA.json": {
@@ -11502,9 +11154,9 @@
     "semantic_hash": ""
   },
   "specs/016-expansiones-reales/sumario.md": {
-    "mtime": 1796406753.5992355,
-    "seen": 1796407868.0548756,
-    "ast_hash": "0831c7419e40732907a260e2db3c0e14",
+    "mtime": 1796491686.142562,
+    "seen": 1796491864.4816782,
+    "ast_hash": "7f9f2c4fa8d8a2df15b255223cf8ca0e",
     "semantic_hash": ""
   },
   "specs/016-expansiones-reales/tasks.md": {
@@ -12707,114 +12359,6 @@
     "ast_hash": "632d3ca1a736814633ae3721885f5abe",
     "semantic_hash": ""
   },
-  "apps/web/public/cosmeticos/sobres/sobre-25-mini.webp": {
-    "mtime": 1795154545.1550677,
-    "seen": 1796252620.8508675,
-    "ast_hash": "7314d885fc0e3f4c820446a4d34f6434",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-25.webp": {
-    "mtime": 1795154545.1550677,
-    "seen": 1796252620.850869,
-    "ast_hash": "c0d2eb32eaa41172a7a7b8f445a7ed8e",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-26-mini.webp": {
-    "mtime": 1795154545.15607,
-    "seen": 1796252620.8508708,
-    "ast_hash": "3124f6699b2583ccfb499ef1d31d1427",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-26.webp": {
-    "mtime": 1795154545.15607,
-    "seen": 1796252620.8508723,
-    "ast_hash": "37bb488f87fc4e704329d8b2f5277965",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-27-mini.webp": {
-    "mtime": 1795154545.1570675,
-    "seen": 1796252620.850874,
-    "ast_hash": "e4b57bc57ab20642b4852ef40ce5c4c7",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-27.webp": {
-    "mtime": 1795154545.1570675,
-    "seen": 1796252620.8508756,
-    "ast_hash": "ebb63340d95a0ef9bbcc840b2891fdf6",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-28-mini.webp": {
-    "mtime": 1795154545.1580672,
-    "seen": 1796252620.8508773,
-    "ast_hash": "75538dddf31f0a940be69e0668b43c33",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-28.webp": {
-    "mtime": 1795154545.1580672,
-    "seen": 1796252620.8508787,
-    "ast_hash": "aaef9e95afb33e448d9ed3033acb5c24",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-29-mini.webp": {
-    "mtime": 1795154545.1590679,
-    "seen": 1796252620.8508801,
-    "ast_hash": "e4af59cf47155f2a37c1d0198e1a0fab",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-29.webp": {
-    "mtime": 1795154545.160142,
-    "seen": 1796252620.8508818,
-    "ast_hash": "3ebf661560c256e4fe5fa56f6ca83e9b",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-30-mini.webp": {
-    "mtime": 1795154545.160142,
-    "seen": 1796252620.8508868,
-    "ast_hash": "fe572f1be55f5b192241a705ac3a3113",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-30.webp": {
-    "mtime": 1795154545.1611423,
-    "seen": 1796252620.8508885,
-    "ast_hash": "d1cb368120eb42bdf5049ce32980edae",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-31-mini.webp": {
-    "mtime": 1795154545.1611423,
-    "seen": 1796252620.8508904,
-    "ast_hash": "b56bf2c4f7a65ee0b173dda64d4f5633",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-31.webp": {
-    "mtime": 1795154545.1621418,
-    "seen": 1796252620.850892,
-    "ast_hash": "0bb778133acf2447ff96793e53e05729",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-32-mini.webp": {
-    "mtime": 1795154545.1621418,
-    "seen": 1796252620.8508937,
-    "ast_hash": "c079d9129ed8dd9bb400e6ce171f0fa4",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-32.webp": {
-    "mtime": 1795154545.1631415,
-    "seen": 1796252620.8508954,
-    "ast_hash": "834868eb4daca1c4894ecd75933f0f25",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-33-mini.webp": {
-    "mtime": 1795154545.1631415,
-    "seen": 1796252620.8508968,
-    "ast_hash": "d927333431989ed2e79c92b626a835be",
-    "semantic_hash": ""
-  },
-  "apps/web/public/cosmeticos/sobres/sobre-33.webp": {
-    "mtime": 1795154545.1641417,
-    "seen": 1796252620.8508987,
-    "ast_hash": "bd96ee95c0392a46178ccf06d014c8ed",
-    "semantic_hash": ""
-  },
   "apps/web/public/expansiones/estrellas-fulgurantes/cartel.webp": {
     "mtime": 1795154545.165142,
     "seen": 1796252620.850939,
@@ -13566,9 +13110,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/cosmeticos-carta-campo.test.ts": {
-    "mtime": 1796406365.2073684,
-    "seen": 1796407867.9125469,
-    "ast_hash": "0bb472f23a978e782c9818183b58c434",
+    "mtime": 1796562064.9358206,
+    "seen": 1796562389.9553025,
+    "ast_hash": "4c0e9c2aeec0ad41a137754f1027e8e5",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/expulsar.test.ts": {
@@ -13584,8 +13128,8 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/plazos-inactividad.test.ts": {
-    "mtime": 1796408921.2112763,
-    "seen": 1796426766.9191084,
+    "mtime": 1796563755.1971173,
+    "seen": 1796563787.71381,
     "ast_hash": "48a16d50cbc9a4c31cc02cdb2d067ba0",
     "semantic_hash": ""
   },
@@ -13632,9 +13176,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/SelectorCartaCampo.tsx": {
-    "mtime": 1796406321.29744,
-    "seen": 1796407867.929933,
-    "ast_hash": "576d6aa9d93471ccd1afe1ff80e21df6",
+    "mtime": 1796561930.0751925,
+    "seen": 1796562389.9727974,
+    "ast_hash": "b208b4650f06c8e3751e52d172b91cf5",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/TablaCopias.tsx": {
@@ -13644,9 +13188,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/aspectoCosmetico.ts": {
-    "mtime": 1796406147.8307488,
-    "seen": 1796407867.9318197,
-    "ast_hash": "2f5e484da9e32dffa1d64b30e8589050",
+    "mtime": 1796561954.6987212,
+    "seen": 1796562389.9744709,
+    "ast_hash": "fa12814a3ffbcca8b21e5edf00526714",
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/BuscarTorneos.tsx": {
@@ -13680,9 +13224,9 @@
     "semantic_hash": ""
   },
   "packages/domain/src/cosmeticos/cesped.ts": {
-    "mtime": 1796405929.035087,
-    "seen": 1796407867.9530473,
-    "ast_hash": "9ab246df083be501560ecaa7a8cc50cb",
+    "mtime": 1796491686.139882,
+    "seen": 1796491863.972352,
+    "ast_hash": "f7c343ec9b51d903dc0a9aeab7787a8e",
     "semantic_hash": ""
   },
   "packages/domain/src/economia/recompensa.ts": {
@@ -13728,9 +13272,9 @@
     "semantic_hash": ""
   },
   "packages/domain/tests/cosmeticos/cesped.test.ts": {
-    "mtime": 1796405916.4871683,
-    "seen": 1796407867.9595551,
-    "ast_hash": "caeb3403ddaeb8a9164048846fb042ab",
+    "mtime": 1796491686.1411178,
+    "seen": 1796491863.9919066,
+    "ast_hash": "24d8c0ff4dc131a49784a3eea0717a8f",
     "semantic_hash": ""
   },
   "packages/domain/tests/economia/bote.test.ts": {
@@ -13818,9 +13362,9 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/data-model.md": {
-    "mtime": 1796363931.244585,
-    "seen": 1796407868.0576577,
-    "ast_hash": "df29cc5182aa59c1dd4a4ba35ee089a6",
+    "mtime": 1796491727.98901,
+    "seen": 1796491864.4882867,
+    "ast_hash": "02aa94be3b577b42458afe7486bcf3e0",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/plan.md": {
@@ -13854,9 +13398,9 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/tasks.md": {
-    "mtime": 1796407254.88583,
-    "seen": 1796407868.0576692,
-    "ast_hash": "cf88111ed9145eed69f0ae54308e8738",
+    "mtime": 1796562339.9371483,
+    "seen": 1796562390.088755,
+    "ast_hash": "114ae9dce54fad64c90981bc3cd7a762",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/viabilidad-apuestas-streaming.md": {
@@ -13865,58 +13409,2212 @@
     "ast_hash": "bd34c0a1fb22f8b9c564a3fb4d2585e1",
     "semantic_hash": ""
   },
-  "apps/web/public/cosmeticos/cespedes/cesped-ajedrez.svg": {
-    "mtime": 1796405962.238978,
-    "seen": 1796407868.189882,
-    "ast_hash": "2236bda03d9c6526ab5a07813c53f5c5",
+  "data/identidad-generica.json": {
+    "mtime": 1796490725.3511567,
+    "seen": 1796491863.958858,
+    "ast_hash": "18d557fb20059130965a56f7aa152abd",
     "semantic_hash": ""
   },
-  "apps/web/public/cosmeticos/cespedes/cesped-azul.svg": {
-    "mtime": 1796405962.2399774,
-    "seen": 1796407868.1898875,
-    "ast_hash": "485ed1a248b85f5aadf66b132ae484d1",
+  "tools/fixtures/src/identidadGenerica.ts": {
+    "mtime": 1796490783.8422394,
+    "seen": 1796491864.0525558,
+    "ast_hash": "0c86eb0ba3a8ba4372af089a587f3736",
     "semantic_hash": ""
   },
-  "apps/web/public/cosmeticos/cespedes/cesped-noche.svg": {
-    "mtime": 1796405962.238978,
-    "seen": 1796407868.189891,
-    "ast_hash": "38d3b2d3b1742b7dd66dd0818021b803",
+  "tools/fixtures/tests/identidadGenerica.test.ts": {
+    "mtime": 1796490916.5820773,
+    "seen": 1796491864.0548155,
+    "ast_hash": "a290f0b934c640a0889b907980a37ff0",
     "semantic_hash": ""
   },
-  "apps/web/public/cosmeticos/dorsos/dorso-ajedrez-granate.svg": {
-    "mtime": 1796405962.2359781,
-    "seen": 1796407868.1898947,
-    "ast_hash": "494134696efc351c1ebfde429fab9861",
+  "apps/web/public/cartas/fondos-alternativos/generico-1.webp": {
+    "mtime": 1796490813.442,
+    "seen": 1796491864.5016453,
+    "ast_hash": "4699ab1f71c060051cdb84e9823e6935",
     "semantic_hash": ""
   },
-  "apps/web/public/cosmeticos/dorsos/dorso-rayas-lima.svg": {
-    "mtime": 1796405962.2349744,
-    "seen": 1796407868.1898987,
-    "ast_hash": "6e3888498617e739607e20bc7a9e7574",
+  "apps/web/public/cartas/fondos-alternativos/generico-10.webp": {
+    "mtime": 1796490813.754,
+    "seen": 1796491864.5016527,
+    "ast_hash": "f0292a77d2cc4a2c92cab566d331ccc1",
     "semantic_hash": ""
   },
-  "apps/web/public/cosmeticos/dorsos/dorso-rombos-azules.svg": {
-    "mtime": 1796405962.235741,
-    "seen": 1796407868.189902,
-    "ast_hash": "a10ea6fa377ef497eb361a9e32acbb1a",
+  "apps/web/public/cartas/fondos-alternativos/generico-11.webp": {
+    "mtime": 1796490814.221,
+    "seen": 1796491864.5016582,
+    "ast_hash": "4d515f69d349e7242c5e2792d87e877e",
     "semantic_hash": ""
   },
-  "apps/web/public/cosmeticos/marcos/marco-neon.svg": {
-    "mtime": 1796405962.2379775,
-    "seen": 1796407868.2073152,
-    "ast_hash": "dec3b811540298be6f71d7bcb01474dd",
+  "apps/web/public/cartas/fondos-alternativos/generico-12.webp": {
+    "mtime": 1796490814.654,
+    "seen": 1796491864.501662,
+    "ast_hash": "097164853ff9d1c2252d81432a45f52c",
     "semantic_hash": ""
   },
-  "apps/web/public/cosmeticos/marcos/marco-oro-liso.svg": {
-    "mtime": 1796405962.2379775,
-    "seen": 1796407868.2073197,
-    "ast_hash": "b5e9f6613b6b18d68e6f236c55e6b000",
+  "apps/web/public/cartas/fondos-alternativos/generico-13.webp": {
+    "mtime": 1796490815.311,
+    "seen": 1796491864.5016665,
+    "ast_hash": "b984d381fc0f7d9a600440bb8b38b0d2",
     "semantic_hash": ""
   },
-  "apps/web/public/cosmeticos/marcos/marco-plata-doble.svg": {
-    "mtime": 1796405962.2379775,
-    "seen": 1796407868.2073224,
-    "ast_hash": "ca391c2e788a606a55f8b4480fc25ece",
+  "apps/web/public/cartas/fondos-alternativos/generico-14.webp": {
+    "mtime": 1796490815.825,
+    "seen": 1796491864.5016713,
+    "ast_hash": "a13faab1d4331a2a77676ec3d9fe29cc",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-15.webp": {
+    "mtime": 1796490816.549,
+    "seen": 1796491864.5016754,
+    "ast_hash": "3eac9f188d0bfa26a4c51a2807c0d872",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-16.webp": {
+    "mtime": 1796490817.194,
+    "seen": 1796491864.5016801,
+    "ast_hash": "6d580052507db925b1c2753a37a78d5c",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-17.webp": {
+    "mtime": 1796490817.685,
+    "seen": 1796491864.501685,
+    "ast_hash": "1101424f21d846e13c4b7419edf0efdf",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-18.webp": {
+    "mtime": 1796490818.504,
+    "seen": 1796491864.5016892,
+    "ast_hash": "d8da0012edcaeba5caa3fb4b963b32a6",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-19.webp": {
+    "mtime": 1796490819.202,
+    "seen": 1796491864.501693,
+    "ast_hash": "8e37dd92c7e4234c9dc3fd8df10124a6",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-1b.webp": {
+    "mtime": 1796490819.622,
+    "seen": 1796491864.5016973,
+    "ast_hash": "4341cad7400c6bd31c938afd9bab876a",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-1c.webp": {
+    "mtime": 1796490819.963,
+    "seen": 1796491864.501703,
+    "ast_hash": "698ce380cb245b6676189681c5b1053a",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-1d.webp": {
+    "mtime": 1796490820.49,
+    "seen": 1796491864.5017066,
+    "ast_hash": "a1911500eb8125363725d782e4ffdb71",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-1e.webp": {
+    "mtime": 1796490821.207,
+    "seen": 1796491864.5017102,
+    "ast_hash": "8dfbd649b9017cccc7d115d1e3030f38",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-2.webp": {
+    "mtime": 1796490821.515,
+    "seen": 1796491864.5017145,
+    "ast_hash": "c5137a0b99bb70bd42f2bf706ff47b01",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-20.webp": {
+    "mtime": 1796490821.91,
+    "seen": 1796491864.501718,
+    "ast_hash": "f14d314025d09281a56b5b6a3577cd4e",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-21.webp": {
+    "mtime": 1796490822.48,
+    "seen": 1796491864.501722,
+    "ast_hash": "6845e56ed04e8561851c70ba27b50881",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-22.webp": {
+    "mtime": 1796490822.754,
+    "seen": 1796491864.5017254,
+    "ast_hash": "5050262c3f4b8094548a96b630f36c47",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-23.webp": {
+    "mtime": 1796490823.153,
+    "seen": 1796491864.501729,
+    "ast_hash": "e4cf72c1c2897162e939c5b1b1bfe220",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-24.webp": {
+    "mtime": 1796490823.603,
+    "seen": 1796491864.5017326,
+    "ast_hash": "8300e8e7e6a8f0859b7e9b544f780fd4",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-25.webp": {
+    "mtime": 1796490824.331,
+    "seen": 1796491864.5017378,
+    "ast_hash": "5117b00b4ce18d21bed85c89208e1dea",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-26.webp": {
+    "mtime": 1796490824.682,
+    "seen": 1796491864.5017426,
+    "ast_hash": "0fb8aafc4c89191b1900b1640b5dacbe",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-27.webp": {
+    "mtime": 1796490825.123,
+    "seen": 1796491864.5017471,
+    "ast_hash": "bff7d3b455ed47312403d512859efcc4",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-28.webp": {
+    "mtime": 1796490825.477,
+    "seen": 1796491864.501751,
+    "ast_hash": "c5bf03389edfb01d5142577489ad8854",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-29.webp": {
+    "mtime": 1796490826.123,
+    "seen": 1796491864.5017545,
+    "ast_hash": "663f071516f869b41be82eb6d58bc3b3",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-3.webp": {
+    "mtime": 1796490826.417,
+    "seen": 1796491864.501758,
+    "ast_hash": "217f50dc5d78d1b917b109af1f4d8504",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-30.webp": {
+    "mtime": 1796490827.032,
+    "seen": 1796491864.5017626,
+    "ast_hash": "30b76df743b888b88d10415a341252c2",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-31.webp": {
+    "mtime": 1796490827.505,
+    "seen": 1796491864.5017662,
+    "ast_hash": "c73a24dea6f848e952fa18ec265cd728",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-32.webp": {
+    "mtime": 1796490828.215,
+    "seen": 1796491864.5017707,
+    "ast_hash": "d4ede6590cd2c92822ef49f2ff4f500a",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-33.webp": {
+    "mtime": 1796490828.653,
+    "seen": 1796491864.5017748,
+    "ast_hash": "f8cc3fb13e9496061560a9505ddb9ac3",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-33b.webp": {
+    "mtime": 1796490829.151,
+    "seen": 1796491864.5017784,
+    "ast_hash": "97d404a2fd98609fbad69bd2262d2828",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-34.webp": {
+    "mtime": 1796490829.566,
+    "seen": 1796491864.501782,
+    "ast_hash": "cf4b9d19ef948575607fca26bc54cd8f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-35.webp": {
+    "mtime": 1796490830.166,
+    "seen": 1796491864.5017855,
+    "ast_hash": "74941352c3f3bc9402ea860a054a1bb1",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-36.webp": {
+    "mtime": 1796490830.597,
+    "seen": 1796491864.501789,
+    "ast_hash": "17230a94e6ec631b986487fa89d70cba",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-37.webp": {
+    "mtime": 1796490830.826,
+    "seen": 1796491864.5017927,
+    "ast_hash": "4e476b37a2ce1cc44982c37f7f582518",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-37b.webp": {
+    "mtime": 1796490831.148,
+    "seen": 1796491864.5017967,
+    "ast_hash": "96fdb23b8c15dc0d8cfd8bd212449214",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-37c.webp": {
+    "mtime": 1796490831.412,
+    "seen": 1796491864.5018003,
+    "ast_hash": "4d3a45fdd60f6e0339c00a77ee644a75",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-38.webp": {
+    "mtime": 1796490831.657,
+    "seen": 1796491864.5018036,
+    "ast_hash": "b41877dcaf876ca4b6f131ed9861edb8",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-38b.webp": {
+    "mtime": 1796490832.098,
+    "seen": 1796491864.5018072,
+    "ast_hash": "56e26964a3785de378bdde8067b0b33c",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-39.webp": {
+    "mtime": 1796490832.411,
+    "seen": 1796491864.5018106,
+    "ast_hash": "f5dc2e5f64fc3126ea521a39882ec13a",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-39b.webp": {
+    "mtime": 1796490833.073,
+    "seen": 1796491864.5018141,
+    "ast_hash": "059f8c3488fe0d049d589c8ffe151612",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-39c.webp": {
+    "mtime": 1796490833.591,
+    "seen": 1796491864.5018182,
+    "ast_hash": "f405b61670da188a7b79ad4ff22e6a3f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-4.webp": {
+    "mtime": 1796490833.927,
+    "seen": 1796491864.501822,
+    "ast_hash": "67658bdc0d2c48fb355d0738a6417d12",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-40.webp": {
+    "mtime": 1796490834.313,
+    "seen": 1796491864.501826,
+    "ast_hash": "857e052b49fd6276cd012323eaa9755f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-41.webp": {
+    "mtime": 1796490834.628,
+    "seen": 1796491864.5018299,
+    "ast_hash": "50a38851ef5874dbcfc2677530e3b269",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-41b.webp": {
+    "mtime": 1796490835.014,
+    "seen": 1796491864.5018337,
+    "ast_hash": "fda63006e81f887c9f45c1487a6c5022",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-42.webp": {
+    "mtime": 1796490835.191,
+    "seen": 1796491864.5018373,
+    "ast_hash": "3f37403d0286be40dc55c2f70a6dbd84",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-42b.webp": {
+    "mtime": 1796490835.597,
+    "seen": 1796491864.5018413,
+    "ast_hash": "64459f6ff4783b0c65fce15324d0a851",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-43.webp": {
+    "mtime": 1796490835.897,
+    "seen": 1796491864.5018454,
+    "ast_hash": "0f1791c47da90d8f244e0c49a6c24e9f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-43b.webp": {
+    "mtime": 1796490836.228,
+    "seen": 1796491864.501849,
+    "ast_hash": "1b4ec5070d4626ce63b233f9f2b3335e",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-43c.webp": {
+    "mtime": 1796490837.331,
+    "seen": 1796491864.5018525,
+    "ast_hash": "95c1d6a7277a9f07d0c9075ed00d3be5",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-44.webp": {
+    "mtime": 1796490837.693,
+    "seen": 1796491864.5018559,
+    "ast_hash": "0318c32f8ecce21f8ff64da288b238fe",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-45.webp": {
+    "mtime": 1796490838.045,
+    "seen": 1796491864.5018601,
+    "ast_hash": "e313dafe0f53df206f157178af218cd9",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-46.webp": {
+    "mtime": 1796490838.423,
+    "seen": 1796491864.5018642,
+    "ast_hash": "3b8f78d47d9822387a0686fc9115125c",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-47.webp": {
+    "mtime": 1796490838.981,
+    "seen": 1796491864.5018678,
+    "ast_hash": "7ac06e5721d2e400701b5b4b8e6db102",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-48.webp": {
+    "mtime": 1796490839.29,
+    "seen": 1796491864.501872,
+    "ast_hash": "f3320b07b93c3368d6588dbe44a35a8c",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-49.webp": {
+    "mtime": 1796490839.99,
+    "seen": 1796491864.5018766,
+    "ast_hash": "4133b17d7cdac0f46957b5349908281f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-5.webp": {
+    "mtime": 1796490840.326,
+    "seen": 1796491864.5018804,
+    "ast_hash": "ccc5dc1887f43211c66271dc46fa50ef",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-50.webp": {
+    "mtime": 1796490840.714,
+    "seen": 1796491864.501884,
+    "ast_hash": "2c0e822e4430243280c11fbb14071416",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-51.webp": {
+    "mtime": 1796490841.433,
+    "seen": 1796491864.5018876,
+    "ast_hash": "69952d817d1e2404ab82715dad1d967c",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-52.webp": {
+    "mtime": 1796490841.88,
+    "seen": 1796491864.5018911,
+    "ast_hash": "356ed454e47dd3ae0ca6ca680ae87cb3",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-53.webp": {
+    "mtime": 1796490842.552,
+    "seen": 1796491864.5018947,
+    "ast_hash": "ebc37a19d9a2c0603e4d15034ae1ebc5",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-53b.webp": {
+    "mtime": 1796490843.238,
+    "seen": 1796491864.501898,
+    "ast_hash": "4dc1245b4b4d4ad42f66e66c7cf162b0",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-54.webp": {
+    "mtime": 1796490843.784,
+    "seen": 1796491864.5019016,
+    "ast_hash": "2105c97350fe2e1fa8b4a98a6439d23b",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-6.webp": {
+    "mtime": 1796490844.214,
+    "seen": 1796491864.5019052,
+    "ast_hash": "58c545418111f8a99218e0982fc596f3",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-7.webp": {
+    "mtime": 1796490844.573,
+    "seen": 1796491864.5019097,
+    "ast_hash": "c02a04afe8a8d00bcdcdf6156fd5dced",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-7b.webp": {
+    "mtime": 1796490845.295,
+    "seen": 1796491864.5019135,
+    "ast_hash": "80651b274250215e92df375b3572cabb",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-8.webp": {
+    "mtime": 1796490846.05,
+    "seen": 1796491864.501917,
+    "ast_hash": "6daf248bcc12ebc46c895df21e539b86",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/fondos-alternativos/generico-9.webp": {
+    "mtime": 1796490846.65,
+    "seen": 1796491864.5019205,
+    "ast_hash": "21709c65f2933d7978fb41cb18a4e1cb",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-1.webp": {
+    "mtime": 1796490804.888,
+    "seen": 1796491864.6997259,
+    "ast_hash": "d601cd247b40d16338e2233557c914e6",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-10.webp": {
+    "mtime": 1796490806.988,
+    "seen": 1796491864.699735,
+    "ast_hash": "88c8b1a52254e1054539774217d571a1",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-11.webp": {
+    "mtime": 1796490807.057,
+    "seen": 1796491864.6997406,
+    "ast_hash": "34c7effd738aeeac37817a3c365eed96",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-12.webp": {
+    "mtime": 1796490807.179,
+    "seen": 1796491864.6997461,
+    "ast_hash": "853b6bf67e940aeb12d2720779fd16f6",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-13.webp": {
+    "mtime": 1796490807.432,
+    "seen": 1796491864.6997504,
+    "ast_hash": "0b0f272762e5c6a54d063e9b2daafe07",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-14.webp": {
+    "mtime": 1796490807.689,
+    "seen": 1796491864.6997552,
+    "ast_hash": "33c4eef3bd3e8af7fbbdcac299839cdc",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-15.webp": {
+    "mtime": 1796490807.82,
+    "seen": 1796491864.6997614,
+    "ast_hash": "795f53f598c60f4cc20d5df2ca6c3e04",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-16.webp": {
+    "mtime": 1796490808.079,
+    "seen": 1796491864.6997666,
+    "ast_hash": "14cf0be8ea57bef00793d3e82b289507",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-17.webp": {
+    "mtime": 1796490808.315,
+    "seen": 1796491864.699772,
+    "ast_hash": "7f7f16ab307ae516de452a8c331c0eb9",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-18.webp": {
+    "mtime": 1796490808.605,
+    "seen": 1796491864.6997766,
+    "ast_hash": "97ca915ce516d23f1e96d89ef5b0d246",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-19.webp": {
+    "mtime": 1796490800.494,
+    "seen": 1796491864.699781,
+    "ast_hash": "24a9ec73fe773bfca4b94fbae9f8b4f6",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-2.webp": {
+    "mtime": 1796490805.0,
+    "seen": 1796491864.699786,
+    "ast_hash": "7d6e800a7c3969692b21c4651e489fce",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-20.webp": {
+    "mtime": 1796490800.678,
+    "seen": 1796491864.69979,
+    "ast_hash": "34fe98bd7a6d895ec723d62408f71bd8",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-21.webp": {
+    "mtime": 1796490800.867,
+    "seen": 1796491864.6997952,
+    "ast_hash": "b6815c89d1533bda75a3a37680ad87a9",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-22.webp": {
+    "mtime": 1796490801.057,
+    "seen": 1796491864.6997995,
+    "ast_hash": "eb733f62eea7d8e49b0f40d0d430c854",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-23.webp": {
+    "mtime": 1796490801.249,
+    "seen": 1796491864.6998043,
+    "ast_hash": "07a978f29b0e21bf8936d4ef3530439d",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-24.webp": {
+    "mtime": 1796490801.598,
+    "seen": 1796491864.6998093,
+    "ast_hash": "57f1ed830b592ee43f9c97e68c706ae1",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-25.webp": {
+    "mtime": 1796490801.825,
+    "seen": 1796491864.6998138,
+    "ast_hash": "f22e752358c5427fafb25f05799cd4b1",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-26.webp": {
+    "mtime": 1796490801.902,
+    "seen": 1796491864.6998205,
+    "ast_hash": "32337470b8695f0a6827d645b9f70a27",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-27.webp": {
+    "mtime": 1796490802.309,
+    "seen": 1796491864.6998255,
+    "ast_hash": "aead4b2d1a732c5acdd67ba9570961bb",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-28.webp": {
+    "mtime": 1796490802.765,
+    "seen": 1796491864.69983,
+    "ast_hash": "045cb01a5a9c8aab48e2bcf6c0a016ab",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-29.webp": {
+    "mtime": 1796490802.915,
+    "seen": 1796491864.699834,
+    "ast_hash": "b186f446f07f78ed6b64636e0e79605e",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-3.webp": {
+    "mtime": 1796490805.289,
+    "seen": 1796491864.6998389,
+    "ast_hash": "cac3bf88c636208766b2a32bb0ad4e1b",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-30.webp": {
+    "mtime": 1796490803.136,
+    "seen": 1796491864.699844,
+    "ast_hash": "607c884c8125dff2ca75ebc42e41f74d",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-31.webp": {
+    "mtime": 1796490803.429,
+    "seen": 1796491864.6998487,
+    "ast_hash": "1c60eea35b2a7223d7684b323bf05925",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-32.webp": {
+    "mtime": 1796490803.79,
+    "seen": 1796491864.6998534,
+    "ast_hash": "066dbd62a9815bc6a14ed052e92905ff",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-33.webp": {
+    "mtime": 1796490804.003,
+    "seen": 1796491864.6998575,
+    "ast_hash": "8ba1a4d6dcac379da29908828b1cc13d",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-34.webp": {
+    "mtime": 1796490804.143,
+    "seen": 1796491864.6998615,
+    "ast_hash": "4b8babc83ea72a0c619dfdcd2362b6e7",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-35.webp": {
+    "mtime": 1796490804.401,
+    "seen": 1796491864.6998665,
+    "ast_hash": "c35a09c8a9fc4e3d4963026081fe8dd4",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-36.webp": {
+    "mtime": 1796490804.708,
+    "seen": 1796491864.699871,
+    "ast_hash": "96aa08d423602019d85e5bd35df94db3",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-37.webp": {
+    "mtime": 1796490808.84,
+    "seen": 1796491864.6998754,
+    "ast_hash": "38f099ce0a4d13e333b17058df648dea",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-38.webp": {
+    "mtime": 1796490808.913,
+    "seen": 1796491864.6998806,
+    "ast_hash": "1b4afcaad62fa91cf95067c70a39fc1c",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-39.webp": {
+    "mtime": 1796490809.088,
+    "seen": 1796491864.6998854,
+    "ast_hash": "db34f526edf4c107e3f9966f73ce74b7",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-4.webp": {
+    "mtime": 1796490805.414,
+    "seen": 1796491864.6998897,
+    "ast_hash": "355d4a8ed1ac57468130700023af8e99",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-40.webp": {
+    "mtime": 1796490809.342,
+    "seen": 1796491864.6998942,
+    "ast_hash": "1419bbc166acd14cada5bfc574867d08",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-41.webp": {
+    "mtime": 1796490809.409,
+    "seen": 1796491864.6998987,
+    "ast_hash": "700032fad343c78bd06bae1f4be60e71",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-42.webp": {
+    "mtime": 1796490809.489,
+    "seen": 1796491864.6999028,
+    "ast_hash": "7262cd642a0f6fcb19d376a098ca9823",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-43.webp": {
+    "mtime": 1796490809.783,
+    "seen": 1796491864.6999066,
+    "ast_hash": "8b513b35f810c09fe3a17bd6ba51cb4e",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-44.webp": {
+    "mtime": 1796490809.999,
+    "seen": 1796491864.6999106,
+    "ast_hash": "5034efec899d7b087ac88fdfb8580da4",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-45.webp": {
+    "mtime": 1796490810.21,
+    "seen": 1796491864.6999154,
+    "ast_hash": "109af10ff3c9cf1a1ddaf8adfcead7cc",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-46.webp": {
+    "mtime": 1796490810.353,
+    "seen": 1796491864.69992,
+    "ast_hash": "0ea736251e3a9a1ccb6f399901244bac",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-47.webp": {
+    "mtime": 1796490810.686,
+    "seen": 1796491864.6999242,
+    "ast_hash": "68fb372a0d1aee3b0f007692ab0a7182",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-48.webp": {
+    "mtime": 1796490811.06,
+    "seen": 1796491864.6999283,
+    "ast_hash": "8527a02cffe20c50cae7b8b9ef6caea0",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-49.webp": {
+    "mtime": 1796490811.148,
+    "seen": 1796491864.6999319,
+    "ast_hash": "538c7a42624945a96e6bc7cc525fb7da",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-5.webp": {
+    "mtime": 1796490805.601,
+    "seen": 1796491864.699936,
+    "ast_hash": "566e0d1341d02943cc12f6400fe65d40",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-50.webp": {
+    "mtime": 1796490811.423,
+    "seen": 1796491864.6999397,
+    "ast_hash": "7a871f5691bb3433b73cfac89419c1ae",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-51.webp": {
+    "mtime": 1796490811.553,
+    "seen": 1796491864.6999438,
+    "ast_hash": "4f8b1a3c89ac50511661499b872f7de5",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-52.webp": {
+    "mtime": 1796490811.86,
+    "seen": 1796491864.699948,
+    "ast_hash": "d03fcede4a11230212ab3a3a5f6685ae",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-53.webp": {
+    "mtime": 1796490812.291,
+    "seen": 1796491864.6999521,
+    "ast_hash": "4d5e558150ad2fc429b7afc49bfdd552",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-54.webp": {
+    "mtime": 1796490812.587,
+    "seen": 1796491864.6999557,
+    "ast_hash": "a37a2ca9ad1c6aaa04d609453b7ddf8b",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-6.webp": {
+    "mtime": 1796490805.835,
+    "seen": 1796491864.6999595,
+    "ast_hash": "b0af89cb161d189ce9b60761b4d3b250",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-7.webp": {
+    "mtime": 1796490806.154,
+    "seen": 1796491864.6999633,
+    "ast_hash": "76ca58a37702204ad7e98ce64e394209",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-8.webp": {
+    "mtime": 1796490806.297,
+    "seen": 1796491864.6999674,
+    "ast_hash": "5449eb6c339fdfabde202389c5a62e76",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cartas/retratos-alternativos/generico-9.webp": {
+    "mtime": 1796490806.583,
+    "seen": 1796491864.6999729,
+    "ast_hash": "afaf74acb975fdc1e1770d9bc3ec541f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-arte-de-hilos-h.webp": {
+    "mtime": 1796490356.55,
+    "seen": 1796491864.847496,
+    "ast_hash": "931827aae8fde092d016200268007455",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-arte-de-hilos.webp": {
+    "mtime": 1796490356.081,
+    "seen": 1796491864.847499,
+    "ast_hash": "d423b75acd4c7019781e9fcbf142094f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-bauhaus-h.webp": {
+    "mtime": 1796490358.241,
+    "seen": 1796491864.8475013,
+    "ast_hash": "fd27759cd275011d9b83e9c0438110f4",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-bauhaus.webp": {
+    "mtime": 1796490357.726,
+    "seen": 1796491864.847504,
+    "ast_hash": "20ffe85edee462afaf549aad9911f250",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-clasico-h.webp": {
+    "mtime": 1796490360.322,
+    "seen": 1796491864.8475053,
+    "ast_hash": "891b5840267a2b38481bcedc61b41063",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-clasico.webp": {
+    "mtime": 1796490359.518,
+    "seen": 1796491864.8475077,
+    "ast_hash": "53e2508e853af05f735a97d525a480a9",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-corte-circular-h.webp": {
+    "mtime": 1796490362.244,
+    "seen": 1796491864.8475096,
+    "ast_hash": "b8ad12a8c905d6c55db9a09c8589187a",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-corte-circular.webp": {
+    "mtime": 1796490361.706,
+    "seen": 1796491864.8475118,
+    "ast_hash": "28bc2f02bc3d846e2b3c919f7786892a",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-cuadros-azules-h.webp": {
+    "mtime": 1796490362.968,
+    "seen": 1796491864.8475134,
+    "ast_hash": "d2bd2733040df5ae0e5d1a9a0f7f27fd",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-cuadros-azules.webp": {
+    "mtime": 1796490362.703,
+    "seen": 1796491864.847515,
+    "ast_hash": "98556c15aa8da5c37aac6cbcc6784fac",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-cuadros-rojos-h.webp": {
+    "mtime": 1796490364.809,
+    "seen": 1796491864.847517,
+    "ast_hash": "61ea46350fa03922b1f489e24d94a95b",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-cuadros-rojos.webp": {
+    "mtime": 1796490364.586,
+    "seen": 1796491864.8475194,
+    "ast_hash": "4b010cee7bba85a8245421456cb8d580",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-escarcha-h.webp": {
+    "mtime": 1796490366.361,
+    "seen": 1796491864.8475218,
+    "ast_hash": "9eb74fa41a62af82a6db6caf727c1e3a",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-escarcha.webp": {
+    "mtime": 1796490365.858,
+    "seen": 1796491864.8475242,
+    "ast_hash": "26002717358d8899a28426a163ddd52d",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-hierba-vieja-h.webp": {
+    "mtime": 1796490367.588,
+    "seen": 1796491864.8475258,
+    "ast_hash": "52ae2c7c7ffcf39072d01a57662de410",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-hierba-vieja.webp": {
+    "mtime": 1796490367.141,
+    "seen": 1796491864.8475277,
+    "ast_hash": "fe2111733d33bb56c95d43362a77e01f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-neon-h.webp": {
+    "mtime": 1796490369.603,
+    "seen": 1796491864.84753,
+    "ast_hash": "d8fedf933c3d32455f5d2c5dd3c8dc1c",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-neon-multicolor-h.webp": {
+    "mtime": 1796490368.512,
+    "seen": 1796491864.8475318,
+    "ast_hash": "f000c95cf497921758e1ce77e1cf1083",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-neon-multicolor.webp": {
+    "mtime": 1796490368.265,
+    "seen": 1796491864.847534,
+    "ast_hash": "ef452e90c0acfb30b88357cc8bda2907",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-neon.webp": {
+    "mtime": 1796490369.226,
+    "seen": 1796491864.8475356,
+    "ast_hash": "2b65343c80cf4c4d451ef366d30176bd",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-nieve-ukiyo-e-h.webp": {
+    "mtime": 1796490371.327,
+    "seen": 1796491864.8475375,
+    "ast_hash": "c8aa0ff4eeb728826542db6bb150e1c5",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-nieve-ukiyo-e.webp": {
+    "mtime": 1796490370.954,
+    "seen": 1796491864.8475397,
+    "ast_hash": "4454989aa43ced12cb4108e6c0a3e251",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-oleo-h.webp": {
+    "mtime": 1796490373.152,
+    "seen": 1796491864.8475416,
+    "ast_hash": "29eb5f2ed9aa48af9f671052af98cc7a",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-oleo.webp": {
+    "mtime": 1796490372.701,
+    "seen": 1796491864.847543,
+    "ast_hash": "8454fd80e46834510d286327d47af01e",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-original-h.webp": {
+    "mtime": 1796490374.058,
+    "seen": 1796491864.8475447,
+    "ast_hash": "192df3b9e463e3185c2a923470fe6acd",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-original.webp": {
+    "mtime": 1796490373.611,
+    "seen": 1796491864.847546,
+    "ast_hash": "1a6bee77b151d295d3bf9d0c95edc687",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-parque-h.webp": {
+    "mtime": 1796490375.882,
+    "seen": 1796491864.8475475,
+    "ast_hash": "7334efd76d9eec931631266af7166228",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-parque.webp": {
+    "mtime": 1796490375.604,
+    "seen": 1796491864.8475494,
+    "ast_hash": "f7953850396292145e324ff57dd24ba8",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-patio-del-colegio-h.webp": {
+    "mtime": 1796490377.331,
+    "seen": 1796491864.8475509,
+    "ast_hash": "5b138c86520a4c98a00575ecb4f77a48",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-patio-del-colegio.webp": {
+    "mtime": 1796490376.797,
+    "seen": 1796491864.8475533,
+    "ast_hash": "05092ef840f1c1c6025707abe475a111",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-patio-sepia-h.webp": {
+    "mtime": 1796490378.703,
+    "seen": 1796491864.8475552,
+    "ast_hash": "c68defc6b53c32c65bfb88ee598cc739",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-patio-sepia.webp": {
+    "mtime": 1796490378.317,
+    "seen": 1796491864.8475568,
+    "ast_hash": "fe7b7b4d7f8dc981ccca1a1833ffb18f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-pizarra-del-mister-h.webp": {
+    "mtime": 1796490379.542,
+    "seen": 1796491864.847559,
+    "ast_hash": "2520bdbf2dedef87b99b237cbdf623ba",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-pizarra-del-mister.webp": {
+    "mtime": 1796490379.186,
+    "seen": 1796491864.8475611,
+    "ast_hash": "b0372274c94479678599efac6da1df1a",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-plano-azul-h.webp": {
+    "mtime": 1796490380.274,
+    "seen": 1796491864.8475628,
+    "ast_hash": "747302e7f6a643dc7620c22fabf8610b",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-plano-azul.webp": {
+    "mtime": 1796490380.002,
+    "seen": 1796491864.8475647,
+    "ast_hash": "c040c28b4eceb74f83c16d9e6e06955d",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-psicodelico-h.webp": {
+    "mtime": 1796490381.563,
+    "seen": 1796491864.8475668,
+    "ast_hash": "9502ce70fc47fac627d5065ba3412449",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-psicodelico.webp": {
+    "mtime": 1796490381.054,
+    "seen": 1796491864.8475692,
+    "ast_hash": "4ea19c02b2ff4f16ddb1f0b8287d8583",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-steampunk-h.webp": {
+    "mtime": 1796490382.402,
+    "seen": 1796491864.8475711,
+    "ast_hash": "5ae2471b59154b8b21fb82f0311450e1",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-steampunk.webp": {
+    "mtime": 1796490382.09,
+    "seen": 1796491864.847573,
+    "ast_hash": "4b7297940465f200fbc64320adeb7dd9",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-tierra-verde-h.webp": {
+    "mtime": 1796490383.383,
+    "seen": 1796491864.8475747,
+    "ast_hash": "b37895f5a4e478ccbf69ce28c3c992ab",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/cespedes/cesped-tierra-verde.webp": {
+    "mtime": 1796490382.944,
+    "seen": 1796491864.8475773,
+    "ast_hash": "e12f0927e829676468642a94cdfd1fc5",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-bauhaus-crack.webp": {
+    "mtime": 1796490320.3,
+    "seen": 1796491864.8695855,
+    "ast_hash": "6d1211f0c4d68ae7b59ad25b126342a5",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-bauhaus-goat.webp": {
+    "mtime": 1796490321.414,
+    "seen": 1796491864.869589,
+    "ast_hash": "0003915ee0c3273768711c5498d8c897",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-bauhaus-legendario.webp": {
+    "mtime": 1796490322.052,
+    "seen": 1796491864.869592,
+    "ast_hash": "6bd0ba281dcee604607a359da3a14439",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-bauhaus-superclase.webp": {
+    "mtime": 1796490323.053,
+    "seen": 1796491864.8695943,
+    "ast_hash": "0eee829f6da13a3e5667ba2a3d26ba6b",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-comic-crack.webp": {
+    "mtime": 1796490323.39,
+    "seen": 1796491864.8695972,
+    "ast_hash": "608cf6ad005d2a50f8f525285bbbc55c",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-comic-goat.webp": {
+    "mtime": 1796490324.487,
+    "seen": 1796491864.8695998,
+    "ast_hash": "feb79a71ff189eec196c3a801e9aa2fd",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-comic-legendario.webp": {
+    "mtime": 1796490325.525,
+    "seen": 1796491864.869602,
+    "ast_hash": "abd5da3dc9935c68882b45d8fcf878da",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-comic-superclase.webp": {
+    "mtime": 1796490326.252,
+    "seen": 1796491864.8696043,
+    "ast_hash": "0844aed9cab53de657d4336856a08f31",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-gouache-crack.webp": {
+    "mtime": 1796490327.649,
+    "seen": 1796491864.8696063,
+    "ast_hash": "f7c9a9fbb62b91aca91d8c366ad68097",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-gouache-goat.webp": {
+    "mtime": 1796490328.681,
+    "seen": 1796491864.8696082,
+    "ast_hash": "7c05c019f76ccc9b7cbb7a3cd15eab4f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-gouache-legendario.webp": {
+    "mtime": 1796490329.752,
+    "seen": 1796491864.869611,
+    "ast_hash": "bcfe1d3c43add900d7ee5de4f95fef6b",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-gouache-superclase.webp": {
+    "mtime": 1796490330.569,
+    "seen": 1796491864.869614,
+    "ast_hash": "4d9108e5dd6bd0534c13d5d6f496293f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-hilos-crack.webp": {
+    "mtime": 1796490331.784,
+    "seen": 1796491864.8696158,
+    "ast_hash": "c5b85273c944d66b9cfbf947b7f3842e",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-hilos-goat.webp": {
+    "mtime": 1796490332.808,
+    "seen": 1796491864.8696175,
+    "ast_hash": "d346609c26da02b3eff0745a7bf896ae",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-hilos-legendario.webp": {
+    "mtime": 1796490333.625,
+    "seen": 1796491864.8696208,
+    "ast_hash": "947d560b91334a48e9f795eea6c54b3f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-hilos-superclase.webp": {
+    "mtime": 1796490334.802,
+    "seen": 1796491864.8696232,
+    "ast_hash": "da066b28d0642e4ecc0c0af3faac8231",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-low-poly-crack.webp": {
+    "mtime": 1796490335.53,
+    "seen": 1796491864.869625,
+    "ast_hash": "4333770fbae8c401ee8e7c2c0dd9f64c",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-low-poly-goat.webp": {
+    "mtime": 1796490336.165,
+    "seen": 1796491864.8696275,
+    "ast_hash": "8378ee69dc77f3b8d5fcf64fbe555a3c",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-low-poly-legendario.webp": {
+    "mtime": 1796490337.331,
+    "seen": 1796491864.8696294,
+    "ast_hash": "5b2366067d8343e3a046e294f603e19f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-low-poly-superclase.webp": {
+    "mtime": 1796490338.334,
+    "seen": 1796491864.8696318,
+    "ast_hash": "8565a01ba5ce6203561b48f73aa3e722",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-papiroflexia-crack.webp": {
+    "mtime": 1796490339.349,
+    "seen": 1796491864.8696342,
+    "ast_hash": "20133888db826fc64a2df24d85fd92b8",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-papiroflexia-goat.webp": {
+    "mtime": 1796490340.471,
+    "seen": 1796491864.869636,
+    "ast_hash": "0eb1f2571e56e1b4ff01672f80bf6a68",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-papiroflexia-legendario.webp": {
+    "mtime": 1796490341.802,
+    "seen": 1796491864.869638,
+    "ast_hash": "a57e4690b6aad10d6c29173dd33f9348",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-papiroflexia-superclase.webp": {
+    "mtime": 1796490342.354,
+    "seen": 1796491864.8696399,
+    "ast_hash": "de6a1834cf3dfef90848f39aae73c78b",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-pixel-crack.webp": {
+    "mtime": 1796490342.939,
+    "seen": 1796491864.8696418,
+    "ast_hash": "7a761dd88a5f45f4bd36d704d89ea4be",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-pixel-goat.webp": {
+    "mtime": 1796490343.556,
+    "seen": 1796491864.8696434,
+    "ast_hash": "a28bdfb77adaa45790eb13bd3f7ec0d4",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-pixel-legendario.webp": {
+    "mtime": 1796490344.319,
+    "seen": 1796491864.8696456,
+    "ast_hash": "a991a9b25605753b37610949ddec808f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-pixel-superclase.webp": {
+    "mtime": 1796490345.249,
+    "seen": 1796491864.8696473,
+    "ast_hash": "c2b66b1b47c03d42efd477c6c2184c1b",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-plastilina-crack.webp": {
+    "mtime": 1796490346.047,
+    "seen": 1796491864.8696494,
+    "ast_hash": "c1d694fc9ed9a193e8ca342910c0f4e9",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-plastilina-goat.webp": {
+    "mtime": 1796490346.795,
+    "seen": 1796491864.8696513,
+    "ast_hash": "f507db855da4cc417c4af4ae625fd3d0",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-plastilina-legendario.webp": {
+    "mtime": 1796490347.822,
+    "seen": 1796491864.869653,
+    "ast_hash": "936f8c93412c3fcb40d4fd0e02061b4b",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-plastilina-superclase.webp": {
+    "mtime": 1796490348.265,
+    "seen": 1796491864.869655,
+    "ast_hash": "9fc29c27d4e643b400f42c40bd4ba14b",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-surrealismo-crack.webp": {
+    "mtime": 1796490349.507,
+    "seen": 1796491864.8696566,
+    "ast_hash": "a95769f8de14d48119d20d700468f4ba",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-surrealismo-goat.webp": {
+    "mtime": 1796490350.486,
+    "seen": 1796491864.8696587,
+    "ast_hash": "2b6d8f56401cdff885f4765daf43f936",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-surrealismo-legendario.webp": {
+    "mtime": 1796490351.523,
+    "seen": 1796491864.8696606,
+    "ast_hash": "1ff6d23552aefce3d9762f9eb5dc3148",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-surrealismo-superclase.webp": {
+    "mtime": 1796490352.157,
+    "seen": 1796491864.8696628,
+    "ast_hash": "767dbc046cf1cf0596b72e16917a6482",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-ukiyo-e-crack.webp": {
+    "mtime": 1796490352.804,
+    "seen": 1796491864.8696644,
+    "ast_hash": "6bbfcaf101d9a9bbf61bd7b879e73ecd",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-ukiyo-e-goat.webp": {
+    "mtime": 1796490353.786,
+    "seen": 1796491864.8696663,
+    "ast_hash": "8d491cdbe943aca104eee9fbcf950657",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-ukiyo-e-legendario.webp": {
+    "mtime": 1796490355.046,
+    "seen": 1796491864.8696678,
+    "ast_hash": "67b8326026c9d33ffbd9aeb9897511ed",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/marcos/marco-ukiyo-e-superclase.webp": {
+    "mtime": 1796490355.665,
+    "seen": 1796491864.8696694,
+    "ast_hash": "ddba8d0000acefb236dc801eabee7deb",
+    "semantic_hash": ""
+  },
+  "apps/server/tests/integration/migracion-0021.test.ts": {
+    "mtime": 1796562190.3350384,
+    "seen": 1796562389.9577792,
+    "ast_hash": "c35fd635976b2f453883c2f1a4aeb740",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-3d-render.webp": {
+    "mtime": 1796561737.089,
+    "seen": 1796562390.2302766,
+    "ast_hash": "dd5faee236ede78ffb31db870884d82d",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-abstract-expresionist.webp": {
+    "mtime": 1796561739.259,
+    "seen": 1796562390.2302794,
+    "ast_hash": "c2877ef819e2ec60b62759aab779cee6",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-american-comic.webp": {
+    "mtime": 1796561740.267,
+    "seen": 1796562390.2302825,
+    "ast_hash": "8d07d3bc9f9299c130daf17bec776346",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-anime.webp": {
+    "mtime": 1796561740.381,
+    "seen": 1796562390.2302842,
+    "ast_hash": "65e82f0b4c455bbc8b75578ee4997db1",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-art-nouveau.webp": {
+    "mtime": 1796561737.602,
+    "seen": 1796562390.2302861,
+    "ast_hash": "0e9a8540cd5a5138c0cb4181804cc7a1",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-baroque.webp": {
+    "mtime": 1796561739.344,
+    "seen": 1796562390.2302876,
+    "ast_hash": "b630a92320a01e9322c74ae475f29012",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-bauhaus.webp": {
+    "mtime": 1796561739.409,
+    "seen": 1796562390.2302892,
+    "ast_hash": "d8aa4011ad2af0216abfe639bccbe913",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-cell-shading.webp": {
+    "mtime": 1796561738.185,
+    "seen": 1796562390.2302907,
+    "ast_hash": "2985fab2eada718efcb3e27889afda7c",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-child-book.webp": {
+    "mtime": 1796561740.499,
+    "seen": 1796562390.2302926,
+    "ast_hash": "865a2e6fe89b5b308601128596c42e55",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-clay-art.webp": {
+    "mtime": 1796561738.665,
+    "seen": 1796562390.2302938,
+    "ast_hash": "2f8e34432e4a8f3b7b10e5872de257bd",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-concept-art.webp": {
+    "mtime": 1796561739.703,
+    "seen": 1796562390.2302957,
+    "ast_hash": "f90b7d43ced0d3f4915a0c66892783b2",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-cross-stitch.webp": {
+    "mtime": 1796561740.819,
+    "seen": 1796562390.2302973,
+    "ast_hash": "12e18693eb3f897aa47b132896e6bc89",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-cubism.webp": {
+    "mtime": 1796561739.804,
+    "seen": 1796562390.230299,
+    "ast_hash": "98f84d6d4242ff38286724f608a30194",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-golden.webp": {
+    "mtime": 1796561737.189,
+    "seen": 1796562390.2303004,
+    "ast_hash": "885f23b621b79e405b04295162598e5e",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-gouache.webp": {
+    "mtime": 1796561737.722,
+    "seen": 1796562390.2303016,
+    "ast_hash": "f058e6bc0bdc45b879bcdf5153b08885",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-green-foil.webp": {
+    "mtime": 1796561737.289,
+    "seen": 1796562390.230303,
+    "ast_hash": "9c4a450668ce6896a468d795f91228c4",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-holographic.webp": {
+    "mtime": 1796561737.409,
+    "seen": 1796562390.2303045,
+    "ast_hash": "6999cdf09ad52862c98faaccee8df956",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-impressionist.webp": {
+    "mtime": 1796561739.524,
+    "seen": 1796562390.230306,
+    "ast_hash": "4dde23e4b2603fb8c3254b4aff657944",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-ink-n-weft.webp": {
+    "mtime": 1796561737.854,
+    "seen": 1796562390.230307,
+    "ast_hash": "c2bcafd917ebd037ec3d55a8dab1cfa3",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-low-poly.webp": {
+    "mtime": 1796561738.274,
+    "seen": 1796562390.2303085,
+    "ast_hash": "a83b8fd11f092994e055e730f29c0dae",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-matte-painting.webp": {
+    "mtime": 1796561739.912,
+    "seen": 1796562390.23031,
+    "ast_hash": "84ba2d9858d69da838df87559f9aca4d",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-minimal-flat-vector.webp": {
+    "mtime": 1796561737.484,
+    "seen": 1796562390.2303119,
+    "ast_hash": "f7ac49fb47a162b93198001fdf439c14",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-oleo.webp": {
+    "mtime": 1796561740.041,
+    "seen": 1796562390.2303138,
+    "ast_hash": "8e808c7b70074b3f30dd26f1773e694c",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-original.webp": {
+    "mtime": 1796561736.994,
+    "seen": 1796562390.2303152,
+    "ast_hash": "5b4ad856aa2aaa6b87685862023b8dc9",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-papercraft.webp": {
+    "mtime": 1796561738.764,
+    "seen": 1796562390.2303169,
+    "ast_hash": "9158bca6e8c0604a973348c429245453",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-papier-mache.webp": {
+    "mtime": 1796561740.958,
+    "seen": 1796562390.2303188,
+    "ast_hash": "cce9a37618156044c15fdcd39d3be497",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-patchwork.webp": {
+    "mtime": 1796561741.103,
+    "seen": 1796562390.2303212,
+    "ast_hash": "ad462b94d88003aea03abc1d98ed6a6c",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-pixel-art-16bits.webp": {
+    "mtime": 1796561738.466,
+    "seen": 1796562390.2303226,
+    "ast_hash": "41a12b165ad6f3773238d5a34e506161",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-pixel-art.webp": {
+    "mtime": 1796561738.363,
+    "seen": 1796562390.230324,
+    "ast_hash": "ecacf6a046cd47214a994bfd68a0bc2d",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-pop-art.webp": {
+    "mtime": 1796561740.598,
+    "seen": 1796562390.2303257,
+    "ast_hash": "bcc4942d0ec5480f4fbac892b7e2affd",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-retro-poster.webp": {
+    "mtime": 1796561737.96,
+    "seen": 1796562390.2303271,
+    "ast_hash": "f1b9e5f65b51dc3db401620849556070",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-sketch.webp": {
+    "mtime": 1796561738.87,
+    "seen": 1796562390.230329,
+    "ast_hash": "e47844ed9a4754c76c75a4cf23599dd0",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-soft-color.webp": {
+    "mtime": 1796561738.985,
+    "seen": 1796562390.2303307,
+    "ast_hash": "6a9064c336c8b6fdd5ce81b2a39e5fbc",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-stained-glass.webp": {
+    "mtime": 1796561741.232,
+    "seen": 1796562390.2303321,
+    "ast_hash": "d24e86393f8dd7ac1eb7b9c384ccf386",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-string-art.webp": {
+    "mtime": 1796561739.135,
+    "seen": 1796562390.2303343,
+    "ast_hash": "600633cfec40954cfe0e95244101c02b",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-surrealism.webp": {
+    "mtime": 1796561739.61,
+    "seen": 1796562390.230336,
+    "ast_hash": "a3acd68a4654295165f45bbe17ec48f5",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-ukiyo-e.webp": {
+    "mtime": 1796561738.085,
+    "seen": 1796562390.2303376,
+    "ast_hash": "99263290a55e9f9293aa0245bb6cec37",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-voxel-art.webp": {
+    "mtime": 1796561738.57,
+    "seen": 1796562390.230339,
+    "ast_hash": "bedb78a890b5e32829d37e73896b194b",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-watercolor.webp": {
+    "mtime": 1796561740.151,
+    "seen": 1796562390.2303407,
+    "ast_hash": "40bf16d26b880f2ec4f4eddb70a0ab45",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-western-cartoon.webp": {
+    "mtime": 1796561740.672,
+    "seen": 1796562390.230342,
+    "ast_hash": "c151ee35fe3a824650b571bfaee3e989",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/dorsos/dorso-wood-craft.webp": {
+    "mtime": 1796561741.354,
+    "seen": 1796562390.230343,
+    "ast_hash": "37a0ae509c0e9f00d98bbac9c933cb41",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-american-comic-mini.webp": {
+    "mtime": 1793872209.194,
+    "seen": 1796562390.250894,
+    "ast_hash": "91b7f9ff6070c001c5976a6378383cb0",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-american-comic.webp": {
+    "mtime": 1793872209.096,
+    "seen": 1796562390.2508988,
+    "ast_hash": "3fb3599b5b930b1945037788464a667f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-anime-mini.webp": {
+    "mtime": 1793872210.193,
+    "seen": 1796562390.2509038,
+    "ast_hash": "23fe5ebb45644f2ae8d12082482e35fa",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-anime.webp": {
+    "mtime": 1793872210.096,
+    "seen": 1796562390.250908,
+    "ast_hash": "9b4490a86e5e3831db259626999723b7",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-bauhaus-mini.webp": {
+    "mtime": 1793872206.804,
+    "seen": 1796562390.2509124,
+    "ast_hash": "ce3b1b41d261fd904c63e4a92dcbde5e",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-bauhaus.webp": {
+    "mtime": 1793872206.728,
+    "seen": 1796562390.2509155,
+    "ast_hash": "7a3f8d2b26e706eeede2c7bf96095003",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-birds-mini.webp": {
+    "mtime": 1793872208.493,
+    "seen": 1796562390.2509198,
+    "ast_hash": "159485b6dc2fcf2eff12e8771dcc29f5",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-birds.webp": {
+    "mtime": 1793872208.396,
+    "seen": 1796562390.2509224,
+    "ast_hash": "98f97be9ee93e4d47a95a26fb0e410ab",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-black-gold-mini.webp": {
+    "mtime": 1793872204.6,
+    "seen": 1796562390.2509243,
+    "ast_hash": "f84cb6d63b955cb12a31b6ab33686b27",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-black-gold.webp": {
+    "mtime": 1793872204.517,
+    "seen": 1796562390.250926,
+    "ast_hash": "f10510a51355c6b06a193ba2b3edf931",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-blue-foil-mini.webp": {
+    "mtime": 1793872204.923,
+    "seen": 1796562390.250928,
+    "ast_hash": "2536c000d758a5901a8e9e876f0bd310",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-blue-foil.webp": {
+    "mtime": 1793872204.824,
+    "seen": 1796562390.2509294,
+    "ast_hash": "ada12f7648d7c05e5175313ff3d3a98c",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-blueprint-mini.webp": {
+    "mtime": 1793872210.517,
+    "seen": 1796562390.2509313,
+    "ast_hash": "0c6bda908fa75a3988979550a0d6ec0d",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-blueprint.webp": {
+    "mtime": 1793872210.418,
+    "seen": 1796562390.2509341,
+    "ast_hash": "bf0bc3ccebaca994dae1a306e7c9d31a",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-candy-mini.webp": {
+    "mtime": 1793872207.441,
+    "seen": 1796562390.2509358,
+    "ast_hash": "f6859cc20ed6c2da6b020297e91158b6",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-candy.webp": {
+    "mtime": 1793872207.339,
+    "seen": 1796562390.250937,
+    "ast_hash": "f64cc29006d4dd972ccc2f5d14072023",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-chibi-mini.webp": {
+    "mtime": 1793872203.982,
+    "seen": 1796562390.250939,
+    "ast_hash": "f0b30c341e14930a45e6e7adb6a52348",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-chibi.webp": {
+    "mtime": 1793872203.893,
+    "seen": 1796562390.2509403,
+    "ast_hash": "992b0f6549f4bf54bc003445274ea858",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-child-book-mini.webp": {
+    "mtime": 1793872210.874,
+    "seen": 1796562390.2509422,
+    "ast_hash": "a9947765c33b611279a46cd4e193b89f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-child-book.webp": {
+    "mtime": 1793872210.768,
+    "seen": 1796562390.2509449,
+    "ast_hash": "9ca015e8f1bf9d3632b1b23f4b631546",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-cubism-mini.webp": {
+    "mtime": 1793872202.703,
+    "seen": 1796562390.2509468,
+    "ast_hash": "94a15b01368459cd9210332b60136fbf",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-cubism.webp": {
+    "mtime": 1793872202.61,
+    "seen": 1796562390.2509484,
+    "ast_hash": "7915955de4c3e5b9f9675f09a25cd308",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-cyberpunk-mini.webp": {
+    "mtime": 1793872203.651,
+    "seen": 1796562390.25095,
+    "ast_hash": "51ae8031146d77628d56d663f21d8f0e",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-cyberpunk.webp": {
+    "mtime": 1793872203.559,
+    "seen": 1796562390.2509522,
+    "ast_hash": "0b5d5825f7eb2c485c5ce10116e3e609",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-dinosaurs-mini.webp": {
+    "mtime": 1793872208.843,
+    "seen": 1796562390.2509542,
+    "ast_hash": "ae7987691c8a10b6fc13b0395896aeae",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-dinosaurs.webp": {
+    "mtime": 1793872208.742,
+    "seen": 1796562390.2509558,
+    "ast_hash": "bb5283cbd178fdc9b4b1f690a216ec46",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-earth-mini.webp": {
+    "mtime": 1795154545.160142,
+    "seen": 1796562390.2509575,
+    "ast_hash": "fe572f1be55f5b192241a705ac3a3113",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-earth.webp": {
+    "mtime": 1795154545.1611423,
+    "seen": 1796562390.2509594,
+    "ast_hash": "d1cb368120eb42bdf5049ce32980edae",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-enchanted-forest-mini.webp": {
+    "mtime": 1795154545.15607,
+    "seen": 1796562390.250961,
+    "ast_hash": "3124f6699b2583ccfb499ef1d31d1427",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-enchanted-forest.webp": {
+    "mtime": 1795154545.15607,
+    "seen": 1796562390.2509625,
+    "ast_hash": "37bb488f87fc4e704329d8b2f5277965",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-fire-mini.webp": {
+    "mtime": 1795154545.1611423,
+    "seen": 1796562390.250964,
+    "ast_hash": "b56bf2c4f7a65ee0b173dda64d4f5633",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-fire.webp": {
+    "mtime": 1795154545.1621418,
+    "seen": 1796562390.250966,
+    "ast_hash": "0bb778133acf2447ff96793e53e05729",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-flowers-mini.webp": {
+    "mtime": 1793872208.15,
+    "seen": 1796562390.2509675,
+    "ast_hash": "c4a9603e5f0b3c7abf88bf42f7e35d71",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-flowers.webp": {
+    "mtime": 1793872208.048,
+    "seen": 1796562390.2509692,
+    "ast_hash": "94c40ac25ac3f208e63eb8192a37d7b8",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-galaxy-mini.webp": {
+    "mtime": 1795154545.1570675,
+    "seen": 1796562390.2509708,
+    "ast_hash": "e4b57bc57ab20642b4852ef40ce5c4c7",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-galaxy.webp": {
+    "mtime": 1795154545.1570675,
+    "seen": 1796562390.2509725,
+    "ast_hash": "ebb63340d95a0ef9bbcc840b2891fdf6",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-goalkeeper-mini.webp": {
+    "mtime": 1793872209.877,
+    "seen": 1796562390.2509737,
+    "ast_hash": "b231dffd1c8b515174d72ded45caac4d",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-goalkeeper.webp": {
+    "mtime": 1793872209.78,
+    "seen": 1796562390.2509751,
+    "ast_hash": "d8b7bcc501dfeed14c381828b7e5ee2f",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-golden-light-mini.webp": {
+    "mtime": 1795154545.1580672,
+    "seen": 1796562390.2509775,
+    "ast_hash": "75538dddf31f0a940be69e0668b43c33",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-golden-light.webp": {
+    "mtime": 1795154545.1580672,
+    "seen": 1796562390.2509794,
+    "ast_hash": "aaef9e95afb33e448d9ed3033acb5c24",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-holographic-mini.webp": {
+    "mtime": 1793872205.85,
+    "seen": 1796562390.250981,
+    "ast_hash": "92e7b81d3e438d4445f08cca52d263d9",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-holographic.webp": {
+    "mtime": 1793872205.756,
+    "seen": 1796562390.2509823,
+    "ast_hash": "26f408ce275fb13c422dd8c0863ad477",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-ice-mini.webp": {
+    "mtime": 1795154545.1590679,
+    "seen": 1796562390.2509842,
+    "ast_hash": "e4af59cf47155f2a37c1d0198e1a0fab",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-ice.webp": {
+    "mtime": 1795154545.160142,
+    "seen": 1796562390.250986,
+    "ast_hash": "3ebf661560c256e4fe5fa56f6ca83e9b",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-impressionist-mini.webp": {
+    "mtime": 1793872206.565,
+    "seen": 1796562390.2509878,
+    "ast_hash": "4e8019d81f32d249546fbde877ba1b8b",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-impressionist.webp": {
+    "mtime": 1793872206.464,
+    "seen": 1796562390.2509892,
+    "ast_hash": "7cf101730f21301de0b76b1fdf105a91",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-ink-n-weft-mini.webp": {
+    "mtime": 1793872204.3,
+    "seen": 1796562390.2509909,
+    "ast_hash": "00afca4922e4856912b0ee6c08c0f8f3",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-ink-n-weft.webp": {
+    "mtime": 1793872204.212,
+    "seen": 1796562390.250992,
+    "ast_hash": "782c37cab5f3287970f72e947527efcf",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-locker-room-mini.webp": {
+    "mtime": 1793872211.564,
+    "seen": 1796562390.250994,
+    "ast_hash": "c25b4831e1e6e3f931b6af410166dac7",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-locker-room.webp": {
+    "mtime": 1793872211.468,
+    "seen": 1796562390.2509952,
+    "ast_hash": "cce1dd087f2557d69a195f9e93d8f373",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-pixel-art-mini.webp": {
+    "mtime": 1793872207.796,
+    "seen": 1796562390.2509973,
+    "ast_hash": "cba1e934543170096b528d20d1cd7513",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-pixel-art.webp": {
+    "mtime": 1793872207.691,
+    "seen": 1796562390.2509992,
+    "ast_hash": "991682256d1beadaccbed7363166747a",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-pop-art-mini.webp": {
+    "mtime": 1793872207.097,
+    "seen": 1796562390.2510006,
+    "ast_hash": "d677473f10de14c748d4bec390c97ce9",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-pop-art.webp": {
+    "mtime": 1793872207.005,
+    "seen": 1796562390.251002,
+    "ast_hash": "efbd27980044c3150da119c75a01a4d0",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-purple-nebula-mini.webp": {
+    "mtime": 1793872205.225,
+    "seen": 1796562390.2510037,
+    "ast_hash": "7661f1c01ed848206e5e9cef0680d59e",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-purple-nebula.webp": {
+    "mtime": 1793872205.136,
+    "seen": 1796562390.251005,
+    "ast_hash": "51a0e7d45cc8739a4ba6850ab63c3278",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-red-blaze-mini.webp": {
+    "mtime": 1793872205.529,
+    "seen": 1796562390.2510066,
+    "ast_hash": "94100b314dd5df44f976bbc1dc087073",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-red-blaze.webp": {
+    "mtime": 1793872205.437,
+    "seen": 1796562390.251009,
+    "ast_hash": "ab2e955d62d92d6cf25d9747d5d87cec",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-sea-life-mini.webp": {
+    "mtime": 1793872203.341,
+    "seen": 1796562390.2510107,
+    "ast_hash": "ab54b4d73e232df7b5ee362fc76ae262",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-sea-life.webp": {
+    "mtime": 1793872203.24,
+    "seen": 1796562390.2510118,
+    "ast_hash": "9cf61d280ef2d948ee200247cf9fcc3d",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-sketch-mini.webp": {
+    "mtime": 1793872211.203,
+    "seen": 1796562390.2510133,
+    "ast_hash": "e59ebc6d6341694792db3476ac4e73fe",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-sketch.webp": {
+    "mtime": 1793872211.114,
+    "seen": 1796562390.2510154,
+    "ast_hash": "4061c2c95912c2e57af574556cf676c3",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-stardust-mini.webp": {
+    "mtime": 1795154545.1550677,
+    "seen": 1796562390.2510166,
+    "ast_hash": "7314d885fc0e3f4c820446a4d34f6434",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-stardust.webp": {
+    "mtime": 1795154545.1550677,
+    "seen": 1796562390.251018,
+    "ast_hash": "c0d2eb32eaa41172a7a7b8f445a7ed8e",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-steampunk-mini.webp": {
+    "mtime": 1793872206.202,
+    "seen": 1796562390.2510195,
+    "ast_hash": "ae38d659d15c9ada27ce045b0451dd72",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-steampunk.webp": {
+    "mtime": 1793872206.106,
+    "seen": 1796562390.2510211,
+    "ast_hash": "151b13c75c6cf290ab7f5c9749471e2b",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-surrealism-mini.webp": {
+    "mtime": 1793872212.197,
+    "seen": 1796562390.2510226,
+    "ast_hash": "58ad3e9616eb2c577604147cac3c4b46",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-surrealism.webp": {
+    "mtime": 1793872212.098,
+    "seen": 1796562390.2510245,
+    "ast_hash": "bcc85bd467cdef4e51dedfb11763a369",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-trophy-mini.webp": {
+    "mtime": 1793872211.851,
+    "seen": 1796562390.2512958,
+    "ast_hash": "323c5ee5d7c1c57cf89b01e2537c32dd",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-trophy.webp": {
+    "mtime": 1793872211.764,
+    "seen": 1796562390.2512972,
+    "ast_hash": "e8ce6d301d8ecfd05d682f25ca1428fc",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-water-mini.webp": {
+    "mtime": 1795154545.1621418,
+    "seen": 1796562390.2512994,
+    "ast_hash": "c079d9129ed8dd9bb400e6ce171f0fa4",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-water.webp": {
+    "mtime": 1795154545.1631415,
+    "seen": 1796562390.251301,
+    "ast_hash": "834868eb4daca1c4894ecd75933f0f25",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-watercolor-mini.webp": {
+    "mtime": 1793872209.55,
+    "seen": 1796562390.2513027,
+    "ast_hash": "841b4f2f16638d4fe99dd1c1a6306808",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-watercolor.webp": {
+    "mtime": 1793872209.452,
+    "seen": 1796562390.2513041,
+    "ast_hash": "54b6ea0922aa23299ecf3fdde0d89b1a",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-wind-mini.webp": {
+    "mtime": 1795154545.1631415,
+    "seen": 1796562390.2513056,
+    "ast_hash": "d927333431989ed2e79c92b626a835be",
+    "semantic_hash": ""
+  },
+  "apps/web/public/cosmeticos/sobres/sobre-wind.webp": {
+    "mtime": 1795154545.1641417,
+    "seen": 1796562390.251307,
+    "ast_hash": "bd96ee95c0392a46178ccf06d014c8ed",
+    "semantic_hash": ""
+  },
+  "dorsos/core.png": {
+    "mtime": 1796554259.4297056,
+    "seen": 1796562390.2547655,
+    "ast_hash": "1c344aca4350660a8ea60c2f94e2fa94",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 1 - collectors/3d_render.png": {
+    "mtime": 1796555259.5097542,
+    "seen": 1796562390.2547686,
+    "ast_hash": "16e9ff382c97a0c4c0599fc785db50b2",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 1 - collectors/golden.png": {
+    "mtime": 1796560224.402177,
+    "seen": 1796562390.2547703,
+    "ast_hash": "5dc87f3a425b6e9b17659e77e1c33899",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 1 - collectors/green_foil.png": {
+    "mtime": 1796553633.7799592,
+    "seen": 1796562390.2547724,
+    "ast_hash": "f62bf879d6cd1e8bc3fe6b55602224c7",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 1 - collectors/holographic.png": {
+    "mtime": 1796554397.056599,
+    "seen": 1796562390.2547743,
+    "ast_hash": "51bbc727ebf838a31df7395d63434753",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 1 - collectors/minimal_flat_vector.png": {
+    "mtime": 1796553813.8736563,
+    "seen": 1796562390.2547767,
+    "ast_hash": "8556e259d5060ba40165033b8cdc4ab8",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 2 - old art/art_nouveau.png": {
+    "mtime": 1796554549.8442225,
+    "seen": 1796562390.2547789,
+    "ast_hash": "7501ed72716a02fe8c9d3513080da945",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 2 - old art/gouache.png": {
+    "mtime": 1796553450.5853448,
+    "seen": 1796562390.2547808,
+    "ast_hash": "3a6d3ea20b45fcdcc39d9d66a4d6601d",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 2 - old art/ink_n_weft.png": {
+    "mtime": 1796554972.1144164,
+    "seen": 1796562390.2547824,
+    "ast_hash": "f2a4014e092152e5b651c6e594376457",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 2 - old art/retro_poster.png": {
+    "mtime": 1796553718.8637877,
+    "seen": 1796562390.254784,
+    "ast_hash": "b4c4005c086e2ad447b03a6af8b8f025",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 2 - old art/ukiyo-e.png": {
+    "mtime": 1796553062.6975052,
+    "seen": 1796562390.2547858,
+    "ast_hash": "7c9a3fb1b2fe16260e9d77911a75df85",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 3 - videogames/cell_shading.png": {
+    "mtime": 1796555676.2685883,
+    "seen": 1796562390.2547874,
+    "ast_hash": "a38434d6dd9cdeca5538bc470a454e2b",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 3 - videogames/low_poly.png": {
+    "mtime": 1796555095.8364866,
+    "seen": 1796562390.254789,
+    "ast_hash": "be25394720bfefc0c91543f7a0adac5b",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 3 - videogames/pixel_art.png": {
+    "mtime": 1796554804.1639988,
+    "seen": 1796562390.2547903,
+    "ast_hash": "0ec9e3db4a7158dd7ef4293accc1d775",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 3 - videogames/pixel_art_16bits.png": {
+    "mtime": 1796555835.827422,
+    "seen": 1796562390.2547922,
+    "ast_hash": "c2fe326d4162575958c27f51ce98b349",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 3 - videogames/voxel_art.png": {
+    "mtime": 1796555476.9603376,
+    "seen": 1796562390.2547936,
+    "ast_hash": "e4ffe995ae2c08d450cc05e20882fdec",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 4 - manual crafting/clay_art.png": {
+    "mtime": 1796556400.0266428,
+    "seen": 1796562390.254798,
+    "ast_hash": "6844aee97f63901a52e2463a4f7514b3",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 4 - manual crafting/papercraft.png": {
+    "mtime": 1796556062.9634576,
+    "seen": 1796562390.2547994,
+    "ast_hash": "d1130ca5c61677db1362742a1c22abe6",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 4 - manual crafting/sketch.png": {
+    "mtime": 1796556793.511162,
+    "seen": 1796562390.2548008,
+    "ast_hash": "d940aab247ff84709023ad95b4cc34cf",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 4 - manual crafting/soft_color.png": {
+    "mtime": 1796556665.4602308,
+    "seen": 1796562390.254803,
+    "ast_hash": "4e1515d6612455aab5748e6f73841955",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 4 - manual crafting/string_art.png": {
+    "mtime": 1796556524.5676947,
+    "seen": 1796562390.254805,
+    "ast_hash": "243821b5de8e4c95152c641eeaf9ad6d",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 5 - museum art/abstract_expresionist.png": {
+    "mtime": 1796557911.9123614,
+    "seen": 1796562390.254807,
+    "ast_hash": "654504f177d55d177cd84c4b3c055bd5",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 5 - museum art/baroque.png": {
+    "mtime": 1796558082.7491963,
+    "seen": 1796562390.254809,
+    "ast_hash": "244c59be436fc7adf94b4249bac34fff",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 5 - museum art/bauhaus.png": {
+    "mtime": 1796557695.2261324,
+    "seen": 1796562390.25481,
+    "ast_hash": "7c88b715896149483d7dda4786f462cd",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 5 - museum art/impressionist.png": {
+    "mtime": 1796558016.684872,
+    "seen": 1796562390.254812,
+    "ast_hash": "834465ec4ca22c3c1644e36cd9fdcb56",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 5 - museum art/surrealism.png": {
+    "mtime": 1796557839.565195,
+    "seen": 1796562390.2548137,
+    "ast_hash": "6dc14e9dc7ba699755e22e2dda1aaa0e",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 6 - museum art 2/concept_art.png": {
+    "mtime": 1796555762.981275,
+    "seen": 1796562390.2548149,
+    "ast_hash": "dacf53d2c0c0f6877cd2754b0a569fe6",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 6 - museum art 2/cubism.png": {
+    "mtime": 1796558724.9344249,
+    "seen": 1796562390.2548168,
+    "ast_hash": "087d092b12087dbbbf7ab5b6dbd827db",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 6 - museum art 2/matte_painting.png": {
+    "mtime": 1796558415.1910286,
+    "seen": 1796562390.254819,
+    "ast_hash": "fd0551c363a7a4a5fed8759a693987ec",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 6 - museum art 2/oleo.png": {
+    "mtime": 1796558226.4560442,
+    "seen": 1796562390.25482,
+    "ast_hash": "9c1dd09d2e021376c0ab6433fe3abf16",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 6 - museum art 2/watercolor.png": {
+    "mtime": 1796558317.034004,
+    "seen": 1796562390.2548218,
+    "ast_hash": "a7eef3589d77623349ba223bc8ac4b7e",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 7 - graphic art/american_comic.png": {
+    "mtime": 1796559570.1434183,
+    "seen": 1796562390.2548237,
+    "ast_hash": "73436c8680628a1dfa2e3ed6889e5be9",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 7 - graphic art/anime.png": {
+    "mtime": 1796559825.1958318,
+    "seen": 1796562390.254826,
+    "ast_hash": "4d93c75d37b2441ac76f6e6272e314f0",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 7 - graphic art/child_book.png": {
+    "mtime": 1796559979.6390026,
+    "seen": 1796562390.2548275,
+    "ast_hash": "07655fcf1506c04a45da283f11aea98b",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 7 - graphic art/pop_art.png": {
+    "mtime": 1796559144.7564588,
+    "seen": 1796562390.2548287,
+    "ast_hash": "34e6e5f2a623a6bfa9ed92dda9b6a903",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 7 - graphic art/western_cartoon.png": {
+    "mtime": 1796558931.9719133,
+    "seen": 1796562390.2548304,
+    "ast_hash": "d27f977b6cc9eacbad689cab32502416",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 8 - manual crafting 2/cross_stitch.png": {
+    "mtime": 1796557148.2787206,
+    "seen": 1796562390.2548318,
+    "ast_hash": "7e4b68cad9924c7fb1858b3ac21fe146",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 8 - manual crafting 2/papier_mache.png": {
+    "mtime": 1796557417.392964,
+    "seen": 1796562390.2548337,
+    "ast_hash": "2aa01df0823c42f62450e115b4a7269e",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 8 - manual crafting 2/patchwork.png": {
+    "mtime": 1796556966.0087833,
+    "seen": 1796562390.2548354,
+    "ast_hash": "96147fc504e6eb8540fe3653a7cc916d",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 8 - manual crafting 2/stained_glass.png": {
+    "mtime": 1796557575.9820096,
+    "seen": 1796562390.2548373,
+    "ast_hash": "8731d49da13c908fdfb077ac2c2fc2e6",
+    "semantic_hash": ""
+  },
+  "dorsos/pack 8 - manual crafting 2/wood_craft.png": {
+    "mtime": 1796556857.736987,
+    "seen": 1796562390.254839,
+    "ast_hash": "022183ce24fef1f1f45083467f3d0665",
     "semantic_hash": ""
   }
 }

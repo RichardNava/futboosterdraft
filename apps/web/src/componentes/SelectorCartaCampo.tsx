@@ -7,7 +7,7 @@ import { Link } from 'react-router';
 import { useCatalogoCosmeticos } from '../estado/cosmeticos';
 import { estiloDatosCesped } from './aspectoCosmetico';
 import { Icono } from './Icono';
-import { moverFoco, ordenarCosmeticos } from './SelectorEscudo';
+import { moverFoco, ordenarCosmeticos, propsOpcion, type Marcado } from './SelectorEscudo';
 
 type Tipo = 'dorso' | 'marco' | 'cesped';
 const ORIGINAL: Record<Tipo, string> = { dorso: 'dorso-original', marco: 'marco-original', cesped: 'cesped-original' };
@@ -18,6 +18,8 @@ interface Props {
   elegido: string | null;
   onElegir: (id: string | null) => void;
   desactivado?: boolean;
+  /** Carrusel encendido (spec 019, ronda 3). */
+  carrusel?: Marcado;
 }
 
 function Muestra({ c, tipo }: { c: Cosmetico; tipo: Tipo }) {
@@ -26,14 +28,14 @@ function Muestra({ c, tipo }: { c: Cosmetico; tipo: Tipo }) {
   return d.imagen ? <img src={d.imagen} alt="" width={48} height={72} loading="lazy" className={`miniatura-${tipo}`} /> : <span className={`miniatura-${tipo} por-defecto`} />;
 }
 
-function Selector({ tipo, elegido, onElegir, desactivado = false, etiqueta }: Props & { tipo: Tipo; etiqueta: string }) {
+function Selector({ tipo, elegido, onElegir, desactivado = false, etiqueta, carrusel }: Props & { tipo: Tipo; etiqueta: string }) {
   const { catalogo, error } = useCatalogoCosmeticos();
   if (error && !catalogo) return <p className="nota">No se han podido cargar los cosméticos.</p>;
   if (!catalogo) return <p className="nota">Cargando…</p>;
   const actual = elegido ?? ORIGINAL[tipo];
   const { disponibles, bloqueados } = ordenarCosmeticos(
     catalogo.cosmeticos.filter((c) => c.tipo === tipo),
-    actual,
+    carrusel ? null : actual,
     false,
   );
   return (
@@ -45,11 +47,10 @@ function Selector({ tipo, elegido, onElegir, desactivado = false, etiqueta }: Pr
               type="button"
               className="opcion-cosmetico"
               data-cosmetico={c.id}
-              aria-pressed={c.id === actual}
+              {...propsOpcion(c.id, c.id === actual, carrusel, () => onElegir(c.id === ORIGINAL[tipo] ? null : c.id))}
               aria-label={c.nombre}
               title={c.nombre}
               disabled={desactivado}
-              onClick={() => onElegir(c.id === ORIGINAL[tipo] ? null : c.id)}
             >
               <Muestra c={c} tipo={tipo} />
             </button>

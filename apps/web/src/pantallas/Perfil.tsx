@@ -2,7 +2,7 @@ import { poner, useApi } from '../api/cache';
 import { Link, useNavigate } from 'react-router';
 import { EstadoVacio } from '../componentes/EstadoVacio';
 import { useEffect, useState } from 'react';
-import { equipacionesAleatorias, NOMBRE_MAX, normalizarNombre, parametrosActuales, semillaDesdeTexto, type Equipaciones } from '@fbd/domain';
+import { equipacionesAleatorias, NOMBRE_MAX, normalizarNombre, parametrosActuales, semillaDesdeTexto, type Equipaciones, type TipoCarrusel } from '@fbd/domain';
 import { api, ErrorApi } from '../api/cliente';
 import { BarraPrincipal } from '../componentes/BarraPrincipal';
 import { errorNombre as mensajeNombre } from '../componentes/CampoNombreEquipo';
@@ -12,7 +12,7 @@ import { useSesion } from '../estado/sesion';
 import { PantallaCargando } from '../componentes/Esqueleto';
 import { Aviso } from '../componentes/Aviso';
 import { Dialogo } from '../componentes/Dialogo';
-import { SelectorEscudo } from '../componentes/SelectorEscudo';
+import { InterruptorCarrusel, SelectorEscudo } from '../componentes/SelectorEscudo';
 import { SelectorCelebracion } from '../componentes/SelectorCelebracion';
 import { SelectorCesped, SelectorDorso, SelectorMarco } from '../componentes/SelectorCartaCampo';
 import { SelectorSobre } from '../componentes/SelectorSobre';
@@ -131,6 +131,17 @@ function AspectoPerfil() {
     void cargar();
   }, [cargar]);
   if (!aspecto) return null;
+  // Spec 019, ronda 3: carrusel de cada tipo, como el del sobre.
+  const interruptor = (tipo: TipoCarrusel, nombre: string) => (
+    <InterruptorCarrusel
+      nombre={nombre}
+      activo={aspecto.carruseles[tipo].activo}
+      desactivado={guardando}
+      onCambiar={(activo) => void guardar({ carruseles: { [tipo]: { activo } } })}
+    />
+  );
+  const carrusel = (tipo: TipoCarrusel) =>
+    aspecto.carruseles[tipo].activo ? { marcados: aspecto.carruseles[tipo].marcados, onMarcar: (marcados: string[]) => void guardar({ carruseles: { [tipo]: { marcados } } }) } : undefined;
   const guardar = async (cambios: CuerpoAspecto) => {
     setGuardando(true);
     try {
@@ -146,7 +157,8 @@ function AspectoPerfil() {
       <section className="perfil-escudo" aria-labelledby="titulo-escudo">
         <h2 id="titulo-escudo">Escudo</h2>
         {aspecto.escudoAsignado && <p className="nota">Te hemos asignado este escudo: elige otro cuando quieras.</p>}
-        <SelectorEscudo elegido={aspecto.escudo} onElegir={(escudo) => void guardar({ escudo })} desactivado={guardando} />
+        {interruptor('escudo', 'escudos')}
+        <SelectorEscudo elegido={aspecto.escudo} onElegir={(escudo) => void guardar({ escudo })} desactivado={guardando} carrusel={carrusel('escudo')} />
       </section>
       <section className="perfil-sobre" aria-labelledby="titulo-sobre">
         <h2 id="titulo-sobre">Sobre</h2>
@@ -155,7 +167,9 @@ function AspectoPerfil() {
       <section className="perfil-celebracion" aria-labelledby="titulo-celebracion">
         <h2 id="titulo-celebracion">Celebración de gol</h2>
         <p className="nota">Se ve en el campo cada vez que marcas en la simulación 2D. Vale para las partidas nuevas.</p>
+        {interruptor('celebracion', 'celebraciones')}
         <SelectorCelebracion
+          carrusel={carrusel('celebracion')}
           elegida={aspecto.celebracion}
           escudo={aspecto.escudo}
           onElegir={(celebracion) => void guardar({ celebracion })}
@@ -165,15 +179,18 @@ function AspectoPerfil() {
       {/* Spec 019 (FR-082): dorso, marco y césped; valen para las partidas nuevas. */}
       <section className="perfil-dorso" aria-labelledby="titulo-dorso">
         <h2 id="titulo-dorso">Dorso de las cartas</h2>
-        <SelectorDorso elegido={aspecto.dorso} onElegir={(dorso) => void guardar({ dorso })} desactivado={guardando} />
+        {interruptor('dorso', 'dorsos')}
+        <SelectorDorso elegido={aspecto.dorso} onElegir={(dorso) => void guardar({ dorso })} desactivado={guardando} carrusel={carrusel('dorso')} />
       </section>
       <section className="perfil-marco" aria-labelledby="titulo-marco">
         <h2 id="titulo-marco">Marco de las cartas</h2>
-        <SelectorMarco elegido={aspecto.marco} onElegir={(marco) => void guardar({ marco })} desactivado={guardando} />
+        {interruptor('marco', 'marcos')}
+        <SelectorMarco elegido={aspecto.marco} onElegir={(marco) => void guardar({ marco })} desactivado={guardando} carrusel={carrusel('marco')} />
       </section>
       <section className="perfil-cesped" aria-labelledby="titulo-cesped">
         <h2 id="titulo-cesped">Césped</h2>
-        <SelectorCesped elegido={aspecto.cesped} onElegir={(cesped) => void guardar({ cesped })} desactivado={guardando} />
+        {interruptor('cesped', 'céspedes')}
+        <SelectorCesped elegido={aspecto.cesped} onElegir={(cesped) => void guardar({ cesped })} desactivado={guardando} carrusel={carrusel('cesped')} />
       </section>
     </>
   );

@@ -50,6 +50,7 @@ export function SelectorSobre({ aspecto, onCambiar, desactivado = false }: Props
           checked={carrusel}
           disabled={desactivado}
           onChange={(e) => onCambiar({ sobreCarrusel: e.target.checked })}
+          aria-label="Carrusel de sobres"
         />
         Carrusel
       </label>

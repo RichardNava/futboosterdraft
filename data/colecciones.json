@@ -312,10 +312,10 @@
     {
       "id": "remontada-historica",
       "nombre": "Remontada Histórica",
-      "descripcion": "24 jugadores: 6 GOAT, 6 Legendario, 6 Crack y 6 Superclase. Regala el sobre 7.",
+      "descripcion": "24 jugadores: 6 GOAT, 6 Legendario, 6 Crack y 6 Superclase. Regala el sobre Impressionist.",
       "tipo": "pago",
       "precio_fragmentos": 2400,
-      "sobre_regalo": "sobre-7",
+      "sobre_regalo": "sobre-impressionist",
       "destacadas": [
         301,
         302,
@@ -423,10 +423,10 @@
     {
       "id": "idolos-dorados",
       "nombre": "Ídolos Dorados",
-      "descripcion": "24 jugadores: 6 GOAT, 6 Legendario, 6 Crack y 6 Superclase. Regala el sobre 1.",
+      "descripcion": "24 jugadores: 6 GOAT, 6 Legendario, 6 Crack y 6 Superclase. Regala el sobre Black gold.",
       "tipo": "pago",
       "precio_fragmentos": 2400,
-      "sobre_regalo": "sobre-1",
+      "sobre_regalo": "sobre-black-gold",
       "destacadas": [
         325,
         326,
@@ -534,10 +534,10 @@
     {
       "id": "saque-ardiente",
       "nombre": "Saque Ardiente",
-      "descripcion": "24 jugadores: 6 GOAT, 6 Legendario, 6 Crack y 6 Superclase. Regala el sobre 4.",
+      "descripcion": "24 jugadores: 6 GOAT, 6 Legendario, 6 Crack y 6 Superclase. Regala el sobre Red blaze.",
       "tipo": "pago",
       "precio_fragmentos": 2400,
-      "sobre_regalo": "sobre-4",
+      "sobre_regalo": "sobre-red-blaze",
       "destacadas": [
         349,
         350,
@@ -645,10 +645,10 @@
     {
       "id": "estrellas-fulgurantes",
       "nombre": "Estrellas Fulgurantes",
-      "descripcion": "24 jugadores: 6 GOAT, 6 Legendario, 6 Crack y 6 Superclase. Regala el sobre 28.",
+      "descripcion": "24 jugadores: 6 GOAT, 6 Legendario, 6 Crack y 6 Superclase. Regala el sobre Golden light.",
       "tipo": "pago",
       "precio_fragmentos": 2400,
-      "sobre_regalo": "sobre-28",
+      "sobre_regalo": "sobre-golden-light",
       "destacadas": [
         373,
         374,

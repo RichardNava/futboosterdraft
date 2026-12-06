@@ -25,7 +25,7 @@ function borde(poligono: string): [number, number][] {
 
 describe('rasgaduraDe', () => {
   it('es determinista', () => {
-    expect(rasgaduraDe('sobre-cubismo')).toBe(rasgaduraDe('sobre-cubismo'));
+    expect(rasgaduraDe('sobre-cubism')).toBe(rasgaduraDe('sobre-cubism'));
   });
 
   it('el original conserva su polígono', () => {

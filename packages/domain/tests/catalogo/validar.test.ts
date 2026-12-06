@@ -209,10 +209,10 @@ describe('validarCatalogo (spec 006, data-model §1.2)', () => {
   });
 
   it('una colección de pago sin precio en euros es válida; números y sobre de regalo se normalizan (spec 016)', () => {
-    const exp = { ...pago, precio_centimos: undefined, sobre_regalo: 'sobre-28', cartas: [{ id: 301, numero: 2 }, { id: 1, numero: 1 }] };
+    const exp = { ...pago, precio_centimos: undefined, sobre_regalo: 'sobre-golden-light', cartas: [{ id: 301, numero: 2 }, { id: 1, numero: 1 }] };
     const r = validarCatalogo(cartas, [colCore, exp]);
     expect(r.errores).toEqual([]);
-    expect(r.colecciones[1]).toMatchObject({ sobreRegalo: 'sobre-28', cartas: [{ id: 301, version: 'normal', numero: 2 }, { id: 1, version: 'normal', numero: 1 }] });
+    expect(r.colecciones[1]).toMatchObject({ sobreRegalo: 'sobre-golden-light', cartas: [{ id: 301, version: 'normal', numero: 2 }, { id: 1, version: 'normal', numero: 1 }] });
     expect(r.colecciones[1]!.precioCentimos).toBeUndefined();
   });
 

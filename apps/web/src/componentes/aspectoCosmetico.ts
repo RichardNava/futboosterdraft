@@ -2,7 +2,7 @@
  * Dorso, marco y césped (spec 019, FR-084 a FR-089): imagen de cada cosmético, el césped como variables CSS del campo y
  * el marco de las cartas propias por contexto. Si la imagen no carga, se ve el de por defecto (el CSS de siempre debajo).
  */
-import type { Nivel } from '@fbd/domain';
+import { DORSO_ORIGINAL, type Nivel } from '@fbd/domain';
 import type { Cosmetico } from '@fbd/protocol';
 import { createContext, useContext, useEffect, type CSSProperties } from 'react';
 import type { CespedLienzo } from '../campo2d/renderizador';
@@ -54,14 +54,17 @@ export function cespedLienzo(lista: readonly Cosmetico[] | undefined, id: string
 export function useMisCosmeticos() {
   const { catalogo } = useCatalogoCosmeticos();
   const registrado = useSesion((s) => s.usuario?.tipo === 'registrado');
-  const { aspecto, cargar } = useAspecto();
+  const { aspecto, cargar, recargar } = useAspecto();
+  // Con algún carrusel encendido, cada partida nueva cambia el que toca: se vuelve a pedir (spec 019, ronda 3).
+  const conCarrusel = !!aspecto && Object.values(aspecto.carruseles).some((c) => c.activo);
   useEffect(() => {
-    if (registrado) void cargar();
-  }, [registrado, cargar]);
+    if (registrado) void (conCarrusel ? recargar() : cargar());
+  }, [registrado, conCarrusel, cargar, recargar]);
   const lista = catalogo?.cosmeticos;
   return {
     catalogo: lista,
-    dorso: imagenCosmetico(lista, aspecto?.dorso),
+    // Sin elegir (o sin sesión), el dorso básico de Core (spec 019, ronda 3).
+    dorso: imagenCosmetico(lista, aspecto?.dorso ?? DORSO_ORIGINAL),
     marco: aspecto?.marco ? (datosDe(lista?.find((c) => c.id === aspecto.marco)).niveles ?? null) : null,
     cesped: estiloCesped(lista, aspecto?.cesped),
   };

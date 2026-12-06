@@ -5,7 +5,7 @@
  * claves que espera la librería; el `apodo` del modelo de datos es el campo `name`, y el `tipo`
  * ('registrado' | 'invitado') se deriva de `isAnonymous`.
  */
-import type { Dificultad, ModoIncidencias, NivelRareza } from '@fbd/domain';
+import type { Carruseles, Dificultad, ModoIncidencias, NivelRareza } from '@fbd/domain';
 import { sql } from 'drizzle-orm';
 import {
   boolean,
@@ -313,6 +313,8 @@ export const perfilesUsuario = pgTable(
     dorso: text('dorso'),
     marco: text('marco'),
     cesped: text('cesped'),
+    /** Carrusel de escudo, celebración, dorso, marco y césped (spec 019, ronda 3; migración 0021). */
+    carruseles: jsonb('carruseles').$type<Carruseles>().notNull().default({}),
     /** Primera vez que aceptó una apuesta, tras ver la explicación (spec 019, FR-037). */
     apuestasExplicadasEn: timestamp('apuestas_explicadas_en', { withTimezone: true }),
     actualizadoEn: timestamp('actualizado_en', { withTimezone: true }).notNull(),

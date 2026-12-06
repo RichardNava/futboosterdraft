@@ -71,8 +71,8 @@ test.describe('escudos', () => {
 test.describe('sobres', () => {
   test('con dos diseños en carrusel, las aperturas de la tienda alternan los dos (US2)', async ({ page }) => {
     await registrar(page);
-    // Spec 016: el sobre 1 es el regalo de una expansión y ya no se vende suelto.
-    for (const id of ['sobre-2', 'sobre-3']) {
+    // Spec 016: Black gold es el regalo de una expansión y ya no se vende suelto.
+    for (const id of ['sobre-blue-foil', 'sobre-purple-nebula']) {
       const r = await page.request.post(`/api/tienda/cosmeticos/${id}/comprar`, {
         data: { idCompra: crypto.randomUUID(), moneda: 'eur' },
       });
@@ -80,10 +80,10 @@ test.describe('sobres', () => {
     }
     await page.goto('/perfil');
     // El interruptor cambia al guardarse en el servidor.
-    await page.getByRole('switch', { name: 'Carrusel' }).click();
-    await expect(page.getByRole('switch', { name: 'Carrusel' })).toBeChecked();
+    await page.getByRole('switch', { name: 'Carrusel de sobres' }).click();
+    await expect(page.getByRole('switch', { name: 'Carrusel de sobres' })).toBeChecked();
     const carrusel = page.getByRole('group', { name: 'Sobres del carrusel' });
-    for (const nombre of ['Sobre 2', 'Sobre 3']) {
+    for (const nombre of ['Blue foil', 'Purple nebula']) {
       await carrusel.getByRole('checkbox', { name: nombre }).click();
       await expect(carrusel.getByRole('checkbox', { name: nombre })).toHaveAttribute('aria-checked', 'true');
     }
@@ -103,7 +103,7 @@ test.describe('sobres', () => {
         .getByRole('button', { name: 'Seguir comprando' })
         .click();
     }
-    expect(vistos.map((s) => /sobre-(\d)\.webp/.exec(s)?.[1]).sort()).toEqual(['2', '3']);
+    expect(vistos.map((s) => /(sobre-[a-z-]+)\.webp/.exec(s)?.[1]).sort()).toEqual(['sobre-blue-foil', 'sobre-purple-nebula']);
   });
 });
 
@@ -191,13 +191,13 @@ test.describe('dorsos, marcos y césped (spec 019, T091)', () => {
     test.setTimeout(120_000);
     await registrar(page);
     await darFragmentos(page, 2000);
-    for (const id of ['dorso-rayas-lima', 'marco-comic', 'cesped-neon']) {
+    for (const id of ['dorso-golden', 'marco-comic', 'cesped-neon']) {
       const r = await page.request.post(`/api/tienda/cosmeticos/${id}/comprar`, { data: { idCompra: crypto.randomUUID(), moneda: 'fragmentos' } });
       expect(r.status()).toBe(200);
     }
     await page.goto('/perfil');
     for (const [grupo, nombre] of [
-      ['Dorso de las cartas', 'Rayas lima'],
+      ['Dorso de las cartas', 'Golden'],
       ['Marco de las cartas', 'Cómic'],
       ['Césped', 'Neón'],
     ] as const) {
@@ -212,5 +212,24 @@ test.describe('dorsos, marcos y césped (spec 019, T091)', () => {
     const id = await completarDraft(page);
     await page.goto(`/partidas/${id}/alineacion`);
     await expect(page.getByTestId('campo-equipo')).toHaveAttribute('style', /cesped-neon\.webp/);
+  });
+
+  test('carrusel de dorsos en el perfil: se marcan varios y se guardan (spec 019, ronda 3)', async ({ page }) => {
+    await registrar(page);
+    await darFragmentos(page, 1000);
+    for (const id of ['dorso-golden', 'dorso-anime']) {
+      const r = await page.request.post(`/api/tienda/cosmeticos/${id}/comprar`, { data: { idCompra: crypto.randomUUID(), moneda: 'fragmentos' } });
+      expect(r.status()).toBe(200);
+    }
+    await page.goto('/perfil');
+    await page.getByRole('switch', { name: 'Carrusel de dorsos' }).click();
+    await expect(page.getByRole('switch', { name: 'Carrusel de dorsos' })).toBeChecked();
+    const g = page.getByRole('group', { name: 'Dorso de las cartas' });
+    for (const nombre of ['Golden', 'Anime']) {
+      await g.getByRole('checkbox', { name: nombre }).click();
+      await expect(g.getByRole('checkbox', { name: nombre })).toHaveAttribute('aria-checked', 'true');
+    }
+    await page.reload();
+    await expect(page.getByRole('group', { name: 'Dorso de las cartas' }).getByRole('checkbox', { name: 'Anime' })).toHaveAttribute('aria-checked', 'true');
   });
 });

@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { useCatalogoCosmeticos } from '../estado/cosmeticos';
 import { CapaCelebracion } from './celebraciones/CapaCelebracion';
-import { moverFoco } from './SelectorEscudo';
+import { moverFoco, propsOpcion, type Marcado } from './SelectorEscudo';
 
 interface Props {
   /** null = la del juego. */
@@ -16,10 +16,12 @@ interface Props {
   /** Escudo de la cuenta, para la vista previa. */
   escudo?: string | null;
   desactivado?: boolean;
+  /** Carrusel encendido (spec 019, ronda 3). */
+  carrusel?: Marcado;
 }
 
 /** Selector de la celebración de gol entre las que tiene la cuenta, con vista previa. */
-export function SelectorCelebracion({ elegida, onElegir, escudo = null, desactivado = false }: Props) {
+export function SelectorCelebracion({ elegida, onElegir, escudo = null, desactivado = false, carrusel }: Props) {
   const { catalogo, error } = useCatalogoCosmeticos();
   // Cada reproducción de la vista previa es una capa nueva.
   const [vista, setVista] = useState<{ id: string; n: number } | null>(null);
@@ -39,12 +41,11 @@ export function SelectorCelebracion({ elegida, onElegir, escudo = null, desactiv
                 type="button"
                 className="secundario"
                 data-cosmetico={c.id}
-                aria-pressed={c.id === actual}
-                disabled={desactivado}
-                onClick={() => {
+                {...propsOpcion(c.id, c.id === actual, carrusel, () => {
                   if (c.id !== actual) onElegir(c.id);
-                  ver(c.id);
-                }}
+                })}
+                onClickCapture={() => ver(c.id)}
+                disabled={desactivado}
               >
                 {c.nombre}
               </button>

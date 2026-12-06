@@ -86,7 +86,7 @@ describe('seed: cosméticos no vendibles y sobres de regalo (spec 016, data-mode
   it('data/cosmeticos.json es válido y los sobres 1, 4, 7 y 28 no se venden', () => {
     expect(errores).toEqual([]);
     const noVendibles = catalogo.cosmeticos.filter((c) => c.vendible === false).map((c) => c.id);
-    expect(noVendibles.sort()).toEqual(['sobre-1', 'sobre-28', 'sobre-4', 'sobre-7']);
+    expect(noVendibles.sort()).toEqual(['sobre-black-gold', 'sobre-golden-light', 'sobre-impressionist', 'sobre-red-blaze']);
   });
 
   it('un catálogo correcto con su sobre de regalo pasa', () => {

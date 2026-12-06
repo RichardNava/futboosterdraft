@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { limpiarPreferenciasSobre, siguienteSobre, sobreActual } from '../../src/cosmeticos/carrusel';
+import { actualDelCarrusel, limpiarCarrusel, limpiarPreferenciasSobre, siguienteDelCarrusel, siguienteSobre, sobreActual, type Carrusel } from '../../src/cosmeticos/carrusel';
 import type { PreferenciasSobre } from '../../src/cosmeticos/tipos';
 import { Rng, semillaDesdeTexto } from '../../src/rng/xoshiro';
 
@@ -64,5 +64,27 @@ describe('carrusel de sobres (spec 011, data-model §4)', () => {
       sobreBaraja: ['b'],
       sobreUltimo: 'a',
     });
+  });
+});
+
+describe('carrusel de cualquier cosmético (spec 019, ronda 3)', () => {
+  it('sin encender o con menos de dos marcados no manda; encendido, salen todos sin repetir por vuelta', () => {
+    const c: Carrusel = { activo: false, marcados: ['a', 'b', 'c'], baraja: [], ultimo: null };
+    expect(siguienteDelCarrusel(c, rng())).toBeNull();
+    expect(siguienteDelCarrusel({ ...c, activo: true, marcados: ['a'] }, rng())).toBeNull();
+    expect(actualDelCarrusel(c)).toBeNull();
+    let actual: Carrusel = { ...c, activo: true };
+    const r = new Rng(semillaDesdeTexto('generico'));
+    const salidos: string[] = [];
+    for (let i = 0; i < 6; i++) {
+      const s = siguienteDelCarrusel(actual, r)!;
+      salidos.push(s.id);
+      actual = s.carrusel;
+      expect(actualDelCarrusel(actual)).toBe(s.id);
+    }
+    expect(salidos.slice(0, 3).sort()).toEqual(['a', 'b', 'c']);
+    expect(salidos.slice(3).sort()).toEqual(['a', 'b', 'c']);
+    expect(salidos[3]).not.toBe(salidos[2]);
+    expect(limpiarCarrusel(actual, new Set(['a'])).marcados).toEqual(['a']);
   });
 });

@@ -52,7 +52,7 @@ function producto(extra: Partial<ProductoColeccion> = {}): ProductoColeccion {
     soloFragmentos: null,
     cartas,
     compensacion: 200,
-    sobreRegalo: { id: 'sobre-7', nombre: 'Sobre 7', poseido: false },
+    sobreRegalo: { id: 'sobre-impressionist', nombre: 'Impressionist', poseido: false },
     icono: '/expansiones/remontada-historica/icono-256.webp',
     iconoGrande: '/expansiones/remontada-historica/icono-512.webp',
     cartel: '/expansiones/remontada-historica/cartel.webp',
@@ -87,8 +87,8 @@ describe('DetalleExpansion', () => {
     expect(texto(html)).toContain('Tienes +175 fragmentos');
     expect(texto(html)).toContain('Tienes +25 fragmentos');
     expect(texto(html)).toContain('Te devolvemos 200 fragmentos por 2 cartas · De regalo');
-    expect(html).toContain('aria-label="Ver «Sobre 7», el sobre de regalo"');
-    expect(html).toContain('src="/cosmeticos/sobres/sobre-7-mini.webp"');
+    expect(html).toContain('aria-label="Ver «Impressionist», el sobre de regalo"');
+    expect(html).toContain('src="/cosmeticos/sobres/sobre-impressionist-mini.webp"');
     expect(texto(html)).toContain('Comprar · 2.400 fragmentos');
   });
 
@@ -112,7 +112,7 @@ describe('TarjetaExpansion', () => {
     const html = tarjeta(producto(), 3000);
     expect(descripcionExpansion(producto())).toBe('24 jugadores · 6 GOAT · 6 Legendario · 6 Crack · 6 Superclase');
     expect(texto(html)).toContain('24 jugadores · 6 GOAT · 6 Legendario · 6 Crack · 6 Superclase · De regalo');
-    expect(html).toContain('src="/cosmeticos/sobres/sobre-7-mini.webp"');
+    expect(html).toContain('src="/cosmeticos/sobres/sobre-impressionist-mini.webp"');
     expect(texto(html)).toContain('Tienes 2 de 24 · te devolvemos 200 fragmentos');
     expect(html).toContain('aria-label="Ver detalle de Remontada Histórica"');
     expect(html).toMatch(/<img class="expansion-icono"[^>]*alt=""/);

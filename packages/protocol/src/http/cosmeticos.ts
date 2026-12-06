@@ -1,7 +1,7 @@
 /**
  * Cosméticos, aspecto del perfil y escudo por partida (spec 011, contracts/http-api.md). Pagos en euros simulados.
  */
-import type { DatosCosmetico, ModoIncidencias, TipoCosmetico } from '@fbd/domain';
+import type { DatosCosmetico, ModoIncidencias, TipoCarrusel, TipoCosmetico } from '@fbd/domain';
 import { z } from 'zod';
 import { CuerpoCompra } from './tienda';
 
@@ -72,9 +72,15 @@ export interface Aspecto {
   dorso: string | null;
   marco: string | null;
   cesped: string | null;
+  /**
+   * Carrusel de cada tipo (spec 019, ronda 3): encendido y con dos o más marcados, cada partida nueva saca uno sin
+   * repetir hasta acabar la vuelta, y el campo de ese tipo de arriba es el último que salió.
+   */
+  carruseles: Record<TipoCarrusel, { activo: boolean; marcados: string[] }>;
 }
 
 const idCosmetico = z.string().min(1).max(80);
+const carruselCuerpo = z.object({ activo: z.boolean(), marcados: z.array(idCosmetico).max(100) }).partial().strict();
 
 export const CuerpoAspecto = z
   .object({
@@ -87,6 +93,10 @@ export const CuerpoAspecto = z
     dorso: idCosmetico.nullable(),
     marco: idCosmetico.nullable(),
     cesped: idCosmetico.nullable(),
+    carruseles: z
+      .object({ escudo: carruselCuerpo, celebracion: carruselCuerpo, dorso: carruselCuerpo, marco: carruselCuerpo, cesped: carruselCuerpo })
+      .partial()
+      .strict(),
   })
   .partial()
   .strict();

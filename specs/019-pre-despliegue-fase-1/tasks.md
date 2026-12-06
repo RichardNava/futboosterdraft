@@ -303,7 +303,7 @@ Salen de contrastar el plan con el código. Prevalecen sobre el texto de `resear
 **Propósito**: importar los retratos y fondos alternativos y las imágenes oficiales de los cosméticos cuando la persona responsable las entregue. Las herramientas de importación ya quedan hechas (T095, T105, T110); aquí solo se ejecutan y se revisa el resultado. La spec no se cierra sin esta fase (SC-012, SC-014, SC-018).
 
 - [ ] T107 **Persona:** entregar los directorios de retratos y fondos alternativos (id de la carta al principio de cada nombre de fichero), ejecutar `pnpm --filter @fbd/fixtures identidad-alternativa -- --retratos <dir> --fondos <dir>` y revisar que ningún retrato ni fondo se parezca al real (FR-102); los sumarios deben decir 396 de 396 con identidad completa
-- [ ] T111 **Persona:** entregar los directorios de imágenes definitivas y ejecutar `pnpm --filter @fbd/fixtures imagenes -- --dorsos <dir> --marcos <dir> --cespedes <dir>`; la validación de T110 debe dar 0 placeholders y cada césped debe pasar el contraste (SC-013, SC-014)
+- [X] T111 **Persona:** entregar los directorios de imágenes definitivas y ejecutar `pnpm --filter @fbd/fixtures imagenes -- --dorsos <dir> --marcos <dir> --cespedes <dir>`; la validación de T110 debe dar 0 placeholders y cada césped debe pasar el contraste (SC-013, SC-014)
 - [ ] T112 **Persona:** con cada marco definitivo a la venta, identificar la rareza de 20 cartas de los cuatro niveles (SC-012)
 - [ ] T118 Repetir la prueba visual de marcos de T091 y los pasos F.3, F.4 y G.1 a G.4 del quickstart con las imágenes definitivas (G con `identidad_cartas = alternativa` solo durante la prueba y de vuelta a `real`); cerrar INI-11 en `ROADMAP.md` (FR-100) y marcar la spec 019 como cerrada en `CLAUDE.md`
 
@@ -312,6 +312,14 @@ a la venta (500 fragmentos) y el de por defecto (`cesped-original`, ahora con im
 jugadores genéricos repartidos entre las 396 cartas (`pnpm --filter @fbd/fixtures identidad-generica`, datos en
 `data/identidad-generica.json`). Los placeholders de marco y césped se retiran del catálogo. Quedan los dorsos (T111) y
 las revisiones de la persona (T107, T112).
+
+Ronda 3 (2026-12-06): importados los 40 dorsos en 8 packs (`pnpm --filter @fbd/fixtures imagenes -- --dorsos <dir>`, con
+subcarpetas `pack <n> - <nombre>` y `core.png` como dorso básico); el catálogo queda sin placeholders. Además:
+
+- [X] T120 Dorsos por packs en `tools/fixtures/src/cosmeticos.ts` (`importarDorsos`): `core.png` → `dorso-original`; cada subcarpeta, el pack `pack-dorsos-<n>` con el nombre de la carpeta; precios iguales a los de los sobres (50 céntimos o 250 fragmentos sueltos, 1,99 € el pack); WebP de 400 × 600; el dorso sin elegir es el de Core (`useMisCosmeticos`); la tienda pinta las miniaturas y la vista de los packs de dorsos
+- [X] T121 Migración `apps/server/drizzle/0021_spec019_ronda3.sql`: packs de cualquier tipo, `perfiles_usuario.carruseles` y los 39 sobres renombrados conservando dueños, favorito, carrusel, compras, packs y sobre de regalo; prueba en `apps/server/tests/integration/migracion-0021.test.ts`
+- [X] T122 Carrusel de escudo, celebración, dorso, marco y césped (como el del sobre): `TIPOS_CARRUSEL`, `siguienteDelCarrusel` y `actualDelCarrusel` en `packages/domain/src/cosmeticos/carrusel.ts`; `carruseles` en `Aspecto` y `CuerpoAspecto`; cada partida nueva saca uno en `identidadInicial` con la fila del perfil bloqueada; interruptor «Carrusel» en cada sección de «Mi perfil»; pruebas en `carrusel.test.ts` y `aspecto.test.ts`
+- [X] T123 Sobres renombrados como los dorsos (`sobre-<estilo>`, nombre en inglés) y agrupados en packs por tema: Collectors, Videogames, Museum art, Graphic art, Nature, Matchday y Elements; los cuatro de regalo de las expansiones siguen sin venderse sueltos
 
 Los ID de esta fase conservan su número original para no reordenar la lista; lo mismo T119, añadida en la fase 10.
 

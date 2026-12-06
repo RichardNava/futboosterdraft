@@ -4,12 +4,19 @@
  * - `GET /api/perfil/aspecto` (sesión): un invitado recibe la respuesta fija del contrato.
  * - `PUT /api/perfil/aspecto` (registrados): cada id debe estar disponible y ser del tipo correcto (FR-009).
  * - Spec 012: también la celebración de gol (null = la del juego) y el modo de incidencias contra un NPC.
+ * - Spec 019, ronda 3: carrusel de escudo, celebración, dorso, marco y césped (`carruseles`); con él en uso, cada campo
+ *   devuelve el último que salió (lo saca `identidadInicial` al entrar en cada partida).
  * - `POST /api/perfil/aspecto/sobre-siguiente` (sesión): avanza la baraja del carrusel con la fila del perfil
  *   bloqueada, así que dos aperturas a la vez no sacan el mismo diseño de la misma vuelta.
  */
 import { randomUUID } from 'node:crypto';
 import {
+  actualDelCarrusel,
   escudoAsignado,
+  limpiarCarrusel,
+  TIPOS_CARRUSEL,
+  type Carruseles,
+  type TipoCarrusel,
   limpiarPreferenciasSobre,
   Rng,
   semillaDesdeTexto,
@@ -42,7 +49,13 @@ const ASPECTO_INVITADO: Aspecto = {
   dorso: null,
   marco: null,
   cesped: null,
+  carruseles: carruselesVista({}),
 };
+
+/** Encendido y marcados de cada tipo, para la respuesta. */
+function carruselesVista(c: Carruseles): Aspecto['carruseles'] {
+  return Object.fromEntries(TIPOS_CARRUSEL.map((t) => [t, { activo: c[t]?.activo ?? false, marcados: c[t]?.marcados ?? [] }])) as Aspecto['carruseles'];
+}
 
 /** Aspecto guardado con los ids que ya no están disponibles descartados (retirados sin poseerlos). */
 async function leer(deps: Deps, usuarioId: string, ejecutor: Ejecutor = deps.db, forUpdate = false) {
@@ -61,6 +74,7 @@ async function leer(deps: Deps, usuarioId: string, ejecutor: Ejecutor = deps.db,
     marco: vigente(guardado.marco),
     cesped: vigente(guardado.cesped),
     sobre: limpiarPreferenciasSobre(guardado, disponibles),
+    carruseles: Object.fromEntries(Object.entries(guardado.carruseles).map(([t, c]) => [t, limpiarCarrusel(c, disponibles)])) as Carruseles,
     disponibles,
   };
 }
@@ -76,16 +90,29 @@ function respuesta(
     dorso,
     marco,
     cesped,
-  }: { escudo: string | null; sobre: PreferenciasSobre; celebracion: string | null; modoIncidencias: ModoIncidencias; dorso: string | null; marco: string | null; cesped: string | null },
+    carruseles,
+  }: {
+    escudo: string | null;
+    sobre: PreferenciasSobre;
+    celebracion: string | null;
+    modoIncidencias: ModoIncidencias;
+    dorso: string | null;
+    marco: string | null;
+    cesped: string | null;
+    carruseles: Carruseles;
+  },
 ): Aspecto {
+  const actual = (t: TipoCarrusel, elegido: string | null) => actualDelCarrusel(carruseles[t]) ?? elegido;
+  const escudoVisto = actual('escudo', escudo);
   return {
-    celebracion,
+    celebracion: actual('celebracion', celebracion),
     modoIncidencias,
-    dorso,
-    marco,
-    cesped,
-    escudo: escudo ?? escudoAsignado(usuarioId, deps.cosmeticos.gratuitos('escudo')),
-    escudoAsignado: escudo === null,
+    dorso: actual('dorso', dorso),
+    marco: actual('marco', marco),
+    cesped: actual('cesped', cesped),
+    carruseles: carruselesVista(carruseles),
+    escudo: escudoVisto ?? escudoAsignado(usuarioId, deps.cosmeticos.gratuitos('escudo')),
+    escudoAsignado: escudoVisto === null,
     sobreFavorito: sobre.sobreFavorito ?? SOBRE_ORIGINAL,
     sobreCarrusel: sobre.sobreCarrusel,
     sobresMarcados: sobre.sobresMarcados,
@@ -107,8 +134,8 @@ export function registrarRutasAspecto(app: FastifyInstance, auth: Auth, deps: De
     const cuerpo = CuerpoAspecto.safeParse(req.body);
     if (!cuerpo.success) throw errores.validacion('CUERPO_INVALIDO', 'Aspecto mal formado');
     const usuarioId = req.usuario!.id;
-    const { escudo, sobreFavorito, sobreCarrusel, sobresMarcados, celebracion, modoIncidencias, dorso, marco, cesped } = cuerpo.data;
-    const { disponibles } = await leer(deps, usuarioId);
+    const { escudo, sobreFavorito, sobreCarrusel, sobresMarcados, celebracion, modoIncidencias, dorso, marco, cesped, carruseles } = cuerpo.data;
+    const { disponibles, carruseles: guardados } = await leer(deps, usuarioId);
     const tipoDe = (id: string) => deps.cosmeticos.cosmetico(id)?.tipo;
     const exigir = (id: string, tipo: 'escudo' | 'sobre' | 'celebracion' | 'dorso' | 'marco' | 'cesped') => {
       if (tipoDe(id) !== tipo || !disponibles.has(id)) throw errores.regla('COSMETICO_NO_DISPONIBLE', `El cosmético ${id} no está disponible para tu cuenta`, { id });
@@ -121,6 +148,23 @@ export function registrarRutasAspecto(app: FastifyInstance, auth: Auth, deps: De
     if (dorso) exigir(dorso, 'dorso');
     if (marco) exigir(marco, 'marco');
     if (cesped) exigir(cesped, 'cesped');
+    // Spec 019, ronda 3: cambiar el encendido o los marcados de un carrusel empieza una vuelta nueva.
+    let nuevos: Carruseles | undefined;
+    if (carruseles) {
+      nuevos = { ...guardados };
+      for (const t of TIPOS_CARRUSEL) {
+        const cambio = carruseles[t];
+        if (!cambio) continue;
+        for (const id of cambio.marcados ?? []) exigir(id, t);
+        const previo = guardados[t];
+        nuevos[t] = {
+          activo: cambio.activo ?? previo?.activo ?? false,
+          marcados: cambio.marcados ? [...new Set(cambio.marcados)] : (previo?.marcados ?? []),
+          baraja: [],
+          ultimo: previo?.ultimo ?? null,
+        };
+      }
+    }
 
     await deps.repoPerfiles.guardarAspecto(
       usuarioId,
@@ -131,6 +175,7 @@ export function registrarRutasAspecto(app: FastifyInstance, auth: Auth, deps: De
         ...(dorso !== undefined ? { dorso } : {}),
         ...(marco !== undefined ? { marco } : {}),
         ...(cesped !== undefined ? { cesped } : {}),
+        ...(nuevos ? { carruseles: nuevos } : {}),
         ...(sobreFavorito !== undefined ? { sobreFavorito } : {}),
         ...(sobreCarrusel !== undefined ? { sobreCarrusel } : {}),
         ...(sobresMarcados !== undefined ? { sobresMarcados: [...new Set(sobresMarcados)] } : {}),

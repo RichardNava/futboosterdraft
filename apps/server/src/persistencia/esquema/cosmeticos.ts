@@ -42,7 +42,7 @@ export const packsCosmeticos = pgTable(
     activo: boolean('activo').notNull().default(true),
   },
   (t) => [
-    check('packs_cosmeticos_tipo_ck', sql`${t.tipo} in ('escudo','sobre')`),
+    check('packs_cosmeticos_tipo_ck', sql`${t.tipo} in ('escudo','sobre','celebracion','dorso','marco','cesped')`),
     check('packs_cosmeticos_precio_ck', sql`${t.precioCentimos} > 0`),
   ],
 );

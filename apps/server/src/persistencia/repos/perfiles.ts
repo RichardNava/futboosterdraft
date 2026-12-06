@@ -3,7 +3,7 @@
  * migración 0008, el nombre de equipo y las equipaciones por defecto (US11). Los invitados no tienen perfil.
  */
 import { eq, sql } from 'drizzle-orm';
-import { MODO_INCIDENCIAS_POR_DEFECTO, type Equipaciones, type ModoIncidencias, type ModoSimulacion, type PreferenciasSobre } from '@fbd/domain';
+import { MODO_INCIDENCIAS_POR_DEFECTO, type Carruseles, type Equipaciones, type ModoIncidencias, type ModoSimulacion, type PreferenciasSobre } from '@fbd/domain';
 
 /** Aspecto guardado en el perfil (specs 011 y 012): escudo, sobres, celebración y modo de incidencias. */
 type AspectoGuardado = {
@@ -14,6 +14,8 @@ type AspectoGuardado = {
   dorso: string | null;
   marco: string | null;
   cesped: string | null;
+  /** Spec 019, ronda 3. */
+  carruseles: Carruseles;
 } & PreferenciasSobre;
 import type { BaseDatos } from '../db';
 import { perfilesUsuario, usuarios } from '../esquema/index';
@@ -59,6 +61,7 @@ export class RepoPerfiles {
         dorso: perfilesUsuario.dorso,
         marco: perfilesUsuario.marco,
         cesped: perfilesUsuario.cesped,
+        carruseles: perfilesUsuario.carruseles,
       })
       .from(perfilesUsuario)
       .where(eq(perfilesUsuario.usuarioId, usuarioId))
@@ -77,6 +80,7 @@ export class RepoPerfiles {
         dorso: null,
         marco: null,
         cesped: null,
+        carruseles: {},
       }
     );
   }

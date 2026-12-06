@@ -16,6 +16,7 @@ import { NIVELES, type Nivel } from '@fbd/domain';
 import { ETIQUETA_NIVEL } from '../textos/niveles';
 import { estiloDatosCesped } from './aspectoCosmetico';
 import { useSaldo } from '../estado/saldo';
+import { Escudo } from './arte/Escudo';
 import { SobreArte } from './arte/SobreArte';
 import { urlEscudo } from './chapa';
 import { Dialogo } from './Dialogo';
@@ -138,7 +139,9 @@ export function ArteGrande({ id, tipo, datos }: { id: string; tipo: TipoTienda; 
     return (
       <figure className={`previsualizacion-${tipo}`}>
         {tipo === 'dorso' ? (
-          <div className="apertura-carta-dorso carta-boca-abajo" style={d.imagen ? ({ '--dorso-imagen': `url(${d.imagen})` } as CSSProperties) : undefined} />
+          <div className="apertura-carta-dorso carta-boca-abajo" style={d.imagen ? ({ '--dorso-imagen': `url(${d.imagen})` } as CSSProperties) : undefined}>
+            <Escudo tamano={72} />
+          </div>
         ) : (
           d.niveles && (
             <ul className="marco-niveles">
@@ -361,9 +364,10 @@ export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre',
                     aria-label={`Ver el ${p.nombre} en grande`}
                     onClick={() => setVista({ tipo: 'pack', pack: p })}
                   >
-                    {p.cosmeticos.map((id) => (
-                      <Miniatura key={id} id={id} tipo={b.tipo} />
-                    ))}
+                    {p.cosmeticos.map((id) => {
+                      const datos = porId.get(id)?.datos;
+                      return <Miniatura key={id} id={id} tipo={b.tipo} {...(datos ? { datos } : {})} />;
+                    })}
                   </button>
                   {comprarPack(p)}
                 </li>
@@ -423,7 +427,7 @@ export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre',
       {vista?.tipo === 'pack' && (
         <Previsualizacion
           titulo={vista.pack.nombre}
-          subtitulo={`Pack de ${vista.pack.tipo === 'escudo' ? 'escudos' : 'sobres'}`}
+          subtitulo={`Pack de ${BLOQUES.find((b) => b.tipo === vista.pack.tipo)?.titulo.toLowerCase() ?? 'cosméticos'}`}
           onCerrar={() => setVista(null)}
         >
           <ul className={`previsualizacion-pack ${vista.pack.tipo}`}>
@@ -444,8 +448,10 @@ export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre',
                 >
                   {vista.pack.tipo === 'escudo' ? (
                     <img src={urlEscudo(id, 256)} alt="" width={160} height={160} />
-                  ) : (
+                  ) : vista.pack.tipo === 'sobre' ? (
                     <SobreArte diseno={id} />
+                  ) : (
+                    <img src={(porId.get(id)?.datos as { imagen?: string } | undefined)?.imagen} alt="" width={120} height={180} className={`miniatura-${vista.pack.tipo}`} />
                   )}
                   <span>{porId.get(id)?.nombre ?? id}</span>
                 </button>

@@ -246,9 +246,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/actores/torneo.ts": {
-    "mtime": 1796405624.0705264,
-    "seen": 1796407867.9003925,
-    "ast_hash": "5b8ec665adf4a87df55fb33e2ded7cb5",
+    "mtime": 1796408883.6570053,
+    "seen": 1796426766.8730583,
+    "ast_hash": "dc5bcecf1b7e2162f4219ea09a465634",
     "semantic_hash": ""
   },
   "apps/server/src/actores/vistas.ts": {
@@ -492,9 +492,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/contract/partidos.test.ts": {
-    "mtime": 1796364532.4824066,
-    "seen": 1796407867.909163,
-    "ast_hash": "b20b4812abd7e433a59aa0affa4616df",
+    "mtime": 1796409267.4993074,
+    "seen": 1796426766.9011264,
+    "ast_hash": "6ccc8b8373974bc3f52513ae1ab9eff9",
     "semantic_hash": ""
   },
   "apps/server/tests/helpers/app.ts": {
@@ -522,10 +522,10 @@
     "semantic_hash": ""
   },
   "apps/server/tests/helpers/torneo.ts": {
-    "mtime": 1792362216.0775876,
-    "seen": 1796252620.8474722,
-    "ast_hash": "5927c2dbbc6cf57cb6f984c4a015caa8",
-    "semantic_hash": "5927c2dbbc6cf57cb6f984c4a015caa8"
+    "mtime": 1796409267.4333963,
+    "seen": 1796426766.9051414,
+    "ast_hash": "a182ab6132f881df68731f2823bc7253",
+    "semantic_hash": ""
   },
   "apps/server/tests/helpers/usuarios.ts": {
     "mtime": 1796333899.4138677,
@@ -594,15 +594,15 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/reproduccion.test.ts": {
-    "mtime": 1796364533.1133268,
-    "seen": 1796407867.9159765,
-    "ast_hash": "1c8452473866e80526abab1e4505530f",
+    "mtime": 1796409267.4993074,
+    "seen": 1796426766.9212651,
+    "ast_hash": "4c5526980058f95b26697cb9c14b0263",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/torneo-asincrono.test.ts": {
-    "mtime": 1796364533.1763275,
-    "seen": 1796407867.916379,
-    "ast_hash": "4a3191095c040cbca2a3f1fed212e2c6",
+    "mtime": 1796424886.0365376,
+    "seen": 1796426766.923164,
+    "ast_hash": "586de4654f07a8c083da77b390df707c",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/torneo-directo.test.ts": {
@@ -1968,9 +1968,9 @@
     "semantic_hash": ""
   },
   ".claude/skills/speckit-implement/SKILL.md": {
-    "mtime": 1792068799.1675763,
-    "seen": 1796252620.848663,
-    "ast_hash": "86a6833728df75303a72cf5de048a281",
+    "mtime": 1796424687.5357022,
+    "seen": 1796426767.1219182,
+    "ast_hash": "13a557d6b0bece59f497b8b2d23233e5",
     "semantic_hash": ""
   },
   ".claude/skills/speckit-plan/SKILL.md": {
@@ -2328,9 +2328,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/contract/perfil.test.ts": {
-    "mtime": 1792484980.7403185,
-    "seen": 1796252620.8474555,
-    "ast_hash": "14fa4c1fe6f7d3aa2f57fb7315b9871f",
+    "mtime": 1796409130.5538013,
+    "seen": 1796426766.901134,
+    "ast_hash": "34000087a9b05471451b66169912ceb0",
     "semantic_hash": ""
   },
   "apps/server/tests/helpers/migraciones.ts": {
@@ -2340,9 +2340,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/gestion-equipo.test.ts": {
-    "mtime": 1796364532.8707385,
-    "seen": 1796407867.9129503,
-    "ast_hash": "dd777c93b2cbdbdfb498ea1904982971",
+    "mtime": 1796409267.4983048,
+    "seen": 1796426766.9125571,
+    "ast_hash": "2fdeb4d470b537747de94c614afa59e1",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/identidad.test.ts": {
@@ -2352,9 +2352,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/modo-partido.test.ts": {
-    "mtime": 1796364532.9344232,
-    "seen": 1796407867.914859,
-    "ast_hash": "f31564939ed4abaef3c285e11aaeb01c",
+    "mtime": 1796409267.4993074,
+    "seen": 1796426766.9173243,
+    "ast_hash": "543dd7265973a6f729a287a6a93438cf",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/simular-resto.test.ts": {
@@ -5178,9 +5178,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/calculo-fallos.test.ts": {
-    "mtime": 1796364532.6997473,
-    "seen": 1796407867.9118536,
-    "ast_hash": "7da1a715a7e1438bd4989a3a7c1e3760",
+    "mtime": 1796409267.4979343,
+    "seen": 1796426766.9072423,
+    "ast_hash": "ab0083f7e5ff5c4a1be61881a1eaa045",
     "semantic_hash": ""
   },
   "apps/server/tests/unit/calculoEquivalencia.test.ts": {
@@ -5250,9 +5250,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/desglose.test.ts": {
-    "mtime": 1796364532.7347202,
-    "seen": 1796407867.9125535,
-    "ast_hash": "d9b12fce3d54be42003839c073ee81a4",
+    "mtime": 1796409267.4983048,
+    "seen": 1796426766.909992,
+    "ast_hash": "a3da06ca15da3eb9d0f5211ae825af6b",
     "semantic_hash": ""
   },
   "apps/server/tests/unit/desglose.test.ts": {
@@ -5508,9 +5508,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/aspecto.test.ts": {
-    "mtime": 1794113676.332796,
-    "seen": 1796252620.8474772,
-    "ast_hash": "b8a0a7fb20f24767e8e502d83b30be89",
+    "mtime": 1796408921.2107694,
+    "seen": 1796426766.906422,
+    "ast_hash": "830eb6784a78339a5d521629db8e0483",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/cosmeticos.test.ts": {
@@ -8352,9 +8352,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/bajas-pendientes.test.ts": {
-    "mtime": 1796364532.6674538,
-    "seen": 1796407867.91185,
-    "ast_hash": "3612b22cb858d598aaaa64b9e49d5f4c",
+    "mtime": 1796409267.4993074,
+    "seen": 1796426766.9072354,
+    "ast_hash": "62fcceed84bb33f190d4e62d0186f7ad",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/celebraciones.test.ts": {
@@ -13068,9 +13068,9 @@
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/inventario.json": {
-    "mtime": 1796333899.536744,
-    "seen": 1796407867.9799929,
-    "ast_hash": "90dc1bd2b5f49ca8e17df417599c99da",
+    "mtime": 1796409138.7792673,
+    "seen": 1796426767.0850668,
+    "ast_hash": "7db6f215f6dc8e4863ac717e68269e3a",
     "semantic_hash": ""
   },
   "tools/balance/src/lineaBase.ts": {
@@ -13584,9 +13584,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/plazos-inactividad.test.ts": {
-    "mtime": 1796405155.1932876,
-    "seen": 1796407867.915413,
-    "ast_hash": "87d4ef9ee6d6b0fa89391959254d2237",
+    "mtime": 1796408921.2112763,
+    "seen": 1796426766.9191084,
+    "ast_hash": "48a16d50cbc9a4c31cc02cdb2d067ba0",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/recompensas-torneo.test.ts": {
