@@ -152,6 +152,8 @@ describe('apuestas (spec 019)', () => {
         const mio = abierta?.partidos.find((p: { local: { id: string } | null; visitante: { id: string } | null; estado: string }) => p.estado === 'programado' && (p.local?.id === pa || p.visitante?.id === pa));
         if (mio) await peticion(srv.url, `/api/partidos/${mio.partidoId}/abrir`, { metodo: 'POST', cookie: a.cookie, cuerpo: { modalidad: 'rapida' } });
         else if (!abierta && t.siguienteJornada === 'manual') await peticion(srv.url, `/api/partidas/${id}/siguiente-jornada`, { metodo: 'POST', cookie: a.cookie });
+        // Si los dos caen en semifinales, nadie abre la final: A simula el resto (FR-041a).
+        else if (t.puedeSimularResto) await peticion(srv.url, `/api/partidas/${id}/simular-resto`, { metodo: 'POST', cookie: a.cookie });
         srv.reloj.avanzar(5 * MIN + 1000);
         await espera(300);
       }

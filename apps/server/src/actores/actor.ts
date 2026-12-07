@@ -41,6 +41,7 @@ export class ActorPartida {
   private pendientes = 0;
   private cerrado = false;
   private encolados = 0;
+  private readonly aparte = new Set<Promise<void>>();
 
   constructor(
     readonly partidaId: string,
@@ -77,9 +78,18 @@ export class ActorPartida {
     return resultado;
   }
 
-  /** Espera a que se vacíe la cola (útil en pruebas y al cerrar). */
+  /** Trabajo de la partida que corre fuera de la cola (cálculos NPC de la jornada, T137): `drenar` también lo espera. */
+  acompanar(trabajo: Promise<void>): void {
+    this.aparte.add(trabajo);
+    void trabajo.finally(() => this.aparte.delete(trabajo));
+  }
+
+  /** Espera a que se vacíe la cola y termine el trabajo de fuera (útil en pruebas y al cerrar). */
   async drenar(): Promise<void> {
-    while (this.pendientes > 0) await this.cola;
+    while (this.pendientes > 0 || this.aparte.size > 0) {
+      await this.cola;
+      await Promise.allSettled([...this.aparte]);
+    }
   }
 
   /** Deja de aceptar comandos. */

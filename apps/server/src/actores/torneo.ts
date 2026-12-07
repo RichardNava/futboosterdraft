@@ -50,7 +50,7 @@ import { entreHumanos, resolverPartidoEntreHumanos, terminarPartidoEntreHumanosE
 import { esHumano, forzarFinal, iniciarPartido, nivelNPCDe, sinHumanos, type PartidoEnCurso } from './partidoRapido';
 import { cartasDelCruce, resolverCrucesDuelos } from './duelos';
 import { exigirSinBajasPendientes } from './equipo';
-import { crearPartidosJornada, emitirPreparacion, resolverPartidosSinHumanos } from './preparacion';
+import { crearPartidosJornada, emitirPreparacion, resolverPartidosSinHumanos, resolverPartidosSinHumanosAparte } from './preparacion';
 import { pagarRecompensas } from './recompensas';
 import { perderApuesta, repartirBoteTorneo } from './apuestas';
 import type { ResultadoCruce } from '@fbd/domain';
@@ -183,8 +183,12 @@ async function abrirSiguienteJornada(c: ControladorPartida, ctx: ContextoComando
   await crearPartidosJornada(c, j.numero, j.cruces, { eliminatoria: esEliminatoria(j), jornadaId }, venceEn);
   await emitirTorneo(c, ctx);
   if (!silenciosas.has(c)) await emitirPreparacion(c, ctx, venceEn);
-  // Los partidos sin humanos se resuelven ya; los demás esperan a que su humano los abra.
-  if (!esModoDuelos(c.partida.modo)) await resolverPartidosSinHumanos(c, ctx);
+  // Los partidos sin humanos se resuelven ya, aparte para no retener la jornada abierta (T137); los demás esperan a
+  // que su humano los abra. «Simular resto» los necesita resueltos antes de seguir.
+  if (!esModoDuelos(c.partida.modo)) {
+    if (silenciosas.has(c)) await resolverPartidosSinHumanos(c, ctx);
+    else resolverPartidosSinHumanosAparte(c);
+  }
   if (venceEn === null) {
     // Duelos: los cruces cuyos onces ya están fijados se resuelven al abrir la ronda.
     await resolverDuelos(c, ctx, deps);

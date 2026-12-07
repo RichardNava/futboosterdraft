@@ -62,6 +62,8 @@ describe('fallos del cálculo de partidos (spec 009)', () => {
     await peticion(s.url, `/api/partidas/${partidaId}/iniciar`, { metodo: 'POST', cookie: u.cookie });
     await avanzarHasta(s, 46_000, async () => (await torneo(s, partidaId, u)).jornadaActual === 1);
     const mio: string = (await ws.esperar('preparacion.inicio')).partidoId;
+    // Los partidos NPC se resuelven aparte de la apertura de la jornada (T137).
+    await (await s.gestor.obtenerOError(partidaId)).actor.drenar();
 
     const npc = (await torneo(s, partidaId, u)).jornadas[0].partidos.filter((p: any) => p.partidoId !== mio);
     expect(npc).toHaveLength(2);

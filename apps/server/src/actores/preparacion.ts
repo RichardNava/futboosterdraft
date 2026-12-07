@@ -9,7 +9,7 @@ import { derivarSemilla, esModoDuelos, parametrosActuales, type Emparejamiento, 
 import type { FilaPartido } from '../persistencia/repos/partidos';
 import type { ContextoComando } from './actor';
 import type { ControladorPartida } from './partida';
-import { calcularPartido, iniciarPartido, registrarCalculoFallido, sinHumanos } from './partidoRapido';
+import { calcularPartido, iniciarPartido, registrarCalculoFallido, sinHumanos, type PartidoCalculado } from './partidoRapido';
 
 interface OpcionesJornada {
   eliminatoria?: boolean;
@@ -71,15 +71,10 @@ const enCalculo = new WeakMap<ControladorPartida, Set<string>>();
 export async function resolverPartidosSinHumanos(c: ControladorPartida, ctx: ContextoComando): Promise<number> {
   const marcados = enCalculo.get(c) ?? new Set<string>();
   enCalculo.set(c, marcados);
-  const filas: FilaPartido[] = [];
-  for (const cruce of c.jornada?.cruces ?? []) {
-    if (marcados.has(cruce.partidoId) || !sinHumanos(c, { localId: cruce.local, visitanteId: cruce.visitante })) continue;
-    const fila = await c.servicios.repoPartidos.obtener(cruce.partidoId);
-    if (fila?.estado === 'programado') filas.push(fila);
-  }
+  const filas = await sinHumanosProgramados(c, marcados);
   for (const fila of filas) marcados.add(fila.id);
   try {
-    const calculos = await Promise.allSettled(filas.map((fila) => calcularPartido(c, fila)));
+    const calculos = await Promise.allSettled(filas.map((fila) => adelantados.get(fila.id) ?? calcularPartido(c, fila)));
     let fallidos = 0;
     for (const [i, fila] of filas.entries()) {
       const r = calculos[i]!;
@@ -90,8 +85,51 @@ export async function resolverPartidosSinHumanos(c: ControladorPartida, ctx: Con
     }
     return fallidos;
   } finally {
-    for (const fila of filas) marcados.delete(fila.id);
+    for (const fila of filas) {
+      marcados.delete(fila.id);
+      adelantados.delete(fila.id);
+    }
   }
+}
+
+async function sinHumanosProgramados(c: ControladorPartida, excluidos: ReadonlySet<string>): Promise<FilaPartido[]> {
+  const filas: FilaPartido[] = [];
+  for (const cruce of c.jornada?.cruces ?? []) {
+    if (excluidos.has(cruce.partidoId) || !sinHumanos(c, { localId: cruce.local, visitanteId: cruce.visitante })) continue;
+    const fila = await c.servicios.repoPartidos.obtener(cruce.partidoId);
+    if (fila?.estado === 'programado') filas.push(fila);
+  }
+  return filas;
+}
+
+/** Cálculos de partidos NPC hechos fuera de la cola de la partida: quien los resuelve dentro aprovecha el resultado. */
+const adelantados = new Map<string, Promise<PartidoCalculado>>();
+
+/**
+ * Como `resolverPartidosSinHumanos`, pero sin ocupar la cola de la partida mientras se calculan (T137): con muchas
+ * copias, esos cálculos esperan en la cola NPC, y «Siguiente jornada» y las aperturas esperaban con ellos. Lee los
+ * partidos al terminar el comando que abre la jornada, los calcula fuera y entra en la cola solo para guardarlos y
+ * anunciarlos. `drenar` del actor espera a que termine.
+ */
+export function resolverPartidosSinHumanosAparte(c: ControladorPartida): void {
+  const propios: string[] = [];
+  const trabajo = (async () => {
+    const filas = await c.ejecutar(() => sinHumanosProgramados(c, enCalculo.get(c) ?? new Set()));
+    for (const fila of filas) {
+      if (adelantados.has(fila.id)) continue;
+      adelantados.set(fila.id, calcularPartido(c, fila));
+      propios.push(fila.id);
+    }
+    await Promise.allSettled(propios.map((id) => adelantados.get(id)));
+    await c.ejecutar((ctx) => resolverPartidosSinHumanos(c, ctx));
+  })()
+    .catch((err: unknown) => {
+      if (!c.actor.estaCerrado) c.servicios.logger.error({ err, partidaId: c.id }, 'Error al resolver los partidos NPC de la jornada');
+    })
+    .finally(() => {
+      for (const id of propios) adelantados.delete(id);
+    });
+  c.actor.acompanar(trabajo);
 }
 
 /**

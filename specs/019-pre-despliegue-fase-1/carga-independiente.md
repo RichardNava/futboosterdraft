@@ -80,13 +80,24 @@ copias tienen un solo humano, así que la jornada se pide a mano. Son unas 9.500
 - **Por qué tarda:** la respuesta espera a que se simulen los partidos NPC contra NPC de la jornada
   (`resolverPartidosSinHumanos` en `abrirSiguienteJornada`). Esos partidos van con prioridad NPC, detrás de los miles
   de cálculos de las otras copias.
-- **Por qué la partida no se bloquea:** antes de simular, el servidor ya ha abierto la jornada y la ha enviado por
-  WebSocket. k6 abre su partido con ese mensaje, sin esperar la respuesta HTTP.
-- **Qué vería una persona:** el botón «Siguiente jornada» se quedaría esperando hasta un minuto o más con esta carga,
-  aunque la jornada ya esté abierta.
+- **Por qué la partida no se bloquea:** el comando que abre la jornada retiene sus mensajes hasta terminar, salvo que
+  publique antes. Al terminar el primer partido NPC contra NPC, el servidor publica lo acumulado, y con eso llega por
+  WebSocket la jornada abierta. k6 abre su partido con ese mensaje, sin esperar la respuesta HTTP, aunque la petición
+  siga esperando a los otros dos partidos NPC.
+- **Qué vería una persona:** el botón «Siguiente jornada» esperaría un minuto o más con esta carga. Tampoco recibiría la
+  jornada ni podría abrir su partido hasta que se calculara al menos un partido NPC. Lo mismo pasa con la primera
+  jornada, que se abre al terminar el draft. Esa espera no la mide `apertura_ms`, que empieza a contar al pedir la
+  apertura.
 
-Esto es lo que R13 preveía como riesgo de los picos NPC contra NPC. Queda abierta **T137**: responder a «Siguiente
-jornada» en cuanto la jornada esté abierta y simular los partidos NPC contra NPC después, sin que la petición los espere.
+Esto es lo que R13 preveía como riesgo de los picos NPC contra NPC.
+
+**T137 (hecha, falta volver a medir):** la jornada se abre, se anuncia y la petición responde sin esperar a los
+partidos NPC contra NPC:
+- Esos partidos se calculan fuera de la cola de la partida y solo entran en ella para guardarse y anunciarse
+  (`resolverPartidosSinHumanosAparte` en `apps/server/src/actores/preparacion.ts`).
+- Mientras se calculan, la cola de la partida queda libre para las aperturas y «Siguiente jornada».
+- «Simular resto del torneo» los sigue resolviendo dentro de su comando.
+- Prueba en `apps/server/tests/integration/jornada-npc-aparte.test.ts`.
 
 ## Comparación con la modalidad compartida
 
@@ -103,7 +114,7 @@ sostenida de los hilos (98 %) y la espera de «Siguiente jornada».
 - **Viabilidad:** la modalidad independiente es viable con 100 partidas en este equipo. Todas terminan, sin bloqueos
   ni errores, pero los 11 hilos van al límite y cada torneo dura unos 45 minutos en vez de los 20 de la referencia.
 - **Pendiente:**
-  - T137 («Siguiente jornada» sin esperar a los NPC).
+  - Repetir esta medida con T137 para comprobar que `http_req_failed` baja.
   - Repetir la medida con servidor, base de datos y k6 en máquinas separadas para los umbrales de latencia, con T036
     de la spec 009.
 - **Posible mejora (decisión de Richard):** abaratar las alineaciones PRO de las copias, que son el 64 % del cálculo.

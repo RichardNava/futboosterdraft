@@ -33,5 +33,7 @@ export async function partidaTrasDraft(
   }
   await peticion(srv.url, `/api/partidas/${r.cuerpo.id}/iniciar`, { metodo: 'POST', cookie: anfitrion.cookie });
   const partida = await esperarEstado(srv, r.cuerpo.id, anfitrion, 'en_torneo');
+  // Los partidos NPC de la primera jornada se resuelven aparte (T137): las pruebas parten de ellos ya jugados.
+  await (await srv.gestor.obtenerOError(partida.id)).actor.drenar();
   return { anfitrion, partida };
 }
