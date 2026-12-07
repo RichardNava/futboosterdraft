@@ -59,6 +59,14 @@ describe('niveles de los NPC (T120)', () => {
     expect(reloj).toBeLessThan(LIMITE_PRO_MS + 1000);
   });
 
+  it('el PRO no gasta el límite si no caben dos candidatas: un partido de prueba y la heurística', () => {
+    let lecturas = 0;
+    // Cada lectura avanza 100 ms: un partido de prueba «cuesta» 100 ms y 2 × 20 no caben en 1,7 s.
+    const a = decidirAlineacion('PRO', plantilla(80), new Set(), plantilla(82), semillaDesdeTexto('lento'), { ahora: () => ++lecturas * 100 });
+    expect(a.titulares).toHaveLength(11);
+    expect(lecturas).toBeLessThanOrEqual(4);
+  });
+
   it('el PRO decide igual con los mismos datos (sin ruido)', () => {
     const datos = [plantilla(80), new Set<number>(), plantilla(81)] as const;
     const a = decidirAlineacion('PRO', datos[0], datos[1], datos[2], semillaDesdeTexto('d'), { limiteMs: 60_000 });

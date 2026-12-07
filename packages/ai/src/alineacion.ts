@@ -171,9 +171,15 @@ function alineacionCorrecta(
     const alternativa = JSON.stringify(t) === JSON.stringify(tacticaPorDefecto()) ? (c.fuerza >= rival.fuerza ? TACTICA_OFENSIVA : TACTICA_DEFENSIVA) : tacticaPorDefecto();
     pruebas.push({ ...c.alineacion, tactica: t }, { ...c.alineacion, tactica: alternativa });
   }
+  const semillaPruebas = derivarSemilla(semilla, 'pro:simulaciones');
+  // La primera candidata es la heurística: la elección solo cambia si terminan al menos dos. Si un partido de prueba
+  // augura que no caben en el límite, se devuelve ya la heurística en vez de gastar el límite entero (carga de la 019).
+  const antesMuestra = ahora();
+  simularCandidata(equipoDesdeAlineacion('propio', pruebas[0]!, porId), rivalEquipo, 1, semillaPruebas, p);
+  const porPartido = ahora() - antesMuestra;
+  if (ahora() - inicio + 2 * perfil.simulaciones * porPartido > limite * 0.85) return heuristica;
   let elegida = heuristica;
   let mejorRendimiento: { puntos: number; diferencia: number } | null = null;
-  const semillaPruebas = derivarSemilla(semilla, 'pro:simulaciones');
   for (const a of pruebas) {
     if (!seguir()) break;
     const r = simularCandidata(equipoDesdeAlineacion('propio', a, porId), rivalEquipo, perfil.simulaciones, semillaPruebas, p, seguir);

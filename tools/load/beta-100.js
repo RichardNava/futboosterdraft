@@ -134,7 +134,7 @@ export function setup() {
     altas.map((a) =>
       a.conNPC
         ? peticion('/api/auth/invitado')
-        : peticion('/api/auth/registro', { email: `${uuid()}@carga.test`, password: 'contraseña-de-carga', apodo: `C${hex(8)}` }),
+        : peticion('/api/auth/registro', { email: `${uuid()}@carga.test`, aceptaTerminos: true, password: 'contraseña-de-carga', apodo: `C${hex(8)}` }),
     ),
   );
   usuarios.forEach((r, i) => {

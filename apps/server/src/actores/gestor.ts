@@ -49,6 +49,7 @@ const ESTADOS_ACTIVOS = ['buscando', 'en_draft', 'en_torneo', 'en_copias'] as co
 /** Controladores de las partidas en memoria: los carga, los cierra y les pasa los comandos. */
 export class GestorPartidas {
   private readonly controladores = new Map<string, ControladorPartida>();
+  private readonly cargando = new Map<string, Promise<ControladorPartida | undefined>>();
   /** Dependencias del torneo (avisos); se fijan al componer el servidor. */
   depsTorneo: DependenciasTorneo | null = null;
 
@@ -129,10 +130,18 @@ export class GestorPartidas {
     const enMemoria = this.controladores.get(id);
     if (enMemoria) return enMemoria;
     if (!/^[0-9a-f-]{36}$/i.test(id)) return undefined;
-    const partida = await this.servicios.repoPartidas.obtener(id);
-    if (!partida) return undefined;
-    const c = await this.construir(partida);
-    return (ESTADOS_ACTIVOS as readonly string[]).includes(partida.estado) ? this.registrar(c) : c;
+    // Dos cargas a la vez (al arrancar una copia y reconectarse su humano) darían dos controladores, y uno, huérfano,
+    // se quedaría con la jornada: se comparte la carga en curso.
+    const enCurso = this.cargando.get(id);
+    if (enCurso) return enCurso;
+    const carga = (async () => {
+      const partida = await this.servicios.repoPartidas.obtener(id);
+      if (!partida) return undefined;
+      const c = await this.construir(partida);
+      return (ESTADOS_ACTIVOS as readonly string[]).includes(partida.estado) ? this.registrar(c) : c;
+    })().finally(() => this.cargando.delete(id));
+    this.cargando.set(id, carga);
+    return carga;
   }
 
   /** Controlador de la partida; lanza 404 si no existe. */
