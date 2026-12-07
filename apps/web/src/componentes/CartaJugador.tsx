@@ -75,7 +75,8 @@ interface Props {
  */
 export function CartaJugador({ jugador, compacta, seleccionada, dorsal, onClick, onDobleClick, onVerFicha }: Props) {
   // Spec 019 (FR-084, FR-086): el marco de la tienda sustituye al marco ilustrado del nivel, con su mismo color de rareza;
-  // solo en las cartas propias (lo da `ContextoMarco`) y nunca en las compactas.
+  // en todas las cartas que ve la cuenta (lo da `ContextoMarco` desde el marco de la aplicación; ronda 5) y nunca en las
+  // compactas.
   const marco = useMarcoCarta()?.[jugador.nivel];
   const estiloMarco = marco && !compacta ? ({ '--carta-marco-img': `url(${marco})` } as CSSProperties) : undefined;
   const clases = ['carta', compacta ? 'compacta' : 'completa', `nivel-${jugador.nivel.toLowerCase()}`, seleccionada ? 'seleccionada' : '']

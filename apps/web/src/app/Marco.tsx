@@ -1,4 +1,6 @@
 import { precargarPantalla } from '../api/cache';
+import { ContextoMarco, useMisCosmeticos } from '../componentes/aspectoCosmetico';
+import { useAspecto } from '../estado/aspecto';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useBlocker, useLocation, useNavigate } from 'react-router';
 import { api } from '../api/cliente';
@@ -126,6 +128,13 @@ export function Marco() {
       .then((r) => useSaldo.setState({ saldo: r.saldo }))
       .catch(() => undefined);
   }, [esRegistrado, usuario?.id, ubicacion.pathname]);
+  // Spec 019, ronda 5: el marco de la cuenta en todas las cartas, no solo en «Colección». Con algún carrusel encendido,
+  // cada partida nueva cambia el que toca: se vuelve a pedir al cambiar de pantalla, como el saldo.
+  const { marco } = useMisCosmeticos();
+  useEffect(() => {
+    const a = useAspecto.getState().aspecto;
+    if (esRegistrado && a && Object.values(a.carruseles).some((c) => c.activo)) void useAspecto.getState().recargar();
+  }, [esRegistrado, ubicacion.pathname]);
   const [abandonando, setAbandonando] = useState(false);
   const navegar = useNavigate();
   const activa = usePartidaActiva();
@@ -259,7 +268,9 @@ export function Marco() {
             Conectando con el servidor…
           </p>
         )}
-        <Outlet />
+        <ContextoMarco.Provider value={marco}>
+          <Outlet />
+        </ContextoMarco.Provider>
       </div>
       <RegionAvisos />
       {modal && (

@@ -212,7 +212,7 @@ export const partidas = pgTable(
         or (${t.modo} = 'playoff' and ${t.numParticipantes} in (4, 8, 16))
         or (${t.modo} = 'mixto' and ${t.numParticipantes} = 8)
         or (${t.modo} = 'duelos' and ${t.numParticipantes} in (4, 8, 16))
-        or (${t.modo} = 'ruleta' and ${t.numParticipantes} = 4)`,
+        or (${t.modo} = 'ruleta' and ${t.numParticipantes} in (2, 4))`,
     ),
     check(
       'partidas_estado_ck',

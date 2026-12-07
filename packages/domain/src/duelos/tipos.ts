@@ -9,6 +9,11 @@ export interface ConfigDuelos {
   formacion: FormacionId;
   /** Cada jugador suma o resta hasta `duelos.estadoForma` puntos al azar en cada duelo (FR-064a). */
   estadoForma: boolean;
+  /**
+   * Solo Modo Ruleta (spec 019, ronda 5): por turnos en lugar de a la vez. En cada ronda tira uno y los demás ven su
+   * giro, sus cartas y su elección.
+   */
+  turnos?: boolean;
 }
 
 export interface OnceDuelos {

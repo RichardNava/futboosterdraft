@@ -94,4 +94,71 @@ describe('Modo Ruleta (spec 019)', () => {
     expect(tipos).toEqual(['duelos']);
     await ws.cerrar();
   });
+
+  it('por turnos con 2 (ronda 5): se ve la tirada y la elección del otro, no se elige fuera de turno y acaba en una final', { timeout: 180_000 }, async () => {
+    const a = await crearRegistrado(srv.url);
+    const r = await peticion(srv.url, '/api/partidas', {
+      cookie: a.cookie,
+      cuerpo: { modo: 'ruleta', numParticipantes: 2, plazasHumanas: 1, ruleta: { tipo: 'comun', formacion: '4-3-3', estadoForma: true, turnos: true } },
+    });
+    expect(r.estado).toBe(201);
+    expect(r.cuerpo.duelos).toMatchObject({ turnos: true });
+    const id: string = r.cuerpo.id;
+    const ws = await ClienteWs.conectar(srv.urlWs, id, a.cookie);
+    await ws.esperar('estado');
+    await peticion(srv.url, `/api/partidas/${id}/iniciar`, { metodo: 'POST', cookie: a.cookie });
+    const estado = await ws.esperar('ruleta.estado');
+    expect((estado.turnos as { orden: unknown[] }).orden).toHaveLength(2);
+
+    // Hasta ver un turno del NPC en una ronda en la que aún no he elegido: su tirada llega a todos, marcada como ajena.
+    let desde = 0;
+    let ajena: Record<string, unknown> | null = null;
+    const elegidas = new Set<number>();
+    // El reloj avanza a pasos hasta que llega la tirada: el servidor programa la pausa del turno después del ack.
+    const siguienteTirada = async () => {
+      for (let i = 0; i < 60; i++) {
+        const t = ws.recibidos.slice(desde).find((m) => m.t === 'ruleta.tirada');
+        if (t) return t;
+        srv.reloj.avanzar(1_000);
+        await espera(100);
+      }
+      throw new Error('No llega la siguiente tirada');
+    };
+    for (let i = 0; i < 8 && !ajena; i++) {
+      const t = await siguienteTirada();
+      desde = ws.recibidos.indexOf(t) + 1;
+      if (t.propia === false) {
+        if (!elegidas.has(t.ronda as number)) ajena = t;
+      } else {
+        elegidas.add(t.ronda as number);
+        const ofertas = t.ofertas as { id: number }[];
+        const huecos = t.huecosPosibles as Record<string, string[]>;
+        expect((await ws.enviarYEsperarAck({ t: 'ruleta.elegir', ronda: t.ronda, jugadorId: ofertas[0]!.id, hueco: huecos[String(ofertas[0]!.id)]![0]! })).ok).toBe(true);
+      }
+    }
+    expect(ajena).not.toBeNull();
+    const ofertasAjenas = ajena!.ofertas as { id: number }[];
+    const huecosAjenos = ajena!.huecosPosibles as Record<string, string[]>;
+    const fuera = await ws.enviarYEsperarAck({ t: 'ruleta.elegir', ronda: ajena!.ronda, jugadorId: ofertasAjenas[0]!.id, hueco: huecosAjenos[String(ofertasAjenas[0]!.id)]![0]! });
+    expect((fuera.error as { codigo: string }).codigo).toBe('NO_ES_TU_TURNO');
+    // El NPC elige tras dar tiempo a ver su giro, y su elección llega a todos.
+    srv.reloj.avanzar(11_000);
+    const eleccion = await ws.esperar('ruleta.eleccion', { desde });
+    expect((eleccion.participante as { id: string }).id).toBe((ajena!.participante as { id: string }).id);
+    expect(eleccion.origen).toBe('npc');
+
+    // El resto, por turnos que vencen solos.
+    for (let i = 0; i < 120; i++) {
+      const p = (await peticion(srv.url, `/api/partidas/${id}`, { cookie: a.cookie })).cuerpo;
+      if (p.estado === 'en_torneo') break;
+      srv.reloj.avanzar(40_000);
+      await espera(100);
+    }
+    const c = await srv.gestor.obtenerOError(id);
+    expect(c.partida.estado).toBe('en_torneo');
+    expect(ws.recibidos.filter((m) => m.t === 'ruleta.eleccion')).toHaveLength(22);
+    const partidos = (await bd.db.execute<{ tipo: string }>(sql`select tipo from partidos where partida_id = ${id}::uuid`)).rows;
+    expect(partidos).toEqual([{ tipo: 'duelos' }]);
+    await ws.cerrar();
+  });
 });

@@ -410,7 +410,9 @@ humano termina con su propio campeón.
 #### Modo Ruleta (INI-13)
 
 - **FR-060**: El anfitrión DEBE poder crear una partida en **Modo Ruleta**: 4 participantes, de 1 a 4 humanos y el resto
-  NPC (rellenados por dificultad). Puede ser privada o pública (FR-001).
+  NPC (rellenados por dificultad). Puede ser privada o pública (FR-001). *Ronda 5:* también con **2 participantes**
+  (solo la final; 4 juegan semifinales y final) y con el **ritmo** «A la vez» (cada uno ve solo su tirada) o «Por
+  turnos» (cada participante gira y elige por orden, y los demás ven su tirada y su elección).
 - **FR-061**: Antes de empezar, el anfitrión DEBE elegir la **formación común** y el **Estado de forma**, como en Duelos
   (005/FR-061 y FR-064a), y el **tipo de ruleta** (FR-063). La formación define los 11 huecos que cada participante
   llena. Las tres opciones quedan fijadas al empezar y se muestran en la sala y en la lista.

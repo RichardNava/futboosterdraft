@@ -80,7 +80,9 @@ export async function configurarDuelos(c: ControladorPartida, ctx: ContextoComan
   if (!esModoDuelos(c.partida.modo)) throw errores.conflicto('MODO_NO_DUELOS', 'La partida no es de Duelo de jugadores');
   if (c.partida.estado !== 'buscando') throw errores.conflicto('CONFIG_FIJADA', 'La configuración de los duelos ya no se puede cambiar');
   if (!configDuelosValida(duelos)) throw errores.validacion('CONFIG_INVALIDA', 'Formación desconocida o configuración inválida');
-  const nueva: ConfigDuelos = { formacion: duelos.formacion, estadoForma: duelos.estadoForma };
+  const previa = c.partida.configDuelos as ConfigDuelos | null;
+  // El ritmo de la Ruleta se elige al crearla: cambiar la formación no lo pierde.
+  const nueva: ConfigDuelos = { formacion: duelos.formacion, estadoForma: duelos.estadoForma, ...(previa?.turnos ? { turnos: true } : {}) };
   await c.servicios.repoPartidas.guardarConfigDuelos(c.id, nueva);
   c.partida.configDuelos = nueva;
   emitirSala(c, ctx);

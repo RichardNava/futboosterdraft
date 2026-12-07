@@ -153,7 +153,8 @@ export function numParticipantesValido(modo: Modo, n: number): boolean {
   if (!Number.isInteger(n)) return false;
   if (modo === 'liga') return n >= 4 && n <= 8;
   if (modo === 'playoff' || modo === 'duelos') return n === 4 || n === 8 || n === 16;
-  if (modo === 'ruleta') return n === 4;
+  // Spec 019, ronda 5: con 2 solo hay final; con 4, semifinales y final.
+  if (modo === 'ruleta') return n === 2 || n === 4;
   return n === 8;
 }
 

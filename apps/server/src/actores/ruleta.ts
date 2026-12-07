@@ -30,6 +30,9 @@ import {
   type NivelNPC,
   type Tirada,
   DURACION_RONDA_RULETA_MS,
+  ESPERA_NPC_RULETA_MS,
+  ordenRonda,
+  TIEMPOS_RULETA,
 } from '@fbd/domain';
 import { inArray } from 'drizzle-orm';
 import { colecciones as tablaColecciones } from '../persistencia/esquema/index';
@@ -43,6 +46,8 @@ export interface RuletaEnCurso {
   tiradas: Record<string, Tirada>;
   venceEn: number;
   pool: CartaRuleta[];
+  /** Por turnos (spec 019, ronda 5): quien tira ahora; null a la vez. */
+  turno: string | null;
 }
 
 const enCurso = new WeakMap<ControladorPartida, RuletaEnCurso>();
@@ -64,6 +69,12 @@ const humanoActivo = (c: ControladorPartida, pid: string) => {
   const p = c.participante(pid);
   return p?.tipo === 'humano' && !p.controladoPorNPC;
 };
+/** Ruleta por turnos (spec 019, ronda 5): en cada ronda tira uno y los demás miran su tirada y su elección. */
+const porTurnos = (c: ControladorPartida) => (c.partida.configDuelos as ConfigDuelos | null)?.turnos === true;
+const participanteVista = (c: ControladorPartida, pid: string) => {
+  const p = c.participante(pid);
+  return { id: pid, nombre: p ? c.nombreDe(p) : pid };
+};
 
 /** Empieza la Ruleta (en lugar del draft de sobres): genera la ruleta, sienta a los participantes y abre la ronda 1. */
 export async function iniciarRuleta(c: ControladorPartida, ctx: ContextoComando, asientos: string[]): Promise<void> {
@@ -81,7 +92,7 @@ export async function iniciarRuleta(c: ControladorPartida, ctx: ContextoComando,
   c.partida = { ...c.partida, estado: transicion(c.partida.estado as 'buscando', 'iniciar_draft') };
   for (const p of c.participantes) p.asiento = asientos.indexOf(p.id);
   const estado = estadoInicial({ tipo, formacion: formacionDe(c), condiciones, participantes: asientos });
-  enCurso.set(c, { estado, tiradas: {}, venceEn: 0, pool });
+  enCurso.set(c, { estado, tiradas: {}, venceEn: 0, pool, turno: null });
   await abrirRonda(c, ctx);
 }
 
@@ -105,7 +116,10 @@ export async function cargarRuleta(c: ControladorPartida): Promise<void> {
     }
     if (ronda < fila.ronda) estado = siguienteRonda(estado);
   }
-  enCurso.set(c, { estado, tiradas, venceEn: fila.venceEn?.getTime() ?? c.servicios.reloj.ahora(), pool });
+  const ahora = c.servicios.reloj.ahora();
+  const turno = porTurnos(c) ? siguienteEnTurno(estado) : null;
+  // Por turnos, el turno se abre de nuevo entero: un reinicio en la pausa tras una elección no le quita tiempo al siguiente.
+  enCurso.set(c, { estado, tiradas, venceEn: turno !== null ? ahora + DURACION_RONDA_RULETA_MS : (fila.venceEn?.getTime() ?? ahora), pool, turno });
 }
 
 /** Programa de nuevo el vencimiento de la ronda abierta (tras un reinicio). */
@@ -130,6 +144,7 @@ async function abrirRonda(c: ControladorPartida, ctx: ContextoComando): Promise<
     );
     await repoDraft.actualizarRuleta(c.id, estado.ronda, r.venceEn, tx);
   });
+  if (porTurnos(c)) return abrirTurno(c, ctx);
   // Los NPC (y los humanos que dirige la IA) eligen al abrirse la ronda (FR-070).
   for (const pid of r.estado.participantes) {
     if (humanoActivo(c, pid)) continue;
@@ -143,16 +158,85 @@ async function abrirRonda(c: ControladorPartida, ctx: ContextoComando): Promise<
   programarRonda(c);
 }
 
+/** Por turnos: el primero del orden de la ronda que aún no ha elegido. */
+function siguienteEnTurno(estado: EstadoRuleta): string | null {
+  const pend = new Set(pendientes({ estado }));
+  return ordenRonda(estado).find((p) => pend.has(p)) ?? null;
+}
+
+/** Por turnos: abre el turno del siguiente que no ha elegido (o cierra la ronda) y se lo enseña a todos. */
+async function abrirTurno(c: ControladorPartida, ctx: ContextoComando): Promise<void> {
+  const r = ruletaDe(c)!;
+  const turno = siguienteEnTurno(r.estado);
+  if (turno === null) return cerrarRonda(c, ctx);
+  r.turno = turno;
+  r.venceEn = c.servicios.reloj.ahora() + DURACION_RONDA_RULETA_MS;
+  await c.servicios.repoDraft.actualizarRuleta(c.id, r.estado.ronda, r.venceEn);
+  for (const p of c.humanos()) if (humanoActivo(c, p.id)) enviarRonda(c, ctx, p.id);
+  programarRonda(c);
+}
+
+/**
+ * Temporizador de la ronda (a la vez) o del turno. Por turnos, un NPC elige cuando ha dado tiempo a ver su giro y sus
+ * cartas; un humano, al vencer su turno.
+ */
 function programarRonda(c: ControladorPartida): void {
   const r = ruletaDe(c)!;
   const ronda = r.estado.ronda;
-  c.servicios.temporizadores.programar(c.clave('ruleta'), r.venceEn + 1, () => {
+  const turno = r.turno;
+  const npc = turno !== null && !humanoActivo(c, turno);
+  const cuando = npc ? r.venceEn - DURACION_RONDA_RULETA_MS + ESPERA_NPC_RULETA_MS : r.venceEn + 1;
+  c.servicios.temporizadores.programar(c.clave('ruleta'), cuando, () => {
     void c
       .ejecutar(async (ctx) => {
         const actual = ruletaDe(c);
-        if (actual && actual.estado.ronda === ronda && c.partida.estado === 'en_draft') await vencerRonda(c, ctx);
+        if (!actual || actual.estado.ronda !== ronda || actual.turno !== turno || c.partida.estado !== 'en_draft') return;
+        if (turno === null) await vencerRonda(c, ctx);
+        else await vencerTurno(c, ctx, turno);
       })
       .catch((err: unknown) => c.servicios.logger.error({ err, partidaId: c.id }, 'Error al vencer una ronda de la Ruleta'));
+  });
+}
+
+/** Por turnos: elige el NPC del turno o, si es un humano que no eligió a tiempo, la elección automática (FR-069). */
+async function vencerTurno(c: ControladorPartida, ctx: ContextoComando, pid: string): Promise<void> {
+  const r = ruletaDe(c)!;
+  if (!pendientes(r).includes(pid)) return;
+  if (humanoActivo(c, pid)) {
+    const e = eleccionAutomatica(r.estado, r.tiradas[pid]!, r.pool);
+    await anotar(c, pid, e.jugadorId, e.hueco, 'auto');
+    ctx.emitirA(pid, { t: 'ruleta.eleccion_auto', ronda: r.estado.ronda, jugadorId: e.jugadorId, hueco: e.hueco });
+    return trasElegirEnTurno(c, ctx, pid, e.jugadorId, e.hueco, 'auto');
+  }
+  const e = eleccionDeNPC(c, r, pid);
+  await anotar(c, pid, e.jugadorId, e.hueco, 'npc');
+  await trasElegirEnTurno(c, ctx, pid, e.jugadorId, e.hueco, 'npc');
+}
+
+function eleccionDeNPC(c: ControladorPartida, r: RuletaEnCurso, pid: string) {
+  const p = c.participante(pid);
+  const nivel = (p?.tipo === 'npc' ? ((p.nivelNPC as NivelNPC | null) ?? 'intermedio') : 'intermedio') as NivelNPC;
+  return eleccionNPC(r.estado, r.tiradas[pid]!, r.pool, parametrosActuales().npc.errores[nivel], derivarSemilla(semillaRuleta(c), `npc:${r.estado.ronda}:${pid}`));
+}
+
+/** Por turnos: todos ven la elección; tras una pausa para verla, el turno siguiente (o la ronda siguiente). */
+async function trasElegirEnTurno(c: ControladorPartida, ctx: ContextoComando, pid: string, jugadorId: number, hueco: string, origen: 'manual' | 'auto' | 'npc'): Promise<void> {
+  const r = ruletaDe(c)!;
+  const ronda = r.estado.ronda;
+  const { temporizadores, reloj } = c.servicios;
+  temporizadores.cancelar(c.clave('ruleta'));
+  const eleccion = { t: 'ruleta.eleccion' as const, ronda, participante: participanteVista(c, pid), jugador: c.catalogo.resumen(jugadorId), hueco, origen };
+  for (const p of c.humanos()) if (humanoActivo(c, p.id)) ctx.emitirA(p.id, eleccion);
+  emitirProgreso(c, ctx);
+  temporizadores.programar(c.clave('ruleta'), reloj.ahora() + TIEMPOS_RULETA.pausaTurnoMs, () => {
+    void c
+      .ejecutar(async (ctx2) => {
+        const actual = ruletaDe(c);
+        if (!actual || actual.estado.ronda !== ronda || actual.turno !== pid || c.partida.estado !== 'en_draft') return;
+        if (rondaCerrada(actual)) await cerrarRonda(c, ctx2);
+        else await abrirTurno(c, ctx2);
+      })
+      .catch((err: unknown) => c.servicios.logger.error({ err, partidaId: c.id }, 'Error al pasar el turno de la Ruleta'));
   });
 }
 
@@ -168,7 +252,7 @@ async function vencerRonda(c: ControladorPartida, ctx: ContextoComando): Promise
 }
 
 /** Participantes que aún no han elegido en la ronda. */
-function pendientes(r: RuletaEnCurso): string[] {
+function pendientes(r: Pick<RuletaEnCurso, 'estado'>): string[] {
   const esperadas = PARAMETROS_RULETA.rondas - r.estado.ronda + 1;
   return r.estado.participantes.filter((p) => huecosLibres(r.estado, p).length >= esperadas);
 }
@@ -189,6 +273,7 @@ const MENSAJES: Record<string, string> = {
   CARTA_NO_OFRECIDA: 'Esa carta no está en tu tirada',
   HUECO_INVALIDO: 'Esa carta no puede ir a ese hueco',
   RONDA_CERRADA: 'La ronda ya está cerrada',
+  NO_ES_TU_TURNO: 'Aún no es tu turno',
   YA_ELEGIDO: 'Ya has elegido en esta ronda',
 };
 
@@ -207,11 +292,16 @@ export async function procesarEleccionRuleta(
   const ya = r.estado.once[participanteId] ?? {};
   if (Object.values(ya).includes(datos.jugadorId)) return { ok: true };
   if (!pendientes(r).includes(participanteId)) return error('YA_ELEGIDO');
+  if (porTurnos(c) && r.turno !== participanteId) return error('NO_ES_TU_TURNO');
   try {
     await anotar(c, participanteId, datos.jugadorId, datos.hueco, 'manual');
   } catch (e) {
     if (e instanceof ErrorRuleta) return error(e.codigo);
     throw e;
+  }
+  if (porTurnos(c)) {
+    await trasElegirEnTurno(c, ctx, participanteId, datos.jugadorId, datos.hueco, 'manual');
+    return { ok: true };
   }
   emitirProgreso(c, ctx);
   if (rondaCerrada(r)) await cerrarRonda(c, ctx);
@@ -222,6 +312,13 @@ export async function procesarEleccionRuleta(
 export async function abandonarRuleta(c: ControladorPartida, ctx: ContextoComando, participanteId: string): Promise<void> {
   const r = ruletaDe(c);
   if (!r || !pendientes(r).includes(participanteId)) return;
+  if (porTurnos(c)) {
+    // Si no era su turno, el NPC que ocupa su plaza elegirá cuando le toque.
+    if (r.turno !== participanteId) return;
+    const e = eleccionDeNPC(c, r, participanteId);
+    await anotar(c, participanteId, e.jugadorId, e.hueco, 'npc');
+    return trasElegirEnTurno(c, ctx, participanteId, e.jugadorId, e.hueco, 'npc');
+  }
   const e = eleccionNPC(r.estado, r.tiradas[participanteId]!, r.pool, parametrosActuales().npc.errores.intermedio, derivarSemilla(semillaRuleta(c), `npc:${r.estado.ronda}:${participanteId}`));
   await anotar(c, participanteId, e.jugadorId, e.hueco, 'npc');
   if (rondaCerrada(r)) await cerrarRonda(c, ctx);
@@ -272,7 +369,9 @@ const condicionVista = (r: RuletaEnCurso, indice: number) => {
 export function vistaRuleta(c: ControladorPartida, pid: string) {
   const r = ruletaDe(c);
   if (!r) return null;
-  const restantes = r.estado.restantes[r.estado.tipo === 'comun' ? 'comun' : pid] ?? [];
+  // Por turnos se ve la ruleta de quien tira (con ruleta individual, la suya).
+  const de = porTurnos(c) && r.turno ? r.turno : pid;
+  const restantes = r.estado.restantes[r.estado.tipo === 'comun' ? 'comun' : de] ?? [];
   const usadas = r.estado.condiciones.map((_, i) => i).filter((i) => !restantes.includes(i));
   const pend = pendientes(r);
   return {
@@ -285,16 +384,29 @@ export function vistaRuleta(c: ControladorPartida, pid: string) {
     condicionesRestantes: restantes.map((i) => condicionVista(r, i)),
     once: onceVista(c, r, pid),
     rivales: { total: r.estado.participantes.length - 1, eligieron: r.estado.participantes.filter((p) => p !== pid && !pend.includes(p)).length },
+    ...(porTurnos(c)
+      ? {
+          turnos: {
+            orden: ordenRonda(r.estado).map((p) => participanteVista(c, p)),
+            actual: r.turno ? participanteVista(c, r.turno) : null,
+            onceActual: onceVista(c, r, r.turno ?? pid),
+          },
+        }
+      : {}),
   };
 }
 
-/** Tirada propia (`ruleta.tirada`), con las cartas en la identidad de la partida. */
+/**
+ * Tirada propia (`ruleta.tirada`), con las cartas en la identidad de la partida. Por turnos, la de quien tira: es
+ * pública para todos los de la partida (spec 019, ronda 5).
+ */
 export function tiradaVista(c: ControladorPartida, pid: string) {
   const r = ruletaDe(c);
-  const t = r?.tiradas[pid];
-  if (!r || !t) return null;
-  const elegidaId = t.ofertas.find((id) => Object.values(r.estado.once[pid] ?? {}).includes(id));
-  const hueco = elegidaId === undefined ? undefined : Object.entries(r.estado.once[pid] ?? {}).find(([, id]) => id === elegidaId)?.[0];
+  const de = r && porTurnos(c) ? r.turno : pid;
+  const t = de ? r?.tiradas[de] : undefined;
+  if (!r || !t || !de) return null;
+  const elegidaId = t.ofertas.find((id) => Object.values(r.estado.once[de] ?? {}).includes(id));
+  const hueco = elegidaId === undefined ? undefined : Object.entries(r.estado.once[de] ?? {}).find(([, id]) => id === elegidaId)?.[0];
   return {
     t: 'ruleta.tirada' as const,
     ronda: t.ronda,
@@ -303,6 +415,7 @@ export function tiradaVista(c: ControladorPartida, pid: string) {
     ofertas: t.ofertas.map((id) => c.catalogo.resumen(id)),
     huecosPosibles: Object.fromEntries(Object.entries(t.huecos).map(([id, h]) => [String(id), h])),
     elegida: elegidaId !== undefined && hueco ? { jugadorId: elegidaId, hueco } : null,
+    ...(porTurnos(c) ? { participante: participanteVista(c, de), propia: de === pid } : {}),
   };
 }
 

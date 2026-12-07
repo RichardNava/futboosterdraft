@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { DorsoCarta } from './DorsoCarta';
 import { useMisCosmeticos } from './aspectoCosmetico';
 import { reproducir } from '../sonido/sonido';
 import { CartaJugador, type CartaResumen } from './CartaJugador';
 import { iniciarParticulas, type SistemaParticulas } from './particulas';
-import { Escudo } from './arte/Escudo';
 import { SobreArte } from './arte/SobreArte';
 import { useEscalaRejilla } from './useEscalaRejilla';
 
@@ -189,9 +189,7 @@ export function AperturaSobre({ cartas, onTerminar, onFundido, diseno }: Props) 
               }}
               className={`apertura-carta ${especial(c) ? 'especial' : ''} ${reducido ? 'girada' : estados[i]}`}
             >
-              <div className="apertura-carta-dorso" style={dorso ? ({ '--dorso-imagen': `url(${dorso})` } as CSSProperties) : undefined}>
-                <Escudo tamano={72} />
-              </div>
+              <DorsoCarta imagen={dorso} />
               <div className="apertura-carta-frente">
                 <CartaJugador jugador={c} />
               </div>

@@ -1,5 +1,5 @@
 import { ANCHO_CAMPO, FORMACIONES, LARGO_CAMPO, TIEMPOS_RULETA, type FormacionId } from '@fbd/domain';
-import type { CondicionVista, MsgRuletaEstado, MsgRuletaTirada } from '@fbd/protocol';
+import type { CondicionVista, MsgRuletaEleccion, MsgRuletaEstado, MsgRuletaTirada } from '@fbd/protocol';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useConexion, useCuentaAtras } from '../conexion/useConexion';
@@ -9,7 +9,7 @@ import { LineasCampo } from '../componentes/CampoEquipo';
 import { CartaMesa } from '../componentes/CartaMesa';
 import { PantallaCargando } from '../componentes/Esqueleto';
 import { RuedaRuleta, type Casilla } from '../componentes/RuedaRuleta';
-import { Escudo } from '../componentes/arte/Escudo';
+import { DorsoCarta } from '../componentes/DorsoCarta';
 import { useMisCosmeticos } from '../componentes/aspectoCosmetico';
 import { reproducir } from '../sonido/sonido';
 
@@ -28,11 +28,15 @@ interface Giro {
 /** Casillas de la rueda: las condiciones que quedan más la que sale, sin repetir y en el orden de la partida. */
 function casillasDe(estado: Estado | null, condicion: CondicionVista): Casilla[] {
   const todas = new Map<number, Casilla>();
-  for (const c of [...(estado?.condicionesRestantes ?? []), condicion]) todas.set(c.indice, { indice: c.indice, texto: c.texto });
+  for (const c of [...(estado?.condicionesRestantes ?? []), condicion])
+    todas.set(c.indice, { indice: c.indice, texto: c.texto });
   return [...todas.values()].sort((a, b) => a.indice - b.indice);
 }
 
-const sitio = (x: number, y: number): CSSProperties => ({ left: `${(y / ANCHO_CAMPO) * 100}%`, bottom: `${(x / LARGO_CAMPO) * 100}%` });
+const sitio = (x: number, y: number): CSSProperties => ({
+  left: `${(y / ANCHO_CAMPO) * 100}%`,
+  bottom: `${(x / LARGO_CAMPO) * 100}%`,
+});
 
 /**
  * Modo Ruleta (spec 019, US5; FR-063 a FR-073; ronda 4): la rueda aparece en grande con todas las condiciones que quedan,
@@ -53,6 +57,9 @@ export function Ruleta() {
   const [error, setError] = useState<string | null>(null);
   const ultimoEstado = useRef<Estado | null>(null);
   ultimoEstado.current = estado;
+  /** La tirada a la vista es la de otro (por turnos): su elección se anuncia. */
+  const ajena = useRef(false);
+  ajena.current = tirada?.propia === false;
 
   /** Empieza la secuencia de una tirada; `animar` es false si la ronda ya iba por la elección (reconexión). */
   const empezar = (t: TiradaVista, animar: boolean) => {
@@ -73,15 +80,37 @@ export function Ruleta() {
       return;
     }
     const casillas = casillasDe(ultimoEstado.current, t.condicion);
-    setGiro({ clave: `${t.ronda}-${t.giro}`, casillas, ganadora: casillas.findIndex((c) => c.indice === t.condicion!.indice), animar: true });
+    setGiro({
+      clave: `${t.ronda}-${t.giro}`,
+      casillas,
+      ganadora: casillas.findIndex((c) => c.indice === t.condicion!.indice),
+      animar: true,
+    });
     setFase('girando');
   };
 
-  const { conexion, estado: instantanea, conectada } = useConexion(partidaId, (m) => {
+  const {
+    conexion,
+    estado: instantanea,
+    conectada,
+  } = useConexion(partidaId, (m) => {
     if (m.t === 'ruleta.estado') setEstado(m as unknown as Estado);
     else if (m.t === 'ruleta.tirada') empezar(m as unknown as TiradaVista, true);
-    else if (m.t === 'ruleta.eleccion_auto') setAviso('Se acabó el tiempo: se ha elegido automáticamente la carta de más media que encaja.');
-    else if (m.t === 'ruleta.terminada') navegar(`/partidas/${partidaId}/plantillas`, { replace: true });
+    else if (m.t === 'ruleta.eleccion_auto')
+      setAviso('Se acabó el tiempo: se ha elegido automáticamente la carta de más media que encaja.');
+    else if (m.t === 'ruleta.eleccion') {
+      // Por turnos (ronda 5): la elección de quien tira, a la vista de todos.
+      const e = m as unknown as MsgRuletaEleccion;
+      setTirada((t) =>
+        t && t.ronda === e.ronda && t.participante?.id === e.participante.id
+          ? { ...t, elegida: { jugadorId: e.jugador.id, hueco: e.hueco } }
+          : t,
+      );
+      setFase('eligiendo');
+      setVolteadas(4);
+      if (ajena.current)
+        setAviso(`${e.participante.nombre} elige a ${e.jugador.nombreCarta} para ${e.hueco}.`);
+    } else if (m.t === 'ruleta.terminada') navegar(`/partidas/${partidaId}/plantillas`, { replace: true });
   });
 
   useEffect(() => {
@@ -93,7 +122,9 @@ export function Ruleta() {
       ultimoEstado.current = v.ruleta;
       if (!v.tirada) return;
       // Recién empezada la ronda (al llegar de la sala), con la animación; si ya iba por la elección, directa a ella.
-      const quedaMs = v.ruleta?.venceEn ? Date.parse(v.ruleta.venceEn) - (conexion?.ahoraServidor() ?? Date.now()) : 0;
+      const quedaMs = v.ruleta?.venceEn
+        ? Date.parse(v.ruleta.venceEn) - (conexion?.ahoraServidor() ?? Date.now())
+        : 0;
       empezar(v.tirada, quedaMs > TIEMPOS_RULETA.eleccionS * 1000 + 1000);
     } else navegar(`/partidas/${partidaId}/plantillas`, { replace: true });
     // `empezar` y `conexion` no cambian el sentido de la instantánea.
@@ -121,7 +152,10 @@ export function Ruleta() {
     return () => window.clearTimeout(t);
   }, [fase, volteadas]);
 
-  const restante = useCuentaAtras(fase === 'eligiendo' ? estado?.venceEn : null, conexion);
+  const restante = useCuentaAtras(
+    fase === 'eligiendo' && !tirada?.elegida ? estado?.venceEn : null,
+    conexion,
+  );
 
   const elegir = async (jugadorId: number, hueco: string) => {
     if (!conexion || !tirada) return;
@@ -136,43 +170,75 @@ export function Ruleta() {
     else setElegida(jugadorId);
   };
 
-  if (!estado || !tirada) return <PantallaCargando forma="filas" texto={conectada ? 'Girando la ruleta…' : 'Conectando…'} />;
+  if (!estado || !tirada)
+    return <PantallaCargando forma="filas" texto={conectada ? 'Girando la ruleta…' : 'Conectando…'} />;
   const yaElegida = tirada.elegida;
-  const puedeElegir = fase === 'eligiendo' && !yaElegida;
+  // Por turnos se ven también las tiradas de los demás, pero solo se elige en la propia.
+  const propia = tirada.propia !== false;
+  const quien = tirada.participante?.nombre ?? '';
+  const turnos = estado.turnos;
+  const puedeElegir = fase === 'eligiendo' && !yaElegida && propia;
+  const once = !propia && turnos ? turnos.onceActual : estado.once;
   const resaltados = new Set(elegida !== null ? (tirada.huecosPosibles[String(elegida)] ?? []) : []);
   const posiciones = FORMACIONES[estado.formacion as FormacionId]?.casillas ?? [];
   const condicion = tirada.condicion?.texto ?? 'Sin condición: cartas que encajan en tu once';
   const urgente = restante !== null && restante <= 10;
-  const estiloDorso = dorso ? ({ '--dorso-imagen': `url(${dorso})` } as CSSProperties) : undefined;
 
   return (
     <main className="pantalla ruleta">
       <section className="ruleta-mesa" aria-label="Tirada">
         <header className="ruleta-cabecera">
-          <h1>
-            Ronda {estado.ronda} de 11
-          </h1>
+          <h1>Ronda {estado.ronda} de 11</h1>
+          {turnos && (
+            <ol
+              className="ruleta-turnos"
+              aria-label="Orden de la ronda"
+              data-ayuda-titulo="Por turnos"
+              data-ayuda="Cada ronda tira uno tras otro, y el orden rota. Ves el giro, las cartas y la elección de cada uno."
+            >
+              {turnos.orden.map((p) => (
+                <li
+                  key={p.id}
+                  className={p.id === turnos.actual?.id ? 'actual' : undefined}
+                  aria-current={p.id === turnos.actual?.id ? 'step' : undefined}
+                >
+                  {p.nombre}
+                </li>
+              ))}
+            </ol>
+          )}
           <span
             className={urgente ? 'ruleta-reloj urgente' : 'ruleta-reloj'}
-            data-ayuda-titulo="Tiempo para elegir"
-            data-ayuda="Si se acaba, se elige sola la carta de más media que encaja en tu once."
+            data-ayuda-titulo={propia ? 'Tiempo para elegir' : `Tiempo de ${quien}`}
+            data-ayuda="Si se acaba, se elige sola la carta de más media que encaja en el once."
           >
             {restante !== null ? `${restante} s` : '—'}
           </span>
         </header>
-        <p className="ruleta-condicion" aria-live="polite" data-ayuda-titulo="Condición de la ronda" data-ayuda="Las cuatro cartas cumplen esta condición.">
+        <p
+          className="ruleta-condicion"
+          aria-live="polite"
+          data-ayuda-titulo="Condición de la ronda"
+          data-ayuda="Las cuatro cartas cumplen esta condición."
+        >
+          {!propia && <span className="ruleta-condicion-quien">Tirada de {quien}: </span>}
           {fase === 'girando' ? 'Girando…' : condicion}
         </p>
         <div className="ruleta-cartas" aria-label="Cartas de la tirada">
           {tirada.ofertas.map((j, i) => {
             const visible = i < volteadas;
             return (
-              <div key={`${tirada.ronda}-${tirada.giro}-${j.id}`} className={`apertura-carta ruleta-carta ${visible ? 'girada' : 'salida'}`}>
-                <div className="apertura-carta-dorso" style={estiloDorso} aria-hidden="true">
-                  {!dorso && <Escudo tamano={56} />}
-                </div>
+              <div
+                key={`${tirada.ronda}-${tirada.giro}-${j.id}`}
+                className={`apertura-carta ruleta-carta ${visible ? 'girada' : 'salida'}`}
+              >
+                <DorsoCarta imagen={dorso} tamanoEscudo={56} />
                 <div className="apertura-carta-frente" inert={!visible} aria-hidden={!visible}>
-                  <CartaMesa jugador={j} seleccionada={elegida === j.id || yaElegida?.jugadorId === j.id} onClick={puedeElegir ? () => tocarCarta(j.id) : undefined} />
+                  <CartaMesa
+                    jugador={j}
+                    seleccionada={elegida === j.id || yaElegida?.jugadorId === j.id}
+                    onClick={puedeElegir ? () => tocarCarta(j.id) : undefined}
+                  />
                 </div>
               </div>
             );
@@ -192,7 +258,15 @@ export function Ruleta() {
           )}
         </div>
         {estado.condicionesUsadas.length > 0 && (
-          <div className="ruleta-usadas" data-ayuda-titulo="Ya salieron" data-ayuda={estado.tipo === 'comun' ? 'Ruleta común: estas condiciones ya no vuelven a salir para nadie.' : 'Tu ruleta: estas condiciones ya no te vuelven a salir.'}>
+          <div
+            className="ruleta-usadas"
+            data-ayuda-titulo="Ya salieron"
+            data-ayuda={
+              estado.tipo === 'comun'
+                ? 'Ruleta común: estas condiciones ya no vuelven a salir para nadie.'
+                : 'Tu ruleta: estas condiciones ya no te vuelven a salir.'
+            }
+          >
             <h2 className="nota">Ya salieron</h2>
             <ul>
               {estado.condicionesUsadas.map((c: CondicionVista) => (
@@ -203,15 +277,23 @@ export function Ruleta() {
         )}
       </section>
 
-      <section className="ruleta-once" aria-label="Tu once">
-        <div className="campo campo-unico ruleta-campo" style={cesped} data-ayuda-titulo="Tu once" data-ayuda={`Formación ${estado.formacion}. Cada ronda llenas un hueco.`}>
+      <section className="ruleta-once" aria-label={propia ? 'Tu once' : `Once de ${quien}`}>
+        {!propia && <h2 className="ruleta-once-titulo">Once de {quien}</h2>}
+        <div
+          className="campo campo-unico ruleta-campo"
+          style={cesped}
+          data-ayuda-titulo={propia ? 'Tu once' : `Once de ${quien}`}
+          data-ayuda={`Formación ${estado.formacion}. Cada ronda se llena un hueco.`}
+        >
           <LineasCampo />
           {posiciones.map((c) => {
-            const carta = estado.once[c.id];
+            const carta = once[c.id];
             if (carta)
               return (
                 <span key={c.id} className="ficha-equipo ruleta-ficha" style={sitio(c.zona.x, c.zona.y)}>
-                  <span className="chapa">{carta.imagen.includes('/retratos') ? <img src={carta.imagen} alt="" /> : carta.media}</span>
+                  <span className="chapa">
+                    {carta.imagen.includes('/retratos') ? <img src={carta.imagen} alt="" /> : carta.media}
+                  </span>
                   <span className="ficha-equipo-media">{Math.round(carta.media)}</span>
                   <span className="ficha-equipo-posicion">{c.etiqueta}</span>
                   <span className="ficha-equipo-nombre">{carta.nombreCarta}</span>
@@ -239,6 +321,7 @@ export function Ruleta() {
 
       {giro && (fase === 'girando' || fase === 'leyendo') && (
         <div className="ruleta-velo" role="dialog" aria-modal="true" aria-label="Giro de la ruleta">
+          <p className="ruleta-velo-quien">{propia ? 'Tu tirada' : `Tira ${quien}`}</p>
           <RuedaRuleta
             key={giro.clave}
             casillas={giro.casillas}
@@ -248,7 +331,10 @@ export function Ruleta() {
             detenida={fase === 'leyendo'}
             onFin={() => setFase('leyendo')}
           />
-          <p className={fase === 'leyendo' ? 'ruleta-velo-condicion visible' : 'ruleta-velo-condicion'} aria-live="assertive">
+          <p
+            className={fase === 'leyendo' ? 'ruleta-velo-condicion visible' : 'ruleta-velo-condicion'}
+            aria-live="assertive"
+          >
             {fase === 'leyendo' ? condicion : ' '}
           </p>
         </div>
@@ -261,11 +347,15 @@ export function Ruleta() {
             ? 'Girando la ruleta…'
             : fase === 'leyendo' || fase === 'volteando'
               ? 'Repartiendo las cartas…'
-              : yaElegida
-                ? 'Esperando a los demás…'
-                : elegida !== null
-                  ? 'Toca el hueco del once'
-                  : 'Elige una carta'
+              : !propia
+                ? yaElegida
+                  ? `${quien} ya ha elegido`
+                  : `${quien} está eligiendo…`
+                : yaElegida
+                  ? 'Esperando a los demás…'
+                  : elegida !== null
+                    ? 'Toca el hueco del once'
+                    : 'Elige una carta'
         }
       />
     </main>

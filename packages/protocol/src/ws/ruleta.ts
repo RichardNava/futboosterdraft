@@ -9,6 +9,9 @@ import { JugadorResumen } from './draft';
 export const CondicionVista = z.object({ indice: z.number().int(), tipo: z.string(), texto: z.string() });
 export type CondicionVista = z.infer<typeof CondicionVista>;
 
+/** Participante de la Ruleta por turnos (spec 019, ronda 5). */
+export const ParticipanteRuleta = z.object({ id: z.string(), nombre: z.string() });
+
 // ---- Servidor → cliente ----
 
 /** Estado de la Ruleta para un participante (al conectar y en cada ronda). */
@@ -24,6 +27,17 @@ export const MsgRuletaEstado = z.object({
   once: z.record(z.string(), JugadorResumen.nullable()),
   /** Cuántos rivales han elegido ya en la ronda. */
   rivales: z.object({ total: z.number().int(), eligieron: z.number().int() }),
+  /**
+   * Solo por turnos (spec 019, ronda 5): orden de la ronda, a quién le toca y el once de ese participante, que es el
+   * que se ve en el campo mientras tira.
+   */
+  turnos: z
+    .object({
+      orden: z.array(ParticipanteRuleta),
+      actual: ParticipanteRuleta.nullable(),
+      onceActual: z.record(z.string(), JugadorResumen.nullable()),
+    })
+    .optional(),
 });
 export type MsgRuletaEstado = z.infer<typeof MsgRuletaEstado>;
 
@@ -37,11 +51,25 @@ export const MsgRuletaTirada = z.object({
   huecosPosibles: z.record(z.string(), z.array(z.string())),
   /** Ya elegida en esta ronda (al reconectar). */
   elegida: z.object({ jugadorId: z.number().int(), hueco: z.string() }).nullable(),
+  /** Por turnos (spec 019, ronda 5): de quién es la tirada; `propia: false` si es la de otro y solo se mira. */
+  participante: ParticipanteRuleta.optional(),
+  propia: z.boolean().optional(),
 });
 export type MsgRuletaTirada = z.infer<typeof MsgRuletaTirada>;
 
 export const MsgRuletaEleccionAuto = z.object({ t: z.literal('ruleta.eleccion_auto'), ronda: z.number().int(), jugadorId: z.number().int(), hueco: z.string() });
 export type MsgRuletaEleccionAuto = z.infer<typeof MsgRuletaEleccionAuto>;
+
+/** Por turnos (spec 019, ronda 5): la elección de quien tenía el turno, para todos. */
+export const MsgRuletaEleccion = z.object({
+  t: z.literal('ruleta.eleccion'),
+  ronda: z.number().int(),
+  participante: ParticipanteRuleta,
+  jugador: JugadorResumen,
+  hueco: z.string(),
+  origen: z.enum(['manual', 'auto', 'npc']),
+});
+export type MsgRuletaEleccion = z.infer<typeof MsgRuletaEleccion>;
 
 export const MsgRuletaTerminada = z.object({ t: z.literal('ruleta.terminada'), once: z.record(z.string(), JugadorResumen.nullable()) });
 export type MsgRuletaTerminada = z.infer<typeof MsgRuletaTerminada>;

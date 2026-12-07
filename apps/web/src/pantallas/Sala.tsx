@@ -11,7 +11,16 @@ import { Insignia } from '../componentes/Insignia';
 import type { ReactNode } from 'react';
 import { NombreRecortado } from '../componentes/NombreRecortado';
 import { mostrarAviso } from '../estado/avisos';
-import { DESCRIPCION_DIFICULTAD, ETIQUETA_DIFICULTAD, ETIQUETA_NIVEL_NPC, ETIQUETA_RAREZA, etiquetaNPC, type Dificultad, type NivelNPC, type NivelRareza } from '../textos/niveles';
+import {
+  DESCRIPCION_DIFICULTAD,
+  ETIQUETA_DIFICULTAD,
+  ETIQUETA_NIVEL_NPC,
+  ETIQUETA_RAREZA,
+  etiquetaNPC,
+  type Dificultad,
+  type NivelNPC,
+  type NivelRareza,
+} from '../textos/niveles';
 import { PantallaCargando } from '../componentes/Esqueleto';
 import { Aviso } from '../componentes/Aviso';
 import { SobreDecorativo } from '../componentes/SobreDecorativo';
@@ -25,16 +34,48 @@ import { textoPlazo } from '../textos/torneos';
 /** Plazos por jornada de la modalidad compartida (spec 019, FR-041). */
 const PLAZOS = [5, 15, 60, 240, 720, 1440] as const;
 
-const ETIQUETA_MODO: Record<string, string> = { liga: 'Liga', playoff: 'Playoff', mixto: 'Mixto', duelos: 'Duelo de jugadores', ruleta: 'Ruleta' };
-const ICONO_MODO: Record<string, NombreIcono> = { liga: 'partidas', playoff: 'trofeo', mixto: 'escudo', duelos: 'duelo', ruleta: 'ruleta' };
+const ETIQUETA_MODO: Record<string, string> = {
+  liga: 'Liga',
+  playoff: 'Playoff',
+  mixto: 'Mixto',
+  duelos: 'Duelo de jugadores',
+  ruleta: 'Ruleta',
+};
+const ICONO_MODO: Record<string, NombreIcono> = {
+  liga: 'partidas',
+  playoff: 'trofeo',
+  mixto: 'escudo',
+  duelos: 'duelo',
+  ruleta: 'ruleta',
+};
 
-const AYUDA_INDEPENDIENTE = 'Independiente: tras el draft, cada persona juega su copia del torneo a su ritmo contra los equipos de las demás.';
-const AYUDA_COMPARTIDA = 'Compartida: un solo torneo para todos, con un plazo para jugar el partido de cada jornada.';
+const AYUDA_INDEPENDIENTE =
+  'Independiente: tras el draft, cada persona juega su copia del torneo a su ritmo contra los equipos de las demás.';
+const AYUDA_COMPARTIDA =
+  'Compartida: un solo torneo para todos, con un plazo para jugar el partido de cada jornada.';
 
 /** Dato de la ficha del torneo: icono, etiqueta y valor; su explicación sale en la barra principal. */
-function DatoFicha({ icono, etiqueta, ayuda, children, testId }: { icono: NombreIcono; etiqueta: string; ayuda: string; children: ReactNode; testId?: string }) {
+function DatoFicha({
+  icono,
+  etiqueta,
+  ayuda,
+  children,
+  testId,
+}: {
+  icono: NombreIcono;
+  etiqueta: string;
+  ayuda: string;
+  children: ReactNode;
+  testId?: string;
+}) {
   return (
-    <li className="sala-dato" data-ayuda-titulo={etiqueta} data-ayuda={ayuda} data-testid={testId} tabIndex={0}>
+    <li
+      className="sala-dato"
+      data-ayuda-titulo={etiqueta}
+      data-ayuda={ayuda}
+      data-testid={testId}
+      tabIndex={0}
+    >
       <Icono nombre={icono} tamano={18} />
       <span className="sala-dato-etiqueta">
         {etiqueta}
@@ -70,7 +111,7 @@ interface Sala {
   plazoJornadaMin?: number;
   apuesta?: number;
   bote?: number;
-  ruleta?: { tipo: 'comun' | 'individual'; formacion: string; estadoForma: boolean } | null;
+  ruleta?: { tipo: 'comun' | 'individual'; formacion: string; estadoForma: boolean; turnos?: boolean } | null;
   caducaEn?: string | null;
 }
 
@@ -94,7 +135,13 @@ export function Sala() {
   const [aceptandoApuesta, setAceptandoApuesta] = useState(false);
 
   useEffect(() => {
-    api<{ miParticipanteId: string | null; dificultad?: Dificultad; nivelRareza?: NivelRareza; apuesta?: number; modo?: string }>(`/api/partidas/${partidaId}`)
+    api<{
+      miParticipanteId: string | null;
+      dificultad?: Dificultad;
+      nivelRareza?: NivelRareza;
+      apuesta?: number;
+      modo?: string;
+    }>(`/api/partidas/${partidaId}`)
       .then((p) => {
         setParticipa(p.miParticipanteId !== null);
         setYo(p.miParticipanteId);
@@ -141,7 +188,11 @@ export function Sala() {
   };
 
   // Spec 019, ronda 4: «Jugar con personas» en la sala (publicar, modo de sincronía y plazo); solo el anfitrión.
-  const cambiarSala = async (cuerpo: { publica?: true; modalidad?: 'compartida' | 'independiente'; plazoJornadaMin?: number }) => {
+  const cambiarSala = async (cuerpo: {
+    publica?: true;
+    modalidad?: 'compartida' | 'independiente';
+    plazoJornadaMin?: number;
+  }) => {
     setError(null);
     try {
       await api(`/api/partidas/${partidaId}/sala`, { metodo: 'PUT', cuerpo });
@@ -188,7 +239,9 @@ export function Sala() {
       setParticipa(true);
       mostrarAviso('exito', 'Te has unido a la partida');
     } catch (e) {
-      setError(e instanceof ErrorApi ? e.message : 'No te has podido unir a la partida. Vuelve a intentarlo.');
+      setError(
+        e instanceof ErrorApi ? e.message : 'No te has podido unir a la partida. Vuelve a intentarlo.',
+      );
     }
   };
 
@@ -201,7 +254,13 @@ export function Sala() {
         ) : (
           <BarraPrincipal principal={{ etiqueta: 'Unirme', onClick: () => unirse() }} />
         )}
-        {aceptandoApuesta && <DialogoApuesta apuesta={apuestaPartida} alAceptar={() => void unirse(true)} alCancelar={() => setAceptandoApuesta(false)} />}
+        {aceptandoApuesta && (
+          <DialogoApuesta
+            apuesta={apuestaPartida}
+            alAceptar={() => void unirse(true)}
+            alCancelar={() => setAceptandoApuesta(false)}
+          />
+        )}
         {error && (
           <Aviso tipo="error">
             <p>{error}</p>
@@ -236,11 +295,20 @@ export function Sala() {
           <h1>Sala</h1>
           {/* Ronda 4: la configuración en una ficha compacta; cada dato se explica en la barra principal. */}
           <ul className="sala-ficha" aria-label="Configuración del torneo">
-            <DatoFicha icono={ICONO_MODO[sala.modo ?? 'liga'] ?? 'partidas'} etiqueta="Modo" ayuda={`${ETIQUETA_MODO[sala.modo ?? 'liga']} con ${sala.participantes.length + sala.plazasLibres} equipos.`}>
+            <DatoFicha
+              icono={ICONO_MODO[sala.modo ?? 'liga'] ?? 'partidas'}
+              etiqueta="Modo"
+              ayuda={`${ETIQUETA_MODO[sala.modo ?? 'liga']} con ${sala.participantes.length + sala.plazasLibres} equipos.`}
+            >
               {ETIQUETA_MODO[sala.modo ?? 'liga']} · {sala.participantes.length + sala.plazasLibres}
             </DatoFicha>
             {dificultad && (
-              <DatoFicha icono="rayo" etiqueta="Dificultad" ayuda={`${ETIQUETA_DIFICULTAD[dificultad]}: ${DESCRIPCION_DIFICULTAD[dificultad]}.`} testId="dificultad">
+              <DatoFicha
+                icono="rayo"
+                etiqueta="Dificultad"
+                ayuda={`${ETIQUETA_DIFICULTAD[dificultad]}: ${DESCRIPCION_DIFICULTAD[dificultad]}.`}
+                testId="dificultad"
+              >
                 {ETIQUETA_DIFICULTAD[dificultad]}
               </DatoFicha>
             )}
@@ -248,42 +316,87 @@ export function Sala() {
             <DatoFicha
               icono="cartas"
               etiqueta="Rareza"
-              ayuda={nivelRareza ? 'Cuántas cartas de cada nivel lleva cada sobre del draft; es igual para todos.' : 'La Ruleta no usa sobres: la rareza no se aplica.'}
+              ayuda={
+                nivelRareza
+                  ? 'Cuántas cartas de cada nivel lleva cada sobre del draft; es igual para todos.'
+                  : 'La Ruleta no usa sobres: la rareza no se aplica.'
+              }
               testId="rareza"
             >
               {nivelRareza ? ETIQUETA_RAREZA[nivelRareza] : 'No aplica'}
             </DatoFicha>
-            <DatoFicha icono="partidas" etiqueta="Sincronía" ayuda={compartida ? AYUDA_COMPARTIDA : AYUDA_INDEPENDIENTE} testId="modalidad">
+            <DatoFicha
+              icono="partidas"
+              etiqueta="Sincronía"
+              ayuda={compartida ? AYUDA_COMPARTIDA : AYUDA_INDEPENDIENTE}
+              testId="modalidad"
+            >
               {compartida ? `Compartida · ${textoPlazo(sala.plazoJornadaMin ?? 60)}` : 'Independiente'}
             </DatoFicha>
             {sala.ruleta && (
               <DatoFicha
                 icono="ruleta"
                 etiqueta="Ruleta"
-                ayuda={sala.ruleta.tipo === 'comun' ? 'Común: todos giran la misma ruleta y lo que sale se quita para todos.' : 'Individual: cada uno gira su copia de la ruleta.'}
+                ayuda={
+                  sala.ruleta.tipo === 'comun'
+                    ? 'Común: todos giran la misma ruleta y lo que sale se quita para todos.'
+                    : 'Individual: cada uno gira su copia de la ruleta.'
+                }
               >
                 {sala.ruleta.tipo === 'comun' ? 'Común' : 'Individual'}
               </DatoFicha>
             )}
+            {sala.ruleta && (
+              <DatoFicha
+                icono="flecha"
+                etiqueta="Ritmo"
+                ayuda={
+                  sala.ruleta.turnos
+                    ? 'Por turnos: en cada ronda tira uno tras otro y todos ven el giro, las cartas y la elección de cada uno.'
+                    : 'A la vez: todos tiran y eligen al mismo tiempo.'
+                }
+              >
+                {sala.ruleta.turnos ? 'Por turnos' : 'A la vez'}
+              </DatoFicha>
+            )}
             {conApuesta && (
-              <DatoFicha icono="trofeo" etiqueta="Apuesta" ayuda="Cada persona aporta lo mismo al unirse; el mejor humano del torneo se lleva el bote.">
+              <DatoFicha
+                icono="trofeo"
+                etiqueta="Apuesta"
+                ayuda="Cada persona aporta lo mismo al unirse; el mejor humano del torneo se lleva el bote."
+              >
                 <Fragmentos cantidad={sala.apuesta!} /> · bote <Fragmentos cantidad={sala.bote ?? 0} />
               </DatoFicha>
             )}
             {sala.publica && (
-              <li className="sala-dato sala-dato-publica" data-ayuda="Tu torneo aparece en «Buscar torneos»: empieza al llenarse o cuando el anfitrión pulse «Empezar».">
+              <li
+                className="sala-dato sala-dato-publica"
+                data-ayuda="Tu torneo aparece en «Buscar torneos»: empieza al llenarse o cuando el anfitrión pulse «Empezar»."
+              >
                 <Insignia texto="Pública" />
               </li>
             )}
           </ul>
         </div>
         {restante !== null && (
-          <p className="sala-cuenta" aria-live="off" data-ayuda={sala.publica ? 'Una sala pública se cancela si nadie la empieza en 60 minutos.' : 'Al llegar a cero, las plazas libres se rellenan con NPC y empieza el draft.'}>
-            <span className="sala-cuenta-etiqueta">{sala.publica ? 'La sala caduca en' : 'El draft empezará en'}</span>
+          <p
+            className="sala-cuenta"
+            aria-live="off"
+            data-ayuda={
+              sala.publica
+                ? 'Una sala pública se cancela si nadie la empieza en 60 minutos.'
+                : 'Al llegar a cero, las plazas libres se rellenan con NPC y empieza el draft.'
+            }
+          >
+            <span className="sala-cuenta-etiqueta">
+              {sala.publica ? 'La sala caduca en' : 'El draft empezará en'}
+            </span>
             <strong className="cifra-cartel">
               {Math.floor(restante / 60)}:{String(restante % 60).padStart(2, '0')}
             </strong>
-            {sala.plazasLibres > 0 && <span className="nota">{sala.plazasLibres} plazas libres se rellenarán con NPC</span>}
+            {sala.plazasLibres > 0 && (
+              <span className="nota">{sala.plazasLibres} plazas libres se rellenarán con NPC</span>
+            )}
           </p>
         )}
       </header>
@@ -293,58 +406,11 @@ export function Sala() {
           <header className="sala-mesa-cabecera">
             <h2 id="titulo-mesa-sala">Mesa del draft</h2>
             <span className="nota" data-ayuda="Personas en la mesa; el resto de plazas las ocupan NPC.">
-              {humanos} {humanos === 1 ? 'persona' : 'personas'} · {sala.plazasLibres} {sala.plazasLibres === 1 ? 'plaza libre' : 'plazas libres'}
+              {humanos} {humanos === 1 ? 'persona' : 'personas'} · {sala.plazasLibres}{' '}
+              {sala.plazasLibres === 1 ? 'plaza libre' : 'plazas libres'}
             </span>
           </header>
-          <ul className="lista-participantes" aria-label="Participantes">
-            {sala.participantes.map((p, i) => (
-              <li key={p.id} className={p.id === yo ? 'propio' : undefined}>
-                <span className="asiento" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span className="iniciales" aria-hidden="true">
-                  {iniciales(p.nombre)}
-                </span>
-                <span className="participante-datos">
-                  <NombreRecortado texto={p.nombre} como="strong" />
-                  <span className="participante-insignias">
-                    <span className={`punto ${p.conectado ? 'conectado' : ''}`} role="img" aria-label={p.conectado ? 'Conectado' : 'Desconectado'} />
-                    {p.esAnfitrion && <Insignia texto="Anfitrión" suave />}
-                    {p.tipo === 'npc' && <span className={`etiqueta nivel-npc ${p.nivelNPC ?? ''}`}>{etiquetaNPC(p.nivelNPC)}</span>}
-                  </span>
-                </span>
-                {esAnfitrion && p.expulsable && (
-                  <button type="button" className="secundario participante-expulsar" onClick={() => setExpulsando(p)}>
-                    Expulsar
-                  </button>
-                )}
-              </li>
-            ))}
-            {Array.from({ length: sala.plazasLibres }, (_, i) => (
-              <li key={`libre-${i}`} className="libre">
-                <span className="asiento" aria-hidden="true">
-                  {sala.participantes.length + i + 1}
-                </span>
-                Plaza libre
-              </li>
-            ))}
-          </ul>
-          {esAnfitrion && sala.plazasLibres > 0 && (
-            <div className="sala-npc" data-ayuda="Ocupa una plaza libre con un NPC del nivel que elijas; las que queden libres al empezar se rellenan según la dificultad.">
-              <select aria-label="Nivel del NPC" value={nivel} onChange={(e) => setNivel(e.target.value)}>
-                {(Object.keys(ETIQUETA_NIVEL_NPC) as NivelNPC[]).map((n) => (
-                  <option key={n} value={n}>
-                    {ETIQUETA_NIVEL_NPC[n]}
-                  </option>
-                ))}
-              </select>
-              <button type="button" className="secundario" onClick={() => void accion('npc', { nivel })}>
-                Añadir NPC
-              </button>
-            </div>
-          )}
-
-          {/* Ronda 4: «Jugar con personas», antes en «Nueva partida». */}
+          {/* Ronda 4: «Jugar con personas», antes en «Nueva partida». Ronda 5: arriba, antes de la lista, por ser configuración. */}
           {registrado && (
             <section className="sala-personas" aria-labelledby="titulo-personas">
               <h3 id="titulo-personas">Jugar con personas</h3>
@@ -370,7 +436,8 @@ export function Sala() {
                     }
                     onClick={() => !sala.publica && void cambiarSala({ publica: true })}
                   >
-                    <Icono nombre="estrella" tamano={18} /> {sala.publica ? 'Eres anfitrión' : 'Ser anfitrión'}
+                    <Icono nombre="estrella" tamano={18} />{' '}
+                    {sala.publica ? 'Eres anfitrión' : 'Ser anfitrión'}
                   </button>
                 )}
                 <Link
@@ -387,7 +454,11 @@ export function Sala() {
                 </span>
                 <Conmutador
                   etiqueta="Modo de sincronía"
-                  izquierda={{ valor: 'independiente', etiqueta: 'Independiente', ayuda: AYUDA_INDEPENDIENTE }}
+                  izquierda={{
+                    valor: 'independiente',
+                    etiqueta: 'Independiente',
+                    ayuda: AYUDA_INDEPENDIENTE,
+                  }}
                   derecha={{ valor: 'compartida', etiqueta: 'Compartida', ayuda: AYUDA_COMPARTIDA }}
                   valor={compartida ? 'compartida' : 'independiente'}
                   bloqueado={
@@ -400,7 +471,10 @@ export function Sala() {
                   onCambio={(modalidad) => void cambiarSala({ modalidad })}
                 />
                 {compartida && (
-                  <label className="sala-plazo" data-ayuda="Tiempo para jugar el partido de cada jornada; quien deja pasar dos plazos sin jugar pasa a la IA.">
+                  <label
+                    className="sala-plazo"
+                    data-ayuda="Tiempo para jugar el partido de cada jornada; quien deja pasar dos plazos sin jugar pasa a la IA."
+                  >
                     <span>Plazo por jornada</span>
                     <select
                       value={sala.plazoJornadaMin ?? 60}
@@ -418,10 +492,75 @@ export function Sala() {
               </div>
             </section>
           )}
+          <ul className="lista-participantes" aria-label="Participantes">
+            {sala.participantes.map((p, i) => (
+              <li key={p.id} className={p.id === yo ? 'propio' : undefined}>
+                <span className="asiento" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span className="iniciales" aria-hidden="true">
+                  {iniciales(p.nombre)}
+                </span>
+                <span className="participante-datos">
+                  <NombreRecortado texto={p.nombre} como="strong" />
+                  <span className="participante-insignias">
+                    <span
+                      className={`punto ${p.conectado ? 'conectado' : ''}`}
+                      role="img"
+                      aria-label={p.conectado ? 'Conectado' : 'Desconectado'}
+                    />
+                    {p.esAnfitrion && <Insignia texto="Anfitrión" suave />}
+                    {p.tipo === 'npc' && (
+                      <span className={`etiqueta nivel-npc ${p.nivelNPC ?? ''}`}>
+                        {etiquetaNPC(p.nivelNPC)}
+                      </span>
+                    )}
+                  </span>
+                </span>
+                {esAnfitrion && p.expulsable && (
+                  <button
+                    type="button"
+                    className="secundario participante-expulsar"
+                    onClick={() => setExpulsando(p)}
+                  >
+                    Expulsar
+                  </button>
+                )}
+              </li>
+            ))}
+            {Array.from({ length: sala.plazasLibres }, (_, i) => (
+              <li key={`libre-${i}`} className="libre">
+                <span className="asiento" aria-hidden="true">
+                  {sala.participantes.length + i + 1}
+                </span>
+                Plaza libre
+              </li>
+            ))}
+          </ul>
+          {esAnfitrion && sala.plazasLibres > 0 && (
+            <div
+              className="sala-npc"
+              data-ayuda="Ocupa una plaza libre con un NPC del nivel que elijas; las que queden libres al empezar se rellenan según la dificultad."
+            >
+              <select aria-label="Nivel del NPC" value={nivel} onChange={(e) => setNivel(e.target.value)}>
+                {(Object.keys(ETIQUETA_NIVEL_NPC) as NivelNPC[]).map((n) => (
+                  <option key={n} value={n}>
+                    {ETIQUETA_NIVEL_NPC[n]}
+                  </option>
+                ))}
+              </select>
+              <button type="button" className="secundario" onClick={() => void accion('npc', { nivel })}>
+                Añadir NPC
+              </button>
+            </div>
+          )}
+
         </section>
 
         <aside className="sala-lateral">
-          {(sala.modo === 'duelos' || sala.modo === 'ruleta') && sala.duelos && <ConfigDuelos partidaId={partidaId!} duelos={sala.duelos} editable={esAnfitrion} />}
+          {(sala.modo === 'duelos' || sala.modo === 'ruleta') && sala.duelos && (
+            <ConfigDuelos partidaId={partidaId!} duelos={sala.duelos} editable={esAnfitrion} />
+          )}
           {mio && (
             <div className="panel sala-equipo">
               <CampoNombreEquipo
@@ -448,7 +587,11 @@ export function Sala() {
         </Aviso>
       )}
       {expulsando && (
-        <Dialogo etiqueta="Expulsar de la sala" alEscape={() => setExpulsando(null)} alPulsarFondo={() => setExpulsando(null)}>
+        <Dialogo
+          etiqueta="Expulsar de la sala"
+          alEscape={() => setExpulsando(null)}
+          alPulsarFondo={() => setExpulsando(null)}
+        >
           <h2>¿Expulsar a {expulsando.nombre}?</h2>
           <p>No podrá volver a unirse a este torneo. Si apostó, se le devuelve la apuesta.</p>
           <div className="acciones">
@@ -470,7 +613,9 @@ export function Sala() {
       )}
       <BarraPrincipal
         principal={esAnfitrion ? { etiqueta: 'Empezar', onClick: () => accion('iniciar') } : null}
-        secundarios={[{ etiqueta: esAnfitrion ? 'Cancelar torneo' : 'Salir de la sala', onClick: salirDeSala }]}
+        secundarios={[
+          { etiqueta: esAnfitrion ? 'Cancelar torneo' : 'Salir de la sala', onClick: salirDeSala },
+        ]}
         estado={
           esAnfitrion
             ? soloYo
@@ -486,5 +631,7 @@ export function Sala() {
 /** Iniciales de un nombre de equipo para su distintivo («Sporting Faro» → «SF»). */
 function iniciales(nombre: string): string {
   const palabras = nombre.split(/\s+/).filter((p) => p.length > 0 && !/^(de|del|la|el|los|las)$/i.test(p));
-  return (palabras.length > 1 ? palabras[0]![0]! + palabras[1]![0]! : (palabras[0] ?? '?').slice(0, 2)).toLocaleUpperCase('es');
+  return (
+    palabras.length > 1 ? palabras[0]![0]! + palabras[1]![0]! : (palabras[0] ?? '?').slice(0, 2)
+  ).toLocaleUpperCase('es');
 }

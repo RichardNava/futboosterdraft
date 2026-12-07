@@ -1505,8 +1505,18 @@ span.error {
 }
 
 .duelos-marcador {
+  margin: 0;
   font-size: 1.5rem;
   font-weight: 800;
+}
+
+/* Spec 019, ronda 5: la zona de las cartas sube; sobraba aire entre el marcador y el duelo y faltaba hasta la barra. */
+.pantalla.duelos {
+  padding-top: var(--espacio-4);
+}
+
+.duelos-cabecera + .duelo-escenario {
+  padding-top: 0;
 }
 
 /*

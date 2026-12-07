@@ -5,7 +5,7 @@
  * la previsualización a tamaño grande (con ← y → para pasar al siguiente) y desde ella se puede comprar.
  */
 import type { Cosmetico, PackCosmeticos, RespuestaCompraCosmetico } from '@fbd/protocol';
-import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { api } from '../api/cliente';
 import { useAspecto } from '../estado/aspecto';
@@ -16,9 +16,9 @@ import { NIVELES, TIPOS_SOLO_EUROS, type Nivel, type TipoCosmetico } from '@fbd/
 import { ETIQUETA_NIVEL } from '../textos/niveles';
 import { estiloDatosCesped } from './aspectoCosmetico';
 import { useSaldo } from '../estado/saldo';
-import { Escudo } from './arte/Escudo';
 import { SobreArte } from './arte/SobreArte';
 import { urlEscudo } from './chapa';
+import { DorsoCarta } from './DorsoCarta';
 import { Dialogo } from './Dialogo';
 import { Icono } from './Icono';
 import { BotonEuros, DialogoPagoPrueba, formatoEuros, formatoFragmentos } from './DialogoPagoPrueba';
@@ -139,9 +139,7 @@ export function ArteGrande({ id, tipo, datos }: { id: string; tipo: TipoTienda; 
     return (
       <figure className={`previsualizacion-${tipo}`}>
         {tipo === 'dorso' ? (
-          <div className="apertura-carta-dorso carta-boca-abajo" style={d.imagen ? ({ '--dorso-imagen': `url(${d.imagen})` } as CSSProperties) : undefined}>
-            <Escudo tamano={72} />
-          </div>
+          <DorsoCarta imagen={d.imagen} className="carta-boca-abajo" />
         ) : (
           d.niveles && (
             <ul className="marco-niveles">

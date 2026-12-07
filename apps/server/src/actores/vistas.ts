@@ -102,6 +102,8 @@ async function vistaPreparacion(c: ControladorPartida, participanteId: string) {
     partidoId: cruce.partidoId,
     rival: { id: rivalId, nombre: rival ? c.nombreDe(rival) : rivalId, bajas: [...(c.bajasActivas?.(rivalId) ?? [])], humano: rival?.tipo === 'humano' && !rival.controladoPorNPC },
     modalidadPreferida: await modalidadPreferida(c, participanteId),
+    // Spec 019, ronda 5: en Duelos y Ruleta no hay partido que simular; la web lleva a confirmar el once.
+    modo: c.partida.modo,
   };
 }
 

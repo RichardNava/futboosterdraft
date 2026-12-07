@@ -24,8 +24,9 @@ import { Fragmentos } from '../componentes/Fragmentos';
 import { TarjetaExpansion } from '../componentes/TarjetaExpansion';
 import { PantallaCargando } from '../componentes/Esqueleto';
 import { EstadoVacio } from '../componentes/EstadoVacio';
-import { SobreArte } from '../componentes/arte/SobreArte';
 import { SobreDecorativo } from '../componentes/SobreDecorativo';
+import { DorsoCarta } from '../componentes/DorsoCarta';
+import { useMisCosmeticos } from '../componentes/aspectoCosmetico';
 import { TiendaCosmeticos } from '../componentes/TiendaCosmeticos';
 import { prepararSobre } from '../estado/aspecto';
 import { useSesion } from '../estado/sesion';
@@ -562,6 +563,7 @@ function TiendaRegistrado({ navegacion }: { navegacion: Navegacion }) {
 
 /** Las 8 cartas del sobre, reveladas todas o una a una (FR-030). */
 function CartasDelSobre({ resumen, onSeguir }: { resumen: ResumenCompra; onSeguir: () => void }) {
+  const { dorso } = useMisCosmeticos();
   const [unaAUna, setUnaAUna] = useState(false);
   const [reveladas, setReveladas] = useState(resumen.cartas.length);
   const mesa = useRef<HTMLDivElement>(null);
@@ -618,7 +620,8 @@ function CartasDelSobre({ resumen, onSeguir }: { resumen: ResumenCompra; onSegui
                   onClick={() => setReveladas(i + 1)}
                   aria-label={`Revelar la carta ${i + 1}`}
                 >
-                  <SobreArte />
+                  {/* Ronda 5: boca abajo con el dorso elegido y el escudo, como en la apertura del draft. */}
+                  <DorsoCarta imagen={dorso} />
                 </button>
               )}
             </li>

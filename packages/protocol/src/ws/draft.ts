@@ -58,7 +58,7 @@ export const MsgSalaActualizada = z.object({
   apuesta: z.number().int().optional(),
   bote: z.number().int().optional(),
   plazoJornadaMin: z.number().int().optional(),
-  ruleta: z.object({ tipo: z.enum(['comun', 'individual']), formacion: z.string(), estadoForma: z.boolean() }).nullable().optional(),
+  ruleta: z.object({ tipo: z.enum(['comun', 'individual']), formacion: z.string(), estadoForma: z.boolean(), turnos: z.boolean().optional() }).nullable().optional(),
   caducaEn: z.string().datetime().nullable().optional(),
 });
 export type MsgSalaActualizada = z.infer<typeof MsgSalaActualizada>;

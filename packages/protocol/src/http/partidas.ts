@@ -49,7 +49,16 @@ export const CrearPartida = z
   /** Spec 019 (FR-030): fragmentos por persona, solo en la compartida. */
   apuesta: z.number().int().min(0).max(20).optional(),
   /** Spec 019 (FR-061): obligatorio con `modo: 'ruleta'`. */
-  ruleta: z.object({ tipo: TipoRuleta, formacion: ConfigDuelosEntrada.shape.formacion, estadoForma: z.boolean() }).strict().optional(),
+  ruleta: z
+    .object({
+      tipo: TipoRuleta,
+      formacion: ConfigDuelosEntrada.shape.formacion,
+      estadoForma: z.boolean(),
+      /** Spec 019, ronda 5: por turnos, viendo la tirada y la elección de cada uno. */
+      turnos: z.boolean().optional(),
+    })
+    .strict()
+    .optional(),
   npc: z.array(z.object({ nivel: NivelNPC })).optional(),
   plazasHumanas: z.number().int().min(1).optional(),
   /** Por defecto, `'normal'`. */

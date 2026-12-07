@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useAmbiente } from '../sonido/ambiente';
 import { chapasDelPartido, equipoMarcador } from '../componentes/chapa';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { api, ErrorApi, marcarVisto, obtenerReproduccion } from '../api/cliente';
 import { enCache } from '../api/cache';
 import { jugadoresDe, Lienzo2D, type Superposicion } from '../campo2d/Lienzo2D';
@@ -67,6 +67,7 @@ const movimientoReducido = () => typeof window !== 'undefined' && window.matchMe
  */
 export function ReproduccionPartido() {
   const { partidaId, partidoId } = useParams();
+  const navegar = useNavigate();
   const [datos, setDatos] = useState<Reproduccion | null>(null);
   const [error, setError] = useState<string | null>(null);
   // Partido 2.x: no se puede reproducir, solo se muestra su resumen guardado.
@@ -101,6 +102,11 @@ export function ReproduccionPartido() {
       .then(cargado)
       .catch((e: unknown) => {
         if (!vigente) return;
+        // Un cruce de Duelos o Ruleta no tiene reproducción: se ve en su pantalla (spec 019, ronda 5).
+        if (e instanceof ErrorApi && e.codigo === 'NO_APLICA') {
+          navegar(`/partidas/${partidaId}/duelos/${partidoId}`, { replace: true });
+          return;
+        }
         if (e instanceof ErrorApi && e.codigo === 'VERSION_NO_REPRODUCIBLE') {
           api<ResumenGuardado>(`/api/partidos/${partidoId}`)
             .then((r) => vigente && setResumen(r))
@@ -113,7 +119,7 @@ export function ReproduccionPartido() {
     return () => {
       vigente = false;
     };
-  }, [partidoId, reloj]);
+  }, [partidoId, reloj, navegar, partidaId]);
 
   const es2d = datos?.inicio.modalidad === '2d';
   const ultimoTramo = datos ? datos.tramos.length - 1 : 0;

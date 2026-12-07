@@ -31,7 +31,8 @@ const PARTICIPANTES: Record<Modo, number[]> = {
   playoff: [4, 8, 16],
   mixto: [8],
   duelos: [4, 8, 16],
-  ruleta: [4],
+  // Ronda 5: con 2, solo la final; con 4, semifinales y final.
+  ruleta: [2, 4],
 };
 
 /** Formulario de creación de partida (T052; FR-001). */
@@ -44,17 +45,22 @@ export function CrearPartida() {
   // Spec 019: apuesta y tipo de ruleta. Ronda 4: «Jugar con personas» (pública, modalidad y plazo) pasa a la sala.
   const [apuesta, setApuesta] = useState(0);
   const [tipoRuleta, setTipoRuleta] = useState<'comun' | 'individual'>('comun');
+  const [ritmoRuleta, setRitmoRuleta] = useState<'simultaneo' | 'turnos'>('simultaneo');
   const [npc, setNpc] = useState<NivelNPC[]>([]);
   const [dificultad, setDificultad] = useState<Dificultad>('normal');
   const [nivelRareza, setNivelRareza] = useState<NivelRareza>('moderado');
-  const [niveles, setNiveles] = useState<RespuestaNivelesRareza | null>(() => enCache<RespuestaNivelesRareza>('/api/partidas/niveles-rareza', { fresco: true }) ?? null);
+  const [niveles, setNiveles] = useState<RespuestaNivelesRareza | null>(
+    () => enCache<RespuestaNivelesRareza>('/api/partidas/niveles-rareza', { fresco: true }) ?? null,
+  );
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   // Spec 013 (FR-033): una clave por envío del formulario, que se reutiliza si ese envío se repite tras un fallo de red.
   const clave = useRef<string | null>(null);
 
   useEffect(() => {
-    api<RespuestaNivelesRareza>('/api/partidas/niveles-rareza').then(setNiveles).catch(() => setNiveles(null));
+    api<RespuestaNivelesRareza>('/api/partidas/niveles-rareza')
+      .then(setNiveles)
+      .catch(() => setNiveles(null));
   }, []);
   const estadoNivel = (n: NivelRareza) => niveles?.niveles.find((x) => x.nivel === n);
   // Spec 013, ronda 4: si algún nivel no es gratis (modo restringido sin pase premium), la sección se ve bloqueada en
@@ -97,7 +103,16 @@ export function CrearPartida() {
           modo,
           numParticipantes,
           ...(conApuesta ? { modalidad: 'compartida', apuesta } : {}),
-          ...(ruleta ? { ruleta: { tipo: tipoRuleta, formacion: '4-3-3', estadoForma: true } } : {}),
+          ...(ruleta
+            ? {
+                ruleta: {
+                  tipo: tipoRuleta,
+                  formacion: '4-3-3',
+                  estadoForma: true,
+                  ...(ritmoRuleta === 'turnos' ? { turnos: true } : {}),
+                },
+              }
+            : {}),
           npc: npc.slice(0, maxNpc).map((nivel) => ({ nivel })),
           dificultad,
           nivelRareza: rarezaBloqueada || ruleta ? 'moderado' : nivelRareza,
@@ -114,12 +129,12 @@ export function CrearPartida() {
         err instanceof ErrorApi && err.codigo === 'SALDO_INSUFICIENTE' && conApuesta
           ? `No tienes fragmentos suficientes para la apuesta y el nivel de rareza: te faltan ${String(d.faltan)}.`
           : err instanceof ErrorApi && err.codigo === 'SALDO_INSUFICIENTE'
-          ? `Este nivel cuesta ${String(d.precio)} fragmentos y tienes ${String(d.saldo)}: te faltan ${String(d.faltan)}.`
-          : err instanceof ErrorApi && err.codigo === 'MODO_NO_ADQUIRIDO'
-            ? 'La Ruleta se compra en la tienda, en «Modos de juego».'
-          : err instanceof ErrorApi
-            ? err.message
-            : 'No se ha podido crear la partida. Comprueba la conexión y vuelve a intentarlo.',
+            ? `Este nivel cuesta ${String(d.precio)} fragmentos y tienes ${String(d.saldo)}: te faltan ${String(d.faltan)}.`
+            : err instanceof ErrorApi && err.codigo === 'MODO_NO_ADQUIRIDO'
+              ? 'La Ruleta se compra en la tienda, en «Modos de juego».'
+              : err instanceof ErrorApi
+                ? err.message
+                : 'No se ha podido crear la partida. Comprueba la conexión y vuelve a intentarlo.',
       );
     } finally {
       setEnviando(false);
@@ -147,9 +162,24 @@ export function CrearPartida() {
                   ? `${DETALLE_MODO[m]} ${esInvitado ? 'Regístrate y cómpralo' : 'Cómpralo'} en la tienda, en «Modos de juego».`
                   : DETALLE_MODO[m];
                 return (
-                  <label key={m} className="loseta" data-ayuda={ayuda} data-bloqueada={bloqueado || undefined}>
-                    <input type="radio" name="modo" checked={modo === m} disabled={bloqueado} onChange={() => cambiarModo(m)} />
-                    <Icono nombre={bloqueado ? 'candado' : ICONO_MODO[m]} tamano={26} className="loseta-icono" />
+                  <label
+                    key={m}
+                    className="loseta"
+                    data-ayuda={ayuda}
+                    data-bloqueada={bloqueado || undefined}
+                  >
+                    <input
+                      type="radio"
+                      name="modo"
+                      checked={modo === m}
+                      disabled={bloqueado}
+                      onChange={() => cambiarModo(m)}
+                    />
+                    <Icono
+                      nombre={bloqueado ? 'candado' : ICONO_MODO[m]}
+                      tamano={26}
+                      className="loseta-icono"
+                    />
                     <span className="loseta-texto">
                       <strong>{ETIQUETA_MODO[m]}</strong>{' '}
                       {bloqueado && !esInvitado && (
@@ -223,18 +253,21 @@ export function CrearPartida() {
                 Añadir NPC
               </button>
             </fieldset>
-
           </div>
           <div className="crear-columna">
             <fieldset className="crear-equipos" data-ayuda={AYUDA_EQUIPOS}>
               <legend>Equipos</legend>
               <label>
                 Participantes
-                <select value={numParticipantes} onChange={(e) => setNumParticipantes(Number(e.target.value))}>
+                <select
+                  value={numParticipantes}
+                  onChange={(e) => setNumParticipantes(Number(e.target.value))}
+                >
                   {PARTICIPANTES[modo].map((n) => (
                     <option key={n} value={n}>
                       {n}
                       {n === 16 ? ' (dos drafts de 8)' : ''}
+                      {ruleta ? (n === 2 ? ' (solo final)' : ' (semifinales y final)') : ''}
                     </option>
                   ))}
                 </select>
@@ -248,84 +281,126 @@ export function CrearPartida() {
                 {/* Ronda 4: interruptor en lugar del deslizador. */}
                 <Conmutador
                   etiqueta="Tipo de ruleta"
-                  izquierda={{ valor: 'comun', etiqueta: 'Común', ayuda: 'Común: todos giran la misma ruleta y lo que sale se quita para todos.' }}
-                  derecha={{ valor: 'individual', etiqueta: 'Individual', ayuda: 'Individual: cada uno gira su copia de la ruleta y lo que sale solo se quita de la suya.' }}
+                  izquierda={{
+                    valor: 'comun',
+                    etiqueta: 'Común',
+                    ayuda: 'Común: todos giran la misma ruleta y lo que sale se quita para todos.',
+                  }}
+                  derecha={{
+                    valor: 'individual',
+                    etiqueta: 'Individual',
+                    ayuda:
+                      'Individual: cada uno gira su copia de la ruleta y lo que sale solo se quita de la suya.',
+                  }}
                   valor={tipoRuleta}
                   onCambio={setTipoRuleta}
+                />
+                {/* Ronda 5: por turnos, cada uno ve la tirada y la elección de los demás. */}
+                <Conmutador
+                  etiqueta="Ritmo"
+                  izquierda={{
+                    valor: 'simultaneo',
+                    etiqueta: 'A la vez',
+                    ayuda:
+                      'A la vez: todos tiran y eligen al mismo tiempo, sin ver lo que les sale a los demás.',
+                  }}
+                  derecha={{
+                    valor: 'turnos',
+                    etiqueta: 'Por turnos',
+                    ayuda:
+                      'Por turnos: en cada ronda tira uno tras otro y todos ven el giro, las cartas y la elección de cada uno.',
+                  }}
+                  valor={ritmoRuleta}
+                  onCambio={setRitmoRuleta}
                 />
               </fieldset>
             )}
 
             {ruleta ? (
-              <fieldset className="crear-rareza" data-ayuda="La Ruleta no usa sobres: la rareza del draft no se aplica.">
+              <fieldset
+                className="crear-rareza"
+                data-ayuda="La Ruleta no usa sobres: la rareza del draft no se aplica."
+              >
                 <legend>Rareza del draft</legend>
                 <p className="nota">No aplica: en la Ruleta las cartas salen de las condiciones.</p>
               </fieldset>
             ) : (
-            <fieldset className="crear-rareza" data-ayuda={ayudaRareza} data-bloqueada={rarezaBloqueada || undefined}>
-              <legend>Rareza del draft</legend>
-              <p className="nota ayuda-en-sitio">{ayudaRareza}</p>
-              {rarezaBloqueada && (
-                <div className="rareza-bloqueo" data-ayuda={ayudaRareza}>
-                  {/* Dos cadenas de esquina a esquina: eslabones con trazo discontinuo y sus huecos encima. */}
-                  <svg className="rareza-cadenas" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100">
-                    {['M0 0L100 100', 'M100 0L0 100'].map((d) => (
-                      <g key={d}>
-                        <path d={d} className="eslabones" vectorEffect="non-scaling-stroke" />
-                        <path d={d} className="huecos" vectorEffect="non-scaling-stroke" />
-                      </g>
-                    ))}
-                  </svg>
-                  <span className="rareza-candado">
-                    <Icono nombre="candado" tamano={30} etiqueta="Rareza bloqueada" />
-                  </span>
-                  {costeRareza ? (
-                    <div className="rareza-botones">
-                      <button
-                        type="button"
-                        className="alternativa rareza-desbloquear"
-                        aria-label={`${formatoFragmentos.format(costeRareza)} fragmentos: desbloquear la rareza en este torneo`}
-                        data-ayuda={`Paga ${costeRareza} fragmentos para elegir la rareza del draft en este torneo; se cobran al crear la partida si el nivel no es Moderado.`}
-                        onClick={() =>
-                          (niveles?.saldo ?? 0) >= costeRareza
-                            ? setDesbloqueada(true)
-                            : mostrarAviso('error', 'No dispones de los fragmentos necesarios', { id: 'rareza-sin-fragmentos', duracionMs: 4000 })
-                        }
-                      >
-                        <Fragmentos cantidad={costeRareza} tamano={18} />
-                      </button>
-                      {/* Ronda 4: acceso directo a la compra del pase premium en la tienda. */}
-                      <Link
-                        to="/tienda?seccion=funcionalidades&sub=premium"
-                        className="boton rareza-premium"
-                        data-ayuda="Ve a la tienda a comprar el pase premium: todos los niveles de rareza del draft, gratis, en las partidas que crees."
-                      >
-                        <Icono nombre="rayo" tamano={18} /> Premium
-                      </Link>
-                    </div>
-                  ) : null}
+              <fieldset
+                className="crear-rareza"
+                data-ayuda={ayudaRareza}
+                data-bloqueada={rarezaBloqueada || undefined}
+              >
+                <legend>Rareza del draft</legend>
+                <p className="nota ayuda-en-sitio">{ayudaRareza}</p>
+                {rarezaBloqueada && (
+                  <div className="rareza-bloqueo" data-ayuda={ayudaRareza}>
+                    {/* Dos cadenas de esquina a esquina: eslabones con trazo discontinuo y sus huecos encima. */}
+                    <svg
+                      className="rareza-cadenas"
+                      aria-hidden="true"
+                      preserveAspectRatio="none"
+                      viewBox="0 0 100 100"
+                    >
+                      {['M0 0L100 100', 'M100 0L0 100'].map((d) => (
+                        <g key={d}>
+                          <path d={d} className="eslabones" vectorEffect="non-scaling-stroke" />
+                          <path d={d} className="huecos" vectorEffect="non-scaling-stroke" />
+                        </g>
+                      ))}
+                    </svg>
+                    <span className="rareza-candado">
+                      <Icono nombre="candado" tamano={30} etiqueta="Rareza bloqueada" />
+                    </span>
+                    {costeRareza ? (
+                      <div className="rareza-botones">
+                        <button
+                          type="button"
+                          className="alternativa rareza-desbloquear"
+                          aria-label={`${formatoFragmentos.format(costeRareza)} fragmentos: desbloquear la rareza en este torneo`}
+                          data-ayuda={`Paga ${costeRareza} fragmentos para elegir la rareza del draft en este torneo; se cobran al crear la partida si el nivel no es Moderado.`}
+                          onClick={() =>
+                            (niveles?.saldo ?? 0) >= costeRareza
+                              ? setDesbloqueada(true)
+                              : mostrarAviso('error', 'No dispones de los fragmentos necesarios', {
+                                  id: 'rareza-sin-fragmentos',
+                                  duracionMs: 4000,
+                                })
+                          }
+                        >
+                          <Fragmentos cantidad={costeRareza} tamano={18} />
+                        </button>
+                        {/* Ronda 4: acceso directo a la compra del pase premium en la tienda. */}
+                        <Link
+                          to="/tienda?seccion=funcionalidades&sub=premium"
+                          className="boton rareza-premium"
+                          data-ayuda="Ve a la tienda a comprar el pase premium: todos los niveles de rareza del draft, gratis, en las partidas que crees."
+                        >
+                          <Icono nombre="rayo" tamano={18} /> Premium
+                        </Link>
+                      </div>
+                    ) : null}
+                  </div>
+                )}
+                <div className="rareza-selector" inert={rarezaBloqueada}>
+                  <SelectorTramos
+                    titulo="Rareza"
+                    className="tramos-rareza"
+                    tramos={(Object.keys(ETIQUETA_RAREZA) as NivelRareza[]).map((n) => {
+                      const estado = estadoNivel(n);
+                      return {
+                        valor: n,
+                        etiqueta: ETIQUETA_RAREZA[n],
+                        descripcion: DESCRIPCION_RAREZA[n],
+                        // Ronda 4: el precio va en el botón del bloqueo, no bajo cada nivel.
+                        nota: estado?.estado === 'no_disponible' ? 'Con registro' : undefined,
+                        desactivado: estado?.estado === 'no_disponible',
+                      };
+                    })}
+                    valor={rarezaBloqueada ? 'moderado' : nivelRareza}
+                    onCambio={setNivelRareza}
+                  />
                 </div>
-              )}
-              <div className="rareza-selector" inert={rarezaBloqueada}>
-                <SelectorTramos
-                  titulo="Rareza"
-                  className="tramos-rareza"
-                  tramos={(Object.keys(ETIQUETA_RAREZA) as NivelRareza[]).map((n) => {
-                    const estado = estadoNivel(n);
-                    return {
-                      valor: n,
-                      etiqueta: ETIQUETA_RAREZA[n],
-                      descripcion: DESCRIPCION_RAREZA[n],
-                      // Ronda 4: el precio va en el botón del bloqueo, no bajo cada nivel.
-                      nota: estado?.estado === 'no_disponible' ? 'Con registro' : undefined,
-                      desactivado: estado?.estado === 'no_disponible',
-                    };
-                  })}
-                  valor={rarezaBloqueada ? 'moderado' : nivelRareza}
-                  onCambio={setNivelRareza}
-                />
-              </div>
-            </fieldset>
+              </fieldset>
             )}
 
             {/* Ronda 4: «Jugar con personas» está en la sala; aquí solo queda la apuesta, que se retiene al crear (FR-031). */}
@@ -337,7 +412,14 @@ export function CrearPartida() {
                   <span className="crear-plazo-etiqueta">
                     Apuesta: {apuesta > 0 ? <Fragmentos cantidad={apuesta} /> : 'sin apuesta'}
                   </span>
-                  <input type="range" min={0} max={20} value={apuesta} onChange={(e) => setApuesta(Number(e.target.value))} aria-valuetext={`${apuesta} fragmentos`} />
+                  <input
+                    type="range"
+                    min={0}
+                    max={20}
+                    value={apuesta}
+                    onChange={(e) => setApuesta(Number(e.target.value))}
+                    aria-valuetext={`${apuesta} fragmentos`}
+                  />
                   {niveles.saldo !== null && (
                     <span className="nota ayuda-campo">
                       Tienes <Fragmentos cantidad={niveles.saldo} />
@@ -346,7 +428,6 @@ export function CrearPartida() {
                 </label>
               </fieldset>
             )}
-
           </div>
 
           {error && (
@@ -376,6 +457,12 @@ export function CrearPartida() {
               <dt>Rareza</dt>
               <dd>{ruleta ? 'No aplica' : ETIQUETA_RAREZA[nivelRareza]}</dd>
             </div>
+            {ruleta && (
+              <div>
+                <dt>Ritmo</dt>
+                <dd>{ritmoRuleta === 'turnos' ? 'Por turnos' : 'A la vez'}</dd>
+              </div>
+            )}
             <div>
               <dt>Draft</dt>
               <dd>{ruleta ? '11 tiradas de ruleta' : '3 sobres de 8 cartas'}</dd>
@@ -395,11 +482,18 @@ export function CrearPartida() {
         principal={{
           etiqueta: 'Crear partida',
           onClick: () => enviar(),
-          motivoDesactivado: plazoInvalido ? 'Corrige el plazo por jornada para crear la partida.' : enviando ? 'Creando la partida…' : null,
+          motivoDesactivado: plazoInvalido
+            ? 'Corrige el plazo por jornada para crear la partida.'
+            : enviando
+              ? 'Creando la partida…'
+              : null,
           ayuda: 'Crea la partida y abre la sala, donde esperas a los demás o empiezas el draft.',
         }}
         estado={
-          <span className="solo-ancho">Pasa el cursor por cada opción para ver aquí qué significa. Invitar a otras personas y la modalidad se eligen en la sala.</span>
+          <span className="solo-ancho">
+            Pasa el cursor por cada opción para ver aquí qué significa. Invitar a otras personas y la
+            modalidad se eligen en la sala.
+          </span>
         }
       />
     </main>
@@ -415,7 +509,13 @@ const ETIQUETA_MODO = {
 } as const;
 
 /** Icono de cada modo (spec 005, FR-060): todos tienen el suyo, con el mismo trazo. */
-const ICONO_MODO = { liga: 'partidas', playoff: 'trofeo', mixto: 'escudo', duelos: 'duelo', ruleta: 'ruleta' } as const;
+const ICONO_MODO = {
+  liga: 'partidas',
+  playoff: 'trofeo',
+  mixto: 'escudo',
+  duelos: 'duelo',
+  ruleta: 'ruleta',
+} as const;
 
 const DETALLE_MODO = {
   liga: 'Ida y vuelta: todos contra todos.',

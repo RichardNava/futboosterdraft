@@ -189,7 +189,11 @@ export class GestorPartidas {
       ...(entrada.modo === 'duelos'
         ? { duelos: entrada.duelos ?? { ...CONFIG_DUELOS_POR_DEFECTO } }
         : entrada.modo === 'ruleta'
-          ? { duelos: entrada.ruleta ? { formacion: entrada.ruleta.formacion, estadoForma: entrada.ruleta.estadoForma } : { ...CONFIG_DUELOS_POR_DEFECTO } }
+          ? {
+              duelos: entrada.ruleta
+                ? { formacion: entrada.ruleta.formacion, estadoForma: entrada.ruleta.estadoForma, ...(entrada.ruleta.turnos ? { turnos: true } : {}) }
+                : { ...CONFIG_DUELOS_POR_DEFECTO },
+            }
           : entrada.duelos
             ? { duelos: entrada.duelos }
             : {}),
