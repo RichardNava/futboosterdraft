@@ -1,0 +1,111 @@
+# Carga de la modalidad independiente (T059; FR-046, R13)
+
+Medida del 2026-12-07 con `tools/load/beta-100.js` en modalidad independiente: 100 partidas, 90 de 8 humanos (720
+copias del torneo, una por humano) y 10 de un invitado contra 7 NPC; 730 VU; ligas de 8 a doble vuelta.
+
+```bash
+LIMITES_DESACTIVADOS=1 pnpm --filter @fbd/server exec tsx src/main.ts
+MODALIDAD=independiente k6 run -e LIMITE_PARTIDA_S=3600 -e METRICAS_URL=http://localhost:3000/metrics tools/load/beta-100.js
+```
+
+**Entorno:** un solo equipo (Windows, Docker para la base de datos) con servidor, base de datos y k6. Los 730
+WebSocket de k6 compiten por la CPU con el servidor, así que los tiempos de respuesta salen peor que con máquinas
+separadas (`tools/load/README.md`). El servidor tiene 11 hilos de simulación y se arrancó con la base de datos sin
+partidas activas de pruebas anteriores.
+
+**Límite por partida:** 3600 s en vez de los 1200 por defecto. Con 720 copias no caben en 20 minutos: en el intento
+anterior, con 1200 s, las copias iban por la jornada 9–11 de 14 al vencer. El escenario dura como mucho el límite
+más 20 minutos.
+
+## Resultado
+
+Las 100 partidas terminan, ninguna se bloquea y no hay errores de WebSocket. Fallan tres umbrales: dos por los
+tiempos de respuesta en un solo equipo y uno propio de esta modalidad (la petición «Siguiente jornada»).
+
+| Métrica | Umbral | Resultado | |
+|---|---|---|---|
+| `partidas_terminadas` | ≥ 100 | 100 | ✓ |
+| `partidas_bloqueadas` | 0 | 0 | ✓ |
+| `errores_ws` | 0 | 0 | ✓ |
+| `jornada_npc_ms` | p95 < 10 s | 4,08 s | ✓ |
+| `descanso_ms` | p95 < 3 s | 21 ms | ✓ |
+| `final_ms` | p95 < 3 s | 1,29 s | ✓ |
+| `entrega_sobre_ms` | p95 < 1 s | 2,41 s | ✗ |
+| `apertura_ms` | p95 < 3 s | 4,8 s | ✗ |
+| `http_req_failed` | < 1 % | 42,91 % (9.129 de 21.271) | ✗ |
+
+Cada partida tardó 43 min 47 s de mediana (entre 29,5 y 47,8 min), y la prueba entera 48 min 8 s. El servidor simuló
+40.880 partidos: 720 copias y 10 partidas de 56 partidos cada una.
+
+## Desglose en el servidor (mediana / p95, ms)
+
+| Fase | `entrega_sobre` | `apertura` | `eleccion` |
+|---|---:|---:|---:|
+| cola | 790 / 2015 | 1112 / 2655 | 368 / 1180 |
+| cálculo | 0,1 / 2,1 | 486 / 650 | 0 / 0 |
+| bd | 420 / 1267 | 445 / 1300 | 365 / 952 |
+| resto | 1,0 / 3,1 | 5,1 / 15 | 0,4 / 0,8 |
+| **total** | **1214 / 3419** | **2048 / 4579** | **769 / 1917** |
+| consultas | 10 / 98 | 15 / 15 | 3 / 3 |
+
+En los tres casos el tiempo se va en la espera (cola) y en la base de datos, no en calcular. Por ejemplo, la entrega
+del sobre apenas calcula (0,1 ms de mediana). Las colas y la base de datos están ocupadas por las 720 copias, que
+simulan y guardan sus partidos durante todo el draft y el torneo.
+
+## Hilos de simulación
+
+Tiempo de cálculo dentro de los hilos (`calculo_duracion_ms`, sin contar la espera):
+
+| Función | Llamadas | Total | Media | Parte |
+|---|---:|---:|---:|---:|
+| `decidirAlineacion` | 71.540 | 19.742 s | 276 ms | 64 % |
+| `jugarHastaElFinal` | 30.660 | 8.334 s | 272 ms | 27 % |
+| `avanzar` | 20.440 | 2.942 s | 144 ms | 9 % |
+| **total** | | **31.018 s** | | |
+
+- **Los 11 hilos estuvieron ocupados casi toda la prueba:** 31.018 s de 31.768 posibles (11 hilos × 2.888 s), el 98 %.
+  Con esta carga el equipo está en su límite; más copias alargan las partidas en proporción.
+- **La cola de cálculo de los humanos se mantuvo a 0** en las dos lecturas que se hicieron a mitad de prueba (minuto 7).
+  La de los NPC tenía entre 2.245 y 2.751 cálculos esperando, y estaba vacía al terminar. La prioridad de los humanos
+  (spec 009) funciona: lo que esperan las personas son la base de datos y la cola de su partida, no los hilos.
+- **Las alineaciones PRO siguen siendo el 64 % del cálculo.** En cada copia, los equipos de los otros 7 humanos los
+  dirige la IA PRO (FR-043). T135 bajó cada alineación de 1,73 s a 81 ms sin carga; bajo carga salen 276 ms de media.
+  Cuando el partido de prueba es rápido, siguen cabiendo dos candidatas y se prueban todas.
+
+## «Siguiente jornada»: el umbral que falla por la modalidad
+
+Casi todas las peticiones fallidas son `POST /api/partidas/:id/siguiente-jornada` que agotan los 60 s de k6. Las
+copias tienen un solo humano, así que la jornada se pide a mano. Son unas 9.500 peticiones: 13 por copia con un humano.
+
+- **Por qué tarda:** la respuesta espera a que se simulen los partidos NPC contra NPC de la jornada
+  (`resolverPartidosSinHumanos` en `abrirSiguienteJornada`). Esos partidos van con prioridad NPC, detrás de los miles
+  de cálculos de las otras copias.
+- **Por qué la partida no se bloquea:** antes de simular, el servidor ya ha abierto la jornada y la ha enviado por
+  WebSocket. k6 abre su partido con ese mensaje, sin esperar la respuesta HTTP.
+- **Qué vería una persona:** el botón «Siguiente jornada» se quedaría esperando hasta un minuto o más con esta carga,
+  aunque la jornada ya esté abierta.
+
+Esto es lo que R13 preveía como riesgo de los picos NPC contra NPC. Queda abierta **T137**: responder a «Siguiente
+jornada» en cuanto la jornada esté abierta y simular los partidos NPC contra NPC después, sin que la petición los espere.
+
+## Comparación con la modalidad compartida
+
+No se ha repetido la compartida en este equipo para esta medida. En las últimas medidas con 100 partidas en un solo
+equipo (spec 010, `specs/010-latencia-apertura-sobres/diagnostico.md`), `entrega_sobre_ms` también fallaba (p95 de
+1,36 a 1,78 s). `apertura_ms` fallaba con mucho más margen (p95 de 17,6 a 36 s). Las dos se aplazaron a la medida con
+máquinas separadas (spec 009, T036).
+
+La modalidad independiente no empeora esos dos umbrales en el mismo orden de magnitud. Lo que añade es la carga
+sostenida de los hilos (98 %) y la espera de «Siguiente jornada».
+
+## Conclusión
+
+- **Viabilidad:** la modalidad independiente es viable con 100 partidas en este equipo. Todas terminan, sin bloqueos
+  ni errores, pero los 11 hilos van al límite y cada torneo dura unos 45 minutos en vez de los 20 de la referencia.
+- **Pendiente:**
+  - T137 («Siguiente jornada» sin esperar a los NPC).
+  - Repetir la medida con servidor, base de datos y k6 en máquinas separadas para los umbrales de latencia, con T036
+    de la spec 009.
+- **Posible mejora (decisión de Richard):** abaratar las alineaciones PRO de las copias, que son el 64 % del cálculo.
+  Por ejemplo, reutilizar la alineación elegida contra el mismo rival en las 8 copias de una partida, o bajar el
+  número de partidos de prueba del PRO cuando juega en copias.

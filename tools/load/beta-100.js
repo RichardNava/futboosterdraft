@@ -70,7 +70,8 @@ export const options = {
       executor: 'per-vu-iterations',
       vus: TOTAL_HUMANOS,
       iterations: 1,
-      maxDuration: '40m',
+      // El límite de cada partida más 20 min de margen (40 min con el límite por defecto).
+      maxDuration: `${LIMITE_PARTIDA_MS / 60_000 + 20}m`,
       gracefulStop: '1m',
     },
   },
