@@ -91,13 +91,61 @@ copias tienen un solo humano, así que la jornada se pide a mano. Son unas 9.500
 
 Esto es lo que R13 preveía como riesgo de los picos NPC contra NPC.
 
-**T137 (hecha, falta volver a medir):** la jornada se abre, se anuncia y la petición responde sin esperar a los
-partidos NPC contra NPC:
+**T137 (hecha y medida, ver «Segunda medida»):** la jornada se abre, se anuncia y la petición responde sin esperar a
+los partidos NPC contra NPC:
 - Esos partidos se calculan fuera de la cola de la partida y solo entran en ella para guardarse y anunciarse
   (`resolverPartidosSinHumanosAparte` en `apps/server/src/actores/preparacion.ts`).
 - Mientras se calculan, la cola de la partida queda libre para las aperturas y «Siguiente jornada».
 - «Simular resto del torneo» los sigue resolviendo dentro de su comando.
 - Prueba en `apps/server/tests/integration/jornada-npc-aparte.test.ts`.
+
+## Segunda medida, con T137 (2026-12-08)
+
+Mismo equipo, mismo comando y mismas 100 partidas, con el servidor reiniciado tras T137.
+
+| Métrica | Umbral | Antes de T137 | Con T137 | |
+|---|---|---|---|---|
+| `partidas_terminadas` | ≥ 100 | 100 | 100 | ✓ |
+| `partidas_bloqueadas` | 0 | 0 | 0 | ✓ |
+| `errores_ws` | 0 | 0 | 0 | ✓ |
+| `http_req_failed` | < 1 % | 42,91 % | 0 % (0 de 21.271) | ✓ |
+| `descanso_ms` | p95 < 3 s | 21 ms | 12 ms | ✓ |
+| `jornada_npc_ms` | p95 < 10 s | 4,08 s | 3 min 22 s | ✗ |
+| `final_ms` | p95 < 3 s | 1,29 s | 4,28 s | ✗ |
+| `entrega_sobre_ms` | p95 < 1 s | 2,41 s | 2,53 s | ✗ |
+| `apertura_ms` | p95 < 3 s | 4,8 s | 10,33 s (mediana 1,59 s) | ✗ |
+
+Cada partida tardó 46 min 20 s de mediana (entre 38,7 y 47 min) y la prueba entera 47 min 24 s.
+
+**«Siguiente jornada» ya no falla, pero la espera se ha movido, no ha desaparecido.**
+- `jornada_npc_ms` mide desde que empiezan los partidos de la jornada hasta que se cierra.
+- Antes, los partidos NPC contra NPC ya estaban calculados al abrir la jornada: la espera se pagaba en la petición
+  «Siguiente jornada», que agotaba los 60 s.
+- Ahora la petición responde al momento y el humano juega su partido enseguida (prioridad de humano). La jornada no se
+  cierra, y la clasificación no se actualiza, hasta que salen los NPC contra NPC de la cola NPC, con miles de cálculos
+  de las otras copias delante: unos 3 minutos.
+- La duración de cada torneo no mejora (de 43 min 47 s a 46 min 20 s de mediana), porque los 11 hilos siguen al
+  límite. T137 quita el fallo de las peticiones, no el trabajo.
+
+**Desglose en el servidor (mediana / p95, ms):**
+
+| Fase | `entrega_sobre` | `apertura` | `eleccion` |
+|---|---:|---:|---:|
+| cola | 823 / 2188 | 0 / 0 | 378 / 1231 |
+| cálculo | 0,1 / 2,0 | 497 / 711 | 0 / 0 |
+| bd | 418 / 1269 | 915 / 8093 | 367 / 936 |
+| **total** | **1239 / 3535** | **1452 / 8875** | **784 / 2072** |
+
+- La apertura ya no espera en la cola de su partida (de 1112 ms de mediana a 0), así que la mediana baja de 2,0 a 1,5 s.
+- La p95 sube de 4,6 a 8,9 s, toda en la base de datos (de 1,3 a 8,1 s). Ahora, mientras un humano abre su partido,
+  su misma partida guarda en paralelo los partidos NPC calculados aparte, y las demás copias también. Es una
+  suposición: el desglose no separa la espera de una conexión del pool (`DB_POOL_MAX`) del tiempo de la consulta.
+- `final_ms` sube por el mismo motivo (máximo de 37 s).
+
+**Conclusión de la segunda medida:** con 100 partidas en modalidad independiente, este equipo está saturado. Los hilos
+de simulación van al 98 % y la base de datos se convierte en el cuello de botella de las aperturas. Siguiente paso,
+decidido por Richard: repetir con menos partidas (`-e PARTIDAS=<n>`; el umbral de `partidas_terminadas` se ajusta
+solo).
 
 ## Comparación con la modalidad compartida
 
@@ -114,7 +162,8 @@ sostenida de los hilos (98 %) y la espera de «Siguiente jornada».
 - **Viabilidad:** la modalidad independiente es viable con 100 partidas en este equipo. Todas terminan, sin bloqueos
   ni errores, pero los 11 hilos van al límite y cada torneo dura unos 45 minutos en vez de los 20 de la referencia.
 - **Pendiente:**
-  - Repetir esta medida con T137 para comprobar que `http_req_failed` baja.
+  - Repetir con menos partidas para encontrar cuántas aguanta este equipo (la segunda medida, con T137, sigue
+    saturada).
   - Repetir la medida con servidor, base de datos y k6 en máquinas separadas para los umbrales de latencia, con T036
     de la spec 009.
 - **Posible mejora (decisión de Richard):** abaratar las alineaciones PRO de las copias, que son el 64 % del cálculo.
