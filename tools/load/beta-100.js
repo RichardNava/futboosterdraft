@@ -82,6 +82,9 @@ export const options = {
     final_ms: ['p(95)<3000'],
     apertura_ms: ['p(95)<3000'],
     jornada_npc_ms: ['p(95)<10000'],
+    // Solo para que el informe muestre la primera jornada y el resto por separado.
+    'jornada_npc_ms{jornada:primera}': ['max>=0'],
+    'jornada_npc_ms{jornada:resto}': ['max>=0'],
     partidas_terminadas: [`count>=${PARTIDAS}`],
     partidas_bloqueadas: ['count==0'],
     errores_ws: ['count==0'],
@@ -282,7 +285,8 @@ function jugar({ partidaId: madre, cookie, anfitrion, conNPC }) {
           const cerradas = (m.jornadas || []).filter((j) => j.estado === 'cerrada').length;
           if (cerradas > jornadasCerradas) {
             jornadasCerradas = cerradas;
-            if (conNPC && jornadaAbierta !== null) jornadaNPC.add(ahora - jornadaAbierta);
+            // Etiquetada: la primera jornada se abre a la vez en todas las copias (los drafts terminan juntos).
+            if (conNPC && jornadaAbierta !== null) jornadaNPC.add(ahora - jornadaAbierta, { jornada: cerradas === 1 ? 'primera' : 'resto' });
             jornadaAbierta = null;
           }
           if (m.campeon) {

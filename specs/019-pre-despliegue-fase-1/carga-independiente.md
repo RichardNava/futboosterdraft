@@ -315,10 +315,53 @@ por jornada y copia (`consultas-t139.md`).
 - **`entrega_sobre_ms` va y viene alrededor del umbral** en las últimas cuatro medidas (0,80; 1,62; 0,996; 1,12 s). Es
   del draft, que T140 no toca, y en este equipo depende de lo que k6 le quite al servidor. Es el mismo caso que en la
   spec 010: se mide con las máquinas separadas (T036 de la spec 009).
-- **`jornada_npc_ms`:** la mediana es de 4,9 s, pero la p95 sigue en 36 s. Es una suposición, no se ha medido por
-  jornada: en k6, los 36 drafts empiezan y terminan a la vez, así que las 288 copias abren la primera jornada en el
-  mismo segundo y ponen en cola unos 860 partidos NPC de golpe. En las jornadas siguientes las copias ya van
-  desacompasadas. Con personas reales, las partidas no terminan el draft a la vez.
+- **`jornada_npc_ms`:** la mediana es de 4,9 s, pero la p95 sigue en 36 s. Se supuso que venía de la primera jornada,
+  que todas las copias abren a la vez; la octava medida lo descarta.
+
+## Octava medida: la espera, por jornada (2026-12-09)
+
+Igual que la séptima. k6 anota `jornada_npc_ms` aparte para la primera jornada y para el resto, y al terminar se leen
+los contadores de los hilos de cálculo en `/metrics`.
+
+| Métrica | Umbral | Séptima | Octava | |
+|---|---|---|---|---|
+| `partidas_terminadas` | ≥ 40 | 40 | 40 | ✓ |
+| `partidas_bloqueadas` | 0 | 0 | 0 | ✓ |
+| `errores_ws` | 0 | 0 | 0 | ✓ |
+| `http_req_failed` | < 1 % | 0 % | 0 % | ✓ |
+| `descanso_ms` | p95 < 3 s | 11 ms | 11 ms | ✓ |
+| `apertura_ms` | p95 < 3 s | 1,38 s | 1,50 s | ✓ |
+| `final_ms` | p95 < 3 s | 0,74 s | 0,78 s | ✓ |
+| `entrega_sobre_ms` | p95 < 1 s | 1,12 s | 0,989 s | ✓ (por poco) |
+| `jornada_npc_ms` | p95 < 10 s | 36,2 s (mediana 4,9 s) | 34,5 s (mediana 2,7 s) | ✗ |
+| — primera jornada | | | máx. 988 ms (mediana 883 ms) | |
+| — resto | | | p95 35,5 s (mediana 4,35 s, máx. 42,2 s) | |
+| Duración de cada torneo (mediana) | | 10 min 22 s | 10 min 31 s | |
+
+**La suposición era falsa: la primera jornada es la más rápida.** Al terminar el draft los hilos están libres. Los
+partidos NPC de la primera jornada se calculan mientras cada humano tarda en abrir el suyo (hasta 60 s al azar), y
+cuando lo abre ya están hechos.
+
+**La espera viene de que los hilos van al límite durante todo el torneo.** Tiempo de hilo de la prueba, según `/metrics`:
+
+| Cálculo | Llamadas | Media | Total | Parte |
+|---|---|---|---|---|
+| `jugarHastaElFinal` (partido NPC entero) | 12 264 | 307 ms | 3769 s | 55 % |
+| `decidirAlineacion` (dos por partido NPC y la del rival NPC del humano) | 28 616 | 61 ms | 1758 s | 26 % |
+| `avanzar` (los dos tramos del partido del humano) | 8 176 | 165 ms | 1351 s | 20 % |
+| **Total** | | | **6877 s** | |
+
+La prueba duró 11 min 53 s con 11 hilos, unos 7840 s de hilo. Los cálculos ocuparon el 88 % de media, y eso incluye el
+draft, que apenas calcula, así que durante el torneo los hilos van a tope. Además comparten los 12 núcleos lógicos con
+el hilo principal del servidor, PostgreSQL y k6, de modo que cada cálculo dura más que en un equipo dedicado.
+
+La cola de cálculo atiende antes a los humanos (`repartir` en `apps/server/src/simulacion/grupo.ts`). Cuando no hay
+hueco, toda la espera recae en los partidos NPC: el humano abre y juega su partido enseguida, y la jornada no se
+cierra hasta que se calculan los otros tres. Por eso la distribución es doble: mediana de 4,35 s si coincide con un
+hueco y más de 30 s si coincide con un atasco.
+
+Cada partido NPC cuesta unos 430 ms de hilo: 307 ms del partido y 2 × 61 ms de las alineaciones. Las alineaciones son
+la cuarta parte del cálculo de la prueba, aunque desde T138 ya solo usan la heurística.
 
 ## Comparación con la modalidad compartida
 
@@ -335,11 +378,16 @@ sostenida de los hilos (98 %) y la espera de «Siguiente jornada».
 - **Viabilidad:** la modalidad independiente es viable con 100 partidas en este equipo. Todas terminan, sin bloqueos
   ni errores, pero los 11 hilos van al límite y cada torneo dura unos 45 minutos en vez de los 20 de la referencia.
 - **Pendiente:**
-  - Con 40 partidas (292 humanos), aperturas repartidas, T137, T138 y T140, cumplen todos los umbrales menos dos:
-    `entrega_sobre_ms` (1,12 s, del draft, con máquinas separadas) y la p95 de `jornada_npc_ms` (36 s, con la mediana
-    en 4,9 s).
+  - Con 40 partidas (292 humanos), aperturas repartidas, T137, T138 y T140, cumplen todos los umbrales menos la p95
+    de `jornada_npc_ms` (34,5 s, con la mediana en 2,7 s). `entrega_sobre_ms` va y viene alrededor de 1 s (0,989 s en
+    la octava).
+  - La espera de la jornada viene del cálculo, no de la base de datos: los hilos van a tope durante todo el torneo
+    (octava medida).
   - Repetir la medida con servidor, base de datos y k6 en máquinas separadas para los umbrales de latencia, con T036
     de la spec 009.
-- **Posible mejora (decisión de Richard):** abaratar las alineaciones PRO de las copias, que son el 64 % del cálculo.
-  Por ejemplo, reutilizar la alineación elegida contra el mismo rival en las 8 copias de una partida, o bajar el
-  número de partidos de prueba del PRO cuando juega en copias.
+- **Posibles mejoras (decisión de Richard):**
+  - Abaratar el cálculo de los partidos NPC contra NPC: el partido (55 % del cálculo) y sus dos alineaciones (26 %).
+    Es la spec 020.
+  - Ordenar la cola NPC según la urgencia: primero los partidos de las copias cuyo humano ya ha jugado. No ahorra
+    cálculo, pero lo hace en el orden en que se necesita: los partidos de una copia cuyo humano aún no ha abierto el
+    suyo pueden esperar.
