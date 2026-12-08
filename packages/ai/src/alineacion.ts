@@ -3,10 +3,9 @@
  *
  * - amateur e intermedio: la mejor alineación entre unas formaciones básicas, a veces (despiste) otra
  *   al azar; táctica por defecto.
- * - avanzado: la mejor de las 10 formaciones y una táctica según la fuerza relativa del rival.
- * - PRO: las 3 mejores formaciones × 2 tácticas, probadas con 20 partidos simulados cada una contra la
- *   alineación probable del rival (su plantilla es visible tras el draft, FR-054a), con un límite de
- *   tiempo; elige la de más puntos (y, con empate, más diferencia de goles).
+ * - avanzado y PRO: la mejor de las 10 formaciones y una táctica según la fuerza relativa del rival (su plantilla es
+ *   visible tras el draft, FR-054a). El PRO ya no prueba candidatas con partidos simulados (spec 019, T138): costaba
+ *   mucho cálculo y apenas cambiaba la elección.
  *
  * Spec 003 (FR-037): sobre la alineación elegida, cada nivel puede cometer errores de formación, alineación,
  * colocación, táctica y lanzadores, en ese orden, con la probabilidad de su nivel y el guardarraíl de
@@ -28,17 +27,10 @@ import { errorAlineacion, errorColocacion, errorFormacion, errorLanzadores, erro
 import { fuerzaAlineacion, fuerzaPlantilla } from './evaluador';
 import { erroresDe, FORMACIONES_BASICAS, PERFILES, TODAS_LAS_FORMACIONES, type FamiliaError, type NivelIA } from './perfiles';
 import { ajustarAlineacionPorRasgos } from './rasgos';
-import { equipoDesdeAlineacion, simularCandidata } from './pro/simulacionPrueba';
 
 export interface OpcionesAlineacion {
   parametros?: ParametrosEquilibrado;
-  /** Límite de tiempo para las simulaciones del PRO (por defecto, 2 s). */
-  limiteMs?: number;
-  /** Reloj en milisegundos (inyectable en pruebas). */
-  ahora?: () => number;
 }
-
-export const LIMITE_PRO_MS = 2000;
 
 export const TACTICA_OFENSIVA: Tactica = {
   sistemaDefensivo: 'zona',
@@ -155,40 +147,5 @@ function alineacionCorrecta(
   }).sort((a, b) => b.fuerza - a.fuerza || a.alineacion.formacion.localeCompare(b.alineacion.formacion));
   const rival = rivalPlantilla?.length ? fuerzaPlantilla(rivalPlantilla, new Set(), TODAS_LAS_FORMACIONES, p) : null;
   const mejor = candidatas[0]!;
-  const heuristica = { ...mejor.alineacion, tactica: tacticaSegunRival(mejor.fuerza, rival?.fuerza ?? null) };
-  if (perfil.simulaciones === 0 || !rival || !rivalPlantilla) return heuristica;
-
-  // PRO: prueba candidatas con partidos simulados.
-  const ahora = opciones.ahora ?? (() => performance.now());
-  const limite = opciones.limiteMs ?? LIMITE_PRO_MS;
-  const inicio = ahora();
-  // Se deja un margen para terminar la candidata en curso sin pasarse del límite.
-  const seguir = () => ahora() - inicio < limite * 0.85;
-  const rivalEquipo = equipoDesdeAlineacion('rival', rival.alineacion, new Map(rivalPlantilla.map((j) => [j.id, j])));
-  const pruebas: Alineacion[] = [];
-  for (const c of candidatas.slice(0, 3)) {
-    const t = tacticaSegunRival(c.fuerza, rival.fuerza);
-    const alternativa = JSON.stringify(t) === JSON.stringify(tacticaPorDefecto()) ? (c.fuerza >= rival.fuerza ? TACTICA_OFENSIVA : TACTICA_DEFENSIVA) : tacticaPorDefecto();
-    pruebas.push({ ...c.alineacion, tactica: t }, { ...c.alineacion, tactica: alternativa });
-  }
-  const semillaPruebas = derivarSemilla(semilla, 'pro:simulaciones');
-  // La primera candidata es la heurística: la elección solo cambia si terminan al menos dos. Si un partido de prueba
-  // augura que no caben en el límite, se devuelve ya la heurística en vez de gastar el límite entero (carga de la 019).
-  const antesMuestra = ahora();
-  simularCandidata(equipoDesdeAlineacion('propio', pruebas[0]!, porId), rivalEquipo, 1, semillaPruebas, p);
-  const porPartido = ahora() - antesMuestra;
-  if (ahora() - inicio + 2 * perfil.simulaciones * porPartido > limite * 0.85) return heuristica;
-  let elegida = heuristica;
-  let mejorRendimiento: { puntos: number; diferencia: number } | null = null;
-  for (const a of pruebas) {
-    if (!seguir()) break;
-    const r = simularCandidata(equipoDesdeAlineacion('propio', a, porId), rivalEquipo, perfil.simulaciones, semillaPruebas, p, seguir);
-    // Una candidata a medias no se compara con las completas.
-    if (r.jugados < perfil.simulaciones) break;
-    if (!mejorRendimiento || r.puntos > mejorRendimiento.puntos + 1e-9 || (Math.abs(r.puntos - mejorRendimiento.puntos) <= 1e-9 && r.diferencia > mejorRendimiento.diferencia + 1e-9)) {
-      mejorRendimiento = r;
-      elegida = a;
-    }
-  }
-  return elegida;
+  return { ...mejor.alineacion, tactica: tacticaSegunRival(mejor.fuerza, rival?.fuerza ?? null) };
 }

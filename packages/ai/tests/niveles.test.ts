@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { parametrosActuales, derivarSemilla, FORMACIONES_IDS, NIVELES_NPC, Rng, semillaDesdeTexto, validarAlineacion, type Jugador } from '@fbd/domain';
 import { crearPartido, avanzar } from '@fbd/engine';
 import { describe, expect, it } from 'vitest';
-import { decidirAlineacion, decidirAlineacionDetallada, LIMITE_PRO_MS } from '../src/alineacion';
+import { decidirAlineacion, decidirAlineacionDetallada } from '../src/alineacion';
 import { elegirCarta, elegirCartaDetallada } from '../src/draft';
 import { valorCarta } from '../src/evaluador';
 import { decidirEnPartido } from '../src/partido';
@@ -41,7 +41,8 @@ describe('niveles de los NPC (T120)', () => {
     for (let i = 0; i < 3; i++) {
       const t0 = performance.now();
       const a = decidirAlineacion(nivel, propia, bajas, rival, semillaDesdeTexto(`${nivel}:${i}`));
-      expect(performance.now() - t0).toBeLessThan(LIMITE_PRO_MS + 250);
+      // Sin partidos de prueba (T138), también el PRO decide al momento.
+      expect(performance.now() - t0).toBeLessThan(250);
       expect(FORMACIONES_IDS).toContain(a.formacion);
       expect(a.titulares).toHaveLength(11);
       expect(a.titulares.find((t) => t.casillaId === 'POR')).toBeDefined();
@@ -51,26 +52,10 @@ describe('niveles de los NPC (T120)', () => {
     }
   });
 
-  it('el PRO respeta el límite de tiempo aunque las simulaciones sean lentas', () => {
-    let reloj = 0;
-    // Cada lectura del reloj avanza 100 ms: el límite se alcanza enseguida.
-    const a = decidirAlineacion('PRO', plantilla(80), new Set(), plantilla(82), semillaDesdeTexto('lento'), { ahora: () => (reloj += 100) });
-    expect(a.titulares).toHaveLength(11);
-    expect(reloj).toBeLessThan(LIMITE_PRO_MS + 1000);
-  });
-
-  it('el PRO no gasta el límite si no caben dos candidatas: un partido de prueba y la heurística', () => {
-    let lecturas = 0;
-    // Cada lectura avanza 100 ms: un partido de prueba «cuesta» 100 ms y 2 × 20 no caben en 1,7 s.
-    const a = decidirAlineacion('PRO', plantilla(80), new Set(), plantilla(82), semillaDesdeTexto('lento'), { ahora: () => ++lecturas * 100 });
-    expect(a.titulares).toHaveLength(11);
-    expect(lecturas).toBeLessThanOrEqual(4);
-  });
-
   it('el PRO decide igual con los mismos datos (sin ruido)', () => {
     const datos = [plantilla(80), new Set<number>(), plantilla(81)] as const;
-    const a = decidirAlineacion('PRO', datos[0], datos[1], datos[2], semillaDesdeTexto('d'), { limiteMs: 60_000 });
-    const b = decidirAlineacion('PRO', datos[0], datos[1], datos[2], semillaDesdeTexto('d'), { limiteMs: 60_000 });
+    const a = decidirAlineacion('PRO', datos[0], datos[1], datos[2], semillaDesdeTexto('d'), {});
+    const b = decidirAlineacion('PRO', datos[0], datos[1], datos[2], semillaDesdeTexto('d'), {});
     expect(a).toEqual(b);
   });
 
@@ -191,7 +176,7 @@ describe('errores por nivel (spec 003, T088)', () => {
         parcial.push(sobre.splice(k, 1)[0]!);
       }
     }
-    errores += decidirAlineacionDetallada(nivel, parcial, new Set(), null, derivarSemilla(raiz, 'alineacion'), { parametros: p, limiteMs: 0 }).errores.length;
+    errores += decidirAlineacionDetallada(nivel, parcial, new Set(), null, derivarSemilla(raiz, 'alineacion'), { parametros: p }).errores.length;
     return { errores, dudosas };
   }
 

@@ -31,8 +31,6 @@ export interface PerfilNPC {
   alcanceFormaciones: 'basicas' | 'objetivo' | 'todas';
   /** En el draft, descuenta las cartas que probablemente vuelvan en el mismo sobre. */
   anticipacion: boolean;
-  /** Prueba alineaciones y tácticas candidatas con partidos simulados contra el rival. */
-  simulaciones: number;
   /** Probabilidad (milésimas) de no elegir la mejor formación sino otra al azar de su alcance. */
   despisteFormacion: number;
   partido: {
@@ -54,7 +52,6 @@ const AVANZADO: PerfilNPC = {
   pesos: { media: 1, cobertura: 6, porteros: 8, sinergia: 2, rasgos: 2 },
   alcanceFormaciones: 'objetivo',
   anticipacion: false,
-  simulaciones: 0,
   despisteFormacion: 0,
   partido: { umbralEnergia: 53, protegeAmonestados: true, reaccionTactica: 0.8, reservaCambios: 1 },
 };
@@ -65,7 +62,6 @@ export const PERFILES: Readonly<Record<NivelIA, PerfilNPC>> = {
     pesos: { media: 1, cobertura: 0, porteros: 0, sinergia: 0, rasgos: 0.5 },
     alcanceFormaciones: 'basicas',
     anticipacion: false,
-    simulaciones: 0,
     despisteFormacion: 500,
     partido: { umbralEnergia: 0, protegeAmonestados: false, reaccionTactica: 0, reservaCambios: 0 },
   },
@@ -74,7 +70,6 @@ export const PERFILES: Readonly<Record<NivelIA, PerfilNPC>> = {
     pesos: { media: 1, cobertura: 4, porteros: 6, sinergia: 0, rasgos: 1 },
     alcanceFormaciones: 'basicas',
     anticipacion: false,
-    simulaciones: 0,
     despisteFormacion: 200,
     partido: { umbralEnergia: 42, protegeAmonestados: false, reaccionTactica: 0.4, reservaCambios: 0 },
   },
@@ -84,7 +79,6 @@ export const PERFILES: Readonly<Record<NivelIA, PerfilNPC>> = {
     pesos: { media: 1, cobertura: 7, porteros: 10, sinergia: 3, rasgos: 3 },
     alcanceFormaciones: 'todas',
     anticipacion: true,
-    simulaciones: 20,
     despisteFormacion: 0,
     partido: { umbralEnergia: 63, protegeAmonestados: true, reaccionTactica: 1, reservaCambios: 1 },
   },

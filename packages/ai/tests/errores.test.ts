@@ -99,8 +99,8 @@ describe('errores de los NPC (T087)', () => {
     const plantilla = plantillaCore('x');
     const rival = plantillaCore('y');
     for (const nivel of NIVELES_NPC) {
-      const a = decidirAlineacionDetallada(nivel, plantilla, new Set(), rival, derivarSemilla(semillaDesdeTexto('s'), nivel), { parametros: p, limiteMs: 0 });
-      const b = decidirAlineacionDetallada(nivel, plantilla, new Set(), rival, derivarSemilla(semillaDesdeTexto('s'), nivel), { parametros: p, limiteMs: 0 });
+      const a = decidirAlineacionDetallada(nivel, plantilla, new Set(), rival, derivarSemilla(semillaDesdeTexto('s'), nivel), { parametros: p });
+      const b = decidirAlineacionDetallada(nivel, plantilla, new Set(), rival, derivarSemilla(semillaDesdeTexto('s'), nivel), { parametros: p });
       expect(a).toEqual(b);
     }
     for (const familia of FAMILIAS) {

@@ -147,6 +147,87 @@ de simulación van al 98 % y la base de datos se convierte en el cuello de botel
 decidido por Richard: repetir con menos partidas (`-e PARTIDAS=<n>`; el umbral de `partidas_terminadas` se ajusta
 solo).
 
+## Tercera medida: 40 partidas (2026-12-08)
+
+Con el arreglo de la cola (T137) y el guion que anota y reintenta «Siguiente jornada». 40 partidas: 36 de 8 humanos
+(288 copias) y 4 de un invitado; 292 VU.
+
+```bash
+MODALIDAD=independiente k6 run -e PARTIDAS=40 -e LIMITE_PARTIDA_S=3600 -e METRICAS_URL=http://localhost:3000/metrics tools/load/beta-100.js
+```
+
+| Métrica | Umbral | Resultado | |
+|---|---|---|---|
+| `partidas_terminadas` | ≥ 40 | 40 | ✓ |
+| `partidas_bloqueadas` | 0 | 0 | ✓ |
+| `http_req_failed` | < 1 % | 0,02 % (2 de 8.511) | ✓ |
+| `descanso_ms` | p95 < 3 s | 14 ms | ✓ |
+| `final_ms` | p95 < 3 s | 2,46 s | ✓ |
+| `errores_ws` | 0 | 2 (los dos `siguiente_0`) | ✗ |
+| `entrega_sobre_ms` | p95 < 1 s | 1,21 s | ✗ |
+| `apertura_ms` | p95 < 3 s | 5,48 s (mediana 1,26 s) | ✗ |
+| `jornada_npc_ms` | p95 < 10 s | 1 min 23 s | ✗ |
+
+Cada partida tardó 19 min 45 s de mediana (entre 16,7 y 20 min): con 292 humanos el torneo vuelve a durar los 20
+minutos de la referencia. La prueba entera, 20 min 13 s.
+
+**Las copias paradas de la segunda prueba de 40 eran peticiones cortadas.** Los dos errores son `POST
+…/siguiente-jornada` que acaban en `EOF`: la conexión se cierra sin respuesta. k6 reutiliza la conexión HTTP de su
+petición anterior, y entre una y otra pasa la espera de la jornada (`jornada_npc_ms`, 70–84 s). Fastify cierra las
+conexiones sin uso a los 72 s (`keepAliveTimeout` por defecto). Si la petición sale justo cuando el servidor cierra la
+conexión, se pierde y no llega al servidor. Antes k6 no reintentaba y la copia se quedaba parada. Ahora reintenta y
+las dos siguieron.
+
+En producción delante habrá un proxy con sus propios plazos, pero un navegador puede sufrir el mismo corte. Si pasa,
+la persona vería un error al pulsar «Siguiente jornada» y tendría que volver a pulsarlo. No se ha cambiado nada en el
+servidor ni en la web por esto.
+
+**La espera de la jornada sigue siendo lo que más se nota.** El humano juega su partido enseguida, pero los partidos
+NPC contra NPC de su copia van en la cola NPC, detrás de los de las demás copias. La jornada tarda en cerrarse 1 min
+21 s de mediana. Con 100 partidas eran 3 min.
+
+**Desglose en el servidor (mediana / p95, ms):**
+
+| Fase | `entrega_sobre` | `apertura` | `eleccion` |
+|---|---:|---:|---:|
+| cola | 348 / 854 | 0 / 0 | 149 / 482 |
+| cálculo | 0,1 / 2,2 | 516 / 781 | 0 / 0 |
+| bd | 212 / 664 | 650 / 4105 | 158 / 406 |
+| **total** | **571 / 1891** | **1196 / 4925** | **320 / 837** |
+
+La p95 de la apertura sigue en la base de datos (4,1 s). La entrega del sobre queda cerca del umbral (1,21 s), y con
+las máquinas separadas debería bajar (spec 009, T036).
+
+## Cuarta medida: 40 partidas con aperturas escalonadas (2026-12-08)
+
+Igual que la tercera, pero cada humano tarda entre 0 y 60 s al azar en abrir su partido (`-e APERTURA_MAX_S=60`), como
+en un torneo real. Sigue jugándolo en un segundo.
+
+| Métrica | Umbral | Todos a la vez | Escalonadas | |
+|---|---|---|---|---|
+| `partidas_terminadas` | ≥ 40 | 40 | 40 | ✓ |
+| `partidas_bloqueadas` | 0 | 0 | 0 | ✓ |
+| `http_req_failed` | < 1 % | 0,02 % | 0,01 % (1 de 8.510) | ✓ |
+| `descanso_ms` | p95 < 3 s | 14 ms | 15 ms | ✓ |
+| `final_ms` | p95 < 3 s | 2,46 s | 1,30 s | ✓ |
+| `entrega_sobre_ms` | p95 < 1 s | 1,21 s | 0,80 s | ✓ |
+| `apertura_ms` | p95 < 3 s | 5,48 s | 2,15 s | ✓ |
+| `errores_ws` | 0 | 2 | 1 (`siguiente_0`, reintentado) | ✗ |
+| `jornada_npc_ms` | p95 < 10 s | 1 min 23 s | 1 min 22 s (mediana 50 s) | ✗ |
+
+Cada partida tardó 19 min 59 s de mediana.
+
+- **Con las aperturas repartidas, los tiempos de respuesta cumplen** en este equipo con 292 humanos.
+- **Lo único que queda es la espera de la jornada.** Los partidos NPC contra NPC siguen tardando unos 80 s desde que se
+  abre la jornada. La métrica empieza a contar cuando el humano abre su partido, así que el retraso al azar (30 s de
+  media) se descuenta: la mediana baja de 81 a 50 s, pero quien abre enseguida sigue esperando más de un minuto.
+  Una persona espera más o menos 80 s menos lo que tarde en abrir y jugar su partido.
+- El corte de conexión de «Siguiente jornada» vuelve a salir una vez; el reintento lo resuelve.
+
+**Siguiente paso (decisión de Richard):** T138 quita los partidos de prueba del PRO, siempre y no solo en las copias,
+porque eran el 64 % del cálculo. Después se repite esta medida. Si la espera sigue alta, la spec 020 hará una versión
+reducida del motor para los partidos NPC contra NPC, quizá junto con subir de prioridad los NPC de quien ya ha jugado.
+
 ## Comparación con la modalidad compartida
 
 No se ha repetido la compartida en este equipo para esta medida. En las últimas medidas con 100 partidas en un solo
@@ -162,8 +243,8 @@ sostenida de los hilos (98 %) y la espera de «Siguiente jornada».
 - **Viabilidad:** la modalidad independiente es viable con 100 partidas en este equipo. Todas terminan, sin bloqueos
   ni errores, pero los 11 hilos van al límite y cada torneo dura unos 45 minutos en vez de los 20 de la referencia.
 - **Pendiente:**
-  - Repetir con menos partidas para encontrar cuántas aguanta este equipo (la segunda medida, con T137, sigue
-    saturada).
+  - Con 40 partidas (292 humanos) y las aperturas repartidas, el torneo dura los 20 minutos de la referencia y los
+    tiempos de respuesta cumplen. Queda la espera de la jornada: unos 80 s de partidos NPC contra NPC desde que se abre.
   - Repetir la medida con servidor, base de datos y k6 en máquinas separadas para los umbrales de latencia, con T036
     de la spec 009.
 - **Posible mejora (decisión de Richard):** abaratar las alineaciones PRO de las copias, que son el 64 % del cálculo.

@@ -99,10 +99,7 @@ export function torneoNPC(semilla: string): Record<NivelNPC, number> {
     const clave = `${pid}>${rival}`;
     let a = alineaciones.get(clave);
     if (!a) {
-      a = decidirAlineacion(pid as NivelNPC, equipos[pid]!, new Set(), equipos[rival]!, derivarSemilla(semilla, `alineacion:${clave}`), {
-        parametros: p,
-        limiteMs: Number.POSITIVE_INFINITY,
-      });
+      a = decidirAlineacion(pid as NivelNPC, equipos[pid]!, new Set(), equipos[rival]!, derivarSemilla(semilla, `alineacion:${clave}`), { parametros: p });
       alineaciones.set(clave, a);
     }
     return equipoDesdeAlineacion(pid, a, new Map(equipos[pid]!.map((j) => [j.id, j])));
@@ -119,16 +116,6 @@ export function torneoNPC(semilla: string): Record<NivelNPC, number> {
   }
   const tabla = clasificacion([...NIVELES], resultados, derivarSemilla(semilla, 'desempate'));
   return Object.fromEntries(tabla.map((f, i) => [f.participanteId, i + 1])) as Record<NivelNPC, number>;
-}
-
-/**
- * Reloj simulado para el PRO (T096): avanza 25 ms en cada consulta, como si cada partido de prueba costara
- * 25 ms (el umbral del `bench`). Así el PRO prueba las mismas candidatas que en el servidor con su límite
- * de 2 s, pero el resultado no depende de la máquina.
- */
-export function relojSimulado(msPorConsulta = 25): () => number {
-  let t = 0;
-  return () => (t += msPorConsulta);
 }
 
 /** Draft de una mesa en la que cada participante elige con su propia función. */
@@ -189,10 +176,7 @@ export function torneoReferencia(nivel: NivelNPC, semilla: string): ResultadoRef
   const { npcs, equipos, porIdDe, referencia } = mesaReferencia(nivel, semilla, p);
   const r: ResultadoReferencia = { victorias: 0, empates: 0, derrotas: 0, partidos: 0 };
   for (const npc of npcs) {
-    const a = decidirAlineacion(nivel, equipos[npc]!, new Set(), equipos.referencia!, derivarSemilla(semilla, `alineacion:${npc}`), {
-      parametros: p,
-      ahora: relojSimulado(),
-    });
+    const a = decidirAlineacion(nivel, equipos[npc]!, new Set(), equipos.referencia!, derivarSemilla(semilla, `alineacion:${npc}`), { parametros: p });
     const rival = equipoDesdeAlineacion(npc, a, porIdDe(npc));
     for (const enCasa of [true, false]) {
       const semillaPartido = derivarSemilla(semilla, `partido:${npc}:${enCasa ? 'ida' : 'vuelta'}`);
@@ -292,7 +276,7 @@ export function comprobarSC010a(partidos: number, semilla: number): Comprobacion
       const clave = `${pid}>${rival}`;
       let a = alineaciones.get(clave);
       if (!a) {
-        a = decidirAlineacion(pid as NivelNPC, equipos[pid]!, new Set(), equipos[rival]!, derivarSemilla(`003-sc010a:${semilla}`, clave), { parametros: p, ahora: relojSimulado() });
+        a = decidirAlineacion(pid as NivelNPC, equipos[pid]!, new Set(), equipos[rival]!, derivarSemilla(`003-sc010a:${semilla}`, clave), { parametros: p });
         alineaciones.set(clave, a);
       }
       return a;
@@ -356,7 +340,7 @@ export function comprobarSC010b(drafts: number, semilla: number): Comprobacion {
           const j = porId.get(carta);
           return { ronda, turno, carta, jugador: j ? `${j.nombre} ${j.apellidos} (${j.demarcacion} ${j.media})` : String(carta), error };
         });
-      const prep = decidirAlineacionDetallada(nivel, equipos.npc1!, new Set(), equipos.npc2!, derivarSemilla(s, 'alineacion'), { parametros: p, ahora: relojSimulado() });
+      const prep = decidirAlineacionDetallada(nivel, equipos.npc1!, new Set(), equipos.npc2!, derivarSemilla(s, 'alineacion'), { parametros: p });
       const revision: RevisionNPC = { nivel, semilla: s, draft, preparacion: { formacion: prep.alineacion.formacion, tactica: prep.alineacion.tactica, errores: prep.errores } };
       writeFileSync(join(dir, `${String(i + 1).padStart(2, '0')}.json`), JSON.stringify(revision, null, 2));
       errores += draft.filter((d) => d.error === 'draft').length + prep.errores.length;
