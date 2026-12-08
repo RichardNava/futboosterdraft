@@ -228,6 +228,65 @@ Cada partida tardó 19 min 59 s de mediana.
 porque eran el 64 % del cálculo. Después se repite esta medida. Si la espera sigue alta, la spec 020 hará una versión
 reducida del motor para los partidos NPC contra NPC, quizá junto con subir de prioridad los NPC de quien ya ha jugado.
 
+## Quinta medida: PRO sin partidos de prueba (T138, 2026-12-08)
+
+Igual que la cuarta (40 partidas, `APERTURA_MAX_S=60`), con el PRO eligiendo siempre por heurística.
+
+| Métrica | Umbral | Cuarta (con pruebas) | Quinta (T138) | |
+|---|---|---|---|---|
+| `partidas_terminadas` | ≥ 40 | 40 | 40 | ✓ |
+| `partidas_bloqueadas` | 0 | 0 | 0 | ✓ |
+| `errores_ws` | 0 | 1 | 0 | ✓ |
+| `http_req_failed` | < 1 % | 0,01 % | 0 % | ✓ |
+| `descanso_ms` | p95 < 3 s | 15 ms | 14 ms | ✓ |
+| `jornada_npc_ms` | p95 < 10 s | 1 min 22 s (mediana 50 s) | 47,6 s (mediana 5,4 s) | ✗ |
+| `final_ms` | p95 < 3 s | 1,30 s | 3,63 s | ✗ |
+| `entrega_sobre_ms` | p95 < 1 s | 0,80 s | 1,62 s | ✗ |
+| `apertura_ms` | p95 < 3 s | 2,15 s (mediana 1,13 s) | 16,27 s (mediana 5,62 s) | ✗ |
+| Duración de cada torneo (mediana) | | 19 min 59 s | 13 min 36 s | |
+| Peticiones HTTP por segundo | | 6,9 | 9,2 | |
+
+- **Sin los partidos de prueba sobra cálculo.** La espera de la jornada baja de 50 a 5,4 s de mediana y cada torneo dura
+  un tercio menos. El cálculo de una apertura baja de 506 a 210 ms de mediana.
+- **El cuello de botella pasa a la base de datos.** La fase `bd` de la apertura sube de 570 ms a 4,5 s de mediana
+  (15 consultas, unos 300 ms cada una). La cola de la partida, de 0 a 10 s en la p95, porque la apertura espera detrás
+  de los comandos que guardan los partidos NPC, que también van lentos.
+- **Por qué empeoran las respuestas si el servidor calcula menos:** la prueba es de ciclo cerrado. Cada humano de k6
+  pasa a lo siguiente en cuanto puede, así que un servidor que calcula más deprisa recibe más trabajo por segundo:
+  el mismo torneo cabe en 13,6 minutos en vez de 20. Ese trabajo extra cae en la base de datos, que corre en Docker en
+  el mismo equipo que el servidor y k6.
+- El desglose no separa la espera de una conexión libre del pool (`DB_POOL_MAX`, 25 por defecto) del tiempo que tarda
+  Postgres en responder.
+
+## Sexta medida: 50 conexiones a la base de datos (2026-12-08)
+
+Igual que la quinta, con `DB_POOL_MAX=50` en lugar de las 25 por defecto. Sin cambios de código.
+
+| Métrica | Umbral | Quinta (25 conexiones) | Sexta (50 conexiones) | |
+|---|---|---|---|---|
+| `partidas_terminadas` | ≥ 40 | 40 | 40 | ✓ |
+| `partidas_bloqueadas` | 0 | 0 | 0 | ✓ |
+| `errores_ws` | 0 | 0 | 0 | ✓ |
+| `http_req_failed` | < 1 % | 0 % | 0 % | ✓ |
+| `descanso_ms` | p95 < 3 s | 14 ms | 8 ms | ✓ |
+| `entrega_sobre_ms` | p95 < 1 s | 1,62 s | 0,996 s | ✓ |
+| `final_ms` | p95 < 3 s | 3,63 s | 3,50 s | ✗ |
+| `apertura_ms` | p95 < 3 s | 16,27 s (mediana 5,62 s) | 8,56 s (mediana 1,84 s) | ✗ |
+| `jornada_npc_ms` | p95 < 10 s | 47,6 s (mediana 5,4 s) | 36,5 s (mediana 7,0 s) | ✗ |
+| Duración de cada torneo (mediana) | | 13 min 36 s | 11 min 39 s | |
+| Peticiones HTTP por segundo | | 9,2 | 10,7 | |
+
+**Desglose de la apertura (mediana / p95, ms):** cola 0 / 4244 (antes 0 / 10.196), cálculo 292 / 400, bd 1201 / 5340
+(antes 4456 / 5840).
+
+- **Faltaban conexiones.** Con el doble, la fase `bd` de la apertura baja de 4,5 a 1,2 s de mediana y la entrega del
+  sobre vuelve a cumplir. Además, el servidor despacha más trabajo por segundo (10,7 peticiones por segundo frente a
+  9,2) y cada torneo dura 2 minutos menos.
+- **La p95 de la base de datos apenas baja (5,8 a 5,3 s).** En los picos, cuando muchas copias guardan a la vez, es
+  Postgres el que no da más en este equipo, no la espera de una conexión.
+- La prueba juega más deprisa que una persona. Cada torneo dura 11,6 minutos y la referencia es de 20, así que el
+  servidor recibe más trabajo por segundo que con personas reales.
+
 ## Comparación con la modalidad compartida
 
 No se ha repetido la compartida en este equipo para esta medida. En las últimas medidas con 100 partidas en un solo

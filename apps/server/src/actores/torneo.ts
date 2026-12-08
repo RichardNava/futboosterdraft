@@ -50,7 +50,14 @@ import { entreHumanos, resolverPartidoEntreHumanos, terminarPartidoEntreHumanosE
 import { esHumano, forzarFinal, iniciarPartido, nivelNPCDe, sinHumanos, type PartidoEnCurso } from './partidoRapido';
 import { cartasDelCruce, resolverCrucesDuelos } from './duelos';
 import { exigirSinBajasPendientes } from './equipo';
-import { crearPartidosJornada, emitirPreparacion, resolverPartidosSinHumanos, resolverPartidosSinHumanosAparte } from './preparacion';
+import {
+  anuncioTorneoHecho,
+  aplazarAnuncioTorneo,
+  crearPartidosJornada,
+  emitirPreparacion,
+  resolverPartidosSinHumanos,
+  resolverPartidosSinHumanosAparte,
+} from './preparacion';
 import { pagarRecompensas } from './recompensas';
 import { perderApuesta, repartirBoteTorneo } from './apuestas';
 import type { ResultadoCruce } from '@fbd/domain';
@@ -361,13 +368,16 @@ export async function fijarModalidades(
   // Tres consultas para todas las pedidas, en vez de cinco por pedida (spec 010, R13).
   const quedan = await repoPartidos.fijarModalidades(pedidas, ejecutor);
   const modalidades = pedidas.map((p) => quedan.get(p.partidoId)?.[p.participanteId] ?? p.modalidad);
-  const fijadas = pedidas.map((p, i) => ({ participanteId: p.participanteId, modalidad: modalidades[i]! }));
-  await repoPartidas.fijarUltimasModalidades(fijadas, ejecutor);
+  // Solo las que cambian (T140): repetir la misma modalidad no reescribe el participante ni el perfil.
+  const fijadas = pedidas
+    .map((p, i) => ({ participanteId: p.participanteId, modalidad: modalidades[i]! }))
+    .filter((f) => c.participante(f.participanteId)?.ultimaModalidad !== f.modalidad);
+  if (fijadas.length) await repoPartidas.fijarUltimasModalidades(fijadas, ejecutor);
   const deUsuarios = fijadas.flatMap((f) => {
     const usuarioId = c.participante(f.participanteId)?.usuarioId;
     return usuarioId ? [{ usuarioId, modalidad: f.modalidad }] : [];
   });
-  await repoPerfiles.fijarUltimasModalidades(deUsuarios, reloj.ahora(), ejecutor);
+  if (deUsuarios.length) await repoPerfiles.fijarUltimasModalidades(deUsuarios, reloj.ahora(), ejecutor);
   return modalidades;
 }
 
@@ -457,7 +467,11 @@ async function despuesDePartido(c: ControladorPartida, ctx: ContextoComando, dep
     c.servicios.temporizadores.cancelar(c.clave(`plazo:${numero}`));
     c.servicios.temporizadores.cancelar(c.clave(`aviso-plazo:${numero}`));
   }
-  await emitirTorneo(c, ctx);
+  // En una tanda de partidos NPC, el torneo se anuncia al terminarla (T140); el cierre de la jornada, ya.
+  if (cerrada || !aplazarAnuncioTorneo(c)) {
+    await emitirTorneo(c, ctx);
+    anuncioTorneoHecho(c);
+  }
   if (!cerrada) {
     // Un partido NPC cuyo cálculo falló se reintenta al terminar otro de la jornada (spec 009, research R6). Los que
     // aún se calculan aparte no se esperan aquí: retendrían la cola de la partida hasta tenerlos (T137).

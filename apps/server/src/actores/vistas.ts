@@ -6,7 +6,7 @@
 import { soloUnHumano } from '@fbd/domain';
 import type { ContextoComando } from './actor';
 import { vistaDraft } from './draft';
-import { detalleBajas } from './equipo';
+import { detalleBajas, plantillasDe } from './equipo';
 import type { ControladorPartida } from './partida';
 import { equipacionesDe, vistaPartido } from './partidoRapido';
 import { escudoDe } from './identidad';
@@ -50,9 +50,8 @@ export function resumenPartida(c: ControladorPartida, usuarioId: string | undefi
 
 /** Plantillas de todos los participantes, una vez terminado el draft. */
 export async function plantillasVisibles(c: ControladorPartida) {
-  const { repoDraft } = c.servicios;
   const catalogo = c.catalogo;
-  const porParticipante = await repoDraft.plantillas(c.participantes.map((p) => p.id));
+  const porParticipante = await plantillasDe(c, c.participantes.map((p) => p.id));
   return c.participantes.map((p) => ({
     participanteId: p.id,
     nombre: c.nombreDe(p),

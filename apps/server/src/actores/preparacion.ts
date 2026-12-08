@@ -74,9 +74,12 @@ export async function resolverPartidosSinHumanos(c: ControladorPartida, ctx: Con
   enCalculo.set(c, marcados);
   const filas = await sinHumanosProgramados(c, sinEsperarAparte ? new Set([...marcados, ...adelantados.keys()]) : marcados);
   for (const fila of filas) marcados.add(fila.id);
+  // La tanda la abre la llamada de fuera; las que se anidan al terminar cada partido van dentro de la misma.
+  const tanda = tandas.get(c) ? null : { pendiente: false };
+  if (tanda) tandas.set(c, tanda);
+  let fallidos = 0;
   try {
     const calculos = await Promise.allSettled(filas.map((fila) => adelantados.get(fila.id) ?? calcularPartido(c, fila)));
-    let fallidos = 0;
     for (const [i, fila] of filas.entries()) {
       const r = calculos[i]!;
       if (r.status === 'rejected') {
@@ -84,13 +87,38 @@ export async function resolverPartidosSinHumanos(c: ControladorPartida, ctx: Con
         registrarCalculoFallido(c, fila, r.reason);
       } else await iniciarPartido(c, ctx, fila, { calculado: r.value });
     }
-    return fallidos;
   } finally {
     for (const fila of filas) {
       marcados.delete(fila.id);
       adelantados.delete(fila.id);
     }
+    if (tanda) tandas.delete(c);
   }
+  if (tanda?.pendiente) {
+    const { emitirTorneo } = await import('./torneo');
+    await emitirTorneo(c, ctx);
+  }
+  return fallidos;
+}
+
+/**
+ * Tanda de partidos NPC que se guardan seguidos en un comando (T140): el torneo se anuncia una vez al terminarla, no
+ * tras cada partido, porque cada anuncio relee jornadas, visionados y plantillas. El cierre de la jornada sí se anuncia
+ * en el momento.
+ */
+const tandas = new WeakMap<ControladorPartida, { pendiente: boolean }>();
+
+/** Si hay una tanda en curso, deja el anuncio para su final y devuelve `true`. */
+export function aplazarAnuncioTorneo(c: ControladorPartida): boolean {
+  const tanda = tandas.get(c);
+  if (tanda) tanda.pendiente = true;
+  return tanda !== undefined;
+}
+
+/** El anuncio que acaba de hacerse ya incluye lo aplazado de la tanda. */
+export function anuncioTorneoHecho(c: ControladorPartida): void {
+  const tanda = tandas.get(c);
+  if (tanda) tanda.pendiente = false;
 }
 
 async function sinHumanosProgramados(c: ControladorPartida, excluidos: ReadonlySet<string>): Promise<FilaPartido[]> {

@@ -15,9 +15,10 @@ export interface ConexionBD {
 
 /**
  * Conexiones simultáneas a PostgreSQL. Cada partida escribe desde su actor; con 100 partidas activas
- * (SC-017), 10 conexiones hacían esperar a los comandos (T140). Se ajusta con `DB_POOL_MAX`.
+ * (SC-017), 10 conexiones hacían esperar a los comandos (T140), y con la modalidad independiente también 25 (spec 019,
+ * `carga-independiente.md`). Se ajusta con `DB_POOL_MAX`; PostgreSQL admite 100 por defecto.
  */
-const POOL_POR_DEFECTO = 25;
+const POOL_POR_DEFECTO = 50;
 
 /** Conexión a PostgreSQL con su pool y Drizzle. */
 export function conectar(url: string): ConexionBD {
