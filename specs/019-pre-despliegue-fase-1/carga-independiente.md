@@ -287,6 +287,39 @@ Igual que la quinta, con `DB_POOL_MAX=50` en lugar de las 25 por defecto. Sin ca
 - La prueba juega más deprisa que una persona. Cada torneo dura 11,6 minutos y la referencia es de 20, así que el
   servidor recibe más trabajo por segundo que con personas reales.
 
+## Séptima medida: menos consultas (T140, 2026-12-09)
+
+Igual que la sexta (40 partidas, `APERTURA_MAX_S=60`, 50 conexiones, ya por defecto), con T140: de 106 a 59 consultas
+por jornada y copia (`consultas-t139.md`).
+
+| Métrica | Umbral | Sexta | Séptima (T140) | |
+|---|---|---|---|---|
+| `partidas_terminadas` | ≥ 40 | 40 | 40 | ✓ |
+| `partidas_bloqueadas` | 0 | 0 | 0 | ✓ |
+| `errores_ws` | 0 | 0 | 0 | ✓ |
+| `http_req_failed` | < 1 % | 0 % | 0 % | ✓ |
+| `descanso_ms` | p95 < 3 s | 8 ms | 11 ms | ✓ |
+| `apertura_ms` | p95 < 3 s | 8,56 s (mediana 1,84 s) | 1,38 s (mediana 0,88 s) | ✓ |
+| `final_ms` | p95 < 3 s | 3,50 s | 0,74 s | ✓ |
+| `entrega_sobre_ms` | p95 < 1 s | 0,996 s | 1,12 s | ✗ |
+| `jornada_npc_ms` | p95 < 10 s | 36,5 s (mediana 7,0 s) | 36,2 s (mediana 4,9 s) | ✗ |
+| Duración de cada torneo (mediana) | | 11 min 39 s | 10 min 22 s | |
+| Peticiones HTTP por segundo | | 10,7 | 11,7 | |
+
+**Desglose de la apertura (mediana / p95, ms):** cola 0 / 0 (antes 0 / 4244), cálculo 267 / 406, bd 497 / 817 (antes
+1201 / 5340); 9 consultas de mediana (antes 15).
+
+- **La base de datos deja de ser el cuello de botella.** La apertura y el final del partido cumplen con margen, aunque
+  el servidor despacha más trabajo por segundo que nunca. Los datos recibidos por k6 bajan de 1,0 GB a 805 MB, porque hay
+  menos anuncios del torneo.
+- **`entrega_sobre_ms` va y viene alrededor del umbral** en las últimas cuatro medidas (0,80; 1,62; 0,996; 1,12 s). Es
+  del draft, que T140 no toca, y en este equipo depende de lo que k6 le quite al servidor. Es el mismo caso que en la
+  spec 010: se mide con las máquinas separadas (T036 de la spec 009).
+- **`jornada_npc_ms`:** la mediana es de 4,9 s, pero la p95 sigue en 36 s. Es una suposición, no se ha medido por
+  jornada: en k6, los 36 drafts empiezan y terminan a la vez, así que las 288 copias abren la primera jornada en el
+  mismo segundo y ponen en cola unos 860 partidos NPC de golpe. En las jornadas siguientes las copias ya van
+  desacompasadas. Con personas reales, las partidas no terminan el draft a la vez.
+
 ## Comparación con la modalidad compartida
 
 No se ha repetido la compartida en este equipo para esta medida. En las últimas medidas con 100 partidas en un solo
@@ -302,8 +335,9 @@ sostenida de los hilos (98 %) y la espera de «Siguiente jornada».
 - **Viabilidad:** la modalidad independiente es viable con 100 partidas en este equipo. Todas terminan, sin bloqueos
   ni errores, pero los 11 hilos van al límite y cada torneo dura unos 45 minutos en vez de los 20 de la referencia.
 - **Pendiente:**
-  - Con 40 partidas (292 humanos) y las aperturas repartidas, el torneo dura los 20 minutos de la referencia y los
-    tiempos de respuesta cumplen. Queda la espera de la jornada: unos 80 s de partidos NPC contra NPC desde que se abre.
+  - Con 40 partidas (292 humanos), aperturas repartidas, T137, T138 y T140, cumplen todos los umbrales menos dos:
+    `entrega_sobre_ms` (1,12 s, del draft, con máquinas separadas) y la p95 de `jornada_npc_ms` (36 s, con la mediana
+    en 4,9 s).
   - Repetir la medida con servidor, base de datos y k6 en máquinas separadas para los umbrales de latencia, con T036
     de la spec 009.
 - **Posible mejora (decisión de Richard):** abaratar las alineaciones PRO de las copias, que son el 64 % del cálculo.
