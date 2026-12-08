@@ -66,12 +66,13 @@ const enCalculo = new WeakMap<ControladorPartida, Set<string>>();
  * Los partidos de la jornada sin ningún humano (NPC contra NPC) se resuelven al abrirla (research R9), en dos
  * fases (spec 009, research R6): se calculan todos a la vez y después se guardan y anuncian uno tras otro en el
  * orden de los cruces, como antes. Uno que falla no guarda nada: sigue programado y se reintenta al terminar otro
- * partido de la jornada, al reiniciar o al vencer el plazo. Devuelve cuántos fallaron.
+ * partido de la jornada, al reiniciar o al vencer el plazo. Devuelve cuántos fallaron. Con `sinEsperarAparte`, deja
+ * los que se están calculando aparte (T137): los guarda ese trabajo al terminar, sin retener la cola de la partida.
  */
-export async function resolverPartidosSinHumanos(c: ControladorPartida, ctx: ContextoComando): Promise<number> {
+export async function resolverPartidosSinHumanos(c: ControladorPartida, ctx: ContextoComando, { sinEsperarAparte = false } = {}): Promise<number> {
   const marcados = enCalculo.get(c) ?? new Set<string>();
   enCalculo.set(c, marcados);
-  const filas = await sinHumanosProgramados(c, marcados);
+  const filas = await sinHumanosProgramados(c, sinEsperarAparte ? new Set([...marcados, ...adelantados.keys()]) : marcados);
   for (const fila of filas) marcados.add(fila.id);
   try {
     const calculos = await Promise.allSettled(filas.map((fila) => adelantados.get(fila.id) ?? calcularPartido(c, fila)));

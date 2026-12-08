@@ -19,6 +19,7 @@
  *   entre humanos de una vez).
  * - `jornada_npc_ms` p95 < 10 s: desde que empiezan los partidos de una jornada hasta que se cierra.
  * - Ningún bloqueo: las 100 partidas terminan (`partidas_terminadas`, la cuenta el anfitrión) y no hay errores.
+ *   Un «Siguiente jornada» que no responde 200 cuenta en `errores_ws` (`siguiente_<código>`) y se reintenta.
  *
  * Uso (ver README.md): con el servidor en marcha,
  *   k6 run tools/load/beta-100.js
@@ -191,6 +192,15 @@ function jugar({ partidaId: madre, cookie, anfitrion, conNPC }) {
       cerrar(false);
     }, LIMITE_PARTIDA_MS);
 
+    // «Siguiente jornada»: si no responde 200, se anota y se reintenta (3 intentos); 409 JORNADA_ABIERTA es que ya se abrió.
+    const pedirSiguiente = (intento) => {
+      if (terminado) return;
+      const r = post(cookie, `/api/partidas/${partidaId}/siguiente-jornada`);
+      if (r.status === 200 || (r.status === 409 && String(r.body).includes('JORNADA_ABIERTA'))) return;
+      erroresWs.add(1, { codigo: `siguiente_${r.status}` });
+      console.warn(`siguiente-jornada en ${partidaId} (intento ${intento}): ${r.status} ${r.body}`);
+      if (intento < 3) setTimeout(() => pedirSiguiente(intento + 1), 5000);
+    };
     const alError = (e) => {
       erroresWs.add(1);
       console.warn(`error de WebSocket en ${partidaId}: ${e.error}`);
@@ -282,9 +292,11 @@ function jugar({ partidaId: madre, cookie, anfitrion, conNPC }) {
           // Con un solo humano la siguiente jornada se abre a mano (spec 002, research R9). `jornadaActual` es la
           // primera sin cerrar: se pide cuando sigue pendiente tras cerrarse otra.
           const actual = (m.jornadas || []).find((j) => j.numero === m.jornadaActual);
-          if (m.siguienteJornada === 'manual' && actual?.estado === 'pendiente' && pedidaSiguiente < cerradas) {
-            pedidaSiguiente = cerradas;
-            post(cookie, `/api/partidas/${partidaId}/siguiente-jornada`);
+          if (m.siguienteJornada === 'manual' && pedidaSiguiente < cerradas) {
+            if (actual?.estado === 'pendiente') {
+              pedidaSiguiente = cerradas;
+              pedirSiguiente(1);
+            } else console.warn(`${partidaId}: ${cerradas} jornadas cerradas y la actual (${m.jornadaActual}) ${actual?.estado ?? 'no existe'}`);
           }
           break;
         }

@@ -57,6 +57,11 @@ describe('partidos NPC de la jornada aparte (T137)', () => {
     const mio1: string = (await ws.esperar('preparacion.inicio')).partidoId;
     expect(await estados(partidaId, u, 1)).toEqual(['programado', 'programado', 'programado']);
     expect((await peticion(s.url, `/api/partidos/${mio1}/abrir`, { metodo: 'POST', cookie: u.cookie })).estado).toBe(200);
+    // Terminado el propio, la cola de la partida sigue libre con los NPC aún por calcular.
+    await ws.esperar('partido.fin', { timeoutMs: 15_000 });
+    const plazo = new Promise<never>((_, mal) => setTimeout(() => mal(new Error('la cola de la partida espera a los NPC')), 5_000));
+    const tras = await Promise.race([estados(partidaId, u, 1), plazo]);
+    expect(tras.filter((e: string) => e === 'programado').length).toBeGreaterThanOrEqual(2);
     soltar();
     await avanzarHasta(s, 1, async () => (await torneo(s, partidaId, u)).jornadas[0].estado === 'cerrada', 500);
 

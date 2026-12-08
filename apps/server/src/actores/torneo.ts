@@ -459,8 +459,9 @@ async function despuesDePartido(c: ControladorPartida, ctx: ContextoComando, dep
   }
   await emitirTorneo(c, ctx);
   if (!cerrada) {
-    // Un partido NPC cuyo cálculo falló se reintenta al terminar otro de la jornada (spec 009, research R6).
-    if (!esModoDuelos(c.partida.modo)) await resolverPartidosSinHumanos(c, ctx);
+    // Un partido NPC cuyo cálculo falló se reintenta al terminar otro de la jornada (spec 009, research R6). Los que
+    // aún se calculan aparte no se esperan aquí: retendrían la cola de la partida hasta tenerlos (T137).
+    if (!esModoDuelos(c.partida.modo)) await resolverPartidosSinHumanos(c, ctx, { sinEsperarAparte: true });
     return;
   }
   if (torneo.campeon) {
