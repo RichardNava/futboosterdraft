@@ -593,7 +593,7 @@ export function Sala() {
           alPulsarFondo={() => setExpulsando(null)}
         >
           <h2>¿Expulsar a {expulsando.nombre}?</h2>
-          <p>No podrá volver a unirse a este torneo. Si apostó, se le devuelve la apuesta.</p>
+          <p>No podrá volver a unirse a este torneo.{conApuesta && ' Se le devuelve la apuesta.'}</p>
           <div className="acciones">
             <button
               type="button"

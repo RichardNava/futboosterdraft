@@ -223,9 +223,10 @@ export async function unirse(c: ControladorPartida, ctx: ContextoComando, usuari
  * la partida se cancela (FR-006). Idempotente: salir de una sala en la que ya no se está no hace nada.
  */
 export async function salir(c: ControladorPartida, ctx: ContextoComando, usuarioId: string): Promise<void> {
+  // El estado va antes: una cuenta ajena no recibe 204 de una partida empezada (SEG-000, spec 017).
+  if (c.partida.estado !== 'buscando') throw errores.conflicto('PARTIDA_INICIADA', 'La partida ya ha empezado: para dejarla, abandónala');
   const p = c.participanteDeUsuario(usuarioId);
   if (!p) return;
-  if (c.partida.estado !== 'buscando') throw errores.conflicto('PARTIDA_INICIADA', 'La partida ya ha empezado: para dejarla, abandónala');
   if (c.esAnfitrion(usuarioId)) {
     await cancelarPartida(c, ctx, 'El anfitrión ha salido de la sala: el torneo se ha cancelado');
     return;
@@ -248,7 +249,7 @@ export async function expulsar(c: ControladorPartida, ctx: ContextoComando, usua
   ctx.emitirA(p.id, { t: 'sala.expulsado', partidaId: c.id });
   emitirSala(c, ctx);
   try {
-    await avisos?.avisar([{ usuarioId: expulsado, tipo: 'expulsado', partidaId: c.id, texto: 'El anfitrión te ha expulsado de la sala del torneo. Se te ha devuelto la apuesta, si la había.' }]);
+    await avisos?.avisar([{ usuarioId: expulsado, tipo: 'expulsado', partidaId: c.id, texto: `El anfitrión te ha expulsado de la sala del torneo.${c.partida.apuesta > 0 ? ' Se te ha devuelto la apuesta.' : ''}` }]);
   } catch (err) {
     c.servicios.logger.warn({ err, partidaId: c.id }, 'Expulsado, pero no se pudo guardar el aviso');
   }

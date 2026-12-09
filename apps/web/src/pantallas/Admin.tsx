@@ -448,7 +448,8 @@ function PanelAjustes() {
   const cargar = useCallback(() => {
     api<RespuestaAjustesAdmin>('/api/admin/ajustes', { sinCache: true })
       .then((r) => {
-        setAjustes(r.ajustes);
+        // Apuestas ocultas hasta la revisión legal (decisión de Richard, 2026-12-09); se cambian por consola.
+        setAjustes(r.ajustes.filter((a) => a.clave !== 'apuestas'));
         setElegidos({});
         setError(null);
       })
