@@ -100,7 +100,7 @@ describe('spec 019: salas, apuestas, recompensas, Ruleta y copias', () => {
     expect(movs).toEqual([{ motivo: 'bote', n: 1 }, { motivo: 'recompensa_torneo', n: 1 }]);
   });
 
-  it('SEG-000 (ronda 4): crear una Ruleta sin el modo, apostar sin pase o pagar un dorso con fragmentos', async () => {
+  it('SEG-000: crear una Ruleta sin el modo, apostar sin pase o pagar un dorso con fragmentos (ronda 4)', async () => {
     const a = await crearRegistrado(s.url);
     await peticion(s.url, '/api/coleccion', { cookie: a.cookie });
     await fijarSaldo(bd.db, a.id, 5000);
@@ -126,7 +126,7 @@ describe('spec 019: salas, apuestas, recompensas, Ruleta y copias', () => {
     expect(ok.estado).toBe(201);
   });
 
-  it('SEG-000 (ronda 4): cambiar la sala sin ser el anfitrión', async () => {
+  it('SEG-000: cambiar la sala sin ser el anfitrión (ronda 4)', async () => {
     const [a, b] = [await crearRegistrado(s.url), await crearRegistrado(s.url)];
     const p = (await peticion(s.url, '/api/partidas', { cookie: a.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, plazasHumanas: 2 } })).cuerpo;
     await peticion(s.url, `/api/partidas/${p.id}/unirse`, { metodo: 'POST', cookie: b.cookie });

@@ -159,6 +159,8 @@ describe('apuestas (spec 019)', () => {
       }
       parar();
       await ws.cerrar();
+      // El campeón se ve antes de `terminada`: terminarTorneo paga bote y recompensas primero (T142).
+      await esperarEstado(srv, id, a, 'terminada');
       const c = await srv.gestor.obtenerOError(id);
       expect(c.partida.estado).toBe('terminada');
       const recompensas = (await bd.db.execute<{ total: number }>(sql`select coalesce(sum(fragmentos), 0)::int as total from recompensas_torneo where partida_id = ${id}::uuid`)).rows[0]!.total;

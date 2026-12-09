@@ -2,7 +2,7 @@
 
 Generado por `pnpm seguridad`. Cada fila es un ataque que se repite contra el sistema.
 
-**213 de 213 ataques bloqueados.**
+**215 de 215 ataques bloqueados.**
 
 | Ataque | Hallazgo | Resultado |
 |---|---|---|
@@ -204,6 +204,8 @@ Generado por `pnpm seguridad`. Cada fila es un ataque que se repite contra el si
 | apostar sin saldo suficiente | SEG-000 | Bloqueado |
 | unirse a una sala con apuesta sin aceptarla o con otro importe | SEG-000 | Bloqueado |
 | cobrar dos veces la recompensa o el bote de un torneo | SEG-000 | Bloqueado |
+| crear una Ruleta sin el modo, apostar sin pase o pagar un dorso con fragmentos (ronda 4) | SEG-000 | Bloqueado |
+| cambiar la sala sin ser el anfitrión (ronda 4) | SEG-000 | Bloqueado |
 | elegir en la Ruleta una carta no ofrecida o un hueco que no le corresponde | SEG-000 | Bloqueado |
 | ver la copia ajena del torneo independiente o la tabla de copias sin participar | SEG-000 | Bloqueado |
 | consultar la lista pública en bucle por encima del límite | SEG-000 | Bloqueado |
