@@ -54,6 +54,11 @@ export const MsgRuletaTirada = z.object({
   /** Por turnos (spec 019, ronda 5): de quién es la tirada; `propia: false` si es la de otro y solo se mira. */
   participante: ParticipanteRuleta.optional(),
   propia: z.boolean().optional(),
+  /**
+   * Ronda 6: la ruleta ya se ha girado. Quien tira la gira al pulsar (`ruleta.girar`); la de un NPC llega girada.
+   * Falta en los servidores anteriores: el cliente la gira sola.
+   */
+  girada: z.boolean().optional(),
 });
 export type MsgRuletaTirada = z.infer<typeof MsgRuletaTirada>;
 
@@ -71,6 +76,10 @@ export const MsgRuletaEleccion = z.object({
 });
 export type MsgRuletaEleccion = z.infer<typeof MsgRuletaEleccion>;
 
+/** Por turnos (ronda 6): quien tiene el turno acaba de girar la ruleta; los demás ven el giro ahora. */
+export const MsgRuletaGiro = z.object({ t: z.literal('ruleta.giro'), ronda: z.number().int(), participante: ParticipanteRuleta });
+export type MsgRuletaGiro = z.infer<typeof MsgRuletaGiro>;
+
 export const MsgRuletaTerminada = z.object({ t: z.literal('ruleta.terminada'), once: z.record(z.string(), JugadorResumen.nullable()) });
 export type MsgRuletaTerminada = z.infer<typeof MsgRuletaTerminada>;
 
@@ -84,3 +93,11 @@ export const MsgRuletaElegir = z.object({
   hueco: z.string().min(1).max(20),
 });
 export type MsgRuletaElegir = z.infer<typeof MsgRuletaElegir>;
+
+/** Ronda 6: quien tira gira su ruleta al pulsar o con una tecla, no sola. Por turnos, el plazo del turno empieza ahí. */
+export const MsgRuletaGirar = z.object({
+  t: z.literal('ruleta.girar'),
+  requestId: RequestId,
+  ronda: z.number().int().min(1).max(11),
+});
+export type MsgRuletaGirar = z.infer<typeof MsgRuletaGirar>;

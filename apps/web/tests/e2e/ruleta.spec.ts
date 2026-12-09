@@ -5,6 +5,12 @@ import { registrar } from './ayudas';
  * Modo Ruleta con 4 humanos (spec 019, T077; SC-010): los cuatro eligen en las 11 rondas desde su pantalla y la partida
  * termina el draft con 11 cartas por equipo y sigue por Duelos.
  */
+/** Ronda 6: la ruleta no gira sola; quien tira pulsa «Tirar» (o cualquier tecla). */
+async function tirar(p: Page): Promise<void> {
+  const boton = p.getByRole('button', { name: 'Tirar' });
+  if (await boton.waitFor({ timeout: 10_000 }).then(() => true, () => false)) await boton.click();
+}
+
 async function elegirRonda(p: Page): Promise<void> {
   const carta = p.locator('.ruleta-cartas .carta-cuerpo[role="button"]').first();
   // Ronda 4: la ruleta gira y las cartas se voltean antes de poder elegir (unos 9 s).
@@ -34,6 +40,8 @@ test('una Ruleta de 4 humanos de punta a punta (SC-010)', async ({ browser }) =>
 
   for (let ronda = 1; ronda <= 11; ronda++) {
     await expect(a.getByRole('heading', { name: `Ronda ${ronda} de 11` })).toBeVisible({ timeout: 20_000 });
+    // Los cuatro tiran primero para que los giros vayan a la vez, como en la partida real.
+    for (const p of paginas) await tirar(p);
     for (const p of paginas) await elegirRonda(p);
   }
   await expect(a).toHaveURL(new RegExp(`/partidas/${id}/(plantillas|alineacion|torneo)`), { timeout: 20_000 });

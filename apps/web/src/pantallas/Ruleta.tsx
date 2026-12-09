@@ -1,5 +1,5 @@
 import { ANCHO_CAMPO, FORMACIONES, LARGO_CAMPO, TIEMPOS_RULETA, type FormacionId } from '@fbd/domain';
-import type { CondicionVista, MsgRuletaEleccion, MsgRuletaEstado, MsgRuletaTirada } from '@fbd/protocol';
+import type { CondicionVista, MsgRuletaEleccion, MsgRuletaEstado, MsgRuletaGiro, MsgRuletaTirada } from '@fbd/protocol';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useConexion, useCuentaAtras } from '../conexion/useConexion';
@@ -7,6 +7,7 @@ import { Aviso } from '../componentes/Aviso';
 import { BarraPrincipal } from '../componentes/BarraPrincipal';
 import { LineasCampo } from '../componentes/CampoEquipo';
 import { CartaMesa } from '../componentes/CartaMesa';
+import { retratoChapa } from '../componentes/CartaJugador';
 import { PantallaCargando } from '../componentes/Esqueleto';
 import { RuedaRuleta, type Casilla } from '../componentes/RuedaRuleta';
 import { DorsoCarta } from '../componentes/DorsoCarta';
@@ -15,8 +16,14 @@ import { reproducir } from '../sonido/sonido';
 
 type Estado = Omit<MsgRuletaEstado, 't'>;
 type TiradaVista = Omit<MsgRuletaTirada, 't'>;
-/** Secuencia de cada ronda (spec 019, ronda 4): giro → lectura de la condición → volteo de las cartas → elección. */
-type Fase = 'girando' | 'leyendo' | 'volteando' | 'eligiendo';
+/**
+ * Secuencia de cada ronda (spec 019, ronda 4): giro → lectura de la condición → volteo de las cartas → elección.
+ * Ronda 6: antes del giro, la ruleta espera a que quien tira pulse o toque una tecla.
+ */
+type Fase = 'esperando' | 'girando' | 'leyendo' | 'volteando' | 'eligiendo';
+
+/** Teclas que no tiran: las que se pulsan solas como modificador o para moverse fuera de la ruleta. */
+const TECLAS_NEUTRAS = new Set(['Shift', 'Control', 'Alt', 'AltGraph', 'Meta', 'Tab', 'Escape', 'CapsLock']);
 
 interface Giro {
   clave: string;
@@ -60,6 +67,10 @@ export function Ruleta() {
   /** La tirada a la vista es la de otro (por turnos): su elección se anuncia. */
   const ajena = useRef(false);
   ajena.current = tirada?.propia === false;
+  const tiradaActual = useRef<TiradaVista | null>(null);
+  tiradaActual.current = tirada;
+  /** Giro ya pedido al servidor (clave de la tirada), para no pedirlo dos veces con el clic y la tecla. */
+  const giroPedido = useRef<string | null>(null);
 
   /** Empieza la secuencia de una tirada; `animar` es false si la ronda ya iba por la elección (reconexión). */
   const empezar = (t: TiradaVista, animar: boolean) => {
@@ -86,7 +97,8 @@ export function Ruleta() {
       ganadora: casillas.findIndex((c) => c.indice === t.condicion!.indice),
       animar: true,
     });
-    setFase('girando');
+    // Sin `girada` (servidor anterior), gira sola como antes.
+    setFase(t.girada === false ? 'esperando' : 'girando');
   };
 
   const {
@@ -96,6 +108,13 @@ export function Ruleta() {
   } = useConexion(partidaId, (m) => {
     if (m.t === 'ruleta.estado') setEstado(m as unknown as Estado);
     else if (m.t === 'ruleta.tirada') empezar(m as unknown as TiradaVista, true);
+    else if (m.t === 'ruleta.giro') {
+      // Por turnos (ronda 6): quien tiene el turno ha pulsado y los demás ven el giro ahora.
+      const g = m as unknown as MsgRuletaGiro;
+      const t = tiradaActual.current;
+      if (t && t.ronda === g.ronda && t.participante?.id === g.participante.id)
+        setFase((f) => (f === 'esperando' ? 'girando' : f));
+    }
     else if (m.t === 'ruleta.eleccion_auto')
       setAviso('Se acabó el tiempo: se ha elegido automáticamente la carta de más media que encaja.');
     else if (m.t === 'ruleta.eleccion') {
@@ -125,7 +144,7 @@ export function Ruleta() {
       const quedaMs = v.ruleta?.venceEn
         ? Date.parse(v.ruleta.venceEn) - (conexion?.ahoraServidor() ?? Date.now())
         : 0;
-      empezar(v.tirada, quedaMs > TIEMPOS_RULETA.eleccionS * 1000 + 1000);
+      empezar(v.tirada, v.tirada.girada === false || quedaMs > TIEMPOS_RULETA.eleccionS * 1000 + 1000);
     } else navegar(`/partidas/${partidaId}/plantillas`, { replace: true });
     // `empezar` y `conexion` no cambian el sentido de la instantánea.
   }, [instantanea, navegar, partidaId]);
@@ -153,9 +172,32 @@ export function Ruleta() {
   }, [fase, volteadas]);
 
   const restante = useCuentaAtras(
-    fase === 'eligiendo' && !tirada?.elegida ? estado?.venceEn : null,
+    (fase === 'eligiendo' || fase === 'esperando') && !tirada?.elegida ? estado?.venceEn : null,
     conexion,
   );
+
+  /** Ronda 6: quien tira gira su ruleta al pulsar o con una tecla; la tirada ya la ha decidido el servidor. */
+  const tirar = () => {
+    if (fase !== 'esperando' || !giro || !tirada || tirada.propia === false || giroPedido.current === giro.clave)
+      return;
+    giroPedido.current = giro.clave;
+    setFase('girando');
+    // El giro solo se anota (y, por turnos, se enseña a los demás): si falla, la animación sigue igual.
+    void conexion?.enviar({ t: 'ruleta.girar', ronda: tirada.ronda }).catch(() => undefined);
+  };
+  const tirarConTecla = useRef(tirar);
+  tirarConTecla.current = tirar;
+  const esperaPropia = fase === 'esperando' && tirada?.propia !== false;
+  useEffect(() => {
+    if (!esperaPropia) return;
+    const alPulsar = (e: KeyboardEvent) => {
+      if (e.repeat || TECLAS_NEUTRAS.has(e.key) || e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault();
+      tirarConTecla.current();
+    };
+    window.addEventListener('keydown', alPulsar);
+    return () => window.removeEventListener('keydown', alPulsar);
+  }, [esperaPropia]);
 
   const elegir = async (jugadorId: number, hueco: string) => {
     if (!conexion || !tirada) return;
@@ -222,7 +264,7 @@ export function Ruleta() {
           data-ayuda="Las cuatro cartas cumplen esta condición."
         >
           {!propia && <span className="ruleta-condicion-quien">Tirada de {quien}: </span>}
-          {fase === 'girando' ? 'Girando…' : condicion}
+          {fase === 'esperando' ? 'Ruleta por girar' : fase === 'girando' ? 'Girando…' : condicion}
         </p>
         <div className="ruleta-cartas" aria-label="Cartas de la tirada">
           {tirada.ofertas.map((j, i) => {
@@ -292,7 +334,7 @@ export function Ruleta() {
               return (
                 <span key={c.id} className="ficha-equipo ruleta-ficha" style={sitio(c.zona.x, c.zona.y)}>
                   <span className="chapa">
-                    {carta.imagen.includes('/retratos') ? <img src={carta.imagen} alt="" /> : carta.media}
+                    {retratoChapa(carta.imagen) ? <img src={carta.imagen} alt="" /> : carta.media}
                   </span>
                   <span className="ficha-equipo-media">{Math.round(carta.media)}</span>
                   <span className="ficha-equipo-posicion">{c.etiqueta}</span>
@@ -319,8 +361,15 @@ export function Ruleta() {
         </p>
       </section>
 
-      {giro && (fase === 'girando' || fase === 'leyendo') && (
-        <div className="ruleta-velo" role="dialog" aria-modal="true" aria-label="Giro de la ruleta">
+      {giro && (fase === 'esperando' || fase === 'girando' || fase === 'leyendo') && (
+        // El clic en cualquier parte del velo tira (ronda 6); con teclado, el botón o cualquier tecla.
+        <div
+          className={esperaPropia ? 'ruleta-velo por-tirar' : 'ruleta-velo'}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Giro de la ruleta"
+          onClick={esperaPropia ? tirar : undefined}
+        >
           <p className="ruleta-velo-quien">{propia ? 'Tu tirada' : `Tira ${quien}`}</p>
           <RuedaRuleta
             key={giro.clave}
@@ -328,22 +377,45 @@ export function Ruleta() {
             ganadora={giro.ganadora}
             duracionMs={TIEMPOS_RULETA.giroMs}
             girar={giro.animar}
+            esperando={fase === 'esperando'}
             detenida={fase === 'leyendo'}
             onFin={() => setFase('leyendo')}
           />
-          <p
-            className={fase === 'leyendo' ? 'ruleta-velo-condicion visible' : 'ruleta-velo-condicion'}
-            aria-live="assertive"
-          >
-            {fase === 'leyendo' ? condicion : ' '}
-          </p>
+          {fase === 'esperando' ? (
+            <div className="ruleta-velo-espera" aria-live="polite">
+              {propia ? (
+                <>
+                  <button type="button" className="ruleta-tirar">
+                    Tirar
+                  </button>
+                  <p className="nota">
+                    Pulsa en la ruleta o toca cualquier tecla
+                    {restante !== null ? ` · ${restante} s` : ''}
+                  </p>
+                </>
+              ) : (
+                <p className="nota">Esperando a que tire {quien}…</p>
+              )}
+            </div>
+          ) : (
+            <p
+              className={fase === 'leyendo' ? 'ruleta-velo-condicion visible' : 'ruleta-velo-condicion'}
+              aria-live="assertive"
+            >
+              {fase === 'leyendo' ? condicion : ' '}
+            </p>
+          )}
         </div>
       )}
 
       <BarraPrincipal
         principal={null}
         estado={
-          fase === 'girando'
+          fase === 'esperando'
+            ? propia
+              ? 'Pulsa o toca una tecla para tirar'
+              : `Esperando a que tire ${quien}…`
+            : fase === 'girando'
             ? 'Girando la ruleta…'
             : fase === 'leyendo' || fase === 'volteando'
               ? 'Repartiendo las cartas…'

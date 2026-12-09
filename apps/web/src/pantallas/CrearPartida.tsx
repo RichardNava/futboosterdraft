@@ -17,10 +17,8 @@ import {
   DESCRIPCION_DIFICULTAD,
   DESCRIPCION_RAREZA,
   ETIQUETA_DIFICULTAD,
-  ETIQUETA_NIVEL_NPC,
   ETIQUETA_RAREZA,
   type Dificultad,
-  type NivelNPC,
   type NivelRareza,
 } from '../textos/niveles';
 
@@ -46,7 +44,6 @@ export function CrearPartida() {
   const [apuesta, setApuesta] = useState(0);
   const [tipoRuleta, setTipoRuleta] = useState<'comun' | 'individual'>('comun');
   const [ritmoRuleta, setRitmoRuleta] = useState<'simultaneo' | 'turnos'>('simultaneo');
-  const [npc, setNpc] = useState<NivelNPC[]>([]);
   const [dificultad, setDificultad] = useState<Dificultad>('normal');
   const [nivelRareza, setNivelRareza] = useState<NivelRareza>('moderado');
   const [niveles, setNiveles] = useState<RespuestaNivelesRareza | null>(
@@ -81,9 +78,8 @@ export function CrearPartida() {
     if (!PARTICIPANTES[m].includes(numParticipantes)) setNumParticipantes(PARTICIPANTES[m][0]!);
   };
 
-  // Un invitado juega solo contra la IA: todas las demás plazas son NPC.
-  const maxNpc = numParticipantes - 1;
-  const plazasHumanas = esInvitado ? 1 : numParticipantes - Math.min(npc.length, maxNpc);
+  // Un invitado juega solo contra la IA: todas las demás plazas son NPC. Ronda 6: los NPC se añaden en la sala.
+  const plazasHumanas = esInvitado ? 1 : numParticipantes;
   // FR-040: la modalidad se elige en la sala; la apuesta (solo con el pase premium) obliga a la compartida.
   const variasPersonas = plazasHumanas > 1;
   const conApuesta = variasPersonas && !!niveles?.apuestas && apuesta > 0;
@@ -113,7 +109,6 @@ export function CrearPartida() {
                 },
               }
             : {}),
-          npc: npc.slice(0, maxNpc).map((nivel) => ({ nivel })),
           dificultad,
           nivelRareza: rarezaBloqueada || ruleta ? 'moderado' : nivelRareza,
           ...(esInvitado ? { plazasHumanas: 1 } : {}),
@@ -208,50 +203,6 @@ export function CrearPartida() {
                 valor={dificultad}
                 onCambio={setDificultad}
               />
-              {npc.length > 0 && (
-                <ul className="lista-npc">
-                  {npc.map((nivel, i) => (
-                    <li key={i}>
-                      <span className="lista-npc-numero" aria-hidden="true">
-                        {i + 1}
-                      </span>
-                      <select
-                        aria-label={`Nivel del NPC ${i + 1}`}
-                        value={nivel}
-                        onChange={(e) =>
-                          setNpc(npc.map((n, j) => (j === i ? (e.target.value as NivelNPC) : n)))
-                        }
-                      >
-                        {(Object.keys(ETIQUETA_NIVEL_NPC) as NivelNPC[]).map((n) => (
-                          <option key={n} value={n}>
-                            {ETIQUETA_NIVEL_NPC[n]}
-                          </option>
-                        ))}
-                      </select>
-                      <button
-                        type="button"
-                        className="secundario"
-                        onClick={() => setNpc(npc.filter((_, j) => j !== i))}
-                      >
-                        Quitar
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <button
-                type="button"
-                className="secundario"
-                disabled={npc.length >= maxNpc}
-                data-ayuda={
-                  esInvitado
-                    ? `Como invitado, las ${maxNpc} plazas restantes son NPC: aquí eliges sus niveles.`
-                    : 'Añade un NPC con el nivel que elijas; las plazas que nadie ocupe al empezar se rellenan solas.'
-                }
-                onClick={() => setNpc([...npc, 'intermedio'])}
-              >
-                Añadir NPC
-              </button>
             </fieldset>
           </div>
           <div className="crear-columna">
@@ -530,7 +481,7 @@ const AYUDA_RULETA =
 
 const AYUDA_EQUIPOS = 'Cuántos equipos juegan el torneo; con 16, el draft se hace en dos grupos de 8.';
 const AYUDA_RIVALES =
-  'Decide el nivel de los NPC que rellenan plazas; los que añadas tú conservan su nivel. El relleno automático nunca usa el nivel PRO: solo tú, como anfitrión, puedes elegirlo.';
+  'Decide el nivel de los NPC que rellenan las plazas libres al empezar. En la sala puedes añadir NPC del nivel que elijas, también PRO, que el relleno automático nunca usa.';
 const AYUDA_RAREZA =
   'Cuántas cartas de cada nivel lleva cada sobre del draft. Es igual para todos los equipos de la partida.';
 const AYUDA_APUESTA =

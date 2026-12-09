@@ -1616,6 +1616,18 @@
     "hallazgos": []
   },
   {
+    "tipo": "ws",
+    "mensaje": "ruleta.girar",
+    "acceso": [
+      "invitado",
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "sesion y participante al conectar; esquema Zod; ronda y tirada propia en el actor; por turnos, solo quien tiene el turno (NO_ES_TU_TURNO); idempotente; requestId (spec 019, ronda 6)",
+    "hallazgos": []
+  },
+  {
     "tipo": "http",
     "metodo": "GET",
     "ruta": "/api/modos",

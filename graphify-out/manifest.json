@@ -468,9 +468,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/servidor.ts": {
-    "mtime": 1796405627.5585258,
-    "seen": 1796407867.9079049,
-    "ast_hash": "c0cebca4cfe0408be8098830d6d33e98",
+    "mtime": 1796850933.8445427,
+    "seen": 1796852085.7621171,
+    "ast_hash": "be92ffc4385110ab560f93d503ae5f47",
     "semantic_hash": ""
   },
   "apps/server/src/ws/pasarela.ts": {
@@ -696,9 +696,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/campo2d/Lienzo2D.tsx": {
-    "mtime": 1796491686.1230214,
-    "seen": 1796491863.6987453,
-    "ast_hash": "74aa54c11ff0d27fe460ca4e24905e00",
+    "mtime": 1796851109.9272947,
+    "seen": 1796852085.7786257,
+    "ast_hash": "11a57c388237a72f57ebbd4ff51096cc",
     "semantic_hash": ""
   },
   "apps/web/src/campo2d/interpolacion.ts": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/CartaJugador.tsx": {
-    "mtime": 1796604626.827594,
-    "seen": 1796606273.2947776,
-    "ast_hash": "2979873f582121f7c49249e4f2a8aad4",
+    "mtime": 1796851109.9259112,
+    "seen": 1796852085.780356,
+    "ast_hash": "bebdbc7dba5e8c63ed9656775d27af16",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/DistintivoBaja.tsx": {
@@ -846,9 +846,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/CrearPartida.tsx": {
-    "mtime": 1796604492.175879,
-    "seen": 1796606273.307693,
-    "ast_hash": "803c2775afcc24432238c99ba568f48d",
+    "mtime": 1796850809.0307906,
+    "seen": 1796852085.7932117,
+    "ast_hash": "383580c8bbe4709c9a0bc62452440815",
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/Draft.tsx": {
@@ -2388,9 +2388,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/CampoEquipo.tsx": {
-    "mtime": 1796597095.4788103,
-    "seen": 1796598435.086528,
-    "ast_hash": "c929041b34a65af7ab2e3830826b13ef",
+    "mtime": 1796851109.9272947,
+    "seen": 1796852085.7802265,
+    "ast_hash": "146aaebb94f8635bd2c7a798bb14d2f9",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/CampoNombreEquipo.tsx": {
@@ -12612,9 +12612,9 @@
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/inventario.json": {
-    "mtime": 1796600194.2110863,
-    "seen": 1796606273.3539019,
-    "ast_hash": "cf9e8bd5fb48fee29a07e8b2ca3698c0",
+    "mtime": 1796850933.968881,
+    "seen": 1796852085.844445,
+    "ast_hash": "755f590203e8158676e15e7006e2c8f4",
     "semantic_hash": ""
   },
   "tools/balance/src/lineaBase.ts": {
@@ -13086,9 +13086,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/actores/ruleta.ts": {
-    "mtime": 1796604388.2345293,
-    "seen": 1796606273.268669,
-    "ast_hash": "463c9e28d899fa7310dbcdb300545d36",
+    "mtime": 1796850928.8319297,
+    "seen": 1796852085.7542465,
+    "ast_hash": "3c80a89d621984f2a6d470916f5313e3",
     "semantic_hash": ""
   },
   "apps/server/tests/contract/publicas.test.ts": {
@@ -13140,9 +13140,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/ruleta.test.ts": {
-    "mtime": 1796606887.1669838,
-    "seen": 1796634271.1558003,
-    "ast_hash": "c8cc1c45a2e2b91dcc4b9ce81eea3e43",
+    "mtime": 1796850996.306607,
+    "seen": 1796852085.7716928,
+    "ast_hash": "87b16b394a2e7adcfb37b581dda3bd7a",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/sala-publica.test.ts": {
@@ -13200,9 +13200,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/Ruleta.tsx": {
-    "mtime": 1796604552.9534602,
-    "seen": 1796606273.309251,
-    "ast_hash": "f6eab767b308db4521d6fd184c31f089",
+    "mtime": 1796851109.9282866,
+    "seen": 1796852085.7950647,
+    "ast_hash": "dd40481c5381e722545ef5029d13519c",
     "semantic_hash": ""
   },
   "apps/web/src/textos/torneos.ts": {
@@ -13218,9 +13218,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/ruleta.spec.ts": {
-    "mtime": 1796596741.3235621,
-    "seen": 1796598435.110907,
-    "ast_hash": "155f5d6fe36817600e5753b53f825541",
+    "mtime": 1796850987.8781676,
+    "seen": 1796852085.8028703,
+    "ast_hash": "cbe2aca3d866f8790ed14ef8f89b8df4",
     "semantic_hash": ""
   },
   "packages/domain/src/cosmeticos/cesped.ts": {
@@ -13314,9 +13314,9 @@
     "semantic_hash": ""
   },
   "packages/protocol/src/ws/ruleta.ts": {
-    "mtime": 1796604144.78664,
-    "seen": 1796606273.352777,
-    "ast_hash": "a152b07f2d791bd567842b457a821105",
+    "mtime": 1796850913.9004686,
+    "seen": 1796852085.843328,
+    "ast_hash": "3cad91d43e9475295c8f48a8801f11ca",
     "semantic_hash": ""
   },
   "tools/fixtures/src/identidadAlternativa.ts": {
@@ -13398,9 +13398,9 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/tasks.md": {
-    "mtime": 1796841236.3788614,
-    "seen": 1796841272.2535124,
-    "ast_hash": "9e55ab916454532850fb0900f126cc54",
+    "mtime": 1796852049.5687397,
+    "seen": 1796852085.901337,
+    "ast_hash": "56d67f81250501c59e2f10305a5abac6",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/viabilidad-apuestas-streaming.md": {
@@ -15378,9 +15378,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/RuedaRuleta.tsx": {
-    "mtime": 1796597082.9835067,
-    "seen": 1796598435.0921288,
-    "ast_hash": "a9b4e758e2568ad19feb7c281d5d3877",
+    "mtime": 1796850940.5778556,
+    "seen": 1796852085.7851286,
+    "ast_hash": "9f137428372a2754f3fd14758644ef35",
     "semantic_hash": ""
   },
   "apps/web/src/sonido/ruleta.ts": {
@@ -15441,6 +15441,12 @@
     "mtime": 1796836789.070152,
     "seen": 1796836935.9891145,
     "ast_hash": "909c098c4b121aea00e7233257ab49dd",
+    "semantic_hash": ""
+  },
+  "apps/web/tests/unit/retratoChapa.test.ts": {
+    "mtime": 1796851119.4080806,
+    "seen": 1796852085.8071122,
+    "ast_hash": "f37137c5e093e141eca471a53d09060b",
     "semantic_hash": ""
   }
 }

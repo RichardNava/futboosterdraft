@@ -48,6 +48,8 @@ export interface RuletaEnCurso {
   pool: CartaRuleta[];
   /** Por turnos (spec 019, ronda 5): quien tira ahora; null a la vez. */
   turno: string | null;
+  /** Ronda 6: quienes ya han girado su ruleta en la ronda (pulsando); los NPC no giran. */
+  girados: Set<string>;
 }
 
 const enCurso = new WeakMap<ControladorPartida, RuletaEnCurso>();
@@ -92,7 +94,7 @@ export async function iniciarRuleta(c: ControladorPartida, ctx: ContextoComando,
   c.partida = { ...c.partida, estado: transicion(c.partida.estado as 'buscando', 'iniciar_draft') };
   for (const p of c.participantes) p.asiento = asientos.indexOf(p.id);
   const estado = estadoInicial({ tipo, formacion: formacionDe(c), condiciones, participantes: asientos });
-  enCurso.set(c, { estado, tiradas: {}, venceEn: 0, pool, turno: null });
+  enCurso.set(c, { estado, tiradas: {}, venceEn: 0, pool, turno: null, girados: new Set() });
   await abrirRonda(c, ctx);
 }
 
@@ -119,7 +121,7 @@ export async function cargarRuleta(c: ControladorPartida): Promise<void> {
   const ahora = c.servicios.reloj.ahora();
   const turno = porTurnos(c) ? siguienteEnTurno(estado) : null;
   // Por turnos, el turno se abre de nuevo entero: un reinicio en la pausa tras una elección no le quita tiempo al siguiente.
-  enCurso.set(c, { estado, tiradas, venceEn: turno !== null ? ahora + DURACION_RONDA_RULETA_MS : (fila.venceEn?.getTime() ?? ahora), pool, turno });
+  enCurso.set(c, { estado, tiradas, venceEn: turno !== null ? ahora + DURACION_RONDA_RULETA_MS : (fila.venceEn?.getTime() ?? ahora), pool, turno, girados: new Set() });
 }
 
 /** Programa de nuevo el vencimiento de la ronda abierta (tras un reinicio). */
@@ -134,6 +136,7 @@ async function abrirRonda(c: ControladorPartida, ctx: ContextoComando): Promise<
   const { estado, tiradas } = tirarRonda(r.estado, r.pool, semillaRuleta(c));
   r.estado = estado;
   r.tiradas = tiradas;
+  r.girados = new Set();
   // Spec 019, ronda 4: giro, lectura y volteo de las cartas, y después 30 s para elegir.
   r.venceEn = reloj.ahora() + DURACION_RONDA_RULETA_MS;
   await db.transaction(async (tx) => {
@@ -274,6 +277,7 @@ const MENSAJES: Record<string, string> = {
   HUECO_INVALIDO: 'Esa carta no puede ir a ese hueco',
   RONDA_CERRADA: 'La ronda ya está cerrada',
   NO_ES_TU_TURNO: 'Aún no es tu turno',
+  NO_HAY_TIRADA: 'No tienes tirada en esta ronda',
   YA_ELEGIDO: 'Ya has elegido en esta ronda',
 };
 
@@ -305,6 +309,32 @@ export async function procesarEleccionRuleta(
   }
   emitirProgreso(c, ctx);
   if (rondaCerrada(r)) await cerrarRonda(c, ctx);
+  return { ok: true };
+}
+
+/**
+ * Giro de la ruleta (mensaje `ruleta.girar`, ronda 6): quien tira la gira al pulsar. La tirada ya está decidida; el
+ * giro solo se anota para la reconexión. Por turnos, los demás ven el giro y el plazo del turno empieza de nuevo, así
+ * que esperar para girar no quita tiempo para elegir (antes de girar, el turno vence igual). Repetirlo no hace nada.
+ */
+export async function procesarGiroRuleta(c: ControladorPartida, ctx: ContextoComando, participanteId: string, datos: { ronda: number }): Promise<ResultadoEleccion> {
+  const r = ruletaDe(c);
+  const error = (codigo: string): ResultadoEleccion => ({ ok: false, error: { codigo, mensaje: MENSAJES[codigo] ?? codigo } });
+  if (!r || c.partida.estado !== 'en_draft' || datos.ronda !== r.estado.ronda) return error('RONDA_CERRADA');
+  if (!r.tiradas[participanteId]) return error('NO_HAY_TIRADA');
+  if (r.girados.has(participanteId) || !pendientes(r).includes(participanteId)) return { ok: true };
+  if (!porTurnos(c)) {
+    r.girados.add(participanteId);
+    return { ok: true };
+  }
+  if (r.turno !== participanteId) return error('NO_ES_TU_TURNO');
+  r.girados.add(participanteId);
+  r.venceEn = c.servicios.reloj.ahora() + DURACION_RONDA_RULETA_MS;
+  await c.servicios.repoDraft.actualizarRuleta(c.id, r.estado.ronda, r.venceEn);
+  programarRonda(c);
+  const giro = { t: 'ruleta.giro' as const, ronda: r.estado.ronda, participante: participanteVista(c, participanteId) };
+  for (const p of c.humanos()) if (p.id !== participanteId && humanoActivo(c, p.id)) ctx.emitirA(p.id, giro);
+  emitirProgreso(c, ctx);
   return { ok: true };
 }
 
@@ -415,6 +445,7 @@ export function tiradaVista(c: ControladorPartida, pid: string) {
     ofertas: t.ofertas.map((id) => c.catalogo.resumen(id)),
     huecosPosibles: Object.fromEntries(Object.entries(t.huecos).map(([id, h]) => [String(id), h])),
     elegida: elegidaId !== undefined && hueco ? { jugadorId: elegidaId, hueco } : null,
+    girada: !humanoActivo(c, de) || r.girados.has(de),
     ...(porTurnos(c) ? { participante: participanteVista(c, de), propia: de === pid } : {}),
   };
 }

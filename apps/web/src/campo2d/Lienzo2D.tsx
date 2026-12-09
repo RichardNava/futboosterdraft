@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, type MutableRefObject } from 'react';
 import { firmaPatron } from '@fbd/domain';
-import { nombreCartaDe } from '../componentes/CartaJugador';
+import { nombreCartaDe, retratoChapa } from '../componentes/CartaJugador';
 import type { Inicio, Marcador } from '../pantallas/PartidoRapido';
 import { posicionesEn, type Fotograma } from './interpolacion';
 import { ANCHO, dibujar, LARGO, leerColoresInterfaz, type CespedLienzo, type JugadorDibujo, type Lanzamiento } from './renderizador';
@@ -71,8 +71,8 @@ export function jugadoresDe(inicio: Inicio): Map<number, JugadorDibujo> {
   for (const lado of ['local', 'visitante'] as const) {
     const a = inicio.alineaciones[lado];
     for (const j of [...a.titulares.map((t) => t.jugador), ...a.suplentes]) {
-      // Solo los retratos propios (los de las cartas antiguas no son caras): como las fichas de Formación.
-      const imagen = j.imagen?.startsWith('/cartas/retratos-propios/') ? j.imagen : null;
+      // Solo los retratos (los de las cartas antiguas no son caras): como las fichas de Formación.
+      const imagen = retratoChapa(j.imagen);
       mapa.set(j.id, { lado, dorsal: inicio.dorsales[j.id] ?? null, nombre: nombreCartaDe(j), imagen });
     }
   }

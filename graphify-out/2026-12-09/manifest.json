@@ -234,9 +234,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/actores/sala.ts": {
-    "mtime": 1796840323.3899386,
-    "seen": 1796840687.1841743,
-    "ast_hash": "006bd30967a79250317686ec5b4c04a1",
+    "mtime": 1796841184.512074,
+    "seen": 1796841272.102166,
+    "ast_hash": "45f4232d26fa995ca497ad42e87f4ab0",
     "semantic_hash": ""
   },
   "apps/server/src/actores/servicios.ts": {
@@ -906,9 +906,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/Sala.tsx": {
-    "mtime": 1796604649.549257,
-    "seen": 1796606273.3092532,
-    "ast_hash": "166223d5f5646918b52a25f714a970a5",
+    "mtime": 1796841183.603919,
+    "seen": 1796841272.1445587,
+    "ast_hash": "140fb632bb816101a2628324649a75fb",
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/Torneo.tsx": {
@@ -2046,9 +2046,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796599270.993655,
-    "seen": 1796606273.3816721,
-    "ast_hash": "27c95682831ac46fe542a607de9a4dd3",
+    "mtime": 1796841237.2539196,
+    "seen": 1796841272.2195117,
+    "ast_hash": "6ca1936ec4693bb6d8a5c029773ab224",
     "semantic_hash": ""
   },
   "README.md": {
@@ -12948,9 +12948,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/Admin.tsx": {
-    "mtime": 1796364423.3731515,
-    "seen": 1796407867.9377813,
-    "ast_hash": "e26c55f7e230a908f33a79751c47a696",
+    "mtime": 1796841184.6245222,
+    "seen": 1796841272.1420546,
+    "ast_hash": "2087554f9b59a6ec14e5d8014e467d4e",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/admin.spec.ts": {
@@ -13398,9 +13398,9 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/tasks.md": {
-    "mtime": 1796836898.1512148,
-    "seen": 1796836936.143569,
-    "ast_hash": "0e107e2b515f5b875e6bb7adc4816fc0",
+    "mtime": 1796841236.3788614,
+    "seen": 1796841272.2535124,
+    "ast_hash": "9e55ab916454532850fb0900f126cc54",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/viabilidad-apuestas-streaming.md": {

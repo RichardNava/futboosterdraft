@@ -2490,33 +2490,6 @@ html {
   font-weight: 600;
 }
 
-.lista-npc {
-  display: grid;
-  gap: var(--espacio-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lista-npc li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espacio-2);
-}
-
-.lista-npc-numero {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--color-elevado);
-  color: var(--color-texto-suave);
-  font-size: var(--texto-pequeno);
-  font-weight: 600;
-}
-
 /* Resumen del torneo con el sobre ilustrado, fijo al desplazar. */
 .crear-resumen {
   position: sticky;
@@ -5400,6 +5373,31 @@ html {
 .ruleta-velo-condicion.visible {
   color: var(--color-oro-claro);
   animation: ruleta-condicion-entra 0.35s var(--curva-salida) both;
+}
+
+/* Ronda 6: la ruleta espera a que quien tira pulse; el clic en cualquier parte del velo tira. */
+.ruleta-velo.por-tirar {
+  cursor: pointer;
+}
+
+.ruleta-velo-espera {
+  display: grid;
+  justify-items: center;
+  gap: var(--espacio-2);
+  min-height: 2.4em;
+}
+
+.ruleta-velo-espera .nota {
+  margin: 0;
+}
+
+.ruleta-tirar {
+  padding: var(--espacio-2) var(--espacio-8);
+  font-family: var(--letra-cartel);
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 @keyframes ruleta-condicion-entra {

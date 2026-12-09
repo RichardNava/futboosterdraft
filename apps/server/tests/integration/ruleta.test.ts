@@ -131,12 +131,20 @@ describe('Modo Ruleta (spec 019)', () => {
         if (!elegidas.has(t.ronda as number)) ajena = t;
       } else {
         elegidas.add(t.ronda as number);
+        // Ronda 6: la propia llega sin girar; girarla es idempotente.
+        expect(t.girada).toBe(false);
+        expect((await ws.enviarYEsperarAck({ t: 'ruleta.girar', ronda: t.ronda })).ok).toBe(true);
+        expect((await ws.enviarYEsperarAck({ t: 'ruleta.girar', ronda: t.ronda })).ok).toBe(true);
         const ofertas = t.ofertas as { id: number }[];
         const huecos = t.huecosPosibles as Record<string, string[]>;
         expect((await ws.enviarYEsperarAck({ t: 'ruleta.elegir', ronda: t.ronda, jugadorId: ofertas[0]!.id, hueco: huecos[String(ofertas[0]!.id)]![0]! })).ok).toBe(true);
       }
     }
     expect(ajena).not.toBeNull();
+    // La del NPC llega ya girada, y nadie más puede girarla.
+    expect(ajena!.girada).toBe(true);
+    const giroAjeno = await ws.enviarYEsperarAck({ t: 'ruleta.girar', ronda: ajena!.ronda });
+    expect((giroAjeno.error as { codigo: string }).codigo).toBe('NO_ES_TU_TURNO');
     const ofertasAjenas = ajena!.ofertas as { id: number }[];
     const huecosAjenos = ajena!.huecosPosibles as Record<string, string[]>;
     const fuera = await ws.enviarYEsperarAck({ t: 'ruleta.elegir', ronda: ajena!.ronda, jugadorId: ofertasAjenas[0]!.id, hueco: huecosAjenos[String(ofertasAjenas[0]!.id)]![0]! });

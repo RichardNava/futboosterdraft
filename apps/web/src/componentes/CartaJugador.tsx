@@ -36,6 +36,15 @@ export function nombreCartaDe(j: Pick<CartaResumen, 'nombre' | 'apellidos' | 'no
   return j.nombreCarta ?? `${j.nombre} ${j.apellidos.split(' ')[0]}`;
 }
 
+/**
+ * Retrato para las chapas de Formación, la Ruleta y el 2D: el propio o el de la identidad alternativa (spec 019, ronda 6:
+ * solo se aceptaban los propios y, con la alternativa, la chapa caía al dorsal). Las imágenes de las cartas antiguas no
+ * son caras: null.
+ */
+export function retratoChapa(imagen: string | null | undefined): string | null {
+  return imagen && /^\/cartas\/retratos-(propios|alternativos)\//.test(imagen) ? imagen : null;
+}
+
 const generica = (carpeta: 'siluetas' | 'fondos', j: CartaResumen) => `/cartas/${carpeta}/${j.demarcacion.toLowerCase()}.svg`;
 
 /** Fotos de fondo por demarcación (`public/cartas/fondos/<nombre>_bg<n>.webp`). */

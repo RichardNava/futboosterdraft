@@ -106,6 +106,14 @@
   isolation: isolate;
 }
 
+/*
+ * Spec 019, ronda 6: los marcos de la tienda traen el interior pintado y las esquinas recortadas más adentro que los del
+ * nivel; el color de reserva, rectangular, asomaba por ellas como esquinas negras. Con esos marcos sobra.
+ */
+.carta.completa[data-marco='propio'] {
+  background: var(--carta-marco-img) center / 100% 100% no-repeat;
+}
+
 /* Carta elegida: luz lima con la silueta del marco (un `outline` es rectangular y asomaba por los chaflanes). */
 .carta.completa.seleccionada {
   filter: drop-shadow(0 0 2px #b7ff2c) drop-shadow(0 0 3px #b7ff2c) drop-shadow(0 0 14px rgb(183 255 44 / 60%));

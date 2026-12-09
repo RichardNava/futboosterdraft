@@ -43,11 +43,13 @@ interface Props {
   duracionMs: number;
   /** false: la rueda ya está detenida (reconexión o movimiento reducido). */
   girar: boolean;
+  /** Ronda 6: quieta hasta que quien tira pulsa; al pasar a false, gira. */
+  esperando?: boolean;
   detenida: boolean;
   onFin: () => void;
 }
 
-export function RuedaRuleta({ casillas, ganadora, duracionMs, girar, detenida, onFin }: Props) {
+export function RuedaRuleta({ casillas, ganadora, duracionMs, girar, esperando = false, detenida, onFin }: Props) {
   const disco = useRef<SVGGElement>(null);
   const fin = useRef(onFin);
   fin.current = onFin;
@@ -55,6 +57,7 @@ export function RuedaRuleta({ casillas, ganadora, duracionMs, girar, detenida, o
   const paso = 360 / n;
 
   useEffect(() => {
+    if (esperando) return;
     const el = disco.current;
     // Desvío y vueltas al azar en cada giro: solo es la animación, la condición la decide el servidor.
     const destino = giroFinal(n, ganadora, 6 + Math.floor(Math.random() * 3), Math.random() - 0.5);
@@ -83,14 +86,14 @@ export function RuedaRuleta({ casillas, ganadora, duracionMs, girar, detenida, o
     };
     marco = requestAnimationFrame(cuadro);
     return () => cancelAnimationFrame(marco);
-    // Un giro por tirada: el componente se monta de nuevo con cada una.
-  }, []);
+    // Un giro por tirada: el componente se monta de nuevo con cada una y `esperando` solo pasa de true a false.
+  }, [esperando]);
 
   // Letra según cuántas casillas hay: más pequeña cuantas más, entre 3 y 7 unidades sobre un radio de 100.
   const letra = Math.max(3, Math.min(7, 150 / n));
   const maxLetras = Math.round(Math.min(30, 160 / letra));
   return (
-    <div className={detenida ? 'rueda-ruleta detenida' : 'rueda-ruleta'}>
+    <div className={detenida ? 'rueda-ruleta detenida' : esperando ? 'rueda-ruleta esperando' : 'rueda-ruleta'}>
       <span className="rueda-ruleta-indicador" aria-hidden="true" />
       <svg viewBox="-104 -104 208 208" className="rueda-ruleta-svg" role="img" aria-label={`Ruleta con ${casillas.length} condiciones`}>
         <circle r="103" className="rueda-ruleta-aro" />

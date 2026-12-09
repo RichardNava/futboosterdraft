@@ -17,7 +17,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { CartaResumen } from './CartaJugador';
-import { CartaJugador, nombreCartaDe } from './CartaJugador';
+import { CartaJugador, nombreCartaDe, retratoChapa } from './CartaJugador';
 import type { DestinoSoltar, EstadoCampo } from './campoEquipoEstado';
 import { VistaCarta } from './VistaCarta';
 import { contornoSobreLienzo } from './colores';
@@ -286,7 +286,7 @@ export function CampoEquipo(props: Props) {
             style={{ background: colores.principal, color: colores.secundario }}
           >
             {/* Spec 008: el retrato identifica mejor al jugador; sin él (cartas antiguas), el dorsal. */}
-            {j.imagen?.startsWith('/cartas/retratos-propios/') ? (
+            {retratoChapa(j.imagen) ? (
               <img src={j.imagen} alt="" draggable={false} />
             ) : (
               (dorsales?.[jugadorId] ?? '')
