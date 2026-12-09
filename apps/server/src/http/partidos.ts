@@ -70,6 +70,8 @@ export function registrarRutasPartidos(app: FastifyInstance, auth: Auth, gestor:
       // Spec 012 (FR-029): un partido por jugar no empieza con una baja pendiente evitable.
       // Solo lectura: fuera del actor, para no frenar el grupo de aperturas entre humanos (spec 010).
       if (fila.tipo === 'futbol' && fila.estado === 'programado') await exigirSinBajasPendientes(c, participanteId);
+      // Quien abre espera ya al cierre de la jornada: sus partidos NPC pasan delante de los de otras partidas (T141).
+      if (fila.estado === 'programado') c.servicios.calculo.priorizar(c.id);
       // Entre humanos y programado: al grupo de aperturas de la partida (spec 010, US2); si no, como siempre.
       const r =
         fila.tipo === 'futbol' && fila.estado === 'programado' && entreHumanos(c, fila)

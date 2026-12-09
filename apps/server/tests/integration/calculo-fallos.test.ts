@@ -45,6 +45,8 @@ describe('fallos del cálculo de partidos (spec 009)', () => {
     s.gestor.servicios.calculo = {
       hilos: real.hilos,
       cerrar: () => real.cerrar(),
+      priorizar: (id) => real.priorizar(id),
+      olvidar: (id) => real.olvidar(id),
       ejecutar: ((nombre: string, args: unknown[], prioridad: 'humano' | 'npc') => {
         if (fallar && nombre === 'jugarHastaElFinal') {
           objetivo ??= args[2];

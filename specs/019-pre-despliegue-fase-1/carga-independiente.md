@@ -363,6 +363,36 @@ hueco y más de 30 s si coincide con un atasco.
 Cada partido NPC cuesta unos 430 ms de hilo: 307 ms del partido y 2 × 61 ms de las alineaciones. Las alineaciones son
 la cuarta parte del cálculo de la prueba, aunque desde T138 ya solo usan la heurística.
 
+## Novena medida: la cola NPC por urgencia (T141, 2026-12-09)
+
+Igual que la octava, con T141: los partidos NPC de las partidas cuyo humano ya ha abierto el suyo pasan delante de
+los demás partidos NPC.
+
+| Métrica | Umbral | Octava | Novena (T141) | |
+|---|---|---|---|---|
+| `partidas_terminadas` | ≥ 40 | 40 | 40 | ✓ |
+| `partidas_bloqueadas` | 0 | 0 | 0 | ✓ |
+| `errores_ws` | 0 | 0 | 0 | ✓ |
+| `http_req_failed` | < 1 % | 0 % | 0 % | ✓ |
+| `descanso_ms` | p95 < 3 s | 11 ms | 11 ms | ✓ |
+| `apertura_ms` | p95 < 3 s | 1,50 s | 1,41 s | ✓ |
+| `final_ms` | p95 < 3 s | 0,78 s | 1,43 s | ✓ |
+| `entrega_sobre_ms` | p95 < 1 s | 0,989 s | 1,05 s | ✗ |
+| `jornada_npc_ms` | p95 < 10 s | 34,5 s (mediana 2,7 s, media 11,1 s) | 12,9 s (mediana 10,0 s, media 8,9 s) | ✗ |
+| — primera jornada | | máx. 0,99 s | máx. 3,45 s | |
+| — resto | | p95 35,5 s, máx. 42,2 s | p95 12,9 s, máx. 14,8 s | |
+| Duración de cada torneo (mediana) | | 10 min 31 s | 10 min 2 s | |
+
+- **La cola larga desaparece.** La espera de las jornadas siguientes baja de 35,5 a 12,9 s de p95 y de 42 a 15 s de
+  máximo. La media baja de 11,1 a 8,9 s.
+- **La mediana sube de 2,7 a 10 s.** Es el precio del cambio de orden: antes, unas copias tenían sus partidos NPC
+  hechos al abrir y otras esperaban más de 30 s. Ahora casi todas esperan lo mismo, lo que tarda en vaciarse la cola
+  urgente con los hilos a tope. La primera jornada empeora un poco (máximo de 3,45 s) por la misma razón: compite con
+  las urgentes de las demás copias.
+- **El cálculo total no cambia,** y los hilos siguen a tope durante el torneo. Lo que queda por bajar es el coste de
+  cada partido NPC (spec 020) y el equipo compartido con PostgreSQL y k6 (máquinas separadas, T036 de la spec 009).
+- `entrega_sobre_ms` vuelve a pasar del umbral por poco (1,05 s), como en las medidas anteriores.
+
 ## Comparación con la modalidad compartida
 
 No se ha repetido la compartida en este equipo para esta medida. En las últimas medidas con 100 partidas en un solo
@@ -378,9 +408,9 @@ sostenida de los hilos (98 %) y la espera de «Siguiente jornada».
 - **Viabilidad:** la modalidad independiente es viable con 100 partidas en este equipo. Todas terminan, sin bloqueos
   ni errores, pero los 11 hilos van al límite y cada torneo dura unos 45 minutos en vez de los 20 de la referencia.
 - **Pendiente:**
-  - Con 40 partidas (292 humanos), aperturas repartidas, T137, T138 y T140, cumplen todos los umbrales menos la p95
-    de `jornada_npc_ms` (34,5 s, con la mediana en 2,7 s). `entrega_sobre_ms` va y viene alrededor de 1 s (0,989 s en
-    la octava).
+  - Con 40 partidas (292 humanos), aperturas repartidas y T137 a T141, cumplen todos los umbrales menos la p95 de
+    `jornada_npc_ms` (12,9 s, con la mediana en 10 s) y `entrega_sobre_ms`, que va y viene alrededor de 1 s (1,05 s
+    en la novena).
   - La espera de la jornada viene del cálculo, no de la base de datos: los hilos van a tope durante todo el torneo
     (octava medida).
   - Repetir la medida con servidor, base de datos y k6 en máquinas separadas para los umbrales de latencia, con T036
@@ -388,6 +418,4 @@ sostenida de los hilos (98 %) y la espera de «Siguiente jornada».
 - **Posibles mejoras (decisión de Richard):**
   - Abaratar el cálculo de los partidos NPC contra NPC: el partido (55 % del cálculo) y sus dos alineaciones (26 %).
     Es la spec 020.
-  - Ordenar la cola NPC según la urgencia: primero los partidos de las copias cuyo humano ya ha jugado. No ahorra
-    cálculo, pero lo hace en el orden en que se necesita: los partidos de una copia cuyo humano aún no ha abierto el
-    suyo pueden esperar.
+  - ~~Ordenar la cola NPC según la urgencia~~: hecho en T141 (novena medida).

@@ -141,6 +141,7 @@ async function alineacionParaPartido(
     'decidirAlineacion',
     [nivel, plantilla, bajasActivas(c, participanteId), rival, derivarSemilla(semilla, `npc-alineacion:${participanteId}`), { parametros: parametrosActuales() }],
     prioridad,
+    c.id,
   );
   return { alineacion, plantilla };
 }
@@ -180,7 +181,7 @@ export async function calcularPartido(c: ControladorPartida, fila: FilaPartido, 
   const directo = enDirecto(c, fila, opciones.automatico);
   const preparado = await prepararPartido(c, fila, directo ? 'humano' : 'npc');
   if (directo) return preparado;
-  return { ...preparado, final: await c.servicios.calculo.ejecutar('jugarHastaElFinal', [preparado.motor, nivelesDe(c, fila), fila.semilla], 'npc') };
+  return { ...preparado, final: await c.servicios.calculo.ejecutar('jugarHastaElFinal', [preparado.motor, nivelesDe(c, fila), fila.semilla], 'npc', c.id) };
 }
 
 /** Registra un cálculo de partido fallido con lo necesario para repetirlo (FR-008). */

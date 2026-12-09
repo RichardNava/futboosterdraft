@@ -2,6 +2,8 @@
  * Grupo de hilos de simulación (spec 009; research R2–R7; contracts/calculo.md).
  *
  * - Dos colas FIFO, `humano` antes que `npc` (FR-012); una tarea por hilo; sin expropiación.
+ * - Dentro de la cola NPC, primero los de las partidas `priorizar`: su humano ya ha abierto su partido y espera a
+ *   que se cierre la jornada (spec 019, T141). Los demás pueden esperar mientras su humano se decide.
  * - Tiempo máximo por intento desde que el hilo empieza la tarea. Si el hilo cae o lo supera, se sustituye y la
  *   tarea vuelve al principio de su cola, hasta `reintentos` veces; después se rechaza con `ErrorCalculo`.
  * - Una excepción de la función no se reintenta (el cálculo es determinista): se rechaza con su error.
@@ -20,7 +22,11 @@ export interface Calculo {
   /** Número de hilos; 0 = modo en proceso. */
   readonly hilos: number;
   /** Encola un cálculo con su prioridad y devuelve su resultado. */
-  ejecutar<N extends NombreCalculo>(nombre: N, args: Parameters<Funciones[N]>, prioridad: Prioridad): Promise<ReturnType<Funciones[N]>>;
+  ejecutar<N extends NombreCalculo>(nombre: N, args: Parameters<Funciones[N]>, prioridad: Prioridad, partidaId?: string): Promise<ReturnType<Funciones[N]>>;
+  /** Los cálculos NPC de esta partida, los encolados y los que lleguen, pasan delante de los demás NPC (T141). */
+  priorizar(partidaId: string): void;
+  /** Deja de priorizar la partida (al cerrar la jornada o descargarla). */
+  olvidar(partidaId: string): void;
   /** Termina los hilos y rechaza lo pendiente (al cerrar el servidor). */
   cerrar(): Promise<void>;
 }
@@ -73,6 +79,8 @@ export function crearCalculo(hilos: number, opciones: OpcionesCalculo = {}): Cal
           return Promise.reject(e);
         }
       }),
+    priorizar: () => {},
+    olvidar: () => {},
     cerrar: async () => {},
   };
 }
@@ -82,6 +90,7 @@ interface Tarea {
   nombre: NombreCalculo;
   args: unknown[];
   prioridad: Prioridad;
+  partidaId: string | undefined;
   intentos: number;
   resolver(valor: unknown): void;
   rechazar(error: unknown): void;
@@ -99,7 +108,8 @@ type Respuesta = { id: number; ok: true; valor: unknown } | { id: number; ok: fa
 
 /** Grupo de hilos de simulación con dos colas de prioridad (humanos antes que NPC). */
 export class GrupoHilos implements Calculo {
-  private readonly colas: Record<Prioridad, Tarea[]> = { humano: [], npc: [] };
+  private readonly colas: Record<Prioridad | 'urgente', Tarea[]> = { humano: [], urgente: [], npc: [] };
+  private readonly urgentes = new Set<string>();
   private readonly lista: Hilo[] = [];
   private readonly fichero: URL;
   private readonly tiempoMaximoMs: number;
@@ -118,20 +128,40 @@ export class GrupoHilos implements Calculo {
   }
 
   /** Encola un cálculo con su prioridad y devuelve su resultado. */
-  ejecutar<N extends NombreCalculo>(nombre: N, args: Parameters<Funciones[N]>, prioridad: Prioridad): Promise<ReturnType<Funciones[N]>> {
+  ejecutar<N extends NombreCalculo>(nombre: N, args: Parameters<Funciones[N]>, prioridad: Prioridad, partidaId?: string): Promise<ReturnType<Funciones[N]>> {
     if (this.cerrado) return Promise.reject(new ErrorCalculo(nombre, 'cerrado', 0));
     // Incluye la espera de un hilo libre (spec 010, research R2).
     return fase('calculo', () => new Promise((resolver, rechazar) => {
-      this.colas[prioridad].push({ id: this.siguienteId++, nombre, args, prioridad, intentos: 0, resolver: resolver as (v: unknown) => void, rechazar });
+      const tarea: Tarea = { id: this.siguienteId++, nombre, args, prioridad, partidaId, intentos: 0, resolver: resolver as (v: unknown) => void, rechazar };
+      this.colas[this.colaDe(tarea)].push(tarea);
       this.repartir();
     }));
+  }
+
+  priorizar(partidaId: string): void {
+    if (this.urgentes.has(partidaId)) return;
+    this.urgentes.add(partidaId);
+    const suyas = this.colas.npc.filter((t) => t.partidaId === partidaId);
+    if (suyas.length === 0) return;
+    this.colas.npc = this.colas.npc.filter((t) => t.partidaId !== partidaId);
+    this.colas.urgente.push(...suyas);
+    this.medirColas();
+  }
+
+  olvidar(partidaId: string): void {
+    this.urgentes.delete(partidaId);
+  }
+
+  private colaDe(tarea: Tarea): Prioridad | 'urgente' {
+    return tarea.prioridad === 'npc' && tarea.partidaId !== undefined && this.urgentes.has(tarea.partidaId) ? 'urgente' : tarea.prioridad;
   }
 
   /** Termina los hilos y rechaza los cálculos pendientes. */
   async cerrar(): Promise<void> {
     this.cerrado = true;
-    const pendientes = [...this.colas.humano, ...this.colas.npc, ...this.lista.flatMap((h) => (h.tarea ? [h.tarea] : []))];
+    const pendientes = [...this.colas.humano, ...this.colas.urgente, ...this.colas.npc, ...this.lista.flatMap((h) => (h.tarea ? [h.tarea] : []))];
     this.colas.humano = [];
+    this.colas.urgente = [];
     this.colas.npc = [];
     for (const t of pendientes) t.rechazar(new ErrorCalculo(t.nombre, 'cerrado', t.intentos));
     this.medirColas();
@@ -165,7 +195,7 @@ export class GrupoHilos implements Calculo {
   private repartir(): void {
     for (const hilo of this.lista) {
       if (hilo.tarea || hilo.muerto) continue;
-      const tarea = this.colas.humano.shift() ?? this.colas.npc.shift();
+      const tarea = this.colas.humano.shift() ?? this.colas.urgente.shift() ?? this.colas.npc.shift();
       if (!tarea) break;
       this.empezar(hilo, tarea);
     }
@@ -217,7 +247,7 @@ export class GrupoHilos implements Calculo {
       if (tarea.intentos <= this.reintentos) {
         metricas?.calculoReintentosTotal.inc();
         logger?.warn({ funcion: tarea.nombre, motivo, intento: tarea.intentos }, 'Cálculo reintentado en un hilo nuevo');
-        this.colas[tarea.prioridad].unshift(tarea);
+        this.colas[this.colaDe(tarea)].unshift(tarea);
       } else {
         metricas?.calculosFallidosTotal.inc({ motivo });
         logger?.error({ funcion: tarea.nombre, motivo, intentos: tarea.intentos }, 'Cálculo fallido tras agotar los reintentos');
@@ -229,6 +259,6 @@ export class GrupoHilos implements Calculo {
 
   private medirColas(): void {
     this.opciones.metricas?.calculosEnEspera.set({ prioridad: 'humano' }, this.colas.humano.length);
-    this.opciones.metricas?.calculosEnEspera.set({ prioridad: 'npc' }, this.colas.npc.length);
+    this.opciones.metricas?.calculosEnEspera.set({ prioridad: 'npc' }, this.colas.urgente.length + this.colas.npc.length);
   }
 }

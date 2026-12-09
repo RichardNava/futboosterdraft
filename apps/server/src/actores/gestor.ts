@@ -64,6 +64,7 @@ export class GestorPartidas {
   private quitar(id: string): void {
     this.controladores.get(id)?.cerrar();
     this.controladores.delete(id);
+    this.servicios.calculo.olvidar(id);
     this.servicios.metricas.partidasActivas.set(this.controladores.size);
   }
 

@@ -163,6 +163,8 @@ describe('grupo de aperturas (spec 010, US2)', () => {
     c.servicios.calculo = {
       hilos: real.hilos,
       cerrar: () => real.cerrar(),
+      priorizar: (id) => real.priorizar(id),
+      olvidar: (id) => real.olvidar(id),
       ejecutar: ((nombre: string, args: unknown[], prioridad: 'humano' | 'npc') => {
         if (nombre === 'resolverResto' && args[2] === semillaX) return Promise.reject(new Error('cálculo forzado a fallar'));
         return (real.ejecutar as (n: string, a: unknown[], p: string) => Promise<unknown>)(nombre, args, prioridad);

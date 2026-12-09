@@ -36,6 +36,8 @@ describe('partidos NPC de la jornada aparte (T137)', () => {
     s.gestor.servicios.calculo = {
       hilos: real.hilos,
       cerrar: () => real.cerrar(),
+      priorizar: (id) => real.priorizar(id),
+      olvidar: (id) => real.olvidar(id),
       ejecutar: ((nombre: string, args: unknown[], prioridad: 'humano' | 'npc') => {
         const seguir = () => (real.ejecutar as (n: string, a: unknown[], p: string) => Promise<unknown>)(nombre, args, prioridad);
         return compuerta && prioridad === 'npc' && nombre === 'jugarHastaElFinal' ? compuerta.then(seguir) : seguir();

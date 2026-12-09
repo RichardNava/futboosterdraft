@@ -466,6 +466,7 @@ async function despuesDePartido(c: ControladorPartida, ctx: ContextoComando, dep
     await c.servicios.repoTorneo.marcarJornada(c.id, numero, 'cerrada');
     c.servicios.temporizadores.cancelar(c.clave(`plazo:${numero}`));
     c.servicios.temporizadores.cancelar(c.clave(`aviso-plazo:${numero}`));
+    c.servicios.calculo.olvidar(c.id);
   }
   // En una tanda de partidos NPC, el torneo se anuncia al terminarla (T140); el cierre de la jornada, ya.
   if (cerrada || !aplazarAnuncioTorneo(c)) {
@@ -540,11 +541,12 @@ export async function marcarPantallaVista(c: ControladorPartida, participanteId:
 export async function terminarTorneo(c: ControladorPartida, ctx: ContextoComando, deps: DependenciasTorneo): Promise<void> {
   // Una partida cerrada por un administrador no reparte premios, aunque un comando ya estuviera en la cola (spec 017, R21).
   if (c.partida.estado !== 'en_torneo') return;
-  await c.servicios.repoPartidas.actualizarEstado(c.id, 'terminada');
-  c.partida = { ...c.partida, estado: transicion(c.partida.estado as 'en_torneo', 'terminar_torneo') };
   // Spec 019: primero el bote de las apuestas (FR-033) y después las recompensas (FR-020 a FR-026); los dos, idempotentes.
+  // Antes de marcarla terminada: si el servidor cae a medias, sigue `en_torneo` con campeón y `reprogramarTorneo` repite.
   await repartirBoteTorneo(c);
   await pagarRecompensas(c);
+  await c.servicios.repoPartidas.actualizarEstado(c.id, 'terminada');
+  c.partida = { ...c.partida, estado: transicion(c.partida.estado as 'en_torneo', 'terminar_torneo') };
   // A quien aún tiene partidos o duelos sin ver no se le nombra al campeón: lo verá al terminar de verlos.
   for (const p of c.participantes) {
     const sinVer = p.tipo === 'humano' && (await pendientesDe(c, p.id)).length > 0;
@@ -565,6 +567,8 @@ export async function terminarTorneo(c: ControladorPartida, ctx: ContextoComando
  */
 export async function reprogramarTorneo(c: ControladorPartida, deps: DependenciasTorneo): Promise<void> {
   if (!c.torneo || c.partida.estado !== 'en_torneo') return;
+  // Con campeón y sin terminar: el servidor cayó antes de pagar el bote y las recompensas.
+  if (c.torneo.campeon) return c.ejecutar((ctx) => terminarTorneo(c, ctx, deps));
   const j = jornadaActual(c.torneo);
   if (!j || j.estado !== 'abierta') return;
   const { repoTorneo, repoPartidos, reloj } = c.servicios;

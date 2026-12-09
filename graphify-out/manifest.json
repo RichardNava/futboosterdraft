@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/actores/actor.ts": {
-    "mtime": 1794550736.6932397,
-    "seen": 1796252620.8472927,
-    "ast_hash": "33f21334ca7a5912f5b57808f637eab5",
+    "mtime": 1796676757.6232717,
+    "seen": 1796678522.8093657,
+    "ast_hash": "da653e6097166eb55f3d30957915cca8",
     "semantic_hash": ""
   },
   "apps/server/src/actores/draft.ts": {
@@ -174,15 +174,15 @@
     "semantic_hash": ""
   },
   "apps/server/src/actores/equipo.ts": {
-    "mtime": 1796404700.262635,
-    "seen": 1796407867.8994346,
-    "ast_hash": "22f33e82a23b5adf32e1183237495db0",
+    "mtime": 1796769262.506479,
+    "seen": 1796770318.6852627,
+    "ast_hash": "6b93c5955d8d50bd518b509be52429bd",
     "semantic_hash": ""
   },
   "apps/server/src/actores/gestor.ts": {
-    "mtime": 1796604127.2900968,
-    "seen": 1796606273.2671292,
-    "ast_hash": "1686ba74f9dcafb3be8ca1093c784e7d",
+    "mtime": 1796773222.3691597,
+    "seen": 1796773432.5258133,
+    "ast_hash": "4aa14a77569968b5821e82ca05c18dc4",
     "semantic_hash": ""
   },
   "apps/server/src/actores/misPartidas.ts": {
@@ -216,9 +216,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/actores/partidoRapido.ts": {
-    "mtime": 1796146115.8758314,
-    "seen": 1796252620.847318,
-    "ast_hash": "c479cf6bbf8fe349cdc75ba0524f17c6",
+    "mtime": 1796773222.368158,
+    "seen": 1796773432.526709,
+    "ast_hash": "2fd0dcf36d00e25f0750182beec25ee2",
     "semantic_hash": ""
   },
   "apps/server/src/actores/pausa.ts": {
@@ -228,15 +228,15 @@
     "semantic_hash": ""
   },
   "apps/server/src/actores/preparacion.ts": {
-    "mtime": 1796404460.159515,
-    "seen": 1796407867.9001565,
-    "ast_hash": "3146978cae36ff8fdce6de2a0379617f",
+    "mtime": 1796769209.4471183,
+    "seen": 1796770318.686534,
+    "ast_hash": "4d07bcc8700a2cea5387947fce5b5524",
     "semantic_hash": ""
   },
   "apps/server/src/actores/sala.ts": {
-    "mtime": 1796604127.2910986,
-    "seen": 1796606273.2686715,
-    "ast_hash": "4844664cfdbd97af7b32d7992ac6514e",
+    "mtime": 1796841184.512074,
+    "seen": 1796841272.102166,
+    "ast_hash": "45f4232d26fa995ca497ad42e87f4ab0",
     "semantic_hash": ""
   },
   "apps/server/src/actores/servicios.ts": {
@@ -246,15 +246,15 @@
     "semantic_hash": ""
   },
   "apps/server/src/actores/torneo.ts": {
-    "mtime": 1796591587.0475981,
-    "seen": 1796591846.4244826,
-    "ast_hash": "dc5bcecf1b7e2162f4219ea09a465634",
+    "mtime": 1796836821.874774,
+    "seen": 1796836935.965834,
+    "ast_hash": "bd3f7c149199062749122a41fe4fb1ad",
     "semantic_hash": ""
   },
   "apps/server/src/actores/vistas.ts": {
-    "mtime": 1796603988.8022137,
-    "seen": 1796606273.2689292,
-    "ast_hash": "3373dcdfce62c324baede2599f48829f",
+    "mtime": 1796769153.4754312,
+    "seen": 1796770318.687033,
+    "ast_hash": "835864bfb4547e399d2a11087749a81c",
     "semantic_hash": ""
   },
   "apps/server/src/auth/auth.ts": {
@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/http/partidos.ts": {
-    "mtime": 1794550736.795077,
-    "seen": 1796252620.8473663,
-    "ast_hash": "b704f835dc5922783f92d080f8157925",
+    "mtime": 1796773222.368158,
+    "seen": 1796773432.5307746,
+    "ast_hash": "d2c624d254914bc0b94948b43c2eb9a9",
     "semantic_hash": ""
   },
   "apps/server/src/http/torneo.ts": {
@@ -354,9 +354,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/persistencia/db.ts": {
-    "mtime": 1794556996.417802,
-    "seen": 1796252620.8473823,
-    "ast_hash": "0aaaa27e6f3c30caa72a70fc7d8de0c8",
+    "mtime": 1796766330.961264,
+    "seen": 1796770318.6913462,
+    "ast_hash": "33f83bad3557ecd656b3be09d8789213",
     "semantic_hash": ""
   },
   "apps/server/src/persistencia/esquema/base.ts": {
@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/persistencia/repos/torneo.ts": {
-    "mtime": 1794556996.8945122,
-    "seen": 1796252620.8474326,
-    "ast_hash": "6b8c3d38cee0c8951e69ecee84e02511",
+    "mtime": 1796769180.7214084,
+    "seen": 1796770318.693629,
+    "ast_hash": "0d97a8cde3aa2383789b6394fff50534",
     "semantic_hash": ""
   },
   "apps/server/src/persistencia/repos/visionados.ts": {
@@ -516,9 +516,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/helpers/partidas.ts": {
-    "mtime": 1796364519.5136464,
-    "seen": 1796407867.9113045,
-    "ast_hash": "db1c86a1278caffa20475ef8687052c1",
+    "mtime": 1796677449.7869854,
+    "seen": 1796678522.8222218,
+    "ast_hash": "276e04eb190907c5b55b894fb3771dbc",
     "semantic_hash": ""
   },
   "apps/server/tests/helpers/torneo.ts": {
@@ -828,9 +828,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/estado/sesion.ts": {
-    "mtime": 1796333899.4198675,
-    "seen": 1796407867.937573,
-    "ast_hash": "8c5bd4f8f5398de13206c162254a8b16",
+    "mtime": 1796836854.4097884,
+    "seen": 1796836936.0136619,
+    "ast_hash": "770b55ab9cd74dbff4d4a609431b4887",
     "semantic_hash": ""
   },
   "apps/web/src/main.tsx": {
@@ -906,9 +906,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/Sala.tsx": {
-    "mtime": 1796604649.549257,
-    "seen": 1796606273.3092532,
-    "ast_hash": "166223d5f5646918b52a25f714a970a5",
+    "mtime": 1796841183.603919,
+    "seen": 1796841272.1445587,
+    "ast_hash": "140fb632bb816101a2628324649a75fb",
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/Torneo.tsx": {
@@ -1062,9 +1062,9 @@
     "semantic_hash": "28fdbf99e66bce44c91a8f97a95aeb49"
   },
   "packages/ai/src/alineacion.ts": {
-    "mtime": 1794535776.8180716,
-    "seen": 1796252620.8479705,
-    "ast_hash": "a0883e80b95dc1c203190e24e032c55b",
+    "mtime": 1796761661.667133,
+    "seen": 1796761824.6080105,
+    "ast_hash": "2a099552d93c348f34a5a21dce95ff0a",
     "semantic_hash": ""
   },
   "packages/ai/src/basico.ts": {
@@ -1086,9 +1086,9 @@
     "semantic_hash": ""
   },
   "packages/ai/src/index.ts": {
-    "mtime": 1792757964.201284,
-    "seen": 1796252620.8479798,
-    "ast_hash": "35c8b1a6e0cae10caf91b4d509089842",
+    "mtime": 1796761661.673807,
+    "seen": 1796761824.6086228,
+    "ast_hash": "2f7e28d30fe854256dcf3357324d7b28",
     "semantic_hash": ""
   },
   "packages/ai/src/partido.ts": {
@@ -1098,15 +1098,15 @@
     "semantic_hash": ""
   },
   "packages/ai/src/perfiles.ts": {
-    "mtime": 1796146116.2944336,
-    "seen": 1796252620.847983,
-    "ast_hash": "dfd18c30b9b7b40dc062fb9bd8f8df35",
+    "mtime": 1796761661.7418554,
+    "seen": 1796761824.6087477,
+    "ast_hash": "c5aa2a8a8385f97dfa959254ac0df486",
     "semantic_hash": ""
   },
   "packages/ai/src/pro/simulacionPrueba.ts": {
-    "mtime": 1794535776.8200715,
-    "seen": 1796252620.8479846,
-    "ast_hash": "6d3fcbcbd86a0ed771243d0a71cb0bc2",
+    "mtime": 1796761661.673807,
+    "seen": 1796761824.60875,
+    "ast_hash": "4bfdf40338c21032ea95063839d31f10",
     "semantic_hash": ""
   },
   "packages/ai/src/resolverResto.ts": {
@@ -1140,9 +1140,9 @@
     "semantic_hash": ""
   },
   "packages/ai/tests/niveles.test.ts": {
-    "mtime": 1796146116.296718,
-    "seen": 1796252620.8479981,
-    "ast_hash": "e12cc741c01f5dce7d35ef11fc923717",
+    "mtime": 1796761661.800521,
+    "seen": 1796761824.6096156,
+    "ast_hash": "2fcc50c5dc9b1b6435ebd8a59788a25a",
     "semantic_hash": ""
   },
   "packages/ai/tests/resolverResto.test.ts": {
@@ -1806,9 +1806,9 @@
     "semantic_hash": ""
   },
   "tools/balance/src/checks/npc.ts": {
-    "mtime": 1794557333.000727,
-    "seen": 1796252620.8483975,
-    "ast_hash": "50a32f688d938eac02e1b5142649a555",
+    "mtime": 1796761673.1174521,
+    "seen": 1796761824.641729,
+    "ast_hash": "7edeeb1d0ffd4dfb5aec282c3fe9bd4b",
     "semantic_hash": ""
   },
   "tools/balance/src/checks/partido.ts": {
@@ -1926,9 +1926,9 @@
     "semantic_hash": "bf488d5aa5849eb64c41f2c076d77b02"
   },
   "tools/load/beta-100.js": {
-    "mtime": 1796403721.1121805,
-    "seen": 1796407867.9925678,
-    "ast_hash": "f9fb7e06b00c2fc963c54eed7d36bb61",
+    "mtime": 1796771512.6362686,
+    "seen": 1796773432.626994,
+    "ast_hash": "69cdaf36c6626649d76bf25a26d433d6",
     "semantic_hash": ""
   },
   "tsconfig.base.json": {
@@ -2046,9 +2046,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796599270.993655,
-    "seen": 1796606273.3816721,
-    "ast_hash": "27c95682831ac46fe542a607de9a4dd3",
+    "mtime": 1796841237.2539196,
+    "seen": 1796841272.2195117,
+    "ast_hash": "6ca1936ec4693bb6d8a5c029773ab224",
     "semantic_hash": ""
   },
   "README.md": {
@@ -2070,9 +2070,9 @@
     "semantic_hash": "5d9adb618448c82498a1711504f10c9e"
   },
   "docs/despliegue.md": {
-    "mtime": 1796333899.4257598,
-    "seen": 1796407868.019674,
-    "ast_hash": "351b021d4f508de544689eb86241f6da",
+    "mtime": 1796766330.9626138,
+    "seen": 1796770318.8053555,
+    "ast_hash": "e011ed82695e1cbba5fdadbd8d17195e",
     "semantic_hash": ""
   },
   "pnpm-workspace.yaml": {
@@ -2550,9 +2550,9 @@
     "semantic_hash": ""
   },
   "packages/ai/tests/errores.test.ts": {
-    "mtime": 1796146116.2954352,
-    "seen": 1796252620.8479953,
-    "ast_hash": "6d79f2c60605cb889bc6c5bb8c2504ed",
+    "mtime": 1796761661.760858,
+    "seen": 1796761824.6094904,
+    "ast_hash": "8ca90f6d50f67996469d6312c27f91b9",
     "semantic_hash": ""
   },
   "packages/domain/src/equipo/nombreEquipo.ts": {
@@ -4974,9 +4974,9 @@
     "semantic_hash": ""
   },
   "specs/008-datos-reales-core/sumario.md": {
-    "mtime": 1796491686.142387,
-    "seen": 1796491864.3681564,
-    "ast_hash": "cfd811f686fa818dd528427afca1703d",
+    "mtime": 1796838737.3857594,
+    "seen": 1796840687.313378,
+    "ast_hash": "54c3f091a60638ad5c72f1ee6d5f9d60",
     "semantic_hash": ""
   },
   "specs/008-datos-reales-core/tasks.md": {
@@ -5154,15 +5154,15 @@
     "semantic_hash": ""
   },
   "apps/server/src/simulacion/funciones.ts": {
-    "mtime": 1793563068.1482122,
-    "seen": 1796252620.8474445,
-    "ast_hash": "7a4c1f6eec799f87d8d0b9cb8c39c4db",
+    "mtime": 1796761661.7598534,
+    "seen": 1796761824.5618706,
+    "ast_hash": "6d65764a47b636aec5a37a2fb617c160",
     "semantic_hash": ""
   },
   "apps/server/src/simulacion/grupo.ts": {
-    "mtime": 1794550769.5417788,
-    "seen": 1796252620.847446,
-    "ast_hash": "f0cacfe790245bc7dbf5f254e7afb2b1",
+    "mtime": 1796773204.6690075,
+    "seen": 1796773432.5354974,
+    "ast_hash": "e1c8a0d0a2107f912d1d29ceb1fe4db6",
     "semantic_hash": ""
   },
   "apps/server/src/simulacion/hilo.ts": {
@@ -5178,9 +5178,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/calculo-fallos.test.ts": {
-    "mtime": 1796409267.4979343,
-    "seen": 1796426766.9072423,
-    "ast_hash": "ab0083f7e5ff5c4a1be61881a1eaa045",
+    "mtime": 1796773231.6564398,
+    "seen": 1796773432.5385468,
+    "ast_hash": "916a3fa62ef4b0993f8a7c77b269ced1",
     "semantic_hash": ""
   },
   "apps/server/tests/unit/calculoEquivalencia.test.ts": {
@@ -5190,9 +5190,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/unit/grupoHilos.test.ts": {
-    "mtime": 1796146115.8812761,
-    "seen": 1796252620.8475955,
-    "ast_hash": "d4ab96d65dbbd2dfe9b3023e210d25ef",
+    "mtime": 1796773243.422445,
+    "seen": 1796773432.5491898,
+    "ast_hash": "6d1e6153561bc3f0e3027d874f58d1a1",
     "semantic_hash": ""
   },
   "specs/009-simulacion-hilos-trabajo/checklists/requirements.md": {
@@ -5322,9 +5322,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/aperturas-grupo.test.ts": {
-    "mtime": 1796364532.5121024,
-    "seen": 1796407867.911535,
-    "ast_hash": "393251a336e559f10597e43d65d93a1a",
+    "mtime": 1796773231.6075985,
+    "seen": 1796773432.5378938,
+    "ast_hash": "335fbe65f759291cc80a7522c97a6fab",
     "semantic_hash": ""
   },
   "specs/010-latencia-apertura-sobres/mediciones/docker-1.md": {
@@ -8526,9 +8526,9 @@
     "semantic_hash": ""
   },
   "tools/balance/src/sondaGolesNPC.ts": {
-    "mtime": 1794557317.6289623,
-    "seen": 1796252620.8484273,
-    "ast_hash": "19231a88506d4941344e37a48276d73d",
+    "mtime": 1796761673.1336915,
+    "seen": 1796761824.643921,
+    "ast_hash": "737c0c7376936150477a584b8d0fa598",
     "semantic_hash": ""
   },
   "tools/sonidos/grabaciones.py": {
@@ -10722,9 +10722,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/api/cache.ts": {
-    "mtime": 1794556996.3687916,
-    "seen": 1796252620.8476248,
-    "ast_hash": "1e076c76e5671abe41fcf1f5a3fbe566",
+    "mtime": 1796836854.4098778,
+    "seen": 1796836935.9961238,
+    "ast_hash": "822eaddf4887252c589fb672e9a888f4",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/IndicadorEnergia.tsx": {
@@ -11154,9 +11154,9 @@
     "semantic_hash": ""
   },
   "specs/016-expansiones-reales/sumario.md": {
-    "mtime": 1796491686.142562,
-    "seen": 1796491864.4816782,
-    "ast_hash": "7f9f2c4fa8d8a2df15b255223cf8ca0e",
+    "mtime": 1796838738.644978,
+    "seen": 1796840687.3264897,
+    "ast_hash": "7918b541e7898fcaf2315ed83323650f",
     "semantic_hash": ""
   },
   "specs/016-expansiones-reales/tasks.md": {
@@ -12714,9 +12714,9 @@
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/verificacion.md": {
-    "mtime": 1796407216.2124686,
-    "seen": 1796407868.0558093,
-    "ast_hash": "cac3e26fd1fafe5132b38688462e1c1f",
+    "mtime": 1796840628.9861114,
+    "seen": 1796840687.3281894,
+    "ast_hash": "72208779a5d9aa6ecbdcb3192312f0a8",
     "semantic_hash": ""
   },
   "specs/018-rework-motor/checklists/requirements.md": {
@@ -12948,9 +12948,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/Admin.tsx": {
-    "mtime": 1796364423.3731515,
-    "seen": 1796407867.9377813,
-    "ast_hash": "e26c55f7e230a908f33a79751c47a696",
+    "mtime": 1796841184.6245222,
+    "seen": 1796841272.1420546,
+    "ast_hash": "2087554f9b59a6ec14e5d8014e467d4e",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/admin.spec.ts": {
@@ -12960,9 +12960,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/unit/sesionPerdida.test.ts": {
-    "mtime": 1795313356.2800326,
-    "seen": 1796252620.8479493,
-    "ast_hash": "c43f665930a41574ebd242f309ea620c",
+    "mtime": 1796836854.4098778,
+    "seen": 1796836936.0299952,
+    "ast_hash": "5767f9ccaa310e72dc395ce392575d41",
     "semantic_hash": ""
   },
   "packages/domain/src/roles/index.ts": {
@@ -13098,9 +13098,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/apuestas.test.ts": {
-    "mtime": 1796596696.9520082,
-    "seen": 1796598435.0709665,
-    "ast_hash": "ab526998b481accf1dcc561335f99464",
+    "mtime": 1796838698.249528,
+    "seen": 1796840687.19537,
+    "ast_hash": "65a6227a156b88c4059f52a9bf1c2b78",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/copias.test.ts": {
@@ -13140,9 +13140,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/ruleta.test.ts": {
-    "mtime": 1796604354.1441693,
-    "seen": 1796606273.286083,
-    "ast_hash": "98edb024d95675c3003ba179175c01d6",
+    "mtime": 1796606887.1669838,
+    "seen": 1796634271.1558003,
+    "ast_hash": "c8cc1c45a2e2b91dcc4b9ce81eea3e43",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/sala-publica.test.ts": {
@@ -13158,9 +13158,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/spec019.test.ts": {
-    "mtime": 1796596728.480751,
-    "seen": 1796598435.081443,
-    "ast_hash": "4d5c93342cb74cbec1afefc11b7dc106",
+    "mtime": 1796840328.8019092,
+    "seen": 1796840687.2062678,
+    "ast_hash": "cddf6a9dcdc51094324a595a3052b52f",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/DesgloseRecompensa.tsx": {
@@ -13398,9 +13398,9 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/tasks.md": {
-    "mtime": 1796606229.4842434,
-    "seen": 1796606273.4162455,
-    "ast_hash": "707d0fee3d0a5724591d2fbe92fe7af4",
+    "mtime": 1796841236.3788614,
+    "seen": 1796841272.2535124,
+    "ast_hash": "9e55ab916454532850fb0900f126cc54",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/viabilidad-apuestas-streaming.md": {
@@ -15405,6 +15405,42 @@
     "mtime": 1796604543.2329998,
     "seen": 1796606273.2961466,
     "ast_hash": "004e4a2f67131bd59d1b78d18ec3ab5f",
+    "semantic_hash": ""
+  },
+  "apps/server/tests/integration/gestor-carga.test.ts": {
+    "mtime": 1796637570.0364885,
+    "seen": 1796639640.3314729,
+    "ast_hash": "10216b5edb1176078e9cb945d25f285d",
+    "semantic_hash": ""
+  },
+  "apps/server/tests/integration/jornada-npc-aparte.test.ts": {
+    "mtime": 1796773231.7013397,
+    "seen": 1796773432.5411906,
+    "ast_hash": "9c89195fb857cc434e0600e38afeece3",
+    "semantic_hash": ""
+  },
+  "specs/019-pre-despliegue-fase-1/carga-independiente.md": {
+    "mtime": 1796795869.1602662,
+    "seen": 1796836936.1416597,
+    "ast_hash": "5f35a0b31827af6d6c7468054f388170",
+    "semantic_hash": ""
+  },
+  "apps/server/tests/integration/torneo-guardado.test.ts": {
+    "mtime": 1796769290.8889267,
+    "seen": 1796770318.7044535,
+    "ast_hash": "2c8a8e7a6711e8b6fc07588a5de4e396",
+    "semantic_hash": ""
+  },
+  "specs/019-pre-despliegue-fase-1/consultas-t139.md": {
+    "mtime": 1796770284.7202444,
+    "seen": 1796770318.8376806,
+    "ast_hash": "6731774eeca06bd04c8365eda45c6861",
+    "semantic_hash": ""
+  },
+  "apps/server/tests/integration/torneo-terminar-reinicio.test.ts": {
+    "mtime": 1796836789.070152,
+    "seen": 1796836935.9891145,
+    "ast_hash": "909c098c4b121aea00e7233257ab49dd",
     "semantic_hash": ""
   }
 }
