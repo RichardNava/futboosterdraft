@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/CartaJugador.tsx": {
-    "mtime": 1796851109.9259112,
-    "seen": 1796852085.780356,
-    "ast_hash": "bebdbc7dba5e8c63ed9656775d27af16",
+    "mtime": 1796922811.8708887,
+    "seen": 1796923061.9230962,
+    "ast_hash": "ca1879d264f55943e3a1e8a6eda0790b",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/DistintivoBaja.tsx": {
@@ -13398,9 +13398,9 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/tasks.md": {
-    "mtime": 1796883075.4747214,
-    "seen": 1796883175.8275783,
-    "ast_hash": "14861dd3240571071bffa66a19155709",
+    "mtime": 1796923010.3563461,
+    "seen": 1796923062.06733,
+    "ast_hash": "c7a8cc25986614e7745a3b5aa7d4fdf3",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/viabilidad-apuestas-streaming.md": {

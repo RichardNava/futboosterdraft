@@ -114,6 +114,11 @@
   background: var(--carta-marco-img) center / 100% 100% no-repeat;
 }
 
+/* Estos marcos tienen el borde superior más grueso y pisaban media, bandera y retrato; más de 3cqi toca el nombre. */
+.carta.completa:is([data-marco-estilo='bauhaus'], [data-marco-estilo='pixel'], [data-marco-estilo='comic'], [data-marco-estilo='hilos'], [data-marco-estilo='papiroflexia'], [data-marco-estilo='plastilina']) .carta-cabecera {
+  translate: 0 3cqi;
+}
+
 /* Carta elegida: luz lima con la silueta del marco (un `outline` es rectangular y asomaba por los chaflanes). */
 .carta.completa.seleccionada {
   filter: drop-shadow(0 0 2px #b7ff2c) drop-shadow(0 0 3px #b7ff2c) drop-shadow(0 0 14px rgb(183 255 44 / 60%));

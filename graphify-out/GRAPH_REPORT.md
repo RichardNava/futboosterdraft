@@ -1,17 +1,17 @@
 # Graph Report - futboosterdraft  (2026-12-10)
 
 ## Corpus Check
-- 1205 files · ~3,518,802 words
+- 1205 files · ~3,518,922 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 24 file(s) not represented in the graph (top: (none) 9, .css 7, .woff2 5)
 
 ## Summary
-- 10837 nodes · 27639 edges · 422 communities (388 shown, 34 thin omitted)
-- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 2748 edges (avg confidence: 0.93)
+- 10837 nodes · 27640 edges · 422 communities (388 shown, 34 thin omitted)
+- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 2749 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `38fee0bc`
+- Built from commit: `adce5437`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2043,7 +2043,7 @@ Nodes (6): EditorEquipacion y Camiseta SVG, Regla de parecido de equipaciones (u
 
 ## Knowledge Gaps
 - **131 isolated node(s):** `@fbd/ai`, `@fbd/domain`, `@fbd/engine`, `@fbd/protocol`, `zod` (+126 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4774 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4773 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **34 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions

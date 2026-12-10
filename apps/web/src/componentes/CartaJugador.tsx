@@ -115,6 +115,7 @@ export function CartaJugador({ jugador, compacta, seleccionada, dorsal, onClick,
       data-virtudes={jugador.virtudes.length}
       data-defectos={jugador.defectos.length}
       data-marco={estiloMarco ? 'propio' : undefined}
+      data-marco-estilo={estiloMarco ? marco?.match(/marco-(.+)-[^-]+\.webp$/)?.[1] : undefined}
       style={estiloMarco}
       title={compacta ? ETIQUETA_NIVEL[jugador.nivel] : undefined}
     >
