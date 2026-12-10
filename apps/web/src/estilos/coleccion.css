@@ -1445,8 +1445,8 @@
   border: 3px solid var(--color-borde-control);
 }
 
-.previsualizacion-dorso .carta-boca-abajo {
-  display: block;
+/* Sin .carta-boca-abajo: su `background: transparent` tapaba la imagen del dorso. */
+.previsualizacion-dorso .apertura-carta-dorso {
   width: 200px;
   aspect-ratio: 2 / 3;
 }

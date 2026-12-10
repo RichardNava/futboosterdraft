@@ -114,9 +114,60 @@
   background: var(--carta-marco-img) center / 100% 100% no-repeat;
 }
 
+/*
+ * Cuánto baja cada pieza para encajar en los marcos. `translate` se suma en los anidados: no mover también el
+ * `.nombre-recortado` de dentro de `.carta-apellidos`, o baja el doble.
+ */
+.carta.completa {
+  --carta-baja-cabecera: 18px;
+  --carta-baja-apellidos: 14px;
+  --carta-baja-nombre-pila: 14px;
+  --carta-baja-posiciones: 14px;
+}
+
+/* Marco básico (el del nivel, sin marco de la tienda): el contenido va algo más arriba. */
+.carta.completa:not([data-marco]) {
+  --carta-baja-cabecera: 14px;
+  --carta-baja-apellidos: 10px;
+  --carta-baja-nombre-pila: 10px;
+  --carta-baja-posiciones: 10px;
+}
+
+/* Colección en tamaño Mediano: la carta completa, más estrecha (desde 170 px); los px pesan más. */
+.coleccion-rejilla.tamano-mediano .carta.completa {
+  --carta-baja-cabecera: 12px;
+  --carta-baja-apellidos: -1px;
+  --carta-baja-nombre-pila: -1px;
+  --carta-baja-posiciones: -1px;
+}
+
+/* Lo mismo con el marco básico. */
+.coleccion-rejilla.tamano-mediano .carta.completa:not([data-marco]) {
+  --carta-baja-cabecera: 9px;
+  --carta-baja-apellidos: -1px;
+  --carta-baja-nombre-pila: -1px;
+  --carta-baja-posiciones: -1px;
+}
+
+.carta.completa .carta-cabecera {
+  translate: 0 var(--carta-baja-cabecera);
+}
+
+.carta.completa .carta-apellidos {
+  translate: 0 var(--carta-baja-apellidos);
+}
+
+.carta.completa .carta-nombre-pila {
+  translate: 0 var(--carta-baja-nombre-pila);
+}
+
+.carta.completa .carta-posiciones {
+  translate: 0 var(--carta-baja-posiciones);
+}
+
 /* Estos marcos tienen el borde superior más grueso y pisaban media, bandera y retrato; más de 3cqi toca el nombre. */
 .carta.completa:is([data-marco-estilo='bauhaus'], [data-marco-estilo='pixel'], [data-marco-estilo='comic'], [data-marco-estilo='hilos'], [data-marco-estilo='papiroflexia'], [data-marco-estilo='plastilina']) .carta-cabecera {
-  translate: 0 3cqi;
+  translate: 0 calc(3cqi + var(--carta-baja-cabecera));
 }
 
 /* Carta elegida: luz lima con la silueta del marco (un `outline` es rectangular y asomaba por los chaflanes). */
@@ -371,6 +422,7 @@ img.carta-fondo-accion {
 .carta-nombre-pila {
   font-size: clamp(0.6rem, 5.5cqi, 0.85rem);
   color: var(--carta-texto-suave);
+  translate: 0 12px;
 }
 
 .carta-apellidos {

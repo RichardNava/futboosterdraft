@@ -139,7 +139,7 @@ export function ArteGrande({ id, tipo, datos }: { id: string; tipo: TipoTienda; 
     return (
       <figure className={`previsualizacion-${tipo}`}>
         {tipo === 'dorso' ? (
-          <DorsoCarta imagen={d.imagen} className="carta-boca-abajo" />
+          <DorsoCarta imagen={d.imagen} />
         ) : (
           d.niveles && (
             <ul className="marco-niveles">

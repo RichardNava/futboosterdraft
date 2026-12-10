@@ -50,6 +50,7 @@ function Selector({ tipo, elegido, onElegir, desactivado = false, etiqueta, carr
               {...propsOpcion(c.id, c.id === actual, carrusel, () => onElegir(c.id === ORIGINAL[tipo] ? null : c.id))}
               aria-label={c.nombre}
               title={c.nombre}
+              data-ayuda={c.nombre}
               disabled={desactivado}
             >
               <Muestra c={c} tipo={tipo} />
@@ -58,7 +59,7 @@ function Selector({ tipo, elegido, onElegir, desactivado = false, etiqueta, carr
         ))}
         {bloqueados.map((c) => (
           <li key={c.id} className="cosmetico-bloqueado">
-            <span className="opcion-cosmetico" title={`${c.nombre}: bloqueado`}>
+            <span className="opcion-cosmetico" data-cosmetico={c.id} data-ayuda={`${c.nombre}: bloqueado`} title={`${c.nombre}: bloqueado`}>
               <Muestra c={c} tipo={tipo} />
               <Icono nombre="candado" etiqueta="Bloqueado" className="candado" />
             </span>

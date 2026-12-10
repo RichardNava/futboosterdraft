@@ -4737,20 +4737,61 @@ html {
   width: 36px;
 }
 
+/* En estrecho, las dos columnas no cuentan y sus secciones siguen el orden de las áreas. */
+.perfil-columna {
+  display: contents;
+}
+
 @media (min-width: 760px) {
+  /* Spec 019: [equipaciones + celebración] | [escudo, sobre, dorso, marco, césped], cada columna con su propio alto
+     para que la celebración quede justo debajo de las equipaciones. */
   .perfil-rejilla {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    /* Spec 019: la celebración debajo de las equipaciones (ronda 5) y el resto de cosméticos a la derecha, debajo del
-       escudo y el sobre (ronda 4). */
-    grid-template-areas:
-      'equipaciones escudo'
-      'equipaciones sobre'
-      'equipaciones dorso'
-      'celebracion marco'
-      'celebracion cesped';
-    grid-template-rows: repeat(4, auto) 1fr;
+    grid-template-areas: none;
     align-items: start;
   }
+
+  .perfil-columna {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-4);
+    min-width: 0;
+  }
+}
+
+/* «Mi perfil»: el cosmético bajo el ratón, en grande (AmpliacionCosmetico). */
+.ampliacion-cosmetico {
+  position: fixed;
+  z-index: 50;
+  transform: translate(-50%, calc(-100% - var(--espacio-2)));
+  padding: var(--espacio-2);
+  border: 1px solid var(--color-borde-control);
+  border-radius: var(--radio);
+  background: var(--color-panel);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 50%);
+  pointer-events: none;
+}
+
+.ampliacion-cosmetico.abajo {
+  transform: translate(-50%, var(--espacio-2));
+}
+
+.ampliacion-cosmetico > * {
+  display: block;
+}
+
+.ampliacion-sobre .sobre-arte {
+  width: 140px;
+  height: auto;
+}
+
+.ampliacion-dorso .apertura-carta-dorso {
+  width: 140px;
+  aspect-ratio: 2 / 3;
+}
+
+.ampliacion-cesped .campo {
+  width: 150px;
 }
 
 .perfil-cabecera {

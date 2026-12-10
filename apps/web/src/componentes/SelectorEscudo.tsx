@@ -97,6 +97,7 @@ export function SelectorEscudo({ elegido, onElegir, invitado = false, desactivad
               {...propsOpcion(c.id, c.id === elegido, carrusel, () => onElegir(c.id))}
               aria-label={c.nombre}
               title={c.nombre}
+              data-ayuda={c.nombre}
               disabled={desactivado}
             >
               <img src={urlEscudo(c.id, 256)} alt="" width={64} height={64} loading="lazy" />
@@ -105,7 +106,7 @@ export function SelectorEscudo({ elegido, onElegir, invitado = false, desactivad
         ))}
         {bloqueados.map((c) => (
           <li key={c.id} className="cosmetico-bloqueado">
-            <span className="opcion-cosmetico" title={`${c.nombre}: bloqueado`}>
+            <span className="opcion-cosmetico" data-cosmetico={c.id} data-ayuda={`${c.nombre}: bloqueado`} title={`${c.nombre}: bloqueado`}>
               <img src={urlEscudo(c.id, 256)} alt={`${c.nombre} (bloqueado)`} width={64} height={64} loading="lazy" />
               <Icono nombre="candado" etiqueta="Bloqueado" className="candado" />
             </span>

@@ -41,6 +41,7 @@ export function SelectorCelebracion({ elegida, onElegir, escudo = null, desactiv
                 type="button"
                 className="secundario"
                 data-cosmetico={c.id}
+                data-ayuda={c.nombre}
                 {...propsOpcion(c.id, c.id === actual, carrusel, () => {
                   if (c.id !== actual) onElegir(c.id);
                 })}

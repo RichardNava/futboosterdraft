@@ -2472,9 +2472,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/Perfil.tsx": {
-    "mtime": 1796561947.906073,
-    "seen": 1796562389.980737,
-    "ast_hash": "c64c15b5a1a7bd213aa7197c267fe510",
+    "mtime": 1796941315.6930673,
+    "seen": 1796941348.62505,
+    "ast_hash": "6e8e2cc9f8454cdc9ba38f485c5c4a30",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/boton-principal.spec.ts": {
@@ -5538,15 +5538,15 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/SelectorEscudo.tsx": {
-    "mtime": 1796561930.0751925,
-    "seen": 1796562389.9728029,
-    "ast_hash": "00c6ceee551c837814861841986b4ac6",
+    "mtime": 1796941289.51206,
+    "seen": 1796941348.6169293,
+    "ast_hash": "76b948e7d1d103442fa90f2d5e7628b1",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/SelectorSobre.tsx": {
-    "mtime": 1796562496.7890081,
-    "seen": 1796563787.728772,
-    "ast_hash": "288b75b55eb7b310b6c47eab96ed3794",
+    "mtime": 1796941289.5140615,
+    "seen": 1796941348.617201,
+    "ast_hash": "eb27c4606a7b8b11a0d4310f51e22963",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/SobreDecorativo.tsx": {
@@ -5556,9 +5556,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/TiendaCosmeticos.tsx": {
-    "mtime": 1796882812.8933115,
-    "seen": 1796883175.7101386,
-    "ast_hash": "a3e41b7aada8cfe17736d68439ea2285",
+    "mtime": 1796941160.0515373,
+    "seen": 1796941348.617749,
+    "ast_hash": "f60a1d2447b7e0c5d297cb8fb9e30226",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/arte/rasgadura.ts": {
@@ -8040,9 +8040,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/SelectorCelebracion.tsx": {
-    "mtime": 1796561930.0760834,
-    "seen": 1796562389.9728003,
-    "ast_hash": "cb15e1e8dd965510fbf80bae487ded1b",
+    "mtime": 1796941241.1774485,
+    "seen": 1796941348.6169267,
+    "ast_hash": "1c7f6a39bf38ad01e550e3f79383561c",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/SelectorModoIncidencias.tsx": {
@@ -13176,9 +13176,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/SelectorCartaCampo.tsx": {
-    "mtime": 1796561930.0751925,
-    "seen": 1796562389.9727974,
-    "ast_hash": "b208b4650f06c8e3751e52d172b91cf5",
+    "mtime": 1796941289.5160613,
+    "seen": 1796941348.6169238,
+    "ast_hash": "18f64d0a9a1adde29c3ac1e1eb0b5bdb",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/TablaCopias.tsx": {
@@ -15449,424 +15449,10 @@
     "ast_hash": "f37137c5e093e141eca471a53d09060b",
     "semantic_hash": ""
   },
-  "jugadores_fondo/jugador_1.png": {
-    "mtime": 1796405140.458117,
-    "seen": 1796938821.0779018,
-    "ast_hash": "d7672b240c02fdc1c5fc77d567bf4650",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_10.png": {
-    "mtime": 1796418090.66481,
-    "seen": 1796938821.0779047,
-    "ast_hash": "d99539ed77c9db54d76aad5747676148",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_11.png": {
-    "mtime": 1796418098.817712,
-    "seen": 1796938821.0779066,
-    "ast_hash": "827aa5a660756cbab247a9d1056b1d9b",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_12.png": {
-    "mtime": 1796418149.999859,
-    "seen": 1796938821.0779083,
-    "ast_hash": "a494cdc3cedf8d60b058a518856879e9",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_13.png": {
-    "mtime": 1796418523.0300708,
-    "seen": 1796938821.0779095,
-    "ast_hash": "49355f2e7ccb86020511fd67fdac7e44",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_14.png": {
-    "mtime": 1796418535.378725,
-    "seen": 1796938821.077911,
-    "ast_hash": "b778b24afa63ad461f2b6fa1fe45bcdd",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_15.png": {
-    "mtime": 1796418546.0898032,
-    "seen": 1796938821.0779126,
-    "ast_hash": "f22d573cd60db3efbce524fa24e7fcce",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_16.png": {
-    "mtime": 1796418563.2549057,
-    "seen": 1796938821.0779145,
-    "ast_hash": "2ec6006b927550cccb15270abc943ede",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_17.png": {
-    "mtime": 1796418575.5557096,
-    "seen": 1796938821.0779161,
-    "ast_hash": "23120c0a7be7f13def9ddd21477eed13",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_18.png": {
-    "mtime": 1796418585.9490173,
-    "seen": 1796938821.0779183,
-    "ast_hash": "0843b6f6b82701ee8e9e26cc5f0a614c",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_19.png": {
-    "mtime": 1796419117.9578152,
-    "seen": 1796938821.0779202,
-    "ast_hash": "e4010d2cdcf52d7813dba017edad3da8",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_1b.png": {
-    "mtime": 1796405612.6457112,
-    "seen": 1796938821.0779223,
-    "ast_hash": "822cb261a6a4c65c2f24649e50d89a5b",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_1c.png": {
-    "mtime": 1796405624.335645,
-    "seen": 1796938821.0779238,
-    "ast_hash": "b7702c1ab79ff1a64cac793182b5c0fd",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_1d.png": {
-    "mtime": 1796405638.3750598,
-    "seen": 1796938821.0779257,
-    "ast_hash": "6c1a9631930d9378f84d3bc9d0b3f0dc",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_1e.png": {
-    "mtime": 1796405655.4953034,
-    "seen": 1796938821.0779269,
-    "ast_hash": "62ca165d0a1f1536e08fd30821b1aed2",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_2.png": {
-    "mtime": 1796405200.0530224,
-    "seen": 1796938821.0779285,
-    "ast_hash": "f5b101f903fd13e82b9923019c0e0f13",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_20.png": {
-    "mtime": 1796419131.3983684,
-    "seen": 1796938821.0779297,
-    "ast_hash": "e98dde964d764d39b43752fb9dd268cf",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_21.png": {
-    "mtime": 1796419147.536661,
-    "seen": 1796938821.0779312,
-    "ast_hash": "3c79424922767f7bbd83759aa09615ef",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_22.png": {
-    "mtime": 1796419160.236012,
-    "seen": 1796938821.0779333,
-    "ast_hash": "08e173ffd5d8ac83cd967bb1c2f1b8d2",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_23.png": {
-    "mtime": 1796419374.8517838,
-    "seen": 1796938821.0779352,
-    "ast_hash": "0e47df3638b724098ef6c66af9de3006",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_24.png": {
-    "mtime": 1796419202.5066228,
-    "seen": 1796938821.077937,
-    "ast_hash": "f93594f63df5d151d637636af461b46e",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_25.png": {
-    "mtime": 1796419393.257204,
-    "seen": 1796938821.0779393,
-    "ast_hash": "75a5d0555630ff8f710afe754fcd62d0",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_26.png": {
-    "mtime": 1796419403.0937898,
-    "seen": 1796938821.0779412,
-    "ast_hash": "381bde27329e59c9a86772f79d4aa23a",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_27.png": {
-    "mtime": 1796419413.6646495,
-    "seen": 1796938821.0779433,
-    "ast_hash": "b703a7c4a7b0d7ff789f7cfbd5c55348",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_28.png": {
-    "mtime": 1796419424.9896011,
-    "seen": 1796938821.0779452,
-    "ast_hash": "46035b03817c4cef7cff894d5fbbc07f",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_29.png": {
-    "mtime": 1796419436.5917194,
-    "seen": 1796938821.077947,
-    "ast_hash": "aaef26e16b6f84579dc96e273bdb9b70",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_3.png": {
-    "mtime": 1796405157.7537234,
-    "seen": 1796938821.0779483,
-    "ast_hash": "6475c307d41f7fc8662f2b0372d8fffd",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_30.png": {
-    "mtime": 1796419451.1164827,
-    "seen": 1796938821.07795,
-    "ast_hash": "3ab3a6416faec97dfad1aba5c542d974",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_31.png": {
-    "mtime": 1796420221.3002844,
-    "seen": 1796938821.0779514,
-    "ast_hash": "0a2260db65bc99a5eb221659bd06da69",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_32.png": {
-    "mtime": 1796420231.0491042,
-    "seen": 1796938821.077953,
-    "ast_hash": "5ac38de0f347648c9dcae8a89e69ef83",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_33.png": {
-    "mtime": 1796420243.1533632,
-    "seen": 1796938821.0779543,
-    "ast_hash": "c47e325d5bf6ca63ec70e4a20fb1c164",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_33b.png": {
-    "mtime": 1796420497.085591,
-    "seen": 1796938821.0779562,
-    "ast_hash": "bfc5da93caa60a14178b66c1c422a7c4",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_34.png": {
-    "mtime": 1796420253.6051989,
-    "seen": 1796938821.077958,
-    "ast_hash": "00514a8b690a8d3f223061d0830c27fe",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_35.png": {
-    "mtime": 1796420262.858944,
-    "seen": 1796938821.0779598,
-    "ast_hash": "b10ae2d78814a709a95acbad47489d35",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_36.png": {
-    "mtime": 1796420275.5604415,
-    "seen": 1796938821.0779612,
-    "ast_hash": "2ce31b53cc51dea9a4de5eb46d00fa7f",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_37.png": {
-    "mtime": 1796420684.5784607,
-    "seen": 1796938821.0779634,
-    "ast_hash": "f7ec4dc2b614f01fcda1113b7c875b72",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_37b.png": {
-    "mtime": 1796421015.1761427,
-    "seen": 1796938821.077965,
-    "ast_hash": "dd28576fcd235afe66b978b9d510dc5a",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_37c.png": {
-    "mtime": 1796421527.5358698,
-    "seen": 1796938821.0779667,
-    "ast_hash": "92c08b4c968419968c0a9d1e500510c6",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_38.png": {
-    "mtime": 1796420699.60946,
-    "seen": 1796938821.0779686,
-    "ast_hash": "51c5a1778e937e95c56506b3fb2e58b3",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_38b.png": {
-    "mtime": 1796421539.570158,
-    "seen": 1796938821.0779705,
-    "ast_hash": "0bf80fc1192b2d1ae277ec7d199fcdbb",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_39.png": {
-    "mtime": 1796420714.8646634,
-    "seen": 1796938821.0779722,
-    "ast_hash": "0bdbdf6d7aa63d2b31f7735c63a7e342",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_39b.png": {
-    "mtime": 1796421030.9316976,
-    "seen": 1796938821.0779738,
-    "ast_hash": "32d988eb8379713d233840d4b6ea2f63",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_39c.png": {
-    "mtime": 1796421555.1824925,
-    "seen": 1796938821.0779755,
-    "ast_hash": "6221df0f09d4a31ad8ab2c40655d7a53",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_4.png": {
-    "mtime": 1796405183.6426105,
-    "seen": 1796938821.0779777,
-    "ast_hash": "0d0bd0476de2755f08aa4b3403cad3de",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_40.png": {
-    "mtime": 1796421570.7487996,
-    "seen": 1796938821.0779793,
-    "ast_hash": "4f0ae7d529afad3e69d111adc96ff209",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_41.png": {
-    "mtime": 1796420743.3818426,
-    "seen": 1796938821.0779812,
-    "ast_hash": "e0901d237655c1d14c1fa412c3e3f154",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_41b.png": {
-    "mtime": 1796421583.724898,
-    "seen": 1796938821.0779827,
-    "ast_hash": "a0cbec4f6e33fa8d1ffb639b1e5a9c09",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_42.png": {
-    "mtime": 1796420786.1128688,
-    "seen": 1796938821.0779848,
-    "ast_hash": "4130450fd1b4011a611e1b125429e2e5",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_42b.png": {
-    "mtime": 1796421596.881107,
-    "seen": 1796938821.0779865,
-    "ast_hash": "4a1794c7592c30c53cea90624d81a97d",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_43.png": {
-    "mtime": 1796422040.929022,
-    "seen": 1796938821.0779886,
-    "ast_hash": "b94bb3296db2fed192bacf8eb37953a7",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_43b.png": {
-    "mtime": 1796422028.6238492,
-    "seen": 1796938821.0779898,
-    "ast_hash": "59551b83263cf8e2af29e16f8745b5c6",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_43c.png": {
-    "mtime": 1796422054.8220205,
-    "seen": 1796938821.077992,
-    "ast_hash": "e098902943a14f9fd33f8639ada8d59e",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_44.png": {
-    "mtime": 1796422065.0422802,
-    "seen": 1796938821.0779943,
-    "ast_hash": "e86951f333252cbe4f7a83ca0b63e56d",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_45.png": {
-    "mtime": 1796422074.41495,
-    "seen": 1796938821.0779963,
-    "ast_hash": "e269bbb572bb371fb29ca68e18b94f0f",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_46.png": {
-    "mtime": 1796422084.3269374,
-    "seen": 1796938821.0779977,
-    "ast_hash": "fd32328740041141d3516556a39079fc",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_47.png": {
-    "mtime": 1796422095.3810287,
-    "seen": 1796938821.077999,
-    "ast_hash": "8274e00c5f11ea5bbdbf8b42eb42336d",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_48.png": {
-    "mtime": 1796422109.8851504,
-    "seen": 1796938821.0780003,
-    "ast_hash": "ed14af9d96d4b8f11a70442be0c56bd2",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_49.png": {
-    "mtime": 1796422506.1565292,
-    "seen": 1796938821.078002,
-    "ast_hash": "7e0e0ff82293fd08c50ce07aeed2cb5b",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_5.png": {
-    "mtime": 1796405213.0008543,
-    "seen": 1796938821.0780036,
-    "ast_hash": "1ddb3a9939a52cc7027d146105c32f9d",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_50.png": {
-    "mtime": 1796422522.1767316,
-    "seen": 1796938821.0780053,
-    "ast_hash": "5e8826faadab91a484aab73fd783e4ad",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_51.png": {
-    "mtime": 1796422537.090686,
-    "seen": 1796938821.0780067,
-    "ast_hash": "df71ccc5ce22d3869bf62d97f95fd0b8",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_52.png": {
-    "mtime": 1796422547.3411016,
-    "seen": 1796938821.0780087,
-    "ast_hash": "67427f733e9c933f90cd71c2670bbd96",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_53.png": {
-    "mtime": 1796422565.0359194,
-    "seen": 1796938821.07801,
-    "ast_hash": "3733dd2c8b1205d17fbcd7b09a918105",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_53b.png": {
-    "mtime": 1796422769.006733,
-    "seen": 1796938821.078012,
-    "ast_hash": "f97d51735e4e2ccb8a0267543b7f18f3",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_54.png": {
-    "mtime": 1796422577.8378184,
-    "seen": 1796938821.0780137,
-    "ast_hash": "aca12c9bafc529a1637a2b6ecdea996b",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_6.png": {
-    "mtime": 1796405170.717517,
-    "seen": 1796938821.078015,
-    "ast_hash": "ed4bbe13ec1abcccadbca5f4d0e4ed28",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_7.png": {
-    "mtime": 1796405574.835251,
-    "seen": 1796938821.0780168,
-    "ast_hash": "1819676c2bf0b6ba2164a71a41bb792e",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_7b.png": {
-    "mtime": 1796417451.589352,
-    "seen": 1796938821.0780187,
-    "ast_hash": "f118c4b3aeecf4818313c5535c74293a",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_8.png": {
-    "mtime": 1796417468.8389845,
-    "seen": 1796938821.07802,
-    "ast_hash": "f645917c6660244ccd04ad4de0c2814f",
-    "semantic_hash": ""
-  },
-  "jugadores_fondo/jugador_9.png": {
-    "mtime": 1796418076.4934795,
-    "seen": 1796938821.078022,
-    "ast_hash": "90fd506bd2a7e75194be17fe0a8e730b",
+  "apps/web/src/componentes/AmpliacionCosmetico.tsx": {
+    "mtime": 1796941274.28477,
+    "seen": 1796941348.6103852,
+    "ast_hash": "da0354fd25469b2f3aa9f769e6050019",
     "semantic_hash": ""
   }
 }
