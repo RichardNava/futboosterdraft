@@ -415,6 +415,8 @@ sostenida de los hilos (98 %) y la espera de «Siguiente jornada».
     (octava medida).
   - Repetir la medida con servidor, base de datos y k6 en máquinas separadas para los umbrales de latencia, con T036
     de la spec 009.
+  - **Decisión de Richard (2026-12-11):** la 019 se cierra con esos dos umbrales sin cumplir en un solo equipo; pasan
+    a la spec 020 y a la medida con máquinas separadas (spec.md, Clarifications, sesión 2026-12-11).
 - **Posibles mejoras (decisión de Richard):**
   - Abaratar el cálculo de los partidos NPC contra NPC: el partido (55 % del cálculo) y sus dos alineaciones (26 %).
     Es la spec 020.

@@ -59,6 +59,26 @@ sustituyen por las imágenes definitivas antes de cerrar la spec."
 - Q (tareas): ¿Se activa la identidad alternativa para probarla? → A: Solo en las pruebas y volviendo a «real» al
   acabar; con «real», ningún nombre, retrato ni fondo alternativo se ve en ninguna parte (FR-105).
 
+### Session 2026-12-11
+
+- Q (cierre, T059): Tras T141, la p95 de `jornada_npc_ms` sigue fallando en un solo equipo (12,9 s frente a < 10 s).
+  ¿Se cierra la 019 aceptándolo? → A: Sí. El umbral queda sin cumplir en la 019 y pasa a la spec 020 (abaratar los
+  partidos NPC contra NPC) y a la medida con máquinas separadas (009/T036), como `entrega_sobre_ms` (FR-046).
+- Q (cierre, volumen de escritura): Cada partido guarda unos 10 kB: alineaciones (`entrada`, 6,3 kB), crónica
+  (`eventos`, 2,5 kB), estadísticas y marcador (0,8 kB) y decisiones (0,5 kB). Hoy no se borran nunca (3 GB de los
+  3,9 GB de la base local). ¿Qué se conserva? → A: La repetición y la crónica de cada partido (`entrada`, `eventos` y
+  `decisiones`) se guardan solo **72 h** desde que termina la partida; después quedan el marcador y las estadísticas.
+  No es trabajo de la 019: entra en los plazos de conservación de INI-10. Si la base de datos frena, se ve en la
+  medida con máquinas separadas (009/T036).
+- Q (cierre): PostgreSQL usa 128 MB de memoria para sus tablas (`shared_buffers` por defecto), con una base de
+  3,9 GB. ¿Cuándo se ajusta? → A: En la prueba con máquinas separadas (009/T036): una cuarta parte de la RAM de la
+  máquina de la base de datos, y el mismo criterio en producción ([docs/despliegue.md](../../docs/despliegue.md)). En
+  este equipo no se toca.
+- Q (cierre): ¿Qué base de datos se usa en la prueba con máquinas separadas, si la local acumula unos 10.700 usuarios
+  de carga y miles de partidas abandonadas o a medias? → A: Una base nueva desde cero en la máquina de la base de
+  datos (migraciones y `pnpm seed`); la base local de desarrollo no se toca. Las máquinas: servidor de 4 a 8
+  núcleos, base de datos y k6 aparte, por cable ([tools/load/README.md](../../tools/load/README.md)).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Hostear un torneo buscando jugadores (Priority: P1)
@@ -397,7 +417,10 @@ humano termina con su propio campeón.
 - **FR-045**: Al terminar la partida independiente, cada humano DEBE ver una tabla con cómo le fue a cada uno en su
   copia (p. ej. «Ana: campeona · Luis: semifinales»), sin poder ver los partidos de las copias ajenas. Hasta que todas
   terminan, la tabla muestra «en juego» para las que siguen abiertas.
-- **FR-046**: El coste de simular una copia por humano DEBE medirse en el plan frente a la carga de INI-07.
+- **FR-046**: El coste de simular una copia por humano DEBE medirse en el plan frente a la carga de INI-07. La spec
+  se cierra aunque, en un solo equipo, no cumplan la p95 de `jornada_npc_ms` ni la de `entrega_sobre_ms`: las dos se
+  comprueban en la spec 020 y con máquinas separadas (009/T036). Todos los demás umbrales de `tools/load/README.md`
+  sí deben cumplirse ([carga-independiente.md](carga-independiente.md)).
 - **FR-047**: Esta spec NO añade partidos en directo entre dos humanos conectados: en la compartida se mantiene la
   resolución automática de 002/FR-030.
 

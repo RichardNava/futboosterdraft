@@ -359,7 +359,9 @@ la CPU ya no se satura (~81 %) y la espera pasa a la base de datos ([informe](sp
   - publicar los textos legales de [docs/legal/](docs/legal/README.md) tras su revisión legal, y volver a pedir la
     aceptación de los términos;
   - elegir los proveedores y añadirlos a la política de privacidad;
-  - fijar los plazos de conservación y borrar los datos al cumplirse;
+  - fijar los plazos de conservación y borrar los datos al cumplirse. Ya decidido (2026-12-11, 019): de cada
+    partido, la repetición y la crónica (`entrada`, `eventos` y `decisiones`, unos 9 kB) se borran 72 h después de
+    que termine la partida, y quedan el marcador y las estadísticas;
   - decidir si hace falta CAPTCHA;
   - redirigir HTTP a HTTPS con un 301 y dar de alta la propiedad en Search Console;
   - cifrar el disco y las copias;

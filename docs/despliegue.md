@@ -151,6 +151,13 @@ ve Node (`os.availableParallelism()`) menos uno. Al arrancar lo registra en el l
   semilla).
 - `HILOS_SIMULACION=0` vuelve al cálculo en el hilo principal sin cambiar ningún resultado.
 
+### Memoria de PostgreSQL
+
+En la máquina de la base de datos, `shared_buffers` debe ser una cuarta parte de su RAM (p. ej. `4GB` con 16 GB). El
+valor por defecto, 128 MB, es el de desarrollo. Con la imagen `postgres:16` se pasa al arrancar:
+`postgres -c shared_buffers=4GB`. Se aplica también en la prueba de carga con máquinas separadas (009/T036;
+decisión de la 019, 2026-12-11).
+
 ### Proxy inverso
 
 El proxy debe dejar pasar la mejora de conexión a WebSocket en `/ws`. Además, conviene que el tiempo de inactividad sea de al menos 60 s, porque el cliente envía un `ping` cada 25 s. Por ejemplo, en nginx:
