@@ -3543,6 +3543,83 @@ html {
   }
 }
 
+/*
+ * Spec 019, ronda 7: en Plantillas, el cartel es una franja (en torno a un cuarto del alto): jornada, rival y plazo en
+ * una línea y el selector de modo en dos losetas pequeñas, solo con icono y nombre.
+ */
+.partido-cartel.compacta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2) var(--espacio-4);
+  margin-bottom: var(--espacio-3);
+  padding: var(--espacio-2) var(--espacio-4);
+}
+
+.partido-cartel.compacta .partido-cartel-info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--espacio-3);
+  min-width: 0;
+}
+
+.partido-cartel.compacta .partido-cartel-rival {
+  font-size: var(--texto-subtitulo);
+  line-height: 1.2;
+}
+
+.partido-cartel.compacta .partido-cartel-contra {
+  display: inline;
+  font-size: 0.75em;
+}
+
+.partido-cartel.compacta .partido-cartel-info .nota:empty {
+  display: none;
+}
+
+.partido-cartel.compacta .selector-modo {
+  flex: 0 1 auto;
+  grid-template-columns: repeat(2, auto);
+  gap: var(--espacio-2);
+}
+
+.partido-cartel.compacta .selector-modo legend,
+.partido-cartel.compacta .selector-modo-texto .nota {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.partido-cartel.compacta .selector-modo label {
+  gap: var(--espacio-2);
+  padding: var(--espacio-1) var(--espacio-3);
+}
+
+.partido-cartel.compacta .selector-modo input {
+  top: 50%;
+  right: var(--espacio-2);
+  translate: 0 -50%;
+}
+
+.partido-cartel.compacta .selector-modo-icono {
+  grid-row: auto;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+}
+
+.partido-cartel.compacta .selector-modo-texto {
+  padding-right: var(--espacio-5);
+}
+
+.partido-cartel.compacta .selector-modo-texto strong {
+  font-size: var(--texto-cuerpo);
+}
+
 /* ---------- Mis partidas ---------- */
 
 .lista-partidas {

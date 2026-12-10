@@ -96,12 +96,17 @@ export function usePreparacionPartido(partidaId: string): EstadoPreparacion | nu
 }
 
 /** Cartel del próximo partido (spec 004, FR-045): rival en cartel, plazo y selector de modo (el botón va en la barra principal). */
-export function TarjetaPreparacion({ preparacion }: { preparacion: EstadoPreparacion }) {
+/** `compacta` (spec 019, ronda 7): una franja con jornada, rival y plazo, y el selector de modo reducido (Plantillas). */
+export function TarjetaPreparacion({ preparacion, compacta = false }: { preparacion: EstadoPreparacion; compacta?: boolean }) {
   const { prep, contraHumano, duelos, restante, modalidad, setModalidad } = preparacion;
   const horas = Math.floor((restante ?? 0) / 3600);
   const minutos = Math.floor(((restante ?? 0) % 3600) / 60);
   return (
-    <section className="partido-cartel tarjeta-preparacion" role="status" aria-label="Próximo partido">
+    <section
+      className={compacta ? 'partido-cartel tarjeta-preparacion compacta' : 'partido-cartel tarjeta-preparacion'}
+      role="status"
+      aria-label="Próximo partido"
+    >
       <div className="partido-cartel-info">
         <p className="partido-cartel-jornada">
           {prep.jornada !== null ? `Jornada ${prep.jornada}: próximo partido` : 'Próximo partido'}
@@ -111,7 +116,9 @@ export function TarjetaPreparacion({ preparacion }: { preparacion: EstadoPrepara
         </h2>
         <p className="nota">
           {prep.venceEn && restante !== null && `Tienes ${horas} h ${minutos} min para jugarlo. `}
-          {duelos
+          {compacta
+            ? null
+            : duelos
             ? 'Cada jugador de tu once se enfrenta al rival de su misma casilla. Desde el torneo confirmas el once y ves los duelos.'
             : contraHumano
               ? 'Se jugará con la alineación que tengas guardada al abrirlo.'

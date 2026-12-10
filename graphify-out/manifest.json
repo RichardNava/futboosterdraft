@@ -738,9 +738,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/AvisoPartido.tsx": {
-    "mtime": 1796604492.2034416,
-    "seen": 1796606273.2939856,
-    "ast_hash": "e0bab3e95ae8d54652a081c9c4d16406",
+    "mtime": 1796856032.8668854,
+    "seen": 1796856163.031574,
+    "ast_hash": "383de49b111f53933f47a98d74d9f5ef",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/BandejaAvisos.tsx": {
@@ -888,9 +888,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/Plantillas.tsx": {
-    "mtime": 1794532922.4128108,
-    "seen": 1796252620.8478162,
-    "ast_hash": "b5eee8d5d7d641208054e73a481a509c",
+    "mtime": 1796856032.8668854,
+    "seen": 1796856163.0480816,
+    "ast_hash": "74e58022ee15b3fcc94c81a0f1d6db6a",
     "semantic_hash": ""
   },
   "apps/web/src/pantallas/PruebasCartas.tsx": {
@@ -1008,9 +1008,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/torneo-asincrono.spec.ts": {
-    "mtime": 1796364533.5334475,
-    "seen": 1796407867.9436786,
-    "ast_hash": "f742c609b46a90b98e5da6f6a4190e6b",
+    "mtime": 1796857899.8724642,
+    "seen": 1796860011.6876993,
+    "ast_hash": "6ef3a39dacb9d30b1605c5dd7eabab42",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/torneo.spec.ts": {
@@ -3492,9 +3492,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/economia/servicio.ts": {
-    "mtime": 1796596463.4148061,
-    "seen": 1796598435.0620553,
-    "ast_hash": "ea3deb74b71ff43fcf0bfc04be8471ae",
+    "mtime": 1796855980.2998347,
+    "seen": 1796856162.9976604,
+    "ast_hash": "d709caa4d51e41e9d9ae6585858259d5",
     "semantic_hash": ""
   },
   "apps/server/src/http/coleccion.ts": {
@@ -5556,9 +5556,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/TiendaCosmeticos.tsx": {
-    "mtime": 1796604580.8254118,
-    "seen": 1796606273.3011212,
-    "ast_hash": "3f13ee4d99a697043ddad9666eccb66b",
+    "mtime": 1796855991.690669,
+    "seen": 1796856163.0397599,
+    "ast_hash": "96d5fb432048f8df008ad0b3d58226ef",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/arte/rasgadura.ts": {
@@ -5634,9 +5634,9 @@
     "semantic_hash": ""
   },
   "packages/domain/src/cosmeticos/tipos.ts": {
-    "mtime": 1796596410.372621,
-    "seen": 1796598435.1223834,
-    "ast_hash": "cb1cc5746a652b4bde75c2ffa7a21fd1",
+    "mtime": 1796855980.2988353,
+    "seen": 1796856163.0718505,
+    "ast_hash": "2858f1c494e020e2dde8b14e36fd6007",
     "semantic_hash": ""
   },
   "packages/domain/tests/catalogo/identidad.test.ts": {
@@ -12714,9 +12714,9 @@
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/verificacion.md": {
-    "mtime": 1796840628.9861114,
-    "seen": 1796840687.3281894,
-    "ast_hash": "72208779a5d9aa6ecbdcb3192312f0a8",
+    "mtime": 1796859967.1100595,
+    "seen": 1796860011.78515,
+    "ast_hash": "85716dfd72944ef6122ef25df7b77cef",
     "semantic_hash": ""
   },
   "specs/018-rework-motor/checklists/requirements.md": {
@@ -13158,9 +13158,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/seguridad/spec019.test.ts": {
-    "mtime": 1796840328.8019092,
-    "seen": 1796840687.2062678,
-    "ast_hash": "cddf6a9dcdc51094324a595a3052b52f",
+    "mtime": 1796855999.6175754,
+    "seen": 1796856163.0259771,
+    "ast_hash": "0ce9b5fa7a114e95ebb4586d12d6a2d8",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/DesgloseRecompensa.tsx": {
@@ -13356,9 +13356,9 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/contracts/ws.md": {
-    "mtime": 1796344697.3204215,
-    "seen": 1796407868.0576563,
-    "ast_hash": "59af55d05d50e49d6b759f2554c0b1b0",
+    "mtime": 1796852097.7599394,
+    "seen": 1796856163.1636865,
+    "ast_hash": "0e44d402010ff051178260bd70d6b00d",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/data-model.md": {
@@ -13398,9 +13398,9 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/tasks.md": {
-    "mtime": 1796852049.5687397,
-    "seen": 1796852085.901337,
-    "ast_hash": "56d67f81250501c59e2f10305a5abac6",
+    "mtime": 1796859977.534326,
+    "seen": 1796860011.7882812,
+    "ast_hash": "a9347c470f32fa8622fbd1bfcc5f7bd0",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/viabilidad-apuestas-streaming.md": {

@@ -57,8 +57,20 @@ test('dos humanos ven el mismo partido cada uno cuando quiere, sin revelarse el 
     t.jornadas.flatMap((j) => j.partidos.map((p) => ({ jornada: j.numero, ...p }))).find((p) => humanos.has(p.local?.id ?? '') && humanos.has(p.visitante?.id ?? ''))!;
   let t = await torneo(a);
   const cruce = entreHumanos(t);
-  // Las jornadas anteriores se cierran al vencer su plazo.
+  // Las jornadas anteriores se cierran al vencer su plazo. Antes, cada humano abre su partido contra un NPC: con dos
+  // plazos seguidos sin abrirlo, su equipo pasaría a la IA (spec 019, FR-041) y el cruce ya no sería entre humanos.
+  const abrirContraNPC = async () => {
+    const abierta = t.jornadas.find((j) => j.numero === t.jornadaActual);
+    for (const p of abierta?.partidos ?? []) {
+      const conHumano = humanos.has(p.local?.id ?? '') || humanos.has(p.visitante?.id ?? '');
+      const entreEllos = humanos.has(p.local?.id ?? '') && humanos.has(p.visitante?.id ?? '');
+      if (p.estado !== 'programado' || !p.partidoId || !conHumano || entreEllos) continue;
+      // Quien no lo juega recibe un 404 y no cambia nada.
+      for (const pagina of [a, b]) await pagina.request.post(`/api/partidos/${p.partidoId}/abrir`, { data: { modalidad: 'rapida' } });
+    }
+  };
   for (let i = 0; i < 10 && t.jornadaActual !== cruce.jornada; i++) {
+    await abrirContraNPC();
     await avanzarReloj(a.request, 24 * HORA + 1000);
     await a.waitForTimeout(400);
     t = await torneo(a);

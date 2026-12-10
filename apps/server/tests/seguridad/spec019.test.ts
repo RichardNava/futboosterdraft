@@ -100,7 +100,7 @@ describe('spec 019: salas, apuestas, recompensas, Ruleta y copias', () => {
     expect(movs).toEqual([{ motivo: 'bote', n: 1 }, { motivo: 'recompensa_torneo', n: 1 }]);
   });
 
-  it('SEG-000: crear una Ruleta sin el modo, apostar sin pase o pagar un dorso con fragmentos (ronda 4)', async () => {
+  it('SEG-000: crear una Ruleta sin el modo o apostar sin pase (ronda 4); el dorso con fragmentos cobra su precio (ronda 7)', async () => {
     const a = await crearRegistrado(s.url);
     await peticion(s.url, '/api/coleccion', { cookie: a.cookie });
     await fijarSaldo(bd.db, a.id, 5000);
@@ -113,9 +113,12 @@ describe('spec 019: salas, apuestas, recompensas, Ruleta y copias', () => {
     const catalogo = (await peticion(s.url, '/api/cosmeticos', { cookie: a.cookie })).cuerpo as { cosmeticos: { id: string; tipo: string; gratuito: boolean }[] };
     const dorso = catalogo.cosmeticos.find((c) => c.tipo === 'dorso' && !c.gratuito);
     if (dorso) {
+      // Ronda 7: los dorsos también se pagan con fragmentos; se cobra su precio y una segunda compra no cobra.
       const r = await peticion(s.url, `/api/tienda/cosmeticos/${dorso.id}/comprar`, { cookie: a.cookie, cuerpo: { idCompra: randomUUID(), moneda: 'fragmentos' } });
-      expect(r.estado).toBe(422);
-      expect(r.cuerpo.error.codigo).toBe('MONEDA_NO_ADMITIDA');
+      expect(r.estado).toBe(200);
+      expect(r.cuerpo.saldo).toBe(5000 - (dorso as { precioFragmentos?: number }).precioFragmentos!);
+      const repetida = await peticion(s.url, `/api/tienda/cosmeticos/${dorso.id}/comprar`, { cookie: a.cookie, cuerpo: { idCompra: randomUUID(), moneda: 'fragmentos' } });
+      expect(repetida.cuerpo.error.codigo).toBe('COSMETICO_POSEIDO');
     }
     // Comprado el modo, la Ruleta se crea; una segunda compra no cobra.
     const idCompra = randomUUID();

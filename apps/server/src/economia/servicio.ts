@@ -29,7 +29,6 @@ import {
   type ParticipanteRecompensa,
   esModoDePago,
   MODOS_DE_PAGO,
-  TIPOS_SOLO_EUROS,
   type ModoDePago,
 } from '@fbd/domain';
 import type {
@@ -537,8 +536,6 @@ export class ServicioEconomia {
     const c = this.cosmeticos.cosmetico(cosmeticoId);
     if (!c || !c.activo) throw errores.noEncontrado('PRODUCTO_NO_ENCONTRADO', `No existe el cosmético ${cosmeticoId}`);
     if (c.gratuito) throw errores.regla('COSMETICO_GRATUITO', 'Este cosmético es gratuito: ya lo tienes');
-    // Spec 019, ronda 4: los dorsos solo se venden en euros.
-    if (moneda === 'fragmentos' && TIPOS_SOLO_EUROS.has(c.tipo)) throw errores.regla('MONEDA_NO_ADMITIDA', 'Los dorsos solo se compran con euros');
     const importe = moneda === 'eur' ? c.precioCentimos! : c.precioFragmentos!;
     const r = await this.comprar(usuarioId, idCompra, { tipo: 'cosmetico', id: c.id, moneda, importe }, async (tx) => {
       if ((await this.cosmeticos.poseidos(usuarioId, tx)).has(c.id)) throw errores.conflicto('COSMETICO_POSEIDO', 'Ya tienes este cosmético');
