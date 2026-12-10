@@ -56,6 +56,7 @@ interface PackJson {
   tipo: Tipo | TipoNuevo;
   nombre: string;
   precio_centimos: number;
+  precio_fragmentos: number;
   cosmeticos: string[];
 }
 interface CatalogoJson {
@@ -64,9 +65,10 @@ interface CatalogoJson {
   packs: PackJson[];
 }
 
-const PRECIOS: Record<Tipo, { centimos: number; fragmentos: number; pack: number }> = {
-  escudo: { centimos: 25, fragmentos: 250, pack: 99 },
-  sobre: { centimos: 50, fragmentos: 250, pack: 199 },
+/** Spec 019, ronda 8: los packs también se pagan con fragmentos (los 5 sueltos con un 20 % menos, como en euros). */
+const PRECIOS: Record<Tipo, { centimos: number; fragmentos: number; pack: number; packFragmentos: number }> = {
+  escudo: { centimos: 25, fragmentos: 250, pack: 99, packFragmentos: 1000 },
+  sobre: { centimos: 50, fragmentos: 250, pack: 199, packFragmentos: 1000 },
 };
 
 /** Texto en minúsculas, sin tildes y con guiones, para nombres de fichero. */
@@ -341,7 +343,7 @@ async function importarDorsos(dir: string, catalogo: CatalogoJson): Promise<numb
       n++;
     }
     if (ids.length !== 5) throw new Error(`El pack «${pack.nombre}» tiene ${ids.length} dorsos; un pack lleva 5`);
-    const fila: PackJson = { id: `pack-dorsos-${pack.n}`, tipo: 'dorso', nombre: pack.nombre, precio_centimos: PRECIOS.sobre.pack, cosmeticos: ids };
+    const fila: PackJson = { id: `pack-dorsos-${pack.n}`, tipo: 'dorso', nombre: pack.nombre, precio_centimos: PRECIOS.sobre.pack, precio_fragmentos: PRECIOS.sobre.packFragmentos, cosmeticos: ids };
     const i = catalogo.packs.findIndex((p) => p.id === fila.id);
     if (i >= 0) catalogo.packs[i] = fila;
     else catalogo.packs.push(fila);
@@ -480,6 +482,7 @@ async function mainEscudosYSobres(): Promise<void> {
           tipo,
           nombre: `Pack de ${tipo}s ${n}`,
           precio_centimos: PRECIOS[tipo].pack,
+          precio_fragmentos: PRECIOS[tipo].packFragmentos,
           cosmeticos: dePago.slice(i, i + 5).map((c) => c.id),
         });
       }

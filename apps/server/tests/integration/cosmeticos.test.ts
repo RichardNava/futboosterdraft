@@ -30,8 +30,8 @@ describe('cosméticos (spec 011, US3)', () => {
   const catalogo = (u?: UsuarioPrueba) => peticion(srv.url, '/api/cosmeticos', u ? { cookie: u.cookie } : {});
   const comprar = (u: UsuarioPrueba, id: string, moneda: 'eur' | 'fragmentos', idCompra: string = randomUUID()) =>
     peticion(srv.url, `/api/tienda/cosmeticos/${id}/comprar`, { cookie: u.cookie, cuerpo: { idCompra, moneda } });
-  const comprarPack = (u: UsuarioPrueba, id: string, idCompra: string = randomUUID()) =>
-    peticion(srv.url, `/api/tienda/packs/${id}/comprar`, { cookie: u.cookie, cuerpo: { idCompra } });
+  const comprarPack = (u: UsuarioPrueba, id: string, idCompra: string = randomUUID(), moneda?: 'eur' | 'fragmentos') =>
+    peticion(srv.url, `/api/tienda/packs/${id}/comprar`, { cookie: u.cookie, cuerpo: { idCompra, ...(moneda ? { moneda } : {}) } });
   const poseidos = async (u: UsuarioPrueba) =>
     (await bd.db.execute<{ id: string }>(sql`select cosmetico_id as id from cosmeticos_usuario where usuario_id = ${u.id} order by 1`)).rows.map((r) => r.id);
 
@@ -159,6 +159,23 @@ describe('cosméticos (spec 011, US3)', () => {
     expect(otro.cuerpo.error).toMatchObject({ codigo: 'PACK_CON_POSEIDOS', detalles: { poseidos: ['escudo-premium-11'] } });
     const c = await bd.db.execute(sql`select importe, moneda from compras where producto_tipo = 'pack_cosmeticos' and usuario_id = ${u.id}`);
     expect(c.rows).toEqual([{ importe: 99, moneda: 'eur' }]);
+  });
+
+  it('pack con fragmentos (spec 019, ronda 8): sin saldo, 422 y nada; con saldo, cargo de 1000 y los 5', async () => {
+    const u = await crearRegistradoConColeccion(srv);
+    expect((await catalogo(u)).cuerpo.packs.every((p: any) => p.precioFragmentos === 1000)).toBe(true);
+    await fijarSaldo(bd.db, u.id, 999);
+    const sin = await comprarPack(u, 'pack-dorsos-1', randomUUID(), 'fragmentos');
+    expect(sin.cuerpo.error?.codigo).toBe('SALDO_INSUFICIENTE');
+    expect(await poseidos(u)).toEqual([]);
+    await fijarSaldo(bd.db, u.id, 1200);
+    const r = await comprarPack(u, 'pack-dorsos-1', randomUUID(), 'fragmentos');
+    expect(r.estado, JSON.stringify(r.cuerpo)).toBe(200);
+    expect(r.cuerpo).toMatchObject({ saldo: 200 });
+    expect(await poseidos(u)).toHaveLength(5);
+    expect(await saldoYSuma(bd.db, u.id)).toEqual({ saldo: 200, suma: 200 });
+    const c = await bd.db.execute(sql`select importe, moneda from compras where producto_tipo = 'pack_cosmeticos' and usuario_id = ${u.id}`);
+    expect(c.rows).toEqual([{ importe: 1000, moneda: 'fragmentos' }]);
   });
 
   it('ninguna compra de cosméticos cambia cartas, colecciones ni partidas (FR-016)', async () => {

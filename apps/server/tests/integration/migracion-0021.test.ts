@@ -51,7 +51,7 @@ describe('migración 0021', () => {
   });
 
   it('los packs admiten dorsos', async () => {
-    await ejecutar(sql`insert into packs_cosmeticos (id, tipo, nombre, cosmeticos, precio_centimos) values ('pack-dorsos-1', 'dorso', 'Collectors', '{}', 199)`);
-    await expect(ejecutar(sql`insert into packs_cosmeticos (id, tipo, nombre, cosmeticos, precio_centimos) values ('x', 'gorra', 'X', '{}', 199)`)).rejects.toThrow();
+    await ejecutar(sql`insert into packs_cosmeticos (id, tipo, nombre, cosmeticos, precio_centimos, precio_fragmentos) values ('pack-dorsos-1', 'dorso', 'Collectors', '{}', 199, 1000)`);
+    await expect(ejecutar(sql`insert into packs_cosmeticos (id, tipo, nombre, cosmeticos, precio_centimos, precio_fragmentos) values ('x', 'gorra', 'X', '{}', 199, 1000)`)).rejects.toThrow();
   });
 });

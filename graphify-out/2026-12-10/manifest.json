@@ -1008,9 +1008,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/torneo-asincrono.spec.ts": {
-    "mtime": 1796364533.5334475,
-    "seen": 1796407867.9436786,
-    "ast_hash": "f742c609b46a90b98e5da6f6a4190e6b",
+    "mtime": 1796857899.8724642,
+    "seen": 1796860011.6876993,
+    "ast_hash": "6ef3a39dacb9d30b1605c5dd7eabab42",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/torneo.spec.ts": {
@@ -12714,9 +12714,9 @@
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/verificacion.md": {
-    "mtime": 1796840628.9861114,
-    "seen": 1796840687.3281894,
-    "ast_hash": "72208779a5d9aa6ecbdcb3192312f0a8",
+    "mtime": 1796859967.1100595,
+    "seen": 1796860011.78515,
+    "ast_hash": "85716dfd72944ef6122ef25df7b77cef",
     "semantic_hash": ""
   },
   "specs/018-rework-motor/checklists/requirements.md": {
@@ -13398,9 +13398,9 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/tasks.md": {
-    "mtime": 1796856089.5818794,
-    "seen": 1796856163.164435,
-    "ast_hash": "0babd0ae28ad7de5178c911e1dc761cd",
+    "mtime": 1796859977.534326,
+    "seen": 1796860011.7882812,
+    "ast_hash": "a9347c470f32fa8622fbd1bfcc5f7bd0",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/viabilidad-apuestas-streaming.md": {

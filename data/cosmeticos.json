@@ -1879,6 +1879,7 @@
       "tipo": "escudo",
       "nombre": "Pack de escudos 1",
       "precio_centimos": 99,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "escudo-premium-1",
         "escudo-premium-2",
@@ -1892,6 +1893,7 @@
       "tipo": "escudo",
       "nombre": "Pack de escudos 2",
       "precio_centimos": 99,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "escudo-premium-6",
         "escudo-premium-7",
@@ -1905,6 +1907,7 @@
       "tipo": "escudo",
       "nombre": "Pack de escudos 3",
       "precio_centimos": 99,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "escudo-premium-11",
         "escudo-premium-12",
@@ -1918,6 +1921,7 @@
       "tipo": "escudo",
       "nombre": "Pack de escudos 4",
       "precio_centimos": 99,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "escudo-premium-16",
         "escudo-premium-17",
@@ -1931,6 +1935,7 @@
       "tipo": "sobre",
       "nombre": "Collectors",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "sobre-blue-foil",
         "sobre-purple-nebula",
@@ -1944,6 +1949,7 @@
       "tipo": "sobre",
       "nombre": "Videogames",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "sobre-synthwave",
         "sobre-cyberpunk",
@@ -1957,6 +1963,7 @@
       "tipo": "sobre",
       "nombre": "Museum art",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "sobre-cubism",
         "sobre-bauhaus",
@@ -1970,6 +1977,7 @@
       "tipo": "sobre",
       "nombre": "Graphic art",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "sobre-pop-art",
         "sobre-american-comic",
@@ -1983,6 +1991,7 @@
       "tipo": "sobre",
       "nombre": "Nature",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "sobre-sea-life",
         "sobre-flowers",
@@ -1996,6 +2005,7 @@
       "tipo": "sobre",
       "nombre": "Matchday",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "sobre-goalkeeper",
         "sobre-locker-room",
@@ -2009,6 +2019,7 @@
       "tipo": "sobre",
       "nombre": "Elements",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "sobre-ice",
         "sobre-earth",
@@ -2022,6 +2033,7 @@
       "tipo": "dorso",
       "nombre": "Collectors",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "dorso-3d-render",
         "dorso-golden",
@@ -2035,6 +2047,7 @@
       "tipo": "dorso",
       "nombre": "Old art",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "dorso-art-nouveau",
         "dorso-gouache",
@@ -2048,6 +2061,7 @@
       "tipo": "dorso",
       "nombre": "Videogames",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "dorso-cell-shading",
         "dorso-low-poly",
@@ -2061,6 +2075,7 @@
       "tipo": "dorso",
       "nombre": "Manual crafting",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "dorso-clay-art",
         "dorso-papercraft",
@@ -2074,6 +2089,7 @@
       "tipo": "dorso",
       "nombre": "Museum art",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "dorso-abstract-expresionist",
         "dorso-baroque",
@@ -2087,6 +2103,7 @@
       "tipo": "dorso",
       "nombre": "Museum art 2",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "dorso-concept-art",
         "dorso-cubism",
@@ -2100,6 +2117,7 @@
       "tipo": "dorso",
       "nombre": "Graphic art",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "dorso-american-comic",
         "dorso-anime",
@@ -2113,6 +2131,7 @@
       "tipo": "dorso",
       "nombre": "Manual crafting 2",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "dorso-cross-stitch",
         "dorso-papier-mache",

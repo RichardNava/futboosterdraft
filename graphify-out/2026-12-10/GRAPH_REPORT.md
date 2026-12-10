@@ -1,7 +1,7 @@
-# Graph Report - futboosterdraft  (2026-12-09)
+# Graph Report - futboosterdraft  (2026-12-10)
 
 ## Corpus Check
-- 1204 files · ~3,517,916 words
+- 1204 files · ~3,518,203 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 24 file(s) not represented in the graph (top: (none) 9, .css 7, .woff2 5)
 

@@ -30,6 +30,7 @@ export interface PackCosmeticos {
   nombre: string;
   cosmeticos: string[];
   precioCentimos: number;
+  precioFragmentos: number;
   /** Solo con sesión registrada: false si ya tiene alguno (research R10). */
   disponible?: boolean;
 }
@@ -51,8 +52,9 @@ export interface RespuestaCompraCosmetico {
 export const CuerpoCompraCosmetico = CuerpoCompra.extend({ moneda: z.enum(['eur', 'fragmentos']) });
 export type CuerpoCompraCosmetico = z.infer<typeof CuerpoCompraCosmetico>;
 
-export const CuerpoCompraPack = CuerpoCompra;
-export type CuerpoCompraPack = z.infer<typeof CuerpoCompraPack>;
+// Spec 019, ronda 8: sin `moneda`, euros, como antes de que los packs se pudieran pagar con fragmentos.
+export const CuerpoCompraPack = CuerpoCompra.extend({ moneda: z.enum(['eur', 'fragmentos']).default('eur') });
+export type CuerpoCompraPack = z.output<typeof CuerpoCompraPack>;
 
 export interface Aspecto {
   /** Elegido o asignado; null solo para invitados. */

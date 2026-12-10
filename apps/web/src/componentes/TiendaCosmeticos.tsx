@@ -40,7 +40,7 @@ const NOMBRE_TIPO: Record<TipoTienda, string> = {
 
 type Compra =
   | { tipo: 'cosmetico'; cosmetico: Cosmetico; moneda: 'eur' | 'fragmentos' }
-  | { tipo: 'pack'; pack: PackCosmeticos };
+  | { tipo: 'pack'; pack: PackCosmeticos; moneda: 'eur' | 'fragmentos' };
 
 const BLOQUES = [
   { tipo: 'escudo', id: 'escudos', titulo: 'Escudos' },
@@ -275,29 +275,32 @@ export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre',
   };
 
   // Precio en fragmentos o en euros, o «Comprado»; en la ficha de la rejilla y en la previsualización.
+  // Botón de pago con fragmentos: sin saldo suficiente no abre el pago, dice cuánto falta (los invitados ven la invitación).
+  const botonFragmentos = (precio: number, nombre: string, compra: Compra, children: ReactNode) => {
+    const falta = invitado ? 0 : precio - saldo;
+    return (
+      <button
+        type="button"
+        className="secundario precio-fragmentos"
+        aria-disabled={falta > 0 || undefined}
+        title={falta > 0 ? `Te faltan ${formatoFragmentos.format(falta)} fragmentos` : undefined}
+        onClick={() =>
+          falta > 0
+            ? mostrarAviso('advertencia', `Te faltan ${formatoFragmentos.format(falta)} fragmentos para ${nombre}`)
+            : abrir(compra)
+        }
+      >
+        {children}
+      </button>
+    );
+  };
+
+  // Spec 019, rondas 7 y 8: todo cosmético de pago, suelto o en pack, se paga con fragmentos o con euros.
   const comprarCosmetico = (c: Cosmetico) => {
     if (c.poseido) return <span className="sello-adquirida pequeno">Comprado</span>;
-    const falta = invitado ? 0 : c.precioFragmentos! - saldo;
-    // Spec 019, ronda 7: todos los cosméticos sueltos se pagan también con fragmentos (los dorsos eran solo en euros).
     return (
       <span className="acciones">
-        <button
-          type="button"
-          className="secundario precio-fragmentos"
-          // Sin saldo suficiente no se abre el pago: se dice cuánto falta (los invitados ven la invitación).
-          aria-disabled={falta > 0 || undefined}
-          title={falta > 0 ? `Te faltan ${formatoFragmentos.format(falta)} fragmentos` : undefined}
-          onClick={() =>
-            falta > 0
-              ? mostrarAviso(
-                  'advertencia',
-                  `Te faltan ${formatoFragmentos.format(falta)} fragmentos para ${c.nombre}`,
-                )
-              : abrir({ tipo: 'cosmetico', cosmetico: c, moneda: 'fragmentos' })
-          }
-        >
-          <Fragmentos cantidad={c.precioFragmentos!} />
-        </button>
+        {botonFragmentos(c.precioFragmentos!, c.nombre, { tipo: 'cosmetico', cosmetico: c, moneda: 'fragmentos' }, <Fragmentos cantidad={c.precioFragmentos!} />)}
         <BotonEuros pagoEuros={catalogo.pagoEuros} onClick={() => abrir({ tipo: 'cosmetico', cosmetico: c, moneda: 'eur' })}>
           {formatoEuros.format(c.precioCentimos! / 100)}
         </BotonEuros>
@@ -308,13 +311,27 @@ export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre',
   const comprarPack = (p: PackCosmeticos) => {
     if (p.disponible === false) return <p className="nota">Ya tienes alguno: cómpralos sueltos</p>;
     const suelto = p.cosmeticos.reduce((t, id) => t + (porId.get(id)?.precioCentimos ?? 0), 0);
+    const sueltoFragmentos = p.cosmeticos.reduce((t, id) => t + (porId.get(id)?.precioFragmentos ?? 0), 0);
     return (
-      <BotonEuros pagoEuros={catalogo.pagoEuros} onClick={() => abrir({ tipo: 'pack', pack: p })}>
-        5 por {formatoEuros.format(p.precioCentimos / 100)}
-        {suelto > p.precioCentimos && (
-          <span className="ahorro"> (ahorras {formatoEuros.format((suelto - p.precioCentimos) / 100)})</span>
+      <span className="acciones">
+        {botonFragmentos(
+          p.precioFragmentos,
+          p.nombre,
+          { tipo: 'pack', pack: p, moneda: 'fragmentos' },
+          <>
+            5 por <Fragmentos cantidad={p.precioFragmentos} />
+            {sueltoFragmentos > p.precioFragmentos && (
+              <span className="ahorro"> (ahorras {formatoFragmentos.format(sueltoFragmentos - p.precioFragmentos)})</span>
+            )}
+          </>,
         )}
-      </BotonEuros>
+        <BotonEuros pagoEuros={catalogo.pagoEuros} onClick={() => abrir({ tipo: 'pack', pack: p, moneda: 'eur' })}>
+          5 por {formatoEuros.format(p.precioCentimos / 100)}
+          {suelto > p.precioCentimos && (
+            <span className="ahorro"> (ahorras {formatoEuros.format((suelto - p.precioCentimos) / 100)})</span>
+          )}
+        </BotonEuros>
+      </span>
     );
   };
 
@@ -489,9 +506,21 @@ export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre',
       {compra?.tipo === 'pack' && (
         <DialogoPagoPrueba<RespuestaCompraCosmetico>
           titulo={compra.pack.nombre}
-          resumen={<p>{compra.pack.cosmeticos.map((id) => porId.get(id)?.nombre ?? id).join(', ')}.</p>}
-          precioCentimos={compra.pack.precioCentimos}
-          comprar={(idCompra) => api(`/api/tienda/packs/${compra.pack.id}/comprar`, { cuerpo: { idCompra } })}
+          resumen={
+            <p>
+              {compra.pack.cosmeticos.map((id) => porId.get(id)?.nombre ?? id).join(', ')}.
+              {compra.moneda === 'fragmentos' && (
+                <>
+                  {' '}
+                  Tienes <Fragmentos cantidad={saldo} />.
+                </>
+              )}
+            </p>
+          }
+          {...(compra.moneda === 'eur' ? { precioCentimos: compra.pack.precioCentimos } : { precioFragmentos: compra.pack.precioFragmentos })}
+          comprar={(idCompra) =>
+            api(`/api/tienda/packs/${compra.pack.id}/comprar`, { cuerpo: { idCompra, moneda: compra.moneda } })
+          }
           onHecho={trasComprar}
           onCancelar={() => setCompra(null)}
         />

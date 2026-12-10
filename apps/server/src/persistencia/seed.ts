@@ -350,6 +350,7 @@ export interface PackJson {
   tipo: TipoCosmetico;
   nombre: string;
   precio_centimos: number;
+  precio_fragmentos: number;
   cosmeticos: string[];
   activo?: boolean;
 }
@@ -380,6 +381,9 @@ export function validarCosmeticos(c: CatalogoCosmeticosJson, colecciones: readon
     for (const mensaje of validarDatosCosmetico(x.tipo, x.datos)) errores.push({ id: x.id, regla: 'cosmetico_datos', mensaje });
   }
   for (const p of c.packs) {
+    if (!(p.precio_centimos > 0 && p.precio_fragmentos > 0)) {
+      errores.push({ id: p.id, regla: 'pack_precio', mensaje: 'Un pack necesita precio_centimos y precio_fragmentos > 0' });
+    }
     const validos = new Set(
       p.cosmeticos.filter((id) => {
         const x = porId.get(id);
@@ -424,7 +428,7 @@ export async function cargarCosmeticos(db: BaseDatos, c: CatalogoCosmeticosJson)
     }
     await tx.update(tablaCosmeticos).set({ activo: false }).where(notInArray(tablaCosmeticos.id, c.cosmeticos.map((x) => x.id)));
     for (const p of c.packs) {
-      const fila = { id: p.id, tipo: p.tipo, nombre: p.nombre, cosmeticos: p.cosmeticos, precioCentimos: p.precio_centimos, activo: p.activo !== false };
+      const fila = { id: p.id, tipo: p.tipo, nombre: p.nombre, cosmeticos: p.cosmeticos, precioCentimos: p.precio_centimos, precioFragmentos: p.precio_fragmentos, activo: p.activo !== false };
       await tx.insert(packsCosmeticos).values(fila).onConflictDoUpdate({ target: packsCosmeticos.id, set: fila });
     }
     if (c.packs.length) await tx.update(packsCosmeticos).set({ activo: false }).where(notInArray(packsCosmeticos.id, c.packs.map((p) => p.id)));

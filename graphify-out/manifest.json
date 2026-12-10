@@ -150,9 +150,9 @@
     "semantic_hash": "36421750385f4073f056a6151f3f3711"
   },
   "apps/server/drizzle/meta/_journal.json": {
-    "mtime": 1796604288.7870858,
-    "seen": 1796606273.2656858,
-    "ast_hash": "0ff0e467d7e4728bbfea962a4e0cc3bb",
+    "mtime": 1796882790.081005,
+    "seen": 1796883175.671825,
+    "ast_hash": "cbab075547385a91867fa5bf6a001271",
     "semantic_hash": ""
   },
   "apps/server/package.json": {
@@ -450,9 +450,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/persistencia/seed.ts": {
-    "mtime": 1796406460.0987058,
-    "seen": 1796407867.9071474,
-    "ast_hash": "26618a4b2f51fd13a89b288549703d30",
+    "mtime": 1796882789.8805313,
+    "seen": 1796883175.6820998,
+    "ast_hash": "b6bf2fa7cee4e246b1ab47421fc039f7",
     "semantic_hash": ""
   },
   "apps/server/src/programador/reloj.ts": {
@@ -642,9 +642,9 @@
     "semantic_hash": "06a2cf72424d65fa5a47f3c083f31d25"
   },
   "apps/server/tests/unit/seed.test.ts": {
-    "mtime": 1796562051.4331183,
-    "seen": 1796562389.9646597,
-    "ast_hash": "350499cff361058ccbf41ac39a2f13d4",
+    "mtime": 1796882789.9859564,
+    "seen": 1796883175.697902,
+    "ast_hash": "c729d7a5c91e57e54fe6dec07f062874",
     "semantic_hash": ""
   },
   "apps/server/tsconfig.json": {
@@ -3492,9 +3492,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/economia/servicio.ts": {
-    "mtime": 1796855980.2998347,
-    "seen": 1796856162.9976604,
-    "ast_hash": "d709caa4d51e41e9d9ae6585858259d5",
+    "mtime": 1796882789.9854226,
+    "seen": 1796883175.676627,
+    "ast_hash": "a0bfb3ff2c11e7ce072179a411987ca8",
     "semantic_hash": ""
   },
   "apps/server/src/http/coleccion.ts": {
@@ -5490,15 +5490,15 @@
     "semantic_hash": ""
   },
   "apps/server/src/http/cosmeticos.ts": {
-    "mtime": 1796406033.8420496,
-    "seen": 1796407867.902264,
-    "ast_hash": "e1abbcadae59f6fd0a40d58c6e45a31a",
+    "mtime": 1796882789.935842,
+    "seen": 1796883175.6775982,
+    "ast_hash": "0fabf5a0859290c6a636306852868a58",
     "semantic_hash": ""
   },
   "apps/server/src/persistencia/esquema/cosmeticos.ts": {
-    "mtime": 1796561853.6737041,
-    "seen": 1796562389.948858,
-    "ast_hash": "675326ba1877124fa5b8e40f25f98f76",
+    "mtime": 1796882789.895671,
+    "seen": 1796883175.6799755,
+    "ast_hash": "2c8ab1352aa0004f4284cacdf9d74000",
     "semantic_hash": ""
   },
   "apps/server/src/persistencia/repos/cosmeticos.ts": {
@@ -5514,9 +5514,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/cosmeticos.test.ts": {
-    "mtime": 1796562273.1399472,
-    "seen": 1796562389.955305,
-    "ast_hash": "11f2cac5d9167f8bcfeec04bb34e085e",
+    "mtime": 1796882832.206251,
+    "seen": 1796883175.6867948,
+    "ast_hash": "f74a7beb4cd011bd0417d83aa52aeb13",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/escudo-partida.test.ts": {
@@ -5556,9 +5556,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/TiendaCosmeticos.tsx": {
-    "mtime": 1796855991.690669,
-    "seen": 1796856163.0397599,
-    "ast_hash": "96d5fb432048f8df008ad0b3d58226ef",
+    "mtime": 1796882812.8933115,
+    "seen": 1796883175.7101386,
+    "ast_hash": "a3e41b7aada8cfe17736d68439ea2285",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/arte/rasgadura.ts": {
@@ -5604,9 +5604,9 @@
     "semantic_hash": ""
   },
   "data/cosmeticos.json": {
-    "mtime": 1796561783.517949,
-    "seen": 1796562389.9923909,
-    "ast_hash": "1145aaaafe8a0af87fbfb1a1013f8dcb",
+    "mtime": 1796882789.8415122,
+    "seen": 1796883175.7310708,
+    "ast_hash": "bb340a38e4feb2076c7380ed680434d0",
     "semantic_hash": ""
   },
   "packages/domain/src/catalogo/identidad.ts": {
@@ -5634,9 +5634,9 @@
     "semantic_hash": ""
   },
   "packages/domain/src/cosmeticos/tipos.ts": {
-    "mtime": 1796855980.2988353,
-    "seen": 1796856163.0718505,
-    "ast_hash": "2858f1c494e020e2dde8b14e36fd6007",
+    "mtime": 1796882789.895671,
+    "seen": 1796883175.736363,
+    "ast_hash": "465ca0fed76f36995769fdf4e13ce49a",
     "semantic_hash": ""
   },
   "packages/domain/tests/catalogo/identidad.test.ts": {
@@ -5658,15 +5658,15 @@
     "semantic_hash": ""
   },
   "packages/protocol/src/http/cosmeticos.ts": {
-    "mtime": 1796561845.8381426,
-    "seen": 1796562390.023948,
-    "ast_hash": "79ccd2889f85fae52d2fe823219edb5a",
+    "mtime": 1796882789.9233153,
+    "seen": 1796883175.7651107,
+    "ast_hash": "41c178e063b0b35814d78cc73abb43dc",
     "semantic_hash": ""
   },
   "tools/fixtures/src/cosmeticos.ts": {
-    "mtime": 1796562163.1709876,
-    "seen": 1796562390.032303,
-    "ast_hash": "7c1802af3372c1109eb79c21590bc97e",
+    "mtime": 1796882789.840425,
+    "seen": 1796883175.775694,
+    "ast_hash": "7366274074e5b4ab99e97954a5c38cb0",
     "semantic_hash": ""
   },
   "specs/011-rework-tienda/checklists/requirements.md": {
@@ -5676,9 +5676,9 @@
     "semantic_hash": ""
   },
   "specs/011-rework-tienda/contracts/http-api.md": {
-    "mtime": 1793841020.7549744,
-    "seen": 1796252620.8489032,
-    "ast_hash": "d9ce43b24727975aaa248eda230c4cd6",
+    "mtime": 1796883075.4736352,
+    "seen": 1796883175.8130186,
+    "ast_hash": "51c90d4d663f34552eddfdef84dbe9e3",
     "semantic_hash": ""
   },
   "specs/011-rework-tienda/contracts/ui.md": {
@@ -13398,9 +13398,9 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/tasks.md": {
-    "mtime": 1796859977.534326,
-    "seen": 1796860011.7882812,
-    "ast_hash": "a9347c470f32fa8622fbd1bfcc5f7bd0",
+    "mtime": 1796883075.4747214,
+    "seen": 1796883175.8275783,
+    "ast_hash": "14861dd3240571071bffa66a19155709",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/viabilidad-apuestas-streaming.md": {
@@ -14664,9 +14664,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/migracion-0021.test.ts": {
-    "mtime": 1796562190.3350384,
-    "seen": 1796562389.9577792,
-    "ast_hash": "c35fd635976b2f453883c2f1a4aeb740",
+    "mtime": 1796883047.6967669,
+    "seen": 1796883175.6899328,
+    "ast_hash": "ed180584d74720c9810f9ed4587e2262",
     "semantic_hash": ""
   },
   "apps/web/public/cosmeticos/dorsos/dorso-3d-render.webp": {

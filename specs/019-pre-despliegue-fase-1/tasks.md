@@ -458,3 +458,7 @@ En esta ronda: T059 (carga), T104 (nombres), T113 (streaming) y T117 (git). En l
 - Valores de la economía, de la sala pública y de los plazos solo en los parámetros del dominio (T004, T005), no repartidos por el código.
 - Sin tildes en identificadores, valores ni datos; con tildes en los textos de la interfaz.
 - Los agentes sugieren `git commit` y `git push` con el comando exacto, pero no los ejecutan.
+
+## Ronda 8 (2026-12-10)
+
+- [X] T151 Los packs también se compran con fragmentos: columna `precio_fragmentos` en `packs_cosmeticos` (migración `0024_spec019_ronda8.sql`), 1000 en cada pack de `data/cosmeticos.json` (los cinco sueltos, 1250, con un 20 % menos, como en euros) y en `tools/fixtures/src/cosmeticos.ts` para los packs que genere; el seed lo exige mayor que cero. `POST /api/tienda/packs/:id/comprar` admite `moneda` (sin ella, euros) y cobra con el motivo `compra_cosmetico`; la tienda muestra los dos botones en cada pack con el ahorro de cada moneda. Prueba en `apps/server/tests/integration/cosmeticos.test.ts` (sin saldo, `SALDO_INSUFICIENTE` y nada; con saldo, cargo de 1000 y los 5)

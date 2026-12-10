@@ -79,7 +79,7 @@ describe('seed: cosméticos no vendibles y sobres de regalo (spec 016, data-mode
   const base = {
     version: '1.0.0',
     cosmeticos: [sobre('s1'), sobre('s2'), sobre('s3'), sobre('s4'), sobre('s5'), sobre('regalo', { vendible: false }), sobre('otro', { vendible: false })],
-    packs: [{ id: 'p', tipo: 'sobre' as const, nombre: 'P', precio_centimos: 199, cosmeticos: ['s1', 's2', 's3', 's4', 's5'] }],
+    packs: [{ id: 'p', tipo: 'sobre' as const, nombre: 'P', precio_centimos: 199, precio_fragmentos: 1000, cosmeticos: ['s1', 's2', 's3', 's4', 's5'] }],
   };
   const mensajes = (c: typeof base, cols: { id: string; sobreRegalo?: string }[] = []) => validarCosmeticos(c, cols).map((e) => e.mensaje).join(' | ');
 

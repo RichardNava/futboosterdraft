@@ -547,14 +547,16 @@ export class ServicioEconomia {
     return { idCompra, cosmeticos: r.cosmeticos, saldo: r.saldo };
   }
 
-  /** Los packs solo se pagan con euros y solo si no se tiene ninguno de sus cosméticos (research R10). */
-  async comprarPack(usuarioId: string, packId: string, idCompra: string): Promise<RespuestaCompraCosmetico> {
+  /** Packs con euros o fragmentos (spec 019, ronda 8), solo si no se tiene ninguno de sus cosméticos (research R10). */
+  async comprarPack(usuarioId: string, packId: string, moneda: Moneda, idCompra: string): Promise<RespuestaCompraCosmetico> {
     const pack = this.cosmeticos.pack(packId);
     if (!pack || !pack.activo) throw errores.noEncontrado('PRODUCTO_NO_ENCONTRADO', `No existe el pack ${packId}`);
-    const r = await this.comprar(usuarioId, idCompra, { tipo: 'pack_cosmeticos', id: pack.id, moneda: 'eur', importe: pack.precioCentimos }, async (tx) => {
+    const importe = moneda === 'eur' ? pack.precioCentimos : pack.precioFragmentos;
+    const r = await this.comprar(usuarioId, idCompra, { tipo: 'pack_cosmeticos', id: pack.id, moneda, importe }, async (tx) => {
       const tengo = await this.cosmeticos.poseidos(usuarioId, tx);
       const poseidos = pack.cosmeticos.filter((id) => tengo.has(id));
       if (poseidos.length) throw errores.conflicto('PACK_CON_POSEIDOS', 'Ya tienes alguno: cómpralos sueltos', { poseidos });
+      if (moneda === 'fragmentos') await this.cobrar(tx, usuarioId, importe, idCompra, 'compra_cosmetico');
       await tx.insert(cosmeticosUsuario).values(pack.cosmeticos.map((cosmeticoId) => ({ usuarioId, cosmeticoId, compraId: idCompra })));
       return { cartas: [], fragmentos: 0, duplicados: [], cosmeticos: [...pack.cosmeticos] };
     });

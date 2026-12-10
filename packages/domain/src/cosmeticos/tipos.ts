@@ -80,8 +80,9 @@ export interface PackCosmeticos {
   tipo: TipoCosmetico;
   nombre: string;
   cosmeticos: string[];
-  /** Los packs solo se pagan con euros (research R10). */
   precioCentimos: number;
+  /** Spec 019, ronda 8: los packs también se pagan con fragmentos. */
+  precioFragmentos: number;
   activo: boolean;
 }
 
