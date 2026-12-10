@@ -1,5 +1,5 @@
 {
-  "_comentario": "Spec 019 (FR-104): los 54 jugadores genéricos de la identidad alternativa. rasgos: aspecto del retrato, para el último criterio del reparto; fondos: cada versión del fondo de acción (variante = letra del fichero jugador_<n><variante>.png), con la selección a la que se parece su equipación (null si a ninguna) y si es de portero. regiones: aspectos que encajan con cada selección (por defecto, todos). Lo usa pnpm --filter @fbd/fixtures identidad-generica.",
+  "_comentario": "Spec 019 (FR-104): los 54 jugadores genéricos de la identidad alternativa. rasgos: aspecto del retrato, para el último criterio del reparto; fondos: cada versión del fondo de acción (variante = letra del fichero jugador_<n><variante>.png), con la selección a la que se parece su equipación (null si a ninguna), si es de portero y cabeza, el centro de la cara en coordenadas relativas (0-1) del fondo de 600 × 900 sin recolocar (la herramienta lo lleva al hueco entre la media y el retrato; sin cabeza, el fondo no se recoloca). regiones: aspectos que encajan con cada selección (por defecto, todos). Lo usa pnpm --filter @fbd/fixtures identidad-generica.",
   "genericos": [
     {
       "n": 1,
@@ -8,27 +8,32 @@
         {
           "variante": "",
           "pais": "ENG",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.5, 0.1]
         },
         {
           "variante": "b",
           "pais": "ENG",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.415, 0.11]
         },
         {
           "variante": "c",
           "pais": null,
-          "portero": false
+          "portero": false,
+          "cabeza": [0.465, 0.12]
         },
         {
           "variante": "d",
           "pais": "ENG",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.39, 0.085]
         },
         {
           "variante": "e",
           "pais": "ENG",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.625, 0.115]
         }
       ]
     },
@@ -39,7 +44,8 @@
         {
           "variante": "",
           "pais": "ARG",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.34, 0.09]
         }
       ]
     },
@@ -50,7 +56,8 @@
         {
           "variante": "",
           "pais": "BEL",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.42, 0.135]
         }
       ]
     },
@@ -61,7 +68,8 @@
         {
           "variante": "",
           "pais": "BRA",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.485, 0.16]
         }
       ]
     },
@@ -72,7 +80,8 @@
         {
           "variante": "",
           "pais": "NLD",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.61, 0.165]
         }
       ]
     },
@@ -83,7 +92,8 @@
         {
           "variante": "",
           "pais": "MEX",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.525, 0.135]
         }
       ]
     },
@@ -94,12 +104,14 @@
         {
           "variante": "",
           "pais": "JPN",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.34, 0.15]
         },
         {
           "variante": "b",
           "pais": "JPN",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.6, 0.15]
         }
       ]
     },
@@ -110,7 +122,8 @@
         {
           "variante": "",
           "pais": "NLD",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.44, 0.15]
         }
       ]
     },
@@ -121,7 +134,8 @@
         {
           "variante": "",
           "pais": "DEU",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.425, 0.15]
         }
       ]
     },
@@ -132,7 +146,8 @@
         {
           "variante": "",
           "pais": "ITA",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.435, 0.15]
         }
       ]
     },
@@ -143,7 +158,8 @@
         {
           "variante": "",
           "pais": null,
-          "portero": false
+          "portero": false,
+          "cabeza": [0.355, 0.11]
         }
       ]
     },
@@ -154,7 +170,8 @@
         {
           "variante": "",
           "pais": "PRT",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.765, 0.12]
         }
       ]
     },
@@ -165,7 +182,8 @@
         {
           "variante": "",
           "pais": "URY",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.4, 0.11]
         }
       ]
     },
@@ -176,7 +194,8 @@
         {
           "variante": "",
           "pais": "FRA",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.5, 0.15]
         }
       ]
     },
@@ -187,7 +206,8 @@
         {
           "variante": "",
           "pais": null,
-          "portero": true
+          "portero": true,
+          "cabeza": [0.7, 0.23]
         }
       ]
     },
@@ -209,7 +229,8 @@
         {
           "variante": "",
           "pais": "ARG",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.35, 0.15]
         }
       ]
     },
@@ -220,7 +241,8 @@
         {
           "variante": "",
           "pais": "ESP",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.525, 0.13]
         }
       ]
     },
@@ -231,7 +253,8 @@
         {
           "variante": "",
           "pais": null,
-          "portero": true
+          "portero": true,
+          "cabeza": [0.325, 0.2]
         }
       ]
     },
@@ -242,7 +265,8 @@
         {
           "variante": "",
           "pais": "DEU",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.26, 0.15]
         }
       ]
     },
@@ -253,7 +277,8 @@
         {
           "variante": "",
           "pais": "PRT",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.6, 0.1]
         }
       ]
     },
@@ -264,7 +289,8 @@
         {
           "variante": "",
           "pais": "COL",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.56, 0.15]
         }
       ]
     },
@@ -275,7 +301,8 @@
         {
           "variante": "",
           "pais": null,
-          "portero": true
+          "portero": true,
+          "cabeza": [0.425, 0.19]
         }
       ]
     },
@@ -286,7 +313,8 @@
         {
           "variante": "",
           "pais": null,
-          "portero": false
+          "portero": false,
+          "cabeza": [0.325, 0.15]
         }
       ]
     },
@@ -297,7 +325,8 @@
         {
           "variante": "",
           "pais": "ITA",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.325, 0.15]
         }
       ]
     },
@@ -308,7 +337,8 @@
         {
           "variante": "",
           "pais": null,
-          "portero": true
+          "portero": true,
+          "cabeza": [0.375, 0.085]
         }
       ]
     },
@@ -319,7 +349,8 @@
         {
           "variante": "",
           "pais": "NLD",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.6, 0.085]
         }
       ]
     },
@@ -330,7 +361,8 @@
         {
           "variante": "",
           "pais": "URY",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.35, 0.09]
         }
       ]
     },
@@ -341,7 +373,8 @@
         {
           "variante": "",
           "pais": "ENG",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.45, 0.13]
         }
       ]
     },
@@ -352,7 +385,8 @@
         {
           "variante": "",
           "pais": "DNK",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.59, 0.12]
         }
       ]
     },
@@ -363,7 +397,8 @@
         {
           "variante": "",
           "pais": "FRA",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.5, 0.13]
         }
       ]
     },
@@ -374,7 +409,8 @@
         {
           "variante": "",
           "pais": "ARG",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.635, 0.13]
         }
       ]
     },
@@ -385,12 +421,14 @@
         {
           "variante": "",
           "pais": "ITA",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.45, 0.15]
         },
         {
           "variante": "b",
           "pais": null,
-          "portero": true
+          "portero": true,
+          "cabeza": [0.475, 0.235]
         }
       ]
     },
@@ -401,7 +439,8 @@
         {
           "variante": "",
           "pais": "CAN",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.375, 0.135]
         }
       ]
     },
@@ -412,7 +451,8 @@
         {
           "variante": "",
           "pais": "PRT",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.575, 0.125]
         }
       ]
     },
@@ -423,7 +463,8 @@
         {
           "variante": "",
           "pais": "BRA",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.425, 0.17]
         }
       ]
     },
@@ -434,17 +475,20 @@
         {
           "variante": "",
           "pais": "ESP",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.54, 0.165]
         },
         {
           "variante": "b",
           "pais": "MEX",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.485, 0.15]
         },
         {
           "variante": "c",
           "pais": null,
-          "portero": false
+          "portero": false,
+          "cabeza": [0.6, 0.165]
         }
       ]
     },
@@ -455,12 +499,14 @@
         {
           "variante": "",
           "pais": "ESP",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.475, 0.135]
         },
         {
           "variante": "b",
           "pais": null,
-          "portero": false
+          "portero": false,
+          "cabeza": [0.5, 0.135]
         }
       ]
     },
@@ -471,17 +517,20 @@
         {
           "variante": "",
           "pais": null,
-          "portero": true
+          "portero": true,
+          "cabeza": [0.46, 0.25]
         },
         {
           "variante": "b",
           "pais": null,
-          "portero": true
+          "portero": true,
+          "cabeza": [0.525, 0.215]
         },
         {
           "variante": "c",
           "pais": "NLD",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.525, 0.165]
         }
       ]
     },
@@ -492,7 +541,8 @@
         {
           "variante": "",
           "pais": "ITA",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.435, 0.145]
         }
       ]
     },
@@ -503,12 +553,14 @@
         {
           "variante": "",
           "pais": "ESP",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.525, 0.16]
         },
         {
           "variante": "b",
           "pais": null,
-          "portero": false
+          "portero": false,
+          "cabeza": [0.51, 0.145]
         }
       ]
     },
@@ -519,12 +571,14 @@
         {
           "variante": "",
           "pais": "ESP",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.675, 0.165]
         },
         {
           "variante": "b",
           "pais": null,
-          "portero": false
+          "portero": false,
+          "cabeza": [0.425, 0.105]
         }
       ]
     },
@@ -535,17 +589,20 @@
         {
           "variante": "",
           "pais": "ITA",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.56, 0.085]
         },
         {
           "variante": "b",
           "pais": "FRA",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.425, 0.105]
         },
         {
           "variante": "c",
           "pais": "FRA",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.5, 0.15]
         }
       ]
     },
@@ -556,7 +613,8 @@
         {
           "variante": "",
           "pais": "BRA",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.55, 0.15]
         }
       ]
     },
@@ -567,7 +625,8 @@
         {
           "variante": "",
           "pais": "ARG",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.35, 0.15]
         }
       ]
     },
@@ -578,7 +637,8 @@
         {
           "variante": "",
           "pais": "DEU",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.41, 0.12]
         }
       ]
     },
@@ -589,7 +649,8 @@
         {
           "variante": "",
           "pais": "JPN",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.55, 0.19]
         }
       ]
     },
@@ -600,7 +661,8 @@
         {
           "variante": "",
           "pais": "ITA",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.65, 0.135]
         }
       ]
     },
@@ -611,7 +673,8 @@
         {
           "variante": "",
           "pais": "DNK",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.475, 0.15]
         }
       ]
     },
@@ -622,7 +685,8 @@
         {
           "variante": "",
           "pais": "NLD",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.575, 0.14]
         }
       ]
     },
@@ -633,7 +697,8 @@
         {
           "variante": "",
           "pais": "PRT",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.4, 0.085]
         }
       ]
     },
@@ -644,7 +709,8 @@
         {
           "variante": "",
           "pais": "IRL",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.49, 0.15]
         }
       ]
     },
@@ -660,7 +726,8 @@
         {
           "variante": "b",
           "pais": "BEL",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.425, 0.1]
         }
       ]
     },
@@ -671,7 +738,8 @@
         {
           "variante": "",
           "pais": "URY",
-          "portero": false
+          "portero": false,
+          "cabeza": [0.425, 0.085]
         }
       ]
     }

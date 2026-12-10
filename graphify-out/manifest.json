@@ -4902,8 +4902,8 @@
     "semantic_hash": ""
   },
   "data/core-real.json": {
-    "mtime": 1796491686.1360602,
-    "seen": 1796491863.9588416,
+    "mtime": 1796938634.5468836,
+    "seen": 1796938820.825301,
     "ast_hash": "5ef5082d1c68df8709a32c2317a3824f",
     "semantic_hash": ""
   },
@@ -11028,8 +11028,8 @@
     "semantic_hash": ""
   },
   "data/expansiones-reales.json": {
-    "mtime": 1796491686.1383154,
-    "seen": 1796491863.9588528,
+    "mtime": 1796938634.5484746,
+    "seen": 1796938820.8254263,
     "ast_hash": "06228db2b227599033aa62aa9f51b21b",
     "semantic_hash": ""
   },
@@ -13398,9 +13398,9 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/tasks.md": {
-    "mtime": 1796923010.3563461,
-    "seen": 1796923062.06733,
-    "ast_hash": "c7a8cc25986614e7745a3b5aa7d4fdf3",
+    "mtime": 1796938786.0256622,
+    "seen": 1796938820.916074,
+    "ast_hash": "cd33b79c27fce0ac1909928b371395c8",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/viabilidad-apuestas-streaming.md": {
@@ -13410,441 +13410,441 @@
     "semantic_hash": ""
   },
   "data/identidad-generica.json": {
-    "mtime": 1796490725.3511567,
-    "seen": 1796491863.958858,
-    "ast_hash": "18d557fb20059130965a56f7aa152abd",
+    "mtime": 1796937211.834756,
+    "seen": 1796937625.1898727,
+    "ast_hash": "f3488c517d4a930e12c699e09aa333b8",
     "semantic_hash": ""
   },
   "tools/fixtures/src/identidadGenerica.ts": {
-    "mtime": 1796490783.8422394,
-    "seen": 1796491864.0525558,
-    "ast_hash": "0c86eb0ba3a8ba4372af089a587f3736",
+    "mtime": 1796937477.5910745,
+    "seen": 1796937625.2312067,
+    "ast_hash": "bd0f07a41ae2c42653bc7bdba6e34afa",
     "semantic_hash": ""
   },
   "tools/fixtures/tests/identidadGenerica.test.ts": {
-    "mtime": 1796490916.5820773,
-    "seen": 1796491864.0548155,
-    "ast_hash": "a290f0b934c640a0889b907980a37ff0",
+    "mtime": 1796937477.7277339,
+    "seen": 1796937625.2320676,
+    "ast_hash": "2d4db777f00fe8a80534710955fd1451",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-1.webp": {
-    "mtime": 1796490813.442,
-    "seen": 1796491864.5016453,
-    "ast_hash": "4699ab1f71c060051cdb84e9823e6935",
+    "mtime": 1796938539.014,
+    "seen": 1796938820.9232085,
+    "ast_hash": "d76e056df4d45d85763af4267b75b46a",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-10.webp": {
-    "mtime": 1796490813.754,
-    "seen": 1796491864.5016527,
-    "ast_hash": "f0292a77d2cc4a2c92cab566d331ccc1",
+    "mtime": 1796938540.329,
+    "seen": 1796938820.9232118,
+    "ast_hash": "010e5cef0d8e451af6809833cf8e8630",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-11.webp": {
-    "mtime": 1796490814.221,
-    "seen": 1796491864.5016582,
-    "ast_hash": "4d515f69d349e7242c5e2792d87e877e",
+    "mtime": 1796938541.569,
+    "seen": 1796938820.9232135,
+    "ast_hash": "db3df435f3f7be108ee58f1adc12d61e",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-12.webp": {
-    "mtime": 1796490814.654,
-    "seen": 1796491864.501662,
-    "ast_hash": "097164853ff9d1c2252d81432a45f52c",
+    "mtime": 1796938542.813,
+    "seen": 1796938820.9232156,
+    "ast_hash": "364f9ddeddd48eded71a5cc6222fb52f",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-13.webp": {
-    "mtime": 1796490815.311,
-    "seen": 1796491864.5016665,
-    "ast_hash": "b984d381fc0f7d9a600440bb8b38b0d2",
+    "mtime": 1796938543.974,
+    "seen": 1796938820.923218,
+    "ast_hash": "020a2fec188ebe9eb66afafd0723d31b",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-14.webp": {
-    "mtime": 1796490815.825,
-    "seen": 1796491864.5016713,
-    "ast_hash": "a13faab1d4331a2a77676ec3d9fe29cc",
+    "mtime": 1796938545.28,
+    "seen": 1796938820.9232197,
+    "ast_hash": "69c3a4f0c29ec997a0fd404e8d43f547",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-15.webp": {
-    "mtime": 1796490816.549,
-    "seen": 1796491864.5016754,
-    "ast_hash": "3eac9f188d0bfa26a4c51a2807c0d872",
+    "mtime": 1796938546.519,
+    "seen": 1796938820.9232216,
+    "ast_hash": "73eea4de803969a5d48a8a61bf6b3eab",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-16.webp": {
-    "mtime": 1796490817.194,
-    "seen": 1796491864.5016801,
+    "mtime": 1796938546.755,
+    "seen": 1796938820.9232235,
     "ast_hash": "6d580052507db925b1c2753a37a78d5c",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-17.webp": {
-    "mtime": 1796490817.685,
-    "seen": 1796491864.501685,
-    "ast_hash": "1101424f21d846e13c4b7419edf0efdf",
+    "mtime": 1796938547.799,
+    "seen": 1796938820.9232259,
+    "ast_hash": "5663a13a9c553866ed01869b033f5ae2",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-18.webp": {
-    "mtime": 1796490818.504,
-    "seen": 1796491864.5016892,
-    "ast_hash": "d8da0012edcaeba5caa3fb4b963b32a6",
+    "mtime": 1796938549.074,
+    "seen": 1796938820.9232275,
+    "ast_hash": "7a6f67f4d9431a6764383962383313ec",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-19.webp": {
-    "mtime": 1796490819.202,
-    "seen": 1796491864.501693,
-    "ast_hash": "8e37dd92c7e4234c9dc3fd8df10124a6",
+    "mtime": 1796938550.15,
+    "seen": 1796938820.9232295,
+    "ast_hash": "5c890db70bc52c5194fe6fd63f4b967b",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-1b.webp": {
-    "mtime": 1796490819.622,
-    "seen": 1796491864.5016973,
-    "ast_hash": "4341cad7400c6bd31c938afd9bab876a",
+    "mtime": 1796938551.44,
+    "seen": 1796938820.9232316,
+    "ast_hash": "160cc798ac125424ebb57126c20c9616",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-1c.webp": {
-    "mtime": 1796490819.963,
-    "seen": 1796491864.501703,
-    "ast_hash": "698ce380cb245b6676189681c5b1053a",
+    "mtime": 1796938552.689,
+    "seen": 1796938820.9232337,
+    "ast_hash": "d3438523c5fb41545752bd0b9bcfb2b6",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-1d.webp": {
-    "mtime": 1796490820.49,
-    "seen": 1796491864.5017066,
-    "ast_hash": "a1911500eb8125363725d782e4ffdb71",
+    "mtime": 1796938554.023,
+    "seen": 1796938820.9232354,
+    "ast_hash": "18e625ecb1bf3ea388544bb936947ba3",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-1e.webp": {
-    "mtime": 1796490821.207,
-    "seen": 1796491864.5017102,
-    "ast_hash": "8dfbd649b9017cccc7d115d1e3030f38",
+    "mtime": 1796938555.406,
+    "seen": 1796938820.923237,
+    "ast_hash": "0471e211fd51defddbff5b1921966376",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-2.webp": {
-    "mtime": 1796490821.515,
-    "seen": 1796491864.5017145,
-    "ast_hash": "c5137a0b99bb70bd42f2bf706ff47b01",
+    "mtime": 1796938556.834,
+    "seen": 1796938820.923239,
+    "ast_hash": "0c160d7ef4baab41deb8c27abe643e24",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-20.webp": {
-    "mtime": 1796490821.91,
-    "seen": 1796491864.501718,
-    "ast_hash": "f14d314025d09281a56b5b6a3577cd4e",
+    "mtime": 1796938557.966,
+    "seen": 1796938820.9232407,
+    "ast_hash": "1b2cd4ea6cbe77be97fef14fe14866dd",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-21.webp": {
-    "mtime": 1796490822.48,
-    "seen": 1796491864.501722,
-    "ast_hash": "6845e56ed04e8561851c70ba27b50881",
+    "mtime": 1796938559.172,
+    "seen": 1796938820.9232426,
+    "ast_hash": "c6689295cf58aa30f9f93201ed9cb25c",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-22.webp": {
-    "mtime": 1796490822.754,
-    "seen": 1796491864.5017254,
-    "ast_hash": "5050262c3f4b8094548a96b630f36c47",
+    "mtime": 1796938560.451,
+    "seen": 1796938820.923244,
+    "ast_hash": "356348f3062a68dc560db8c6b47e9d2b",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-23.webp": {
-    "mtime": 1796490823.153,
-    "seen": 1796491864.501729,
-    "ast_hash": "e4cf72c1c2897162e939c5b1b1bfe220",
+    "mtime": 1796938562.083,
+    "seen": 1796938820.9232457,
+    "ast_hash": "3ea98dacb98d2499ef2cc73d7b281517",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-24.webp": {
-    "mtime": 1796490823.603,
-    "seen": 1796491864.5017326,
-    "ast_hash": "8300e8e7e6a8f0859b7e9b544f780fd4",
+    "mtime": 1796938563.162,
+    "seen": 1796938820.923247,
+    "ast_hash": "f996587f2462388af45b7b1b69f6875f",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-25.webp": {
-    "mtime": 1796490824.331,
-    "seen": 1796491864.5017378,
-    "ast_hash": "5117b00b4ce18d21bed85c89208e1dea",
+    "mtime": 1796938564.295,
+    "seen": 1796938820.9232492,
+    "ast_hash": "ec46824910d64ba908774de4e3d7f5de",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-26.webp": {
-    "mtime": 1796490824.682,
-    "seen": 1796491864.5017426,
-    "ast_hash": "0fb8aafc4c89191b1900b1640b5dacbe",
+    "mtime": 1796938565.575,
+    "seen": 1796938820.9232512,
+    "ast_hash": "d648189e39fbd6d262bb7f068596ca75",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-27.webp": {
-    "mtime": 1796490825.123,
-    "seen": 1796491864.5017471,
-    "ast_hash": "bff7d3b455ed47312403d512859efcc4",
+    "mtime": 1796938567.169,
+    "seen": 1796938820.9232535,
+    "ast_hash": "30c872299a6058289d7af23ca6a05ed8",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-28.webp": {
-    "mtime": 1796490825.477,
-    "seen": 1796491864.501751,
-    "ast_hash": "c5bf03389edfb01d5142577489ad8854",
+    "mtime": 1796938568.481,
+    "seen": 1796938820.9232552,
+    "ast_hash": "035b330a078938e13e3858970842f080",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-29.webp": {
-    "mtime": 1796490826.123,
-    "seen": 1796491864.5017545,
-    "ast_hash": "663f071516f869b41be82eb6d58bc3b3",
+    "mtime": 1796938569.78,
+    "seen": 1796938820.9232576,
+    "ast_hash": "a916bbe246c1d58eec7124591684f5a9",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-3.webp": {
-    "mtime": 1796490826.417,
-    "seen": 1796491864.501758,
-    "ast_hash": "217f50dc5d78d1b917b109af1f4d8504",
+    "mtime": 1796938570.874,
+    "seen": 1796938820.92326,
+    "ast_hash": "887f5a505a8404970d9a610968a58100",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-30.webp": {
-    "mtime": 1796490827.032,
-    "seen": 1796491864.5017626,
-    "ast_hash": "30b76df743b888b88d10415a341252c2",
+    "mtime": 1796938572.335,
+    "seen": 1796938820.9232621,
+    "ast_hash": "9df7719f7ce495d8a911447a46bedf48",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-31.webp": {
-    "mtime": 1796490827.505,
-    "seen": 1796491864.5017662,
-    "ast_hash": "c73a24dea6f848e952fa18ec265cd728",
+    "mtime": 1796938573.44,
+    "seen": 1796938820.9232643,
+    "ast_hash": "4fe5f30ccac1f55182f65cadf99cb199",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-32.webp": {
-    "mtime": 1796490828.215,
-    "seen": 1796491864.5017707,
-    "ast_hash": "d4ede6590cd2c92822ef49f2ff4f500a",
+    "mtime": 1796938574.949,
+    "seen": 1796938820.9232664,
+    "ast_hash": "ab13a6f5d1ea3a8af628cd8decbc6cb3",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-33.webp": {
-    "mtime": 1796490828.653,
-    "seen": 1796491864.5017748,
-    "ast_hash": "f8cc3fb13e9496061560a9505ddb9ac3",
+    "mtime": 1796938576.189,
+    "seen": 1796938820.9232683,
+    "ast_hash": "eeff9eaf03ac01c3985c525938a9f239",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-33b.webp": {
-    "mtime": 1796490829.151,
-    "seen": 1796491864.5017784,
-    "ast_hash": "97d404a2fd98609fbad69bd2262d2828",
+    "mtime": 1796938577.423,
+    "seen": 1796938820.92327,
+    "ast_hash": "b5ec9181e403d127db092cb8aee26460",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-34.webp": {
-    "mtime": 1796490829.566,
-    "seen": 1796491864.501782,
-    "ast_hash": "cf4b9d19ef948575607fca26bc54cd8f",
+    "mtime": 1796938578.629,
+    "seen": 1796938820.9232717,
+    "ast_hash": "24f6bd45dfe582a4b2ce222ba3e9f0e9",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-35.webp": {
-    "mtime": 1796490830.166,
-    "seen": 1796491864.5017855,
-    "ast_hash": "74941352c3f3bc9402ea860a054a1bb1",
+    "mtime": 1796938579.778,
+    "seen": 1796938820.9232738,
+    "ast_hash": "88af0741ed761277d5197dc33b7b67d4",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-36.webp": {
-    "mtime": 1796490830.597,
-    "seen": 1796491864.501789,
-    "ast_hash": "17230a94e6ec631b986487fa89d70cba",
+    "mtime": 1796938580.939,
+    "seen": 1796938820.9232752,
+    "ast_hash": "fffad4ea45fd5ff8f6d6e710d9dacd57",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-37.webp": {
-    "mtime": 1796490830.826,
-    "seen": 1796491864.5017927,
-    "ast_hash": "4e476b37a2ce1cc44982c37f7f582518",
+    "mtime": 1796938582.18,
+    "seen": 1796938820.9232774,
+    "ast_hash": "ec70c57e2d7bfde4b110e07ffb9c8007",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-37b.webp": {
-    "mtime": 1796490831.148,
-    "seen": 1796491864.5017967,
-    "ast_hash": "96fdb23b8c15dc0d8cfd8bd212449214",
+    "mtime": 1796938583.297,
+    "seen": 1796938820.923279,
+    "ast_hash": "50c2705b56acb505d4bee9c57a824490",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-37c.webp": {
-    "mtime": 1796490831.412,
-    "seen": 1796491864.5018003,
-    "ast_hash": "4d3a45fdd60f6e0339c00a77ee644a75",
+    "mtime": 1796938584.823,
+    "seen": 1796938820.9232807,
+    "ast_hash": "eae865304f46a80a495b37a47261bf34",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-38.webp": {
-    "mtime": 1796490831.657,
-    "seen": 1796491864.5018036,
-    "ast_hash": "b41877dcaf876ca4b6f131ed9861edb8",
+    "mtime": 1796938585.798,
+    "seen": 1796938820.9232821,
+    "ast_hash": "dab0d14527f9c15845fdf77b9a7f11bf",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-38b.webp": {
-    "mtime": 1796490832.098,
-    "seen": 1796491864.5018072,
-    "ast_hash": "56e26964a3785de378bdde8067b0b33c",
+    "mtime": 1796938587.05,
+    "seen": 1796938820.923284,
+    "ast_hash": "6bdc64245e5d70864a7cd5fd82769868",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-39.webp": {
-    "mtime": 1796490832.411,
-    "seen": 1796491864.5018106,
-    "ast_hash": "f5dc2e5f64fc3126ea521a39882ec13a",
+    "mtime": 1796938587.929,
+    "seen": 1796938820.9232855,
+    "ast_hash": "af3025393ecb894d80acd994fba73b75",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-39b.webp": {
-    "mtime": 1796490833.073,
-    "seen": 1796491864.5018141,
-    "ast_hash": "059f8c3488fe0d049d589c8ffe151612",
+    "mtime": 1796938588.996,
+    "seen": 1796938820.9232874,
+    "ast_hash": "d408075fd9e74fc0d83d258f08175f38",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-39c.webp": {
-    "mtime": 1796490833.591,
-    "seen": 1796491864.5018182,
-    "ast_hash": "f405b61670da188a7b79ad4ff22e6a3f",
+    "mtime": 1796938590.107,
+    "seen": 1796938820.9232888,
+    "ast_hash": "354526d98a86a181d5f1a923986fddf1",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-4.webp": {
-    "mtime": 1796490833.927,
-    "seen": 1796491864.501822,
-    "ast_hash": "67658bdc0d2c48fb355d0738a6417d12",
+    "mtime": 1796938591.361,
+    "seen": 1796938820.9232903,
+    "ast_hash": "0ccda489a29b8451f1defeaa63051f7c",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-40.webp": {
-    "mtime": 1796490834.313,
-    "seen": 1796491864.501826,
-    "ast_hash": "857e052b49fd6276cd012323eaa9755f",
+    "mtime": 1796938592.724,
+    "seen": 1796938820.9232924,
+    "ast_hash": "cbed42f3d91311c43e64525f0da309cd",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-41.webp": {
-    "mtime": 1796490834.628,
-    "seen": 1796491864.5018299,
-    "ast_hash": "50a38851ef5874dbcfc2677530e3b269",
+    "mtime": 1796938593.762,
+    "seen": 1796938820.9232945,
+    "ast_hash": "b01fb42e0ff6d0ee06046dbc1c5c0ff2",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-41b.webp": {
-    "mtime": 1796490835.014,
-    "seen": 1796491864.5018337,
-    "ast_hash": "fda63006e81f887c9f45c1487a6c5022",
+    "mtime": 1796938595.03,
+    "seen": 1796938820.923296,
+    "ast_hash": "7d778d3a0055e734f4469aacca540ef5",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-42.webp": {
-    "mtime": 1796490835.191,
-    "seen": 1796491864.5018373,
-    "ast_hash": "3f37403d0286be40dc55c2f70a6dbd84",
+    "mtime": 1796938596.223,
+    "seen": 1796938820.9232976,
+    "ast_hash": "e469b7bc2e666f57b5a72d8d79be17ee",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-42b.webp": {
-    "mtime": 1796490835.597,
-    "seen": 1796491864.5018413,
-    "ast_hash": "64459f6ff4783b0c65fce15324d0a851",
+    "mtime": 1796938597.545,
+    "seen": 1796938820.9232993,
+    "ast_hash": "951fc715190c1acbced4cd0a3604332e",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-43.webp": {
-    "mtime": 1796490835.897,
-    "seen": 1796491864.5018454,
-    "ast_hash": "0f1791c47da90d8f244e0c49a6c24e9f",
+    "mtime": 1796938598.711,
+    "seen": 1796938820.9233012,
+    "ast_hash": "ae0523b0e89657e1dd3cc3b3e61b44b1",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-43b.webp": {
-    "mtime": 1796490836.228,
-    "seen": 1796491864.501849,
-    "ast_hash": "1b4ec5070d4626ce63b233f9f2b3335e",
+    "mtime": 1796938599.829,
+    "seen": 1796938820.923303,
+    "ast_hash": "34c726ef47c1d779c14daf8ce41a3dca",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-43c.webp": {
-    "mtime": 1796490837.331,
-    "seen": 1796491864.5018525,
-    "ast_hash": "95c1d6a7277a9f07d0c9075ed00d3be5",
+    "mtime": 1796938601.39,
+    "seen": 1796938820.9233048,
+    "ast_hash": "0190d8c4b7cdca1f69cd46290c595abc",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-44.webp": {
-    "mtime": 1796490837.693,
-    "seen": 1796491864.5018559,
-    "ast_hash": "0318c32f8ecce21f8ff64da288b238fe",
+    "mtime": 1796938602.865,
+    "seen": 1796938820.9233062,
+    "ast_hash": "a2ceed9914f537aead015b207456f711",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-45.webp": {
-    "mtime": 1796490838.045,
-    "seen": 1796491864.5018601,
-    "ast_hash": "e313dafe0f53df206f157178af218cd9",
+    "mtime": 1796938603.899,
+    "seen": 1796938820.9233084,
+    "ast_hash": "a46e19b3f34742fb5e4b4d29bdddd7d1",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-46.webp": {
-    "mtime": 1796490838.423,
-    "seen": 1796491864.5018642,
-    "ast_hash": "3b8f78d47d9822387a0686fc9115125c",
+    "mtime": 1796938605.2,
+    "seen": 1796938820.9233098,
+    "ast_hash": "9710361f904834d3cdec54a3911748ba",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-47.webp": {
-    "mtime": 1796490838.981,
-    "seen": 1796491864.5018678,
-    "ast_hash": "7ac06e5721d2e400701b5b4b8e6db102",
+    "mtime": 1796938606.466,
+    "seen": 1796938820.9233117,
+    "ast_hash": "d5d03239453060b53b27c927da760ba6",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-48.webp": {
-    "mtime": 1796490839.29,
-    "seen": 1796491864.501872,
-    "ast_hash": "f3320b07b93c3368d6588dbe44a35a8c",
+    "mtime": 1796938607.677,
+    "seen": 1796938820.9233139,
+    "ast_hash": "1e8abf504f5f1327c0a7befde59bb88e",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-49.webp": {
-    "mtime": 1796490839.99,
-    "seen": 1796491864.5018766,
-    "ast_hash": "4133b17d7cdac0f46957b5349908281f",
+    "mtime": 1796938608.953,
+    "seen": 1796938820.9233162,
+    "ast_hash": "c5edcdfadd3da60794182c479e9de391",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-5.webp": {
-    "mtime": 1796490840.326,
-    "seen": 1796491864.5018804,
-    "ast_hash": "ccc5dc1887f43211c66271dc46fa50ef",
+    "mtime": 1796938610.27,
+    "seen": 1796938820.923318,
+    "ast_hash": "8c38bf1858c9f988f138e1c433cbfc1a",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-50.webp": {
-    "mtime": 1796490840.714,
-    "seen": 1796491864.501884,
-    "ast_hash": "2c0e822e4430243280c11fbb14071416",
+    "mtime": 1796938611.65,
+    "seen": 1796938820.9233196,
+    "ast_hash": "ac0831a68061210ec3c34f9f71fad612",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-51.webp": {
-    "mtime": 1796490841.433,
-    "seen": 1796491864.5018876,
-    "ast_hash": "69952d817d1e2404ab82715dad1d967c",
+    "mtime": 1796938612.898,
+    "seen": 1796938820.923321,
+    "ast_hash": "544a474c4154fb6bc705390642f7ea56",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-52.webp": {
-    "mtime": 1796490841.88,
-    "seen": 1796491864.5018911,
-    "ast_hash": "356ed454e47dd3ae0ca6ca680ae87cb3",
+    "mtime": 1796938614.158,
+    "seen": 1796938820.923323,
+    "ast_hash": "1d31924ae430d0da9e1442f7fc1d7bdf",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-53.webp": {
-    "mtime": 1796490842.552,
-    "seen": 1796491864.5018947,
+    "mtime": 1796938614.371,
+    "seen": 1796938820.9233246,
     "ast_hash": "ebc37a19d9a2c0603e4d15034ae1ebc5",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-53b.webp": {
-    "mtime": 1796490843.238,
-    "seen": 1796491864.501898,
-    "ast_hash": "4dc1245b4b4d4ad42f66e66c7cf162b0",
+    "mtime": 1796938615.702,
+    "seen": 1796938820.9233263,
+    "ast_hash": "f85c2b5dc2f2d5d620c007ee6725682e",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-54.webp": {
-    "mtime": 1796490843.784,
-    "seen": 1796491864.5019016,
-    "ast_hash": "2105c97350fe2e1fa8b4a98a6439d23b",
+    "mtime": 1796938616.959,
+    "seen": 1796938820.923328,
+    "ast_hash": "1f4aee2a5a6b43638bc71e803538c64f",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-6.webp": {
-    "mtime": 1796490844.214,
-    "seen": 1796491864.5019052,
-    "ast_hash": "58c545418111f8a99218e0982fc596f3",
+    "mtime": 1796938618.322,
+    "seen": 1796938820.9233296,
+    "ast_hash": "f542262267a346357da6c706914edf7e",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-7.webp": {
-    "mtime": 1796490844.573,
-    "seen": 1796491864.5019097,
-    "ast_hash": "c02a04afe8a8d00bcdcdf6156fd5dced",
+    "mtime": 1796938619.491,
+    "seen": 1796938820.9233315,
+    "ast_hash": "094f733679d9529d353938b63b995125",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-7b.webp": {
-    "mtime": 1796490845.295,
-    "seen": 1796491864.5019135,
-    "ast_hash": "80651b274250215e92df375b3572cabb",
+    "mtime": 1796938620.832,
+    "seen": 1796938820.9233332,
+    "ast_hash": "562d2f2344a3282f5b22d55754347927",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-8.webp": {
-    "mtime": 1796490846.05,
-    "seen": 1796491864.501917,
-    "ast_hash": "6daf248bcc12ebc46c895df21e539b86",
+    "mtime": 1796938621.955,
+    "seen": 1796938820.9233346,
+    "ast_hash": "a3dddedcfab9c58a998f0c74f28ef8d5",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-9.webp": {
-    "mtime": 1796490846.65,
-    "seen": 1796491864.5019205,
-    "ast_hash": "21709c65f2933d7978fb41cb18a4e1cb",
+    "mtime": 1796938623.247,
+    "seen": 1796938820.9233367,
+    "ast_hash": "f1359fe5ab2c5e5a863dfe9009854e85",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/retratos-alternativos/generico-1.webp": {
@@ -15447,6 +15447,426 @@
     "mtime": 1796851119.4080806,
     "seen": 1796852085.8071122,
     "ast_hash": "f37137c5e093e141eca471a53d09060b",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_1.png": {
+    "mtime": 1796405140.458117,
+    "seen": 1796938821.0779018,
+    "ast_hash": "d7672b240c02fdc1c5fc77d567bf4650",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_10.png": {
+    "mtime": 1796418090.66481,
+    "seen": 1796938821.0779047,
+    "ast_hash": "d99539ed77c9db54d76aad5747676148",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_11.png": {
+    "mtime": 1796418098.817712,
+    "seen": 1796938821.0779066,
+    "ast_hash": "827aa5a660756cbab247a9d1056b1d9b",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_12.png": {
+    "mtime": 1796418149.999859,
+    "seen": 1796938821.0779083,
+    "ast_hash": "a494cdc3cedf8d60b058a518856879e9",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_13.png": {
+    "mtime": 1796418523.0300708,
+    "seen": 1796938821.0779095,
+    "ast_hash": "49355f2e7ccb86020511fd67fdac7e44",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_14.png": {
+    "mtime": 1796418535.378725,
+    "seen": 1796938821.077911,
+    "ast_hash": "b778b24afa63ad461f2b6fa1fe45bcdd",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_15.png": {
+    "mtime": 1796418546.0898032,
+    "seen": 1796938821.0779126,
+    "ast_hash": "f22d573cd60db3efbce524fa24e7fcce",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_16.png": {
+    "mtime": 1796418563.2549057,
+    "seen": 1796938821.0779145,
+    "ast_hash": "2ec6006b927550cccb15270abc943ede",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_17.png": {
+    "mtime": 1796418575.5557096,
+    "seen": 1796938821.0779161,
+    "ast_hash": "23120c0a7be7f13def9ddd21477eed13",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_18.png": {
+    "mtime": 1796418585.9490173,
+    "seen": 1796938821.0779183,
+    "ast_hash": "0843b6f6b82701ee8e9e26cc5f0a614c",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_19.png": {
+    "mtime": 1796419117.9578152,
+    "seen": 1796938821.0779202,
+    "ast_hash": "e4010d2cdcf52d7813dba017edad3da8",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_1b.png": {
+    "mtime": 1796405612.6457112,
+    "seen": 1796938821.0779223,
+    "ast_hash": "822cb261a6a4c65c2f24649e50d89a5b",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_1c.png": {
+    "mtime": 1796405624.335645,
+    "seen": 1796938821.0779238,
+    "ast_hash": "b7702c1ab79ff1a64cac793182b5c0fd",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_1d.png": {
+    "mtime": 1796405638.3750598,
+    "seen": 1796938821.0779257,
+    "ast_hash": "6c1a9631930d9378f84d3bc9d0b3f0dc",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_1e.png": {
+    "mtime": 1796405655.4953034,
+    "seen": 1796938821.0779269,
+    "ast_hash": "62ca165d0a1f1536e08fd30821b1aed2",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_2.png": {
+    "mtime": 1796405200.0530224,
+    "seen": 1796938821.0779285,
+    "ast_hash": "f5b101f903fd13e82b9923019c0e0f13",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_20.png": {
+    "mtime": 1796419131.3983684,
+    "seen": 1796938821.0779297,
+    "ast_hash": "e98dde964d764d39b43752fb9dd268cf",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_21.png": {
+    "mtime": 1796419147.536661,
+    "seen": 1796938821.0779312,
+    "ast_hash": "3c79424922767f7bbd83759aa09615ef",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_22.png": {
+    "mtime": 1796419160.236012,
+    "seen": 1796938821.0779333,
+    "ast_hash": "08e173ffd5d8ac83cd967bb1c2f1b8d2",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_23.png": {
+    "mtime": 1796419374.8517838,
+    "seen": 1796938821.0779352,
+    "ast_hash": "0e47df3638b724098ef6c66af9de3006",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_24.png": {
+    "mtime": 1796419202.5066228,
+    "seen": 1796938821.077937,
+    "ast_hash": "f93594f63df5d151d637636af461b46e",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_25.png": {
+    "mtime": 1796419393.257204,
+    "seen": 1796938821.0779393,
+    "ast_hash": "75a5d0555630ff8f710afe754fcd62d0",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_26.png": {
+    "mtime": 1796419403.0937898,
+    "seen": 1796938821.0779412,
+    "ast_hash": "381bde27329e59c9a86772f79d4aa23a",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_27.png": {
+    "mtime": 1796419413.6646495,
+    "seen": 1796938821.0779433,
+    "ast_hash": "b703a7c4a7b0d7ff789f7cfbd5c55348",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_28.png": {
+    "mtime": 1796419424.9896011,
+    "seen": 1796938821.0779452,
+    "ast_hash": "46035b03817c4cef7cff894d5fbbc07f",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_29.png": {
+    "mtime": 1796419436.5917194,
+    "seen": 1796938821.077947,
+    "ast_hash": "aaef26e16b6f84579dc96e273bdb9b70",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_3.png": {
+    "mtime": 1796405157.7537234,
+    "seen": 1796938821.0779483,
+    "ast_hash": "6475c307d41f7fc8662f2b0372d8fffd",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_30.png": {
+    "mtime": 1796419451.1164827,
+    "seen": 1796938821.07795,
+    "ast_hash": "3ab3a6416faec97dfad1aba5c542d974",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_31.png": {
+    "mtime": 1796420221.3002844,
+    "seen": 1796938821.0779514,
+    "ast_hash": "0a2260db65bc99a5eb221659bd06da69",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_32.png": {
+    "mtime": 1796420231.0491042,
+    "seen": 1796938821.077953,
+    "ast_hash": "5ac38de0f347648c9dcae8a89e69ef83",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_33.png": {
+    "mtime": 1796420243.1533632,
+    "seen": 1796938821.0779543,
+    "ast_hash": "c47e325d5bf6ca63ec70e4a20fb1c164",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_33b.png": {
+    "mtime": 1796420497.085591,
+    "seen": 1796938821.0779562,
+    "ast_hash": "bfc5da93caa60a14178b66c1c422a7c4",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_34.png": {
+    "mtime": 1796420253.6051989,
+    "seen": 1796938821.077958,
+    "ast_hash": "00514a8b690a8d3f223061d0830c27fe",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_35.png": {
+    "mtime": 1796420262.858944,
+    "seen": 1796938821.0779598,
+    "ast_hash": "b10ae2d78814a709a95acbad47489d35",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_36.png": {
+    "mtime": 1796420275.5604415,
+    "seen": 1796938821.0779612,
+    "ast_hash": "2ce31b53cc51dea9a4de5eb46d00fa7f",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_37.png": {
+    "mtime": 1796420684.5784607,
+    "seen": 1796938821.0779634,
+    "ast_hash": "f7ec4dc2b614f01fcda1113b7c875b72",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_37b.png": {
+    "mtime": 1796421015.1761427,
+    "seen": 1796938821.077965,
+    "ast_hash": "dd28576fcd235afe66b978b9d510dc5a",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_37c.png": {
+    "mtime": 1796421527.5358698,
+    "seen": 1796938821.0779667,
+    "ast_hash": "92c08b4c968419968c0a9d1e500510c6",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_38.png": {
+    "mtime": 1796420699.60946,
+    "seen": 1796938821.0779686,
+    "ast_hash": "51c5a1778e937e95c56506b3fb2e58b3",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_38b.png": {
+    "mtime": 1796421539.570158,
+    "seen": 1796938821.0779705,
+    "ast_hash": "0bf80fc1192b2d1ae277ec7d199fcdbb",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_39.png": {
+    "mtime": 1796420714.8646634,
+    "seen": 1796938821.0779722,
+    "ast_hash": "0bdbdf6d7aa63d2b31f7735c63a7e342",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_39b.png": {
+    "mtime": 1796421030.9316976,
+    "seen": 1796938821.0779738,
+    "ast_hash": "32d988eb8379713d233840d4b6ea2f63",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_39c.png": {
+    "mtime": 1796421555.1824925,
+    "seen": 1796938821.0779755,
+    "ast_hash": "6221df0f09d4a31ad8ab2c40655d7a53",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_4.png": {
+    "mtime": 1796405183.6426105,
+    "seen": 1796938821.0779777,
+    "ast_hash": "0d0bd0476de2755f08aa4b3403cad3de",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_40.png": {
+    "mtime": 1796421570.7487996,
+    "seen": 1796938821.0779793,
+    "ast_hash": "4f0ae7d529afad3e69d111adc96ff209",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_41.png": {
+    "mtime": 1796420743.3818426,
+    "seen": 1796938821.0779812,
+    "ast_hash": "e0901d237655c1d14c1fa412c3e3f154",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_41b.png": {
+    "mtime": 1796421583.724898,
+    "seen": 1796938821.0779827,
+    "ast_hash": "a0cbec4f6e33fa8d1ffb639b1e5a9c09",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_42.png": {
+    "mtime": 1796420786.1128688,
+    "seen": 1796938821.0779848,
+    "ast_hash": "4130450fd1b4011a611e1b125429e2e5",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_42b.png": {
+    "mtime": 1796421596.881107,
+    "seen": 1796938821.0779865,
+    "ast_hash": "4a1794c7592c30c53cea90624d81a97d",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_43.png": {
+    "mtime": 1796422040.929022,
+    "seen": 1796938821.0779886,
+    "ast_hash": "b94bb3296db2fed192bacf8eb37953a7",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_43b.png": {
+    "mtime": 1796422028.6238492,
+    "seen": 1796938821.0779898,
+    "ast_hash": "59551b83263cf8e2af29e16f8745b5c6",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_43c.png": {
+    "mtime": 1796422054.8220205,
+    "seen": 1796938821.077992,
+    "ast_hash": "e098902943a14f9fd33f8639ada8d59e",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_44.png": {
+    "mtime": 1796422065.0422802,
+    "seen": 1796938821.0779943,
+    "ast_hash": "e86951f333252cbe4f7a83ca0b63e56d",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_45.png": {
+    "mtime": 1796422074.41495,
+    "seen": 1796938821.0779963,
+    "ast_hash": "e269bbb572bb371fb29ca68e18b94f0f",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_46.png": {
+    "mtime": 1796422084.3269374,
+    "seen": 1796938821.0779977,
+    "ast_hash": "fd32328740041141d3516556a39079fc",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_47.png": {
+    "mtime": 1796422095.3810287,
+    "seen": 1796938821.077999,
+    "ast_hash": "8274e00c5f11ea5bbdbf8b42eb42336d",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_48.png": {
+    "mtime": 1796422109.8851504,
+    "seen": 1796938821.0780003,
+    "ast_hash": "ed14af9d96d4b8f11a70442be0c56bd2",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_49.png": {
+    "mtime": 1796422506.1565292,
+    "seen": 1796938821.078002,
+    "ast_hash": "7e0e0ff82293fd08c50ce07aeed2cb5b",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_5.png": {
+    "mtime": 1796405213.0008543,
+    "seen": 1796938821.0780036,
+    "ast_hash": "1ddb3a9939a52cc7027d146105c32f9d",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_50.png": {
+    "mtime": 1796422522.1767316,
+    "seen": 1796938821.0780053,
+    "ast_hash": "5e8826faadab91a484aab73fd783e4ad",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_51.png": {
+    "mtime": 1796422537.090686,
+    "seen": 1796938821.0780067,
+    "ast_hash": "df71ccc5ce22d3869bf62d97f95fd0b8",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_52.png": {
+    "mtime": 1796422547.3411016,
+    "seen": 1796938821.0780087,
+    "ast_hash": "67427f733e9c933f90cd71c2670bbd96",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_53.png": {
+    "mtime": 1796422565.0359194,
+    "seen": 1796938821.07801,
+    "ast_hash": "3733dd2c8b1205d17fbcd7b09a918105",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_53b.png": {
+    "mtime": 1796422769.006733,
+    "seen": 1796938821.078012,
+    "ast_hash": "f97d51735e4e2ccb8a0267543b7f18f3",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_54.png": {
+    "mtime": 1796422577.8378184,
+    "seen": 1796938821.0780137,
+    "ast_hash": "aca12c9bafc529a1637a2b6ecdea996b",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_6.png": {
+    "mtime": 1796405170.717517,
+    "seen": 1796938821.078015,
+    "ast_hash": "ed4bbe13ec1abcccadbca5f4d0e4ed28",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_7.png": {
+    "mtime": 1796405574.835251,
+    "seen": 1796938821.0780168,
+    "ast_hash": "1819676c2bf0b6ba2164a71a41bb792e",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_7b.png": {
+    "mtime": 1796417451.589352,
+    "seen": 1796938821.0780187,
+    "ast_hash": "f118c4b3aeecf4818313c5535c74293a",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_8.png": {
+    "mtime": 1796417468.8389845,
+    "seen": 1796938821.07802,
+    "ast_hash": "f645917c6660244ccd04ad4de0c2814f",
+    "semantic_hash": ""
+  },
+  "jugadores_fondo/jugador_9.png": {
+    "mtime": 1796418076.4934795,
+    "seen": 1796938821.078022,
+    "ast_hash": "90fd506bd2a7e75194be17fe0a8e730b",
     "semantic_hash": ""
   }
 }

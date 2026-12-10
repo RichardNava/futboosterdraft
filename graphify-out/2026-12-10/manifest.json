@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/componentes/CartaJugador.tsx": {
-    "mtime": 1796851109.9259112,
-    "seen": 1796852085.780356,
-    "ast_hash": "bebdbc7dba5e8c63ed9656775d27af16",
+    "mtime": 1796922811.8708887,
+    "seen": 1796923061.9230962,
+    "ast_hash": "ca1879d264f55943e3a1e8a6eda0790b",
     "semantic_hash": ""
   },
   "apps/web/src/componentes/DistintivoBaja.tsx": {
@@ -13398,9 +13398,9 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/tasks.md": {
-    "mtime": 1796883075.4747214,
-    "seen": 1796883175.8275783,
-    "ast_hash": "14861dd3240571071bffa66a19155709",
+    "mtime": 1796923010.3563461,
+    "seen": 1796923062.06733,
+    "ast_hash": "c7a8cc25986614e7745a3b5aa7d4fdf3",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/viabilidad-apuestas-streaming.md": {
@@ -13410,21 +13410,21 @@
     "semantic_hash": ""
   },
   "data/identidad-generica.json": {
-    "mtime": 1796490725.3511567,
-    "seen": 1796491863.958858,
-    "ast_hash": "18d557fb20059130965a56f7aa152abd",
+    "mtime": 1796937211.834756,
+    "seen": 1796937625.1898727,
+    "ast_hash": "f3488c517d4a930e12c699e09aa333b8",
     "semantic_hash": ""
   },
   "tools/fixtures/src/identidadGenerica.ts": {
-    "mtime": 1796490783.8422394,
-    "seen": 1796491864.0525558,
-    "ast_hash": "0c86eb0ba3a8ba4372af089a587f3736",
+    "mtime": 1796937477.5910745,
+    "seen": 1796937625.2312067,
+    "ast_hash": "bd0f07a41ae2c42653bc7bdba6e34afa",
     "semantic_hash": ""
   },
   "tools/fixtures/tests/identidadGenerica.test.ts": {
-    "mtime": 1796490916.5820773,
-    "seen": 1796491864.0548155,
-    "ast_hash": "a290f0b934c640a0889b907980a37ff0",
+    "mtime": 1796937477.7277339,
+    "seen": 1796937625.2320676,
+    "ast_hash": "2d4db777f00fe8a80534710955fd1451",
     "semantic_hash": ""
   },
   "apps/web/public/cartas/fondos-alternativos/generico-1.webp": {
