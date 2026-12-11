@@ -12,6 +12,10 @@ ellas.
   - `carta-defectos`: hasta 2, debajo de las virtudes; sin defectos no ocupa sitio.
   - Hasta 4 rasgos en total, uno por fila. Con 5 o 6 (`.densa`), varios comparten fila si caben enteros; si alguno se
     corta, `ZonaRasgos` reduce la letra (`--escala-rasgos`, hasta el 60 %) sin cambiar el tamaño de la carta.
+  - Excepción (spec 019): con un marco de la tienda (`data-marco="propio"`), 4 rasgos (`data-total="4"`) se reparten
+    como con 5 o 6, y la zona es más estrecha (`--carta-rasgos-margen`, 6cqi en lugar de 3cqi). Con 5 o 6 rasgos, o
+    con 4 en esos marcos, los defectos van justo debajo de las virtudes y el hueco sobrante (que sigue eligiendo la
+    carta) es de los defectos, abajo.
 - Recuadro de defecto (`carta-defecto`):
   - misma forma, tipografía y tamaño que el de virtud;
   - borde y texto con `--color-defecto` (rojo de juego, contraste ≥ 4,5:1, distinto de `--color-error`);

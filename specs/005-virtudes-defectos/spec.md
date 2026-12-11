@@ -409,7 +409,10 @@ sus campos completos, y buscar en el resto de la documentación definiciones dup
   rasgo (hasta 4 virtudes y 2 defectos). La carta DEBE conservar el tamaño que tenía antes de los defectos (sitio
   para cuatro rasgos, uno por fila) y todas las cartas DEBEN medir lo mismo. Con 5 o 6 rasgos, varios DEBEN
   compartir fila cuando caben enteros; si aun así alguno se corta, DEBE reducirse el tamaño de la letra de los
-  rasgos hasta que quepan, sin cambiar el tamaño de la carta (ronda 2 de correcciones).
+  rasgos hasta que quepan, sin cambiar el tamaño de la carta (ronda 2 de correcciones). Excepción (spec 019): con
+  un marco de la tienda, cuyo borde entra más que el del nivel, con 4 rasgos también DEBEN compartir fila cuando
+  caben enteros, para que el de la cuarta fila no pise el borde; y, con 5 o 6 rasgos o con 4 en esos marcos, los
+  defectos DEBEN ir justo debajo de las virtudes, con el hueco sobrante abajo.
 - **FR-023**: Al pulsar o consultar un defecto DEBE mostrarse su nombre y su descripción en español, igual que
   con las virtudes, indicando que se trata de un defecto. El significado no DEBE depender solo del color
   (accesibilidad): el defecto se identifica también por texto o icono.

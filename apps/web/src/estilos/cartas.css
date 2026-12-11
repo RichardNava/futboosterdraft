@@ -267,7 +267,7 @@
 
 /*
  * Con cinco o seis rasgos (y con cuatro en los marcos de la tienda, que en cuatro filas llegaban al borde: es la
- * excepción a la H2 de la spec 005), varios comparten fila si caben enteros y los defectos van justo debajo de las
+ * excepción a la FR-022 de la spec 005), varios comparten fila si caben enteros y los defectos van justo debajo de las
  * virtudes: el hueco sobrante queda abajo, donde el marco se achaflana. El hueco es de los defectos: sigue siendo
  * pulsable (spec 004, FR-056).
  */
