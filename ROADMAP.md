@@ -295,6 +295,10 @@ la CPU ya no se satura (~81 %) y la espera pasa a la base de datos ([informe](sp
   **2026-11-30**: hecha ([informe](specs/018-rework-motor/informe-9.0.0.md)). CPU 82,1 % y 80,2 %, apertura p95 13,67 y
   12,96 s, 0 errores: no empeoran. La espera pasa del cálculo a la base de datos (fase bd, mediana de ~2 a ~8 s) y
   apertura y entrega siguen sin cumplir sus umbrales. Sigue **Parcial**: falta la medida en tres máquinas.
+  **2026-12-11**: pendiente de la 019 ([carga-independiente.md](specs/019-pre-despliegue-fase-1/carga-independiente.md)):
+  la p95 de `jornada_npc_ms` (12,9 s) y la de `entrega_sobre_ms` (~1 s) en la modalidad independiente. Pasan a la
+  spec 020 (abaratar los partidos NPC contra NPC: el partido y sus dos alineaciones), por escribir, y a la medida en
+  tres máquinas (009/T036; máquinas en [tools/load/README.md](tools/load/README.md)).
 - **Criterios de cierre**:
   1. Guion actualizado al protocolo vigente (T153 y T128 marcadas; son la misma tarea).
   2. 001/SC-017 cumplido, con servidor, base de datos y generador de carga en máquinas separadas, y resultado registrado.

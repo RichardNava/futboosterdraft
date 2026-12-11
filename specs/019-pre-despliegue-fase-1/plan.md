@@ -46,7 +46,8 @@ y k6 (`tools/load/beta-100.js` con `MODALIDAD=independiente`).
 **Performance Goals**:
 
 - la lista pública refleja cambios en ≤ 5 s (sondeo de 3 s sobre memoria, sin consultas a la BD);
-- la modalidad independiente cumple los umbrales de INI-07 con 720 copias simultáneas (R13);
+- la modalidad independiente se mide frente a los umbrales de INI-07 (R13); la 019 se cierra sin cumplir en un solo
+  equipo la p95 de `jornada_npc_ms` ni la de `entrega_sobre_ms` (aclaración del 2026-12-11);
 - 1000 drafts de Ruleta simulados en Vitest en menos de 30 s.
 
 **Constraints**:
@@ -76,7 +77,7 @@ Constitución 1.7.0.
 | IV. Simulación verificable | No se toca el motor | Cumple: `test:equivalence`; misma semilla, mismo partido con las dos identidades (SC-018) |
 | V. Un único motor | Ruleta sigue por Duelos | Cumple: la Ruleta solo elige cartas; los cruces usan la función de Duelos |
 | VI. Integridad multijugador | Unirse, expulsar, apuestas, copias | Cumple: actor serializado, idempotencia por índices únicos, el servidor calcula ofertas, tiradas y copias (R2, R8, R10, R16) |
-| VII. Monetización | Cosméticos con euros; apuestas con fragmentos | Cumple: el dinero solo compra cosméticos; las apuestas solo mueven fragmentos ganados y se apagan si algún día se venden fragmentos (FR-036); la regla del anfitrión no entrega nada (R5) |
+| VII. Monetización | Cosméticos, pase y Modo Ruleta con euros | Cumple (constitución 1.8.0): el dinero compra cosméticos, modos de juego y opciones de partida, nunca cartas, sobres, colecciones ni fragmentos; el Modo Ruleta lo compra quien crea la partida y quien se une juega sin pagar (FR-060a); las apuestas no van a producción (FR-036); la regla del anfitrión no entrega nada (R5) |
 | VIII. Modularidad | Módulos nuevos | Cumple: `domain/ruleta`, `domain/economia/recompensa`, actor `ruleta.ts` |
 | IX. Calidad con pruebas | Cada criterio con su prueba | Cumple: tabla de recompensas, invariante del bote, 1000 drafts, contraste, e2e y quickstart para personas no técnicas |
 | X. Incremental y trazable | Siete historias independientes | Cumple: orden por prioridad; decisiones de la persona responsable registradas en research |
@@ -168,7 +169,7 @@ estructuras nuevas de torneo: reutiliza la partida como unidad (partida hija).
 
 | Riesgo | Efecto | Mitigación |
 |---|---|---|
-| Picos de simulación al arrancar 8 copias a la vez | Jornadas NPC lentas | Prueba de carga R13; si falla, escalonar la primera jornada |
+| Picos de simulación al arrancar 8 copias a la vez | Jornadas NPC lentas | Prueba de carga R13 (`carga-independiente.md`): la primera jornada no es el problema; los hilos van al límite todo el torneo. Pasa a la spec 020 (abaratar los partidos NPC) y a la prueba con máquinas separadas (009/T036) |
 | Bote que no cuadra tras un reinicio o una cancelación | Fragmentos creados o perdidos | Índices únicos por referencia, todo en la transacción del cambio de estado, prueba de invariante (SC-007) |
 | Abuso con cuentas múltiples | Inflación de fragmentos | FR-024/025 en la transacción con el saldo bloqueado; tope diario; ataques en `pnpm seguridad` |
 | Ruletas sin cartas suficientes en pools pequeños | Rondas sin 4 cartas | Filtro ≥ 16 cartas, cadena de FR-068 y 1000 drafts con pools mínimos (SC-008) |

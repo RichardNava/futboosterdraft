@@ -78,6 +78,12 @@ sustituyen por las imágenes definitivas antes de cerrar la spec."
   de carga y miles de partidas abandonadas o a medias? → A: Una base nueva desde cero en la máquina de la base de
   datos (migraciones y `pnpm seed`); la base local de desarrollo no se toca. Las máquinas: servidor de 4 a 8
   núcleos, base de datos y k6 aparte, por cable ([tools/load/README.md](../../tools/load/README.md)).
+- Q (análisis): Apostar exige el pase premium, que se paga en euros (ronda 4). ¿Qué se hace? → A: Nada en el código:
+  las apuestas no van a producción, se quedan como legado apagado para uso local, y no se cubren con pruebas,
+  historias ni reglas de la constitución. Queda un candado en FR-036.
+- Q (análisis): El Modo Ruleta se vende con dinero (ronda 4), y la constitución decía que el dinero solo compra
+  cosméticos. → A: Se enmienda la constitución (1.8.0): el dinero compra cosméticos, modos de juego y mejoras de la
+  experiencia del jugador, nunca cartas ni nada con derechos de imagen (FR-060a).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -160,6 +166,8 @@ coincide con la tabla de ejemplos del sistema elegido en [recompensas.md](recomp
 
 ### User Story 4 - Apostar fragmentos entre jugadores (Priority: P2)
 
+> **Fuera de producción** (FR-036): legado apagado, solo para uso local.
+
 El anfitrión fija una apuesta de 0 a 20 fragmentos al crear el torneo. Quien se une la acepta y se le retiene. Al
 terminar, el mejor humano se lleva todo el bote.
 
@@ -210,6 +218,8 @@ y cada carta en un hueco de la formación, y sigue con el torneo de Duelos.
 5. **Given** dos partidas de Ruleta distintas, **When** se comparan sus ruletas, **Then** tienen condiciones distintas.
 6. **Given** el último hueco libre es el de portero, **When** llega la última tirada, **Then** las 4 cartas ofrecidas son
    porteros.
+7. **Given** una persona que no ha comprado el Modo Ruleta, **When** abre «Nueva partida», **Then** lo ve bloqueado con
+   «Desbloquear», y si se une a una Ruleta ajena juega sin pagar (FR-060a).
 
 ---
 
@@ -388,6 +398,10 @@ humano termina con su propio campeón.
   identidad de las cartas de la 011). Apagadas, no se pueden crear torneos con apuesta y los ya creados terminan con sus reglas.
   Antes de abrir la beta al público DEBE haber una revisión legal (ver [viabilidad](viabilidad-apuestas-streaming.md));
   si algún día los fragmentos se venden con dinero, las apuestas DEBEN apagarse.
+  **Candado (decisión de Richard, 2026-12-09 y 2026-12-11):** las apuestas NO forman parte de la versión de
+  producción. La lógica se conserva como legado, apagada, solo para uso local. Mientras apostar exija el pase premium
+  (ronda 4), que se paga en euros, NO DEBEN encenderse: antes habría que quitar ese requisito o enmendar la
+  constitución.
 - **FR-037**: Al aceptar una apuesta por primera vez, la persona DEBE ver qué arriesga y cómo se reparte el bote.
 
 #### Asincronía (INI-18)
@@ -436,6 +450,10 @@ humano termina con su propio campeón.
   NPC (rellenados por dificultad). Puede ser privada o pública (FR-001). *Ronda 5:* también con **2 participantes**
   (solo la final; 4 juegan semifinales y final) y con el **ritmo** «A la vez» (cada uno ve solo su tirada) o «Por
   turnos» (cada participante gira y elige por orden, y los demás ven su tirada y su elección).
+- **FR-060a**: *Ronda 4:* el Modo Ruleta DEBE comprarse en la tienda («Modos de juego»: 1500 fragmentos o 1,99 €,
+  parámetro `modosDePago`). Solo lo necesita quien crea la partida; quien se une juega sin comprarlo y con las mismas
+  reglas que los demás (constitución, principio VII: modos de juego). Sin comprarlo, «Nueva partida» muestra el modo
+  bloqueado con «Desbloquear» y el servidor rechaza crearla (`MODO_NO_ADQUIRIDO`).
 - **FR-061**: Antes de empezar, el anfitrión DEBE elegir la **formación común** y el **Estado de forma**, como en Duelos
   (005/FR-061 y FR-064a), y el **tipo de ruleta** (FR-063). La formación define los 11 huecos que cada participante
   llena. Las tres opciones quedan fijadas al empezar y se muestran en la sala y en la lista.
@@ -496,7 +514,8 @@ humano termina con su propio campeón.
 #### Cosméticos: dorsos, marcos y césped (INI-19, INI-14)
 
 - **FR-080**: El catálogo de cosméticos DEBE admitir tres tipos nuevos: **dorso**, **marco** y **césped**, con las
-  mismas reglas de la 011 (precio en fragmentos y en euros simulados, packs fijos en euros, activo o retirado, orden).
+  mismas reglas de la 011 (precio en fragmentos y en euros simulados, activo o retirado, orden). Los packs se venden
+  en euros y, desde la ronda 8, también en fragmentos (1000; T151).
 - **FR-081**: Cada tipo DEBE tener uno **gratuito por defecto** que reproduce el aspecto actual (dorso actual, marco
   por rareza sin adorno y césped actual), y al menos **3 placeholders de pago** hasta que lleguen las imágenes
   definitivas.
