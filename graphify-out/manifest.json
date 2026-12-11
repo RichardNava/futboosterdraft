@@ -354,9 +354,9 @@
     "semantic_hash": ""
   },
   "apps/server/src/persistencia/db.ts": {
-    "mtime": 1796766330.961264,
-    "seen": 1796770318.6913462,
-    "ast_hash": "33f83bad3557ecd656b3be09d8789213",
+    "mtime": 1796997747.1878054,
+    "seen": 1796998871.2226052,
+    "ast_hash": "8d5409ac198543a4b56f978b730405ce",
     "semantic_hash": ""
   },
   "apps/server/src/persistencia/esquema/base.ts": {
@@ -13398,9 +13398,9 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/tasks.md": {
-    "mtime": 1796947614.38031,
-    "seen": 1796951045.4414487,
-    "ast_hash": "383350b1e02b0532af6df098e62fff86",
+    "mtime": 1796951054.269782,
+    "seen": 1796998871.3958564,
+    "ast_hash": "7a613f740f154145d861a5efb2cc48ed",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/viabilidad-apuestas-streaming.md": {
@@ -15453,6 +15453,12 @@
     "mtime": 1796941274.28477,
     "seen": 1796941348.6103852,
     "ast_hash": "da0354fd25469b2f3aa9f769e6050019",
+    "semantic_hash": ""
+  },
+  "apps/server/tests/integration/conexion-bd.test.ts": {
+    "mtime": 1796997738.5119255,
+    "seen": 1796998871.231719,
+    "ast_hash": "0b4da7777ff5db496e750f511f928f50",
     "semantic_hash": ""
   }
 }

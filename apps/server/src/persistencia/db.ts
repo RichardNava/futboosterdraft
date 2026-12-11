@@ -24,6 +24,11 @@ const POOL_POR_DEFECTO = 50;
 export function conectar(url: string): ConexionBD {
   const pool = new pg.Pool({ connectionString: url, max: Number(process.env.DB_POOL_MAX ?? POOL_POR_DEFECTO) });
   medirConsultas(pool);
+  // Un cliente inactivo que pierde la conexión (PostgreSQL reiniciado o parado) emite 'error' en el pool; sin oyente,
+  // Node lo trata como no capturado y tumba el proceso. pg ya descarta ese cliente: basta con anotarlo.
+  pool.on('error', (err) => {
+    if (!pool.ending) console.error('Conexión inactiva a PostgreSQL perdida:', err.message);
+  });
   const db = drizzle(pool, { schema: esquema });
   return { db, pool, cerrar: () => pool.end() };
 }
