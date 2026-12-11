@@ -149,6 +149,22 @@
   --carta-baja-posiciones: -1px;
 }
 
+/* Portada (Inicio): cartas de 170 a 250 px en el abanico (180 px escaladas en móvil). */
+.portada-carta .carta.completa {
+  --carta-baja-cabecera: 12px;
+  --carta-baja-apellidos: -1px;
+  --carta-baja-nombre-pila: -1px;
+  --carta-baja-posiciones: -1px;
+}
+
+/* Lo mismo con el marco básico. */
+.portada-carta .carta.completa:not([data-marco]) {
+  --carta-baja-cabecera: 9px;
+  --carta-baja-apellidos: -1px;
+  --carta-baja-nombre-pila: -1px;
+  --carta-baja-posiciones: -1px;
+}
+
 .carta.completa .carta-cabecera {
   translate: 0 var(--carta-baja-cabecera);
 }
@@ -237,11 +253,34 @@
  * Más estrechos que el resto del contenido, y más aún en la fila de abajo, donde el marco se achaflana.
  */
 .carta.completa > .carta-rasgos {
-  padding: 0 calc(var(--carta-hueco-x) + 3cqi) var(--carta-hueco-abajo);
+  padding: 0 calc(var(--carta-hueco-x) + var(--carta-rasgos-margen, 3cqi)) var(--carta-hueco-abajo);
+}
+
+/*
+ * Marcos de la tienda: su borde lateral entra más que el del nivel. La zona se estrecha y, si los rasgos ya no caben en
+ * una fila, bajan a la siguiente (ocupan el hueco libre) antes de que `ZonaRasgos` reduzca la letra. Un estilo con el
+ * borde aún más grueso sube su propio `--carta-rasgos-margen`.
+ */
+.carta.completa[data-marco='propio'] {
+  --carta-rasgos-margen: 6cqi;
+}
+
+/*
+ * Con cinco o seis rasgos (y con cuatro en los marcos de la tienda, que en cuatro filas llegaban al borde: es la
+ * excepción a la H2 de la spec 005), varios comparten fila si caben enteros y los defectos van justo debajo de las
+ * virtudes: el hueco sobrante queda abajo, donde el marco se achaflana. El hueco es de los defectos: sigue siendo
+ * pulsable (spec 004, FR-056).
+ */
+:is(.carta-rasgos.densa, [data-marco='propio'] .carta-rasgos[data-total='4']) .carta-virtudes:has(~ .carta-defectos:not(:empty)) {
+  flex: none;
+}
+
+:is(.carta-rasgos.densa, [data-marco='propio'] .carta-rasgos[data-total='4']) .carta-defectos {
+  flex: 1 1 auto;
 }
 
 .carta.completa .carta-defectos,
-.carta.completa .carta-rasgos:not(.densa) .carta-virtudes > span:nth-child(4) {
+.carta.completa:not([data-marco='propio']) .carta-rasgos:not(.densa) .carta-virtudes > span:nth-child(4) {
   margin-inline: 4cqi;
 }
 
@@ -566,8 +605,8 @@ img.carta-fondo-accion {
   height: var(--alto-virtud);
 }
 
-.carta-rasgos.densa .carta-virtudes > span,
-.carta-rasgos.densa .carta-defectos > span {
+:is(.carta-rasgos.densa, [data-marco='propio'] .carta-rasgos[data-total='4']) .carta-virtudes > span,
+:is(.carta-rasgos.densa, [data-marco='propio'] .carta-rasgos[data-total='4']) .carta-defectos > span {
   flex-basis: auto;
 }
 
@@ -690,6 +729,23 @@ img.carta-fondo-accion {
 }
 
 .carta.completa .carta-rasgos {
+  font-size: 5.7cqi;
+}
+
+/* Portada (Inicio, decorativa): rasgos más pequeños; la zona mide en `em`, así que encoge con ellos y no pisa los stats. */
+.portada-carta .carta.completa .carta-rasgos {
+  font-size: 4.8cqi;
+}
+
+/*
+ * Portada con el marco básico: rasgos a su tamaño de siempre; para dejarles sitio, todo el cuerpo (cabecera, nombre y
+ * stats) empieza más arriba. Con `translate` no bastaría: no mueve los stats, que van pegados abajo.
+ */
+.portada-carta .carta.completa:not([data-marco]) > .carta-cuerpo {
+  padding-top: 5cqi;
+}
+
+.portada-carta .carta.completa:not([data-marco]) .carta-rasgos {
   font-size: 5.7cqi;
 }
 
