@@ -40,15 +40,15 @@ a la suya, y las que aún no tienen spec DEBEN tenerla antes de implementarse (c
 | [INI-08](#ini-08-colecciones-fragmentos-y-tienda) | Colecciones, fragmentos y tienda | 006 | P1 | Hecho | INI-01 |
 | [INI-09](#ini-09-gobernanza-y-documentación-al-día) | Gobernanza y documentación al día | — | P0 | Hecho | — |
 | [INI-10](#ini-10-preparación-para-producción) | Preparación para producción | sin spec | P0 | Pendiente | INI-07, INI-09, INI-17 |
-| [INI-11](#ini-11-catálogo-de-cartas-definitivo) | Catálogo de cartas definitivo | 008 (fase 0.1), 011, 016 | P1 | Parcial | INI-08, INI-05 |
+| [INI-11](#ini-11-catálogo-de-cartas-definitivo) | Catálogo de cartas definitivo | 008 (fase 0.1), 011, 016, 019 | P1 | Hecho | INI-08, INI-05 |
 | [INI-12](#ini-12-pagos-reales) | Pagos reales | sin spec | P0 | Pendiente | INI-10 |
-| [INI-13](#ini-13-modos-de-juego-adicionales) | Modos de juego adicionales: Modo Ruleta | 019 | P2 | Implementada, sin validar | INI-05, INI-09 |
+| [INI-13](#ini-13-modos-de-juego-adicionales) | Modos de juego adicionales: Modo Ruleta | 019 | P2 | Hecho | INI-05, INI-09 |
 | [INI-14](#ini-14-cosméticos-y-versiones-premium) | Cosméticos y versiones premium de cartas | 011 | P2 | Implementada | INI-08 |
 | [INI-15](#ini-15-retoques-visuales-y-sonoros) | Retoques visuales y sonoros | 007, 012, 013 | P1 | Hecho | INI-03, INI-04, INI-08 |
 | [INI-16](#ini-16-rework-del-motor-fatiga-tácticas-y-rendimiento) | Rework del motor: fatiga, tácticas y rendimiento | 018 | P0 | Hecho | INI-05 |
 | [INI-17](#ini-17-auditoría-de-seguridad-y-roles) | Auditoría de seguridad y roles (RBAC) | 017 | P0 | Hecho | — |
-| [INI-18](#ini-18-multijugador-emparejamiento-y-recompensas) | Multijugador: emparejamiento y recompensas | 019 | P2 | Implementada, sin validar | INI-07, INI-17 |
-| [INI-19](#ini-19-cosméticos-de-carta-y-de-campo) | Cosméticos de carta y de campo: dorsos, marcos y césped | 019 | P2 | Implementada con placeholders | INI-14 |
+| [INI-18](#ini-18-multijugador-emparejamiento-y-recompensas) | Multijugador: emparejamiento y recompensas | 019 | P2 | Hecho | INI-07, INI-17 |
+| [INI-19](#ini-19-cosméticos-de-carta-y-de-campo) | Cosméticos de carta y de campo: dorsos, marcos y césped | 019 | P2 | Hecho | INI-14 |
 | [INI-20](#ini-20-decisiones-de-juego-y-draft-de-los-npc) | Decisiones de juego y draft de los NPC | sin spec | P1 | Pendiente | INI-16 |
 
 Los ids siguen el orden en que se registran, no el de prioridad: INI-15 se añadió al aparecer la spec 007.
@@ -366,6 +366,8 @@ la CPU ya no se satura (~81 %) y la espera pasa a la base de datos ([informe](sp
   - fijar los plazos de conservación y borrar los datos al cumplirse. Ya decidido (2026-12-11, 019): de cada
     partido, la repetición y la crónica (`entrada`, `eventos` y `decisiones`, unos 9 kB) se borran 72 h después de
     que termine la partida, y quedan el marcador y las estadísticas;
+  - con el SMTP real, confirmar el correo de las cuentas y exigirlo para contar como rival humano en las recompensas
+    (019/FR-024; hoy basta con cuenta registrada, atajo en `apps/server/src/actores/recompensas.ts`);
   - decidir si hace falta CAPTCHA;
   - redirigir HTTP a HTTPS con un 301 y dar de alta la propiedad en Search Console;
   - cifrar el disco y las copias;
@@ -386,7 +388,8 @@ la CPU ya no se satura (~81 %) y la espera pasa a la base de datos ([informe](sp
 - **Specs**: [008](specs/008-datos-reales-core/spec.md) (fase 0.1: las 300 cartas de Core son jugadores reales, con
   retratos; fuente `data/core-real.json`). La base es [006](specs/006-preparacion-bd-cartas/spec.md) FR-001 a FR-012. Las
   historias de las cartas **requieren spec nueva**.
-- **Prioridad / estado**: P1 · **Parcial**. 008: T012 y T022 ya están marcadas; falta la spec de las historias de las cartas.
+- **Prioridad / estado**: P1 · **Hecho** (2026-12-11, cierre de la 019: identidad alternativa completa de las 396
+  cartas, con nombres revisados, retratos y fondos propios; prueba visual de Richard en T118). Historial: 008: T012 y T022 ya están marcadas; falta la spec de las historias de las cartas.
   019 (2026-12-04): nombres alternativos propuestos para las 396 cartas (pendientes de revisión, T104), fondo
   alternativo en `conIdentidad` e importador de retratos y fondos; se cierra al importarlos (T107). La nota de
   economía (R13) la resuelve la recompensa nueva (FR-027).
@@ -448,7 +451,8 @@ la CPU ya no se satura (~81 %) y la espera pasa a la base de datos ([informe](sp
   con su propia spec y registra el Modo Ruleta en "Decisiones resueltas". Su draft debe cumplir las reglas de un draft
   alternativo del Principio II: igual para todos, validado por el servidor, selección simultánea, plantilla de tamaño
   fijo y las mismas garantías ante desconexiones.
-- **Prioridad / estado**: P2 · **Implementada, sin validar** (019, 2026-12-04): dominio `ruleta/` con 1000 drafts
+- **Prioridad / estado**: P2 · **Hecho** (2026-12-11, cierre de la 019: e2e de 4 humanos en T077; de pago en la
+  tienda, FR-060a). Historial: implementada (019, 2026-12-04): dominio `ruleta/` con 1000 drafts
   simulados (11 cartas, un portero, ninguna tirada sin 4 cartas), actor con turnos, elección automática, NPC y
   reconexión, y pantalla en tres columnas; tras el draft sigue por Duelos. Falta la e2e de 4 humanos (T077).
 - **Dependencias**: INI-05 (sin calibrar, un modo nuevo hereda los desequilibrios) e INI-09 (registrar Duelo primero),
@@ -604,7 +608,10 @@ la CPU ya no se satura (~81 %) y la espera pasa a la base de datos ([informe](sp
   - Recompensa de fragmentos según el número de oponentes reales y la dificultad de la IA, y apuestas de fragmentos.
     Es la spec de economía que pedían INI-11 (nota R13) e INI-14 (riesgo R11), y revisa `recompensaTorneo`.
 - **Specs**: [019](specs/019-pre-despliegue-fase-1/spec.md) (US1 a US4 y US7).
-- **Prioridad / estado**: P2 · **Implementada, sin validar** (019, 2026-12-04): salas públicas con lista, salir,
+- **Prioridad / estado**: P2 · **Hecho** (2026-12-11, cierre de la 019). Las apuestas no van a producción: legado
+  apagado, solo para uso local (019/FR-036). Pasa a INI-10 la confirmación de correo que FR-024 da por hecha (hoy
+  basta con cuenta registrada; atajo anotado en `apps/server/src/actores/recompensas.ts`). Pasan a la spec 020 y a
+  INI-07 los dos umbrales de carga de la independiente. Historial (2026-12-04): salas públicas con lista, salir,
   expulsar y caducidad; recompensa del sistema 2 ajustado a todos los humanos con tope diario y rival repetido;
   apuestas (apagadas por defecto hasta la revisión legal); modalidades compartida (plazos de 5 min a 24 h e
   inactividad) e independiente (una copia por humano). Pendiente: prueba de carga de la independiente (T059), decisión
@@ -628,7 +635,8 @@ la CPU ya no se satura (~81 %) y la espera pasa a la base de datos ([informe](sp
   los cosméticos del otro.
 - **Specs**: [019](specs/019-pre-despliegue-fase-1/spec.md) (US6), sobre el modelo de la 011. Solo cosmético: no
   cambia el partido (Principio VII).
-- **Prioridad / estado**: P2 · **Implementada con placeholders** (019, 2026-12-04): tres tipos en la tienda y el
+- **Prioridad / estado**: P2 · **Hecho** (2026-12-11, cierre de la 019: imágenes definitivas importadas, ningún
+  placeholder a la venta según `--comprobar-cierre`, prueba visual de Richard en T118). Historial (2026-12-04): tres tipos en la tienda y el
   perfil; dorso en la apertura de sobres, marco como capa exterior de las cartas propias (la rareza sigue a la vista)
   y césped en Formación y en el 2D del local, con contraste comprobado. Se cierra al importar las imágenes definitivas
   (T111, T112).

@@ -14,7 +14,10 @@ async function desbordes(page: Page): Promise<string[]> {
       for (const el of [carta, ...Array.from(carta.querySelectorAll<HTMLElement>('*'))]) {
         // Los nombres largos se recortan a propósito (NombreRecortado), y la cabecera desplaza cifras y retrato con transform.
         if (el.matches('[popover], .nombre-recortado, .carta-cabecera')) continue;
-        if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) {
+        // Apellidos y nombre de pila bajan con translate para encajar en los marcos (019): el alto del nombre crece sin
+        // cortar nada (no recorta), y la carta, que también se revisa, sigue sin desbordar. Su ancho sí se comprueba.
+        const soloAncho = el.matches('.carta-nombre');
+        if (el.scrollWidth > el.clientWidth + 1 || (!soloAncho && el.scrollHeight > el.clientHeight + 1)) {
           problemas.push(`${id}: ${el.className || el.tagName}`);
         }
       }

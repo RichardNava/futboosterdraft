@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-04
 
-**Status**: Draft
+**Status**: Closed (2026-12-11)
 
 **Input**: User description: "Spec 019 - Últimas implementaciones pre-despliegue. Fase 1. INI-11, INI-13, INI-14,
 INI-18 e INI-19: revisión de la asincronía; modo «Buscar jugadores / Buscar torneos»; recompensa de fragmentos según

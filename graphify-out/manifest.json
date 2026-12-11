@@ -960,9 +960,9 @@
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/cartas.spec.ts": {
-    "mtime": 1795199220.035566,
-    "seen": 1796252620.8478475,
-    "ast_hash": "17588613215e1f6607253796cc168e20",
+    "mtime": 1796950930.291562,
+    "seen": 1796951045.3423004,
+    "ast_hash": "931d5a3ff444dd16ad316e1314a184a2",
     "semantic_hash": ""
   },
   "apps/web/tests/e2e/dorsales.spec.ts": {
@@ -2004,9 +2004,9 @@
     "semantic_hash": ""
   },
   ".specify/memory/constitution.md": {
-    "mtime": 1795229072.0235164,
-    "seen": 1796252620.848677,
-    "ast_hash": "b543bf3971f319512338801808504708",
+    "mtime": 1796947169.4897516,
+    "seen": 1796951045.4093444,
+    "ast_hash": "82958782c5004d003735d8c3517000e5",
     "semantic_hash": ""
   },
   ".specify/templates/checklist-template.md": {
@@ -2046,9 +2046,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796841237.2539196,
-    "seen": 1796841272.2195117,
-    "ast_hash": "6ca1936ec4693bb6d8a5c029773ab224",
+    "mtime": 1796947604.3151395,
+    "seen": 1796951045.4100924,
+    "ast_hash": "e2b57c7ece565dc9b475ef05705abc65",
     "semantic_hash": ""
   },
   "README.md": {
@@ -2070,9 +2070,9 @@
     "semantic_hash": "5d9adb618448c82498a1711504f10c9e"
   },
   "docs/despliegue.md": {
-    "mtime": 1796766330.9626138,
-    "seen": 1796770318.8053555,
-    "ast_hash": "e011ed82695e1cbba5fdadbd8d17195e",
+    "mtime": 1796945994.5337636,
+    "seen": 1796951045.4107335,
+    "ast_hash": "63bffc1df2fddaae6ce2eee45e4abc85",
     "semantic_hash": ""
   },
   "pnpm-workspace.yaml": {
@@ -2226,9 +2226,9 @@
     "semantic_hash": ""
   },
   "tools/load/README.md": {
-    "mtime": 1796403704.5171833,
-    "seen": 1796407868.0576732,
-    "ast_hash": "a822e36e292a6ed3ba9230ca7e75c0a2",
+    "mtime": 1796946141.3889525,
+    "seen": 1796951045.4415722,
+    "ast_hash": "729817294c3b14431addc3022796ae0e",
     "semantic_hash": ""
   },
   ".claude/settings.json": {
@@ -4920,9 +4920,9 @@
     "semantic_hash": ""
   },
   "ROADMAP.md": {
-    "mtime": 1796592127.5305734,
-    "seen": 1796598435.177973,
-    "ast_hash": "2753a767cd7951da4de38d8f85976383",
+    "mtime": 1796947595.617429,
+    "seen": 1796951045.4102106,
+    "ast_hash": "5e70f86c89906dc1dc74726d40edf3e1",
     "semantic_hash": ""
   },
   "specs/008-datos-reales-core/checklists/requirements.md": {
@@ -12714,8 +12714,8 @@
     "semantic_hash": ""
   },
   "specs/017-auditoria-seguridad-roles/verificacion.md": {
-    "mtime": 1796859967.1100595,
-    "seen": 1796860011.78515,
+    "mtime": 1796949524.3119075,
+    "seen": 1796951045.438514,
     "ast_hash": "85716dfd72944ef6122ef25df7b77cef",
     "semantic_hash": ""
   },
@@ -13368,9 +13368,9 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/plan.md": {
-    "mtime": 1796363932.5515585,
-    "seen": 1796407868.05766,
-    "ast_hash": "da51564fd885bd63b82364ba7479fd35",
+    "mtime": 1796947191.967851,
+    "seen": 1796951045.441088,
+    "ast_hash": "8ed4e1d0d72622c37e2f3155e1fb9b4a",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/quickstart.md": {
@@ -13392,15 +13392,15 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/spec.md": {
-    "mtime": 1796606236.5958397,
-    "seen": 1796606273.4162424,
-    "ast_hash": "52b981669e93df39ab6d136d7f1c05e3",
+    "mtime": 1796947606.3437345,
+    "seen": 1796951045.4414463,
+    "ast_hash": "540808eb18c708d4dc64a28391e38677",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/tasks.md": {
-    "mtime": 1796938786.0256622,
-    "seen": 1796938820.916074,
-    "ast_hash": "cd33b79c27fce0ac1909928b371395c8",
+    "mtime": 1796947614.38031,
+    "seen": 1796951045.4414487,
+    "ast_hash": "383350b1e02b0532af6df098e62fff86",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/viabilidad-apuestas-streaming.md": {
@@ -15420,9 +15420,9 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/carga-independiente.md": {
-    "mtime": 1796795869.1602662,
-    "seen": 1796836936.1416597,
-    "ast_hash": "5f35a0b31827af6d6c7468054f388170",
+    "mtime": 1796946141.503919,
+    "seen": 1796951045.4402432,
+    "ast_hash": "f9ed8c2f208cc2fd15a072f2f9a740f0",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/torneo-guardado.test.ts": {
