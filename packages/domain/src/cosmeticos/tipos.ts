@@ -1,9 +1,10 @@
 /**
  * Cosméticos: escudos y diseños de sobre (spec 011, data-model §1 y §4). Solo presentación: no cambian el juego (FR-016).
  */
+import type { Nivel } from '../catalogo/tipos';
 
 /** Añadir un tipo nuevo (FR-022) solo exige ampliar esta unión, el check de la BD y su selector. */
-export type TipoCosmetico = 'escudo' | 'sobre' | 'celebracion';
+export type TipoCosmetico = 'escudo' | 'sobre' | 'celebracion' | 'dorso' | 'marco' | 'cesped';
 
 /** Datos propios de una celebración de gol (spec 012, data-model §2). */
 export interface DatosCelebracion {
@@ -14,6 +15,39 @@ export interface DatosCelebracion {
   /** Efecto de sonido propio (solo secuencias); si falta, suena el del gol. */
   sonido?: string;
 }
+
+/** Datos de un césped (spec 019, data-model §7): colores de referencia y contraste medido (FR-087). */
+export interface DatosCesped {
+  colores: string[];
+  contraste: { texto: number; graficos: number };
+  /** Imagen vertical del campo (640 × 1000); la horizontal es la misma ruta con `-h` antes de la extensión. */
+  imagen?: string;
+  /** La imagen trae sus propias líneas: el juego no pinta las suyas y no se mide su contraste (solo el del texto). */
+  lineas?: true;
+  placeholder?: true;
+}
+
+/** Datos de un marco de carta (spec 019): estilo y, en los de la tienda, el marco ilustrado de cada nivel. */
+export interface DatosMarco {
+  estilo: string;
+  /** Sustituye a `/cartas/marcos/<nivel>.svg`: los cuatro niveles van juntos (un marco se compra entero). */
+  niveles?: Record<Nivel, string>;
+  /** Previsualización en la tienda y el perfil. */
+  imagen?: string;
+  placeholder?: true;
+}
+
+/** Datos de un dorso de carta (spec 019): solo la marca de placeholder hasta la imagen definitiva (R19). */
+export interface DatosDorso {
+  placeholder?: true;
+}
+
+export type DatosCosmetico = DatosCelebracion | DatosCesped | DatosMarco | DatosDorso;
+
+/** Cosméticos gratuitos por defecto de los tipos de la spec 019 (FR-081). */
+export const DORSO_ORIGINAL = 'dorso-original';
+export const MARCO_ORIGINAL = 'marco-original';
+export const CESPED_ORIGINAL = 'cesped-original';
 
 /** Celebración por defecto, la de los NPC y la de quien no ha elegido (FR-012). */
 export const CELEBRACION_DEL_JUEGO = 'celebracion-clasica';
@@ -37,8 +71,8 @@ export interface Cosmetico {
   /** false = solo se consigue con su expansión (spec 016, FR-026); ausente = vendible. */
   vendible?: boolean;
   orden: number;
-  /** Solo celebraciones (spec 012). */
-  datos?: DatosCelebracion | null;
+  /** Celebraciones (spec 012); césped, marco y dorso (spec 019). */
+  datos?: DatosCosmetico | null;
 }
 
 export interface PackCosmeticos {
@@ -46,8 +80,9 @@ export interface PackCosmeticos {
   tipo: TipoCosmetico;
   nombre: string;
   cosmeticos: string[];
-  /** Los packs solo se pagan con euros (research R10). */
   precioCentimos: number;
+  /** Spec 019, ronda 8: los packs también se pagan con fragmentos. */
+  precioFragmentos: number;
   activo: boolean;
 }
 

@@ -6,12 +6,19 @@
 import { soloUnHumano } from '@fbd/domain';
 import type { ContextoComando } from './actor';
 import { vistaDraft } from './draft';
-import { detalleBajas } from './equipo';
+import { detalleBajas, plantillasDe } from './equipo';
 import type { ControladorPartida } from './partida';
 import { equipacionesDe, vistaPartido } from './partidoRapido';
 import { escudoDe } from './identidad';
 import { modalidadPreferida } from './preparacion';
 import { resumenSala } from './sala';
+import { tiradaVista, vistaRuleta } from './ruleta';
+
+/** Fragmentos en juego (spec 019, R8): las apuestas retenidas y las perdidas, que siguen en el bote. */
+export function boteDe(c: ControladorPartida): number {
+  if (c.partida.apuesta === 0) return 0;
+  return c.participantes.filter((p) => p.apuestaEstado === 'retenida' || p.apuestaEstado === 'perdida').length * c.partida.apuesta;
+}
 
 /** Resumen de la partida para un usuario (estado, modo y su participante). */
 export function resumenPartida(c: ControladorPartida, usuarioId: string | undefined) {
@@ -22,7 +29,14 @@ export function resumenPartida(c: ControladorPartida, usuarioId: string | undefi
     modo: p.modo,
     numParticipantes: p.numParticipantes,
     conPlazos: !soloUnHumano(c.participantes),
-    plazoJornadaHoras: p.plazoJornadaHoras,
+    plazoJornadaMin: p.plazoJornadaMin,
+    publica: p.publica,
+    modalidad: p.modalidad,
+    apuesta: p.apuesta,
+    bote: boteDe(c),
+    tipoRuleta: p.tipoRuleta ?? null,
+    partidaOrigenId: p.partidaOrigenId ?? null,
+    miCopiaId: (usuarioId && c.copias.get(c.participanteDeUsuario(usuarioId)?.id ?? '')) || null,
     dificultad: p.dificultad,
     nivelRareza: p.nivelRareza,
     cobroRareza: p.cobroRareza,
@@ -36,9 +50,8 @@ export function resumenPartida(c: ControladorPartida, usuarioId: string | undefi
 
 /** Plantillas de todos los participantes, una vez terminado el draft. */
 export async function plantillasVisibles(c: ControladorPartida) {
-  const { repoDraft } = c.servicios;
   const catalogo = c.catalogo;
-  const porParticipante = await repoDraft.plantillas(c.participantes.map((p) => p.id));
+  const porParticipante = await plantillasDe(c, c.participantes.map((p) => p.id));
   return c.participantes.map((p) => ({
     participanteId: p.id,
     nombre: c.nombreDe(p),
@@ -58,6 +71,10 @@ export async function vistaEstado(c: ControladorPartida, participanteId: string)
   const usuarioId = c.participante(participanteId)?.usuarioId ?? undefined;
   const partida = resumenPartida(c, usuarioId);
   if (c.partida.estado === 'buscando') return { fase: 'sala', vista: { partida, sala: resumenSala(c) } };
+  // Spec 019 (R16): el draft del Modo Ruleta tiene su propia pantalla.
+  if (c.partida.estado === 'en_draft' && c.partida.modo === 'ruleta') {
+    return { fase: 'ruleta', vista: { partida, ruleta: vistaRuleta(c, participanteId), tirada: tiradaVista(c, participanteId) } };
+  }
   if (c.partida.estado === 'en_draft') return { fase: 'draft', vista: { partida, draft: vistaDraft(c, participanteId) } };
   return {
     fase: 'torneo',
@@ -84,6 +101,8 @@ async function vistaPreparacion(c: ControladorPartida, participanteId: string) {
     partidoId: cruce.partidoId,
     rival: { id: rivalId, nombre: rival ? c.nombreDe(rival) : rivalId, bajas: [...(c.bajasActivas?.(rivalId) ?? [])], humano: rival?.tipo === 'humano' && !rival.controladoPorNPC },
     modalidadPreferida: await modalidadPreferida(c, participanteId),
+    // Spec 019, ronda 5: en Duelos y Ruleta no hay partido que simular; la web lleva a confirmar el once.
+    modo: c.partida.modo,
   };
 }
 

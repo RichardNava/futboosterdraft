@@ -53,7 +53,8 @@ misma respuesta sin cobrar de nuevo.
 
 ### `POST /api/tienda/packs/:id/comprar` (registrados)
 
-Cuerpo: `{ idCompra: uuid }`. Solo con euros (pago simulado).
+Cuerpo: `{ idCompra: uuid, moneda?: 'eur' | 'fragmentos' }`; sin `moneda`, euros (pago simulado). Con fragmentos desde
+la spec 019, ronda 8: cobra `precioFragmentos` del pack (1000 en todos, que `GET /api/cosmeticos` devuelve en cada pack).
 
 Respuesta y errores como la compra suelta, más 409 `PACK_CON_POSEIDOS` (detalles `{ poseidos: string[] }`).
 

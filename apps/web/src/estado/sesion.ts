@@ -1,5 +1,6 @@
 import type { Rol } from '@fbd/domain';
 import { create } from 'zustand';
+import { vaciarCache } from '../api/cache';
 import { api, ErrorApi, escucharSesionPerdida } from '../api/cliente';
 import { soltarConexionInvitado } from '../conexion/activa';
 import { mostrarAviso } from './avisos';
@@ -63,11 +64,18 @@ export const useSesion = create<EstadoSesion>((set, get) => ({
   },
 }));
 
-// Suspensión o cambio de contraseña: a la portada con el aviso. Se olvida la partida para que salir no pregunte ni la pause.
+// Al salir de una cuenta (cerrar sesión, sesión perdida o invitado que se registra), nada suyo queda en memoria: las
+// respuestas guardadas se pintarían al instante a la siguiente cuenta, y la partida haría que salir pregunte o la pause.
+useSesion.subscribe((s, antes) => {
+  if (!antes.usuario || s.usuario?.id === antes.usuario.id) return;
+  vaciarCache();
+  usePartidaActiva.getState().actualizar({ partidaId: null });
+});
+
+// Suspensión o cambio de contraseña: a la portada con el aviso.
 escucharSesionPerdida(() => {
   if (!useSesion.getState().usuario) return;
   soltarConexionInvitado();
-  usePartidaActiva.getState().actualizar({ partidaId: null });
   useSesion.setState({ usuario: null });
   mostrarAviso('advertencia', 'Tu sesión ha terminado', { id: 'sesion-terminada' });
 });

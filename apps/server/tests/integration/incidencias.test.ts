@@ -167,9 +167,11 @@ describe('control total (spec 012, US4)', () => {
     // Goles mucho más probables (solo en este partido) para no depender del azar.
     p.motor = { ...p.motor, parametros: { ...p.motor.parametros, acciones: { ...p.motor.parametros.acciones, gol: Object.fromEntries(Object.entries(p.motor.parametros.acciones.gol).map(([k, v]) => [k, v + 2])) as typeof p.motor.parametros.acciones.gol } } };
     let tick = 0;
-    let visto = ws.recibidos.length;
+    // Desde el principio: un gol en los primeros 60 ticks abre la pausa ya en `abrir`, antes de este bucle.
+    let visto = 0;
     let pausa: Record<string, unknown> | null = null;
-    for (let i = 0; i < 600 && !pausa; i++) {
+    // Por tiempo y no por vueltas: en un runner lento el servidor va por detrás de los informes de reproducción.
+    for (const limite = Date.now() + 40_000; !pausa && Date.now() < limite; ) {
       for (const m of ws.recibidos.slice(visto)) {
         if (m.t === 'partido.pausa_decision' && m.motivo === 'gol') pausa = m;
         else if (m.t === 'partido.pausa_decision') ws.enviar({ t: 'partido.seguir', partidoId });

@@ -14,7 +14,7 @@ import { TEXTOS_RASGOS } from './textosRasgos';
 export function filaAJugador(f: typeof jugadores.$inferSelect) {
   const alternativa =
     f.nombreAlt !== null && f.apellidosAlt !== null && f.nombreCartaAlt !== null
-      ? { identidad_alternativa: { nombre: f.nombreAlt, apellidos: f.apellidosAlt, nombre_carta: f.nombreCartaAlt, ...(f.imagenAlt ? { imagen: f.imagenAlt } : {}) } }
+      ? { identidad_alternativa: { nombre: f.nombreAlt, apellidos: f.apellidosAlt, nombre_carta: f.nombreCartaAlt, ...(f.imagenAlt ? { imagen: f.imagenAlt } : {}), ...(f.imagenBgAlt ? { imagen_bg: f.imagenBgAlt } : {}) } }
       : {};
   return {
     ...alternativa,

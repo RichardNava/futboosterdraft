@@ -40,7 +40,7 @@ describe('escudo por partida (spec 011, US1)', () => {
     (await bd.db.execute<{ escudo: string | null }>(sql`select escudo from participantes where partida_id = ${id} and usuario_id = ${usuarioId}`)).rows[0]!.escudo;
 
   async function crear(u: UsuarioPrueba, cuerpo: Record<string, unknown> = {}): Promise<string> {
-    const r = await peticion(srv.url, '/api/partidas', { cookie: u.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, plazasHumanas: 3, ...cuerpo } });
+    const r = await peticion(srv.url, '/api/partidas', { cookie: u.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, modalidad: 'compartida', plazasHumanas: 3, ...cuerpo } });
     expect(r.estado, JSON.stringify(r.cuerpo)).toBe(201);
     return r.cuerpo.id as string;
   }

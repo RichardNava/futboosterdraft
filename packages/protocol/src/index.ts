@@ -4,6 +4,7 @@ export * from './ws/partido';
 export * from './ws/partido2d';
 export * from './ws/partida';
 export * from './ws/torneo';
+export * from './ws/ruleta';
 export * from './http/base';
 export * from './http/partidas';
 export * from './http/alineacion';

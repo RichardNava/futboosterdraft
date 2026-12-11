@@ -54,7 +54,7 @@ describe('avanzar sin esperas (US2)', () => {
   it('con dos humanos: «Esperando a…» lista solo a los humanos que faltan, y el turno se resuelve al elegir el último (FR-013)', async () => {
     const a = await crearRegistrado(srv.url);
     const b = await crearRegistrado(srv.url);
-    const r = await peticion(srv.url, '/api/partidas', { cookie: a.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, plazasHumanas: 2 } });
+    const r = await peticion(srv.url, '/api/partidas', { cookie: a.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, modalidad: 'compartida', plazasHumanas: 2 } });
     const partidaId: string = r.cuerpo.id;
     await peticion(srv.url, `/api/partidas/${partidaId}/unirse`, { metodo: 'POST', cookie: b.cookie });
     const [wa, wb] = await Promise.all([ClienteWs.conectar(srv.urlWs, partidaId, a.cookie), ClienteWs.conectar(srv.urlWs, partidaId, b.cookie)]);
@@ -133,7 +133,7 @@ describe('avanzar sin esperas (US2)', () => {
 
   it('con varios humanos, «Siguiente jornada» no está disponible (403 HAY_VARIOS_HUMANOS)', async () => {
     const b: UsuarioPrueba = await crearRegistrado(srv.url);
-    const { anfitrion: a, partida } = await partidaTrasDraft(srv, { cuerpo: { plazasHumanas: 2 }, otros: [b] });
+    const { anfitrion: a, partida } = await partidaTrasDraft(srv, { cuerpo: { modalidad: 'compartida', plazasHumanas: 2 }, otros: [b] });
     await avanzarHasta(srv, 1000, async () => (await torneo(srv, partida.id, a)).jornadaActual === 1);
     const r = await peticion(srv.url, `/api/partidas/${partida.id}/siguiente-jornada`, { metodo: 'POST', cookie: a.cookie });
     expect(r.estado).toBe(403);

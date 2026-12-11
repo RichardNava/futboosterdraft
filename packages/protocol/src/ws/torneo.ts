@@ -55,6 +55,9 @@ export const MsgTorneoActualizado = z.object({
   pantallas: z.object({ derrotaVista: z.boolean(), campeonVisto: z.boolean() }).optional(),
   /** Spec 006 (R14): fragmentos ganados por quien recibe la vista si es el campeón registrado; si no, null. */
   recompensaFragmentos: z.number().int().nullable().optional(),
+  /** Spec 019 (R12): plazos seguidos sin jugar de quien mira (a 2 pasa a la IA) y equipos humanos que ya dirige la IA. */
+  plazosSinJugar: z.number().int().optional(),
+  dirigidosPorIA: z.array(z.string()).optional(),
 });
 
 /** Fila de las tablas de goleadores y asistentes. */
@@ -69,7 +72,7 @@ export const FilaGoleadores = z.object({
 export const MsgAviso = z.object({
   t: z.literal('aviso'),
   id: z.string(),
-  tipo: z.enum(['jornada_abierta', 'plazo_proximo', 'partido_auto_resuelto', 'torneo_terminado', 'dorsal_asignado', 'partida_cerrada']),
+  tipo: z.enum(['jornada_abierta', 'plazo_proximo', 'partido_auto_resuelto', 'torneo_terminado', 'dorsal_asignado', 'partida_cerrada', 'expulsado']),
   partidaId: z.string(),
   partidoId: z.string().optional(),
   texto: z.string(),

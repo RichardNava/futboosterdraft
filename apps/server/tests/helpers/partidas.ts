@@ -24,7 +24,8 @@ export async function partidaTrasDraft(
   const anfitrion = opciones.invitado ? await crearInvitado(srv.url) : await crearRegistrado(srv.url);
   const r = await peticion(srv.url, '/api/partidas', {
     cookie: anfitrion.cookie,
-    cuerpo: { modo: 'liga', numParticipantes: 4, ...opciones.cuerpo },
+    // Spec 019 (FR-040): las privadas de varios humanos son independientes por defecto; estas pruebas esperan un solo torneo.
+    cuerpo: { modo: 'liga', numParticipantes: 4, modalidad: 'compartida', ...opciones.cuerpo },
   });
   if (r.estado !== 201) throw new Error(`No se pudo crear la partida: ${JSON.stringify(r.cuerpo)}`);
   for (const otro of opciones.otros ?? []) {
@@ -32,5 +33,7 @@ export async function partidaTrasDraft(
   }
   await peticion(srv.url, `/api/partidas/${r.cuerpo.id}/iniciar`, { metodo: 'POST', cookie: anfitrion.cookie });
   const partida = await esperarEstado(srv, r.cuerpo.id, anfitrion, 'en_torneo');
+  // Los partidos NPC de la primera jornada se resuelven aparte (T137): las pruebas parten de ellos ya jugados.
+  await (await srv.gestor.obtenerOError(partida.id)).actor.drenar();
   return { anfitrion, partida };
 }

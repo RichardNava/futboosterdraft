@@ -106,6 +106,86 @@
   isolation: isolate;
 }
 
+/*
+ * Spec 019, ronda 6: los marcos de la tienda traen el interior pintado y las esquinas recortadas más adentro que los del
+ * nivel; el color de reserva, rectangular, asomaba por ellas como esquinas negras. Con esos marcos sobra.
+ */
+.carta.completa[data-marco='propio'] {
+  background: var(--carta-marco-img) center / 100% 100% no-repeat;
+}
+
+/*
+ * Cuánto baja cada pieza para encajar en los marcos. `translate` se suma en los anidados: no mover también el
+ * `.nombre-recortado` de dentro de `.carta-apellidos`, o baja el doble.
+ */
+.carta.completa {
+  --carta-baja-cabecera: 18px;
+  --carta-baja-apellidos: 14px;
+  --carta-baja-nombre-pila: 14px;
+  --carta-baja-posiciones: 14px;
+}
+
+/* Marco básico (el del nivel, sin marco de la tienda): el contenido va algo más arriba. */
+.carta.completa:not([data-marco]) {
+  --carta-baja-cabecera: 14px;
+  --carta-baja-apellidos: 10px;
+  --carta-baja-nombre-pila: 10px;
+  --carta-baja-posiciones: 10px;
+}
+
+/* Colección en tamaño Mediano: la carta completa, más estrecha (desde 170 px); los px pesan más. */
+.coleccion-rejilla.tamano-mediano .carta.completa {
+  --carta-baja-cabecera: 12px;
+  --carta-baja-apellidos: -1px;
+  --carta-baja-nombre-pila: -1px;
+  --carta-baja-posiciones: -1px;
+}
+
+/* Lo mismo con el marco básico. */
+.coleccion-rejilla.tamano-mediano .carta.completa:not([data-marco]) {
+  --carta-baja-cabecera: 9px;
+  --carta-baja-apellidos: -1px;
+  --carta-baja-nombre-pila: -1px;
+  --carta-baja-posiciones: -1px;
+}
+
+/* Portada (Inicio): cartas de 170 a 250 px en el abanico (180 px escaladas en móvil). */
+.portada-carta .carta.completa {
+  --carta-baja-cabecera: 12px;
+  --carta-baja-apellidos: -1px;
+  --carta-baja-nombre-pila: -1px;
+  --carta-baja-posiciones: -1px;
+}
+
+/* Lo mismo con el marco básico. */
+.portada-carta .carta.completa:not([data-marco]) {
+  --carta-baja-cabecera: 9px;
+  --carta-baja-apellidos: -1px;
+  --carta-baja-nombre-pila: -1px;
+  --carta-baja-posiciones: -1px;
+}
+
+.carta.completa .carta-cabecera {
+  translate: 0 var(--carta-baja-cabecera);
+}
+
+.carta.completa .carta-apellidos {
+  translate: 0 var(--carta-baja-apellidos);
+}
+
+.carta.completa .carta-nombre-pila {
+  translate: 0 var(--carta-baja-nombre-pila);
+}
+
+.carta.completa .carta-posiciones {
+  translate: 0 var(--carta-baja-posiciones);
+}
+
+/* Estos marcos tienen el borde superior más grueso y pisaban media, bandera y retrato; más de 3cqi toca el nombre. */
+.carta.completa:is([data-marco-estilo='bauhaus'], [data-marco-estilo='pixel'], [data-marco-estilo='comic'], [data-marco-estilo='hilos'], [data-marco-estilo='papiroflexia'], [data-marco-estilo='plastilina']) .carta-cabecera {
+  translate: 0 calc(3cqi + var(--carta-baja-cabecera));
+}
+
 /* Carta elegida: luz lima con la silueta del marco (un `outline` es rectangular y asomaba por los chaflanes). */
 .carta.completa.seleccionada {
   filter: drop-shadow(0 0 2px #b7ff2c) drop-shadow(0 0 3px #b7ff2c) drop-shadow(0 0 14px rgb(183 255 44 / 60%));
@@ -173,11 +253,34 @@
  * Más estrechos que el resto del contenido, y más aún en la fila de abajo, donde el marco se achaflana.
  */
 .carta.completa > .carta-rasgos {
-  padding: 0 calc(var(--carta-hueco-x) + 3cqi) var(--carta-hueco-abajo);
+  padding: 0 calc(var(--carta-hueco-x) + var(--carta-rasgos-margen, 3cqi)) var(--carta-hueco-abajo);
+}
+
+/*
+ * Marcos de la tienda: su borde lateral entra más que el del nivel. La zona se estrecha y, si los rasgos ya no caben en
+ * una fila, bajan a la siguiente (ocupan el hueco libre) antes de que `ZonaRasgos` reduzca la letra. Un estilo con el
+ * borde aún más grueso sube su propio `--carta-rasgos-margen`.
+ */
+.carta.completa[data-marco='propio'] {
+  --carta-rasgos-margen: 6cqi;
+}
+
+/*
+ * Con cinco o seis rasgos (y con cuatro en los marcos de la tienda, que en cuatro filas llegaban al borde: es la
+ * excepción a la FR-022 de la spec 005), varios comparten fila si caben enteros y los defectos van justo debajo de las
+ * virtudes: el hueco sobrante queda abajo, donde el marco se achaflana. El hueco es de los defectos: sigue siendo
+ * pulsable (spec 004, FR-056).
+ */
+:is(.carta-rasgos.densa, [data-marco='propio'] .carta-rasgos[data-total='4']) .carta-virtudes:has(~ .carta-defectos:not(:empty)) {
+  flex: none;
+}
+
+:is(.carta-rasgos.densa, [data-marco='propio'] .carta-rasgos[data-total='4']) .carta-defectos {
+  flex: 1 1 auto;
 }
 
 .carta.completa .carta-defectos,
-.carta.completa .carta-rasgos:not(.densa) .carta-virtudes > span:nth-child(4) {
+.carta.completa:not([data-marco='propio']) .carta-rasgos:not(.densa) .carta-virtudes > span:nth-child(4) {
   margin-inline: 4cqi;
 }
 
@@ -358,6 +461,7 @@ img.carta-fondo-accion {
 .carta-nombre-pila {
   font-size: clamp(0.6rem, 5.5cqi, 0.85rem);
   color: var(--carta-texto-suave);
+  translate: 0 12px;
 }
 
 .carta-apellidos {
@@ -501,8 +605,8 @@ img.carta-fondo-accion {
   height: var(--alto-virtud);
 }
 
-.carta-rasgos.densa .carta-virtudes > span,
-.carta-rasgos.densa .carta-defectos > span {
+:is(.carta-rasgos.densa, [data-marco='propio'] .carta-rasgos[data-total='4']) .carta-virtudes > span,
+:is(.carta-rasgos.densa, [data-marco='propio'] .carta-rasgos[data-total='4']) .carta-defectos > span {
   flex-basis: auto;
 }
 
@@ -625,6 +729,23 @@ img.carta-fondo-accion {
 }
 
 .carta.completa .carta-rasgos {
+  font-size: 5.7cqi;
+}
+
+/* Portada (Inicio, decorativa): rasgos más pequeños; la zona mide en `em`, así que encoge con ellos y no pisa los stats. */
+.portada-carta .carta.completa .carta-rasgos {
+  font-size: 4.8cqi;
+}
+
+/*
+ * Portada con el marco básico: rasgos a su tamaño de siempre; para dejarles sitio, todo el cuerpo (cabecera, nombre y
+ * stats) empieza más arriba. Con `translate` no bastaría: no mueve los stats, que van pegados abajo.
+ */
+.portada-carta .carta.completa:not([data-marco]) > .carta-cuerpo {
+  padding-top: 5cqi;
+}
+
+.portada-carta .carta.completa:not([data-marco]) .carta-rasgos {
   font-size: 5.7cqi;
 }
 
@@ -1001,7 +1122,9 @@ img.carta-fondo-accion {
   border: 3px solid #b7ff2c;
   /* Silueta achaflanada de los marcos (spec 007). */
   clip-path: polygon(7% 0, 93% 0, 100% 5%, 100% 95%, 93% 100%, 7% 100%, 0 95%, 0 5%);
+  /* Spec 019: el dorso de la tienda encima; si su imagen no carga, se ve este (FR-089). */
   background:
+    var(--dorso-imagen, linear-gradient(transparent, transparent)) center / cover no-repeat,
     radial-gradient(circle at 50% 45%, rgb(183 255 44 / 22%), transparent 45%),
     repeating-linear-gradient(45deg, rgb(183 255 44 / 9%) 0 2px, transparent 2px 12px),
     repeating-linear-gradient(-45deg, rgb(255 255 255 / 4%) 0 2px, transparent 2px 12px),

@@ -75,7 +75,7 @@ export function Plantillas() {
           </Link>
         </span>
       </header>
-      {preparacion && <TarjetaPreparacion preparacion={preparacion} />}
+      {preparacion && <TarjetaPreparacion preparacion={preparacion} compacta />}
       <div className="pestanas" role="tablist" aria-label="Plantillas de los equipos" onKeyDown={alTeclaPestanas}>
         {plantillas.map((p) => (
           <button

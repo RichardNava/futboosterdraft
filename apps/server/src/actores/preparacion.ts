@@ -5,11 +5,11 @@
  * partida tiene varios humanos, el plazo de la jornada. Su partido empieza cuando lo abre con «Comenzar
  * partido» o «Ver partido» (`POST /api/partidos/:id/abrir`), o se resuelve solo al vencer el plazo.
  */
-import { derivarSemilla, parametrosActuales, type Emparejamiento, type ModoSimulacion } from '@fbd/domain';
+import { derivarSemilla, esModoDuelos, parametrosActuales, type Emparejamiento, type ModoSimulacion } from '@fbd/domain';
 import type { FilaPartido } from '../persistencia/repos/partidos';
 import type { ContextoComando } from './actor';
 import type { ControladorPartida } from './partida';
-import { calcularPartido, iniciarPartido, registrarCalculoFallido, sinHumanos } from './partidoRapido';
+import { calcularPartido, iniciarPartido, registrarCalculoFallido, sinHumanos, type PartidoCalculado } from './partidoRapido';
 
 interface OpcionesJornada {
   eliminatoria?: boolean;
@@ -35,7 +35,7 @@ export async function crearPartidosJornada(
       eliminatoria: opciones.eliminatoria ?? false,
       semilla: derivarSemilla(c.partida.semilla, `partido:${numero}:${i}`),
       versionParametros: parametrosActuales().version,
-      ...(c.partida.modo === 'duelos' ? { tipo: 'duelos' as const } : {}),
+      ...(esModoDuelos(c.partida.modo) ? { tipo: 'duelos' as const } : {}),
     })),
   );
   const cruces = emparejamientos.map((e, i) => ({ partidoId: ids[i]!, local: e.local, visitante: e.visitante }));
@@ -66,21 +66,20 @@ const enCalculo = new WeakMap<ControladorPartida, Set<string>>();
  * Los partidos de la jornada sin ningún humano (NPC contra NPC) se resuelven al abrirla (research R9), en dos
  * fases (spec 009, research R6): se calculan todos a la vez y después se guardan y anuncian uno tras otro en el
  * orden de los cruces, como antes. Uno que falla no guarda nada: sigue programado y se reintenta al terminar otro
- * partido de la jornada, al reiniciar o al vencer el plazo. Devuelve cuántos fallaron.
+ * partido de la jornada, al reiniciar o al vencer el plazo. Devuelve cuántos fallaron. Con `sinEsperarAparte`, deja
+ * los que se están calculando aparte (T137): los guarda ese trabajo al terminar, sin retener la cola de la partida.
  */
-export async function resolverPartidosSinHumanos(c: ControladorPartida, ctx: ContextoComando): Promise<number> {
+export async function resolverPartidosSinHumanos(c: ControladorPartida, ctx: ContextoComando, { sinEsperarAparte = false } = {}): Promise<number> {
   const marcados = enCalculo.get(c) ?? new Set<string>();
   enCalculo.set(c, marcados);
-  const filas: FilaPartido[] = [];
-  for (const cruce of c.jornada?.cruces ?? []) {
-    if (marcados.has(cruce.partidoId) || !sinHumanos(c, { localId: cruce.local, visitanteId: cruce.visitante })) continue;
-    const fila = await c.servicios.repoPartidos.obtener(cruce.partidoId);
-    if (fila?.estado === 'programado') filas.push(fila);
-  }
+  const filas = await sinHumanosProgramados(c, sinEsperarAparte ? new Set([...marcados, ...adelantados.keys()]) : marcados);
   for (const fila of filas) marcados.add(fila.id);
+  // La tanda la abre la llamada de fuera; las que se anidan al terminar cada partido van dentro de la misma.
+  const tanda = tandas.get(c) ? null : { pendiente: false };
+  if (tanda) tandas.set(c, tanda);
+  let fallidos = 0;
   try {
-    const calculos = await Promise.allSettled(filas.map((fila) => calcularPartido(c, fila)));
-    let fallidos = 0;
+    const calculos = await Promise.allSettled(filas.map((fila) => adelantados.get(fila.id) ?? calcularPartido(c, fila)));
     for (const [i, fila] of filas.entries()) {
       const r = calculos[i]!;
       if (r.status === 'rejected') {
@@ -88,10 +87,78 @@ export async function resolverPartidosSinHumanos(c: ControladorPartida, ctx: Con
         registrarCalculoFallido(c, fila, r.reason);
       } else await iniciarPartido(c, ctx, fila, { calculado: r.value });
     }
-    return fallidos;
   } finally {
-    for (const fila of filas) marcados.delete(fila.id);
+    for (const fila of filas) {
+      marcados.delete(fila.id);
+      adelantados.delete(fila.id);
+    }
+    if (tanda) tandas.delete(c);
   }
+  if (tanda?.pendiente) {
+    const { emitirTorneo } = await import('./torneo');
+    await emitirTorneo(c, ctx);
+  }
+  return fallidos;
+}
+
+/**
+ * Tanda de partidos NPC que se guardan seguidos en un comando (T140): el torneo se anuncia una vez al terminarla, no
+ * tras cada partido, porque cada anuncio relee jornadas, visionados y plantillas. El cierre de la jornada sí se anuncia
+ * en el momento.
+ */
+const tandas = new WeakMap<ControladorPartida, { pendiente: boolean }>();
+
+/** Si hay una tanda en curso, deja el anuncio para su final y devuelve `true`. */
+export function aplazarAnuncioTorneo(c: ControladorPartida): boolean {
+  const tanda = tandas.get(c);
+  if (tanda) tanda.pendiente = true;
+  return tanda !== undefined;
+}
+
+/** El anuncio que acaba de hacerse ya incluye lo aplazado de la tanda. */
+export function anuncioTorneoHecho(c: ControladorPartida): void {
+  const tanda = tandas.get(c);
+  if (tanda) tanda.pendiente = false;
+}
+
+async function sinHumanosProgramados(c: ControladorPartida, excluidos: ReadonlySet<string>): Promise<FilaPartido[]> {
+  const filas: FilaPartido[] = [];
+  for (const cruce of c.jornada?.cruces ?? []) {
+    if (excluidos.has(cruce.partidoId) || !sinHumanos(c, { localId: cruce.local, visitanteId: cruce.visitante })) continue;
+    const fila = await c.servicios.repoPartidos.obtener(cruce.partidoId);
+    if (fila?.estado === 'programado') filas.push(fila);
+  }
+  return filas;
+}
+
+/** Cálculos de partidos NPC hechos fuera de la cola de la partida: quien los resuelve dentro aprovecha el resultado. */
+const adelantados = new Map<string, Promise<PartidoCalculado>>();
+
+/**
+ * Como `resolverPartidosSinHumanos`, pero sin ocupar la cola de la partida mientras se calculan (T137): con muchas
+ * copias, esos cálculos esperan en la cola NPC, y «Siguiente jornada» y las aperturas esperaban con ellos. Lee los
+ * partidos al terminar el comando que abre la jornada, los calcula fuera y entra en la cola solo para guardarlos y
+ * anunciarlos. `drenar` del actor espera a que termine.
+ */
+export function resolverPartidosSinHumanosAparte(c: ControladorPartida): void {
+  const propios: string[] = [];
+  const trabajo = (async () => {
+    const filas = await c.ejecutar(() => sinHumanosProgramados(c, enCalculo.get(c) ?? new Set()));
+    for (const fila of filas) {
+      if (adelantados.has(fila.id)) continue;
+      adelantados.set(fila.id, calcularPartido(c, fila));
+      propios.push(fila.id);
+    }
+    await Promise.allSettled(propios.map((id) => adelantados.get(id)));
+    await c.ejecutar((ctx) => resolverPartidosSinHumanos(c, ctx));
+  })()
+    .catch((err: unknown) => {
+      if (!c.actor.estaCerrado) c.servicios.logger.error({ err, partidaId: c.id }, 'Error al resolver los partidos NPC de la jornada');
+    })
+    .finally(() => {
+      for (const id of propios) adelantados.delete(id);
+    });
+  c.actor.acompanar(trabajo);
 }
 
 /**
@@ -131,7 +198,7 @@ export async function emitirPreparacion(c: ControladorPartida, ctx: ContextoComa
         modalidadPreferida: await modalidadPreferida(c, pid),
         // Modo duelos (spec 005, contracts/realtime-protocol.md): once único en la formación común.
         modo: c.partida.modo,
-        ...(c.partida.modo === 'duelos'
+        ...(esModoDuelos(c.partida.modo)
           ? { formacionFija: ((c.partida.configDuelos as { formacion?: string } | null)?.formacion ?? '4-3-3'), soloTitulares: true }
           : {}),
       });

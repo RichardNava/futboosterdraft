@@ -50,6 +50,7 @@ export function SelectorSobre({ aspecto, onCambiar, desactivado = false }: Props
           checked={carrusel}
           disabled={desactivado}
           onChange={(e) => onCambiar({ sobreCarrusel: e.target.checked })}
+          aria-label="Carrusel de sobres"
         />
         Carrusel
       </label>
@@ -71,6 +72,7 @@ export function SelectorSobre({ aspecto, onCambiar, desactivado = false }: Props
                   {...(carrusel ? { role: 'checkbox', 'aria-checked': activo } : { 'aria-pressed': activo })}
                   aria-label={c.nombre}
                   title={c.nombre}
+                  data-ayuda={c.nombre}
                   disabled={desactivado}
                   onClick={() => (carrusel ? alternar(c.id) : onCambiar({ sobreFavorito: c.id }))}
                 >
@@ -83,7 +85,7 @@ export function SelectorSobre({ aspecto, onCambiar, desactivado = false }: Props
             const motivo = c.regaloDe ? `Se consigue con la expansión ${c.regaloDe.nombre}` : 'bloqueado';
             return (
               <li key={c.id} className="cosmetico-bloqueado">
-                <span className="opcion-cosmetico" title={`${c.nombre}: ${motivo}`}>
+                <span className="opcion-cosmetico" data-cosmetico={c.id} data-ayuda={`${c.nombre}: ${motivo}`} title={`${c.nombre}: ${motivo}`}>
                   <Miniatura c={c} />
                   <Icono nombre="candado" etiqueta={`${c.nombre} (${motivo})`} className="candado" />
                 </span>

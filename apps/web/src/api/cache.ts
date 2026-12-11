@@ -142,7 +142,7 @@ export function caducar(): void {
   for (const e of entradas.values()) delete e.cargadoEn;
 }
 
-/** Solo para pruebas: vacía la caché. */
+/** Vacía la caché: al salir de una cuenta (`estado/sesion.ts`) y en las pruebas. */
 export function vaciarCache(): void {
   entradas.clear();
   avisar();

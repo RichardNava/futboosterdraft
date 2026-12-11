@@ -2,7 +2,7 @@
  * Estado del torneo (T109): jornadas, resultados, bajas, cuadro y campeón para liga, playoff y mixto
  * (FR-051 a FR-054). Funciones puras: cada operación devuelve un estado nuevo.
  */
-import type { Modo } from '../partida/partida';
+import { esModoDuelos, type Modo } from '../partida/partida';
 import { derivarSemilla, type Semilla } from '../rng/xoshiro';
 import { aplicarConsecuencias, estadoBajasVacio, transicionAEliminatoria, type Baja, type EstadoBajas, type EventoConsecuencia } from './bajas';
 import { calendarioLiga } from './calendario';
@@ -113,8 +113,8 @@ function jornadaDeRonda(cuadro: Cuadro, ronda: number, numero: number): JornadaT
 /** Torneo nuevo del modo dado: calendario de liga o cuadro, sin resultados. */
 export function crearTorneo(modo: Modo, participantes: string[], mesas: string[][], semilla: Semilla): EstadoTorneo {
   const base = { modo, participantes, mesas, semilla, resultados: [], campeon: null, bajas: estadoBajasVacio(), aportaciones: [] };
-  // El modo Duelo de jugadores usa el cuadro del playoff (spec 005, research R10).
-  if (modo === 'playoff' || modo === 'duelos') {
+  // El modo Duelo de jugadores y el Modo Ruleta usan el cuadro del playoff (spec 005, research R10; spec 019, R16).
+  if (modo === 'playoff' || esModoDuelos(modo)) {
     const cuadro = cuadroPlayoff(participantes, mesas, derivarSemilla(semilla, 'cuadro'));
     return { ...base, fase: 'eliminatoria', cuadro, jornadas: [jornadaDeRonda(cuadro, 0, 1)] };
   }

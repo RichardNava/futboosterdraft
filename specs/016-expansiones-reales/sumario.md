@@ -9,10 +9,11 @@ Generado por `pnpm --filter @fbd/fixtures expansiones` a partir de `data/expansi
 - ✅ 3. Core: 300 cartas, Kimmich dentro con media ≥ 88 y Verratti fuera (FR-007)
 - ✅ 4. Retrato y fondo en disco para cada carta y ningún retrato sin ficha (FR-015)
 - ✅ 5. Peso medio de retrato + fondo ≤ 1,10 × el del Core (SC-009)
+- ✅ 6. Identidad alternativa: 396 de 396 con identidad alternativa (396 con retrato y fondo), sin nombres repetidos ni reales (spec 019, FR-103)
 
 Peso medio de retrato + fondo: expansiones 74.4 KB, Core 71.0 KB (límite 78.1 KB).
 
-## A. Remontada Histórica (`remontada-historica`, regala `sobre-7`)
+## A. Remontada Histórica (`remontada-historica`, regala `sobre-impressionist`)
 
 | Nº | Id | Carta | Nivel | Demarcación | Media | Virtudes | Defectos |
 |---:|---:|---|---|---|---:|---|---|
@@ -48,7 +49,7 @@ Peso medio de retrato + fondo: expansiones 74.4 KB, Core 71.0 KB (límite 78.1 K
 | MED | 2 | 1 | 1 | 1 |
 | DEL | 1 | 2 | 2 | 2 |
 
-## B. Ídolos Dorados (`idolos-dorados`, regala `sobre-1`)
+## B. Ídolos Dorados (`idolos-dorados`, regala `sobre-black-gold`)
 
 | Nº | Id | Carta | Nivel | Demarcación | Media | Virtudes | Defectos |
 |---:|---:|---|---|---|---:|---|---|
@@ -84,7 +85,7 @@ Peso medio de retrato + fondo: expansiones 74.4 KB, Core 71.0 KB (límite 78.1 K
 | MED | 3 | 2 | 1 | 1 |
 | DEL | 1 | 1 | 2 | 2 |
 
-## C. Saque Ardiente (`saque-ardiente`, regala `sobre-4`)
+## C. Saque Ardiente (`saque-ardiente`, regala `sobre-red-blaze`)
 
 | Nº | Id | Carta | Nivel | Demarcación | Media | Virtudes | Defectos |
 |---:|---:|---|---|---|---:|---|---|
@@ -120,7 +121,7 @@ Peso medio de retrato + fondo: expansiones 74.4 KB, Core 71.0 KB (límite 78.1 K
 | MED | 1 | 2 | 1 | 2 |
 | DEL | 3 | 2 | 2 | 2 |
 
-## D. Estrellas Fulgurantes (`estrellas-fulgurantes`, regala `sobre-28`)
+## D. Estrellas Fulgurantes (`estrellas-fulgurantes`, regala `sobre-golden-light`)
 
 | Nº | Id | Carta | Nivel | Demarcación | Media | Virtudes | Defectos |
 |---:|---:|---|---|---|---:|---|---|

@@ -51,7 +51,7 @@ test('draft con otro humano: «¿Abandonar la partida?» al salir; cancelar se q
   const b = await (await browser.newContext()).newPage();
   await registrar(a);
   await registrar(b);
-  const r = await a.request.post('/api/partidas', { data: { modo: 'liga', numParticipantes: 4, plazasHumanas: 2 } });
+  const r = await a.request.post('/api/partidas', { data: { modo: 'liga', numParticipantes: 4, modalidad: 'compartida', plazasHumanas: 2 } });
   const { id } = (await r.json()) as { id: string };
   expect((await b.request.post(`/api/partidas/${id}/unirse`)).ok()).toBe(true);
   await a.request.post(`/api/partidas/${id}/iniciar`);
@@ -84,7 +84,7 @@ test('«Abandonar» en la barra: en cualquier momento de la partida, un NPC ocup
   const b = await (await browser.newContext()).newPage();
   await registrar(a);
   await registrar(b);
-  const r = await a.request.post('/api/partidas', { data: { modo: 'liga', numParticipantes: 4, plazasHumanas: 2 } });
+  const r = await a.request.post('/api/partidas', { data: { modo: 'liga', numParticipantes: 4, modalidad: 'compartida', plazasHumanas: 2 } });
   const { id } = (await r.json()) as { id: string };
   expect((await b.request.post(`/api/partidas/${id}/unirse`)).ok()).toBe(true);
   // En la sala aún no se juega: no hay botón.

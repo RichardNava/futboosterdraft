@@ -29,7 +29,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/senne-lammens.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/1.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/1.webp",
+      "identidad_alternativa": {
+        "nombre": "Lars",
+        "apellidos": "Vandker",
+        "nombre_carta": "Vandker",
+        "imagen": "/cartas/retratos-alternativos/generico-19.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-19.webp"
+      }
     },
     {
       "id": 2,
@@ -59,7 +66,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/zion-suzuki.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/2.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/2.webp",
+      "identidad_alternativa": {
+        "nombre": "Giorgos",
+        "apellidos": "Baloglu",
+        "nombre_carta": "Baloglu",
+        "imagen": "/cartas/retratos-alternativos/generico-23.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-23.webp"
+      }
     },
     {
       "id": 3,
@@ -89,7 +103,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/james-trafford.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/3.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/3.webp",
+      "identidad_alternativa": {
+        "nombre": "Zach",
+        "apellidos": "Dalridge",
+        "nombre_carta": "Dalridge",
+        "imagen": "/cartas/retratos-alternativos/generico-26.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-26.webp"
+      }
     },
     {
       "id": 4,
@@ -119,7 +140,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/bart-verbruggen.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/4.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/4.webp",
+      "identidad_alternativa": {
+        "nombre": "Lars",
+        "apellidos": "Woustra",
+        "nombre_carta": "Woustra",
+        "imagen": "/cartas/retratos-alternativos/generico-39.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-39.webp"
+      }
     },
     {
       "id": 5,
@@ -150,7 +178,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/lucas-chevalier.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/5.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/5.webp",
+      "identidad_alternativa": {
+        "nombre": "Mathis",
+        "apellidos": "Garoux",
+        "nombre_carta": "Garoux",
+        "imagen": "/cartas/retratos-alternativos/generico-15.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-15.webp"
+      }
     },
     {
       "id": 6,
@@ -182,7 +217,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/joan-garcia.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/6.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/6.webp",
+      "identidad_alternativa": {
+        "nombre": "Darío",
+        "apellidos": "Aluera",
+        "nombre_carta": "Aluera",
+        "imagen": "/cartas/retratos-alternativos/generico-33.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-33b.webp"
+      }
     },
     {
       "id": 7,
@@ -215,7 +257,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/andre-onana.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/7.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/7.webp",
+      "identidad_alternativa": {
+        "nombre": "Quentin",
+        "apellidos": "Valot",
+        "nombre_carta": "Valot",
+        "imagen": "/cartas/retratos-alternativos/generico-39.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-39b.webp"
+      }
     },
     {
       "id": 8,
@@ -248,7 +297,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/jordan-pickford.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/8.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/8.webp",
+      "identidad_alternativa": {
+        "nombre": "Liam",
+        "apellidos": "Ashmore",
+        "nombre_carta": "Ashmore",
+        "imagen": "/cartas/retratos-alternativos/generico-19.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-19.webp"
+      }
     },
     {
       "id": 9,
@@ -279,7 +335,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/mile-svilar.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/9.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/9.webp",
+      "identidad_alternativa": {
+        "nombre": "Filip",
+        "apellidos": "Vukenko",
+        "nombre_carta": "Vukenko",
+        "imagen": "/cartas/retratos-alternativos/generico-26.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-26.webp"
+      }
     },
     {
       "id": 10,
@@ -310,7 +373,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/diogo-costa.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/10.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/10.webp",
+      "identidad_alternativa": {
+        "nombre": "Murilo",
+        "apellidos": "Aloso",
+        "nombre_carta": "Aloso",
+        "imagen": "/cartas/retratos-alternativos/generico-15.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-15.webp"
+      }
     },
     {
       "id": 11,
@@ -341,7 +411,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/gregor-kobel.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/11.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/11.webp",
+      "identidad_alternativa": {
+        "nombre": "Yanis",
+        "apellidos": "Pelot",
+        "nombre_carta": "Pelot",
+        "imagen": "/cartas/retratos-alternativos/generico-39.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-39.webp"
+      }
     },
     {
       "id": 12,
@@ -372,7 +449,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/david-raya.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/12.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/12.webp",
+      "identidad_alternativa": {
+        "nombre": "Gonzalo",
+        "apellidos": "Baruelo",
+        "nombre_carta": "Baruelo",
+        "imagen": "/cartas/retratos-alternativos/generico-33.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-33b.webp"
+      }
     },
     {
       "id": 13,
@@ -403,7 +487,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/unai-simon.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/13.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/13.webp",
+      "identidad_alternativa": {
+        "nombre": "Jacinto",
+        "apellidos": "Calceda",
+        "nombre_carta": "Calceda",
+        "imagen": "/cartas/retratos-alternativos/generico-15.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-15.webp"
+      }
     },
     {
       "id": 14,
@@ -436,7 +527,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/thibaut-courtois.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/14.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/14.webp",
+      "identidad_alternativa": {
+        "nombre": "Lieven",
+        "apellidos": "Verstra",
+        "nombre_carta": "Verstra",
+        "imagen": "/cartas/retratos-alternativos/generico-19.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-19.webp"
+      }
     },
     {
       "id": 15,
@@ -470,7 +568,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/emiliano-martinez.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/15.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/15.webp",
+      "identidad_alternativa": {
+        "nombre": "Tomás",
+        "apellidos": "Galuelo",
+        "nombre_carta": "Galuelo",
+        "imagen": "/cartas/retratos-alternativos/generico-26.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-26.webp"
+      }
     },
     {
       "id": 16,
@@ -505,7 +610,14 @@
       ],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/gianluigi-donnarumma.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/16.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/16.webp",
+      "identidad_alternativa": {
+        "nombre": "Alessio",
+        "apellidos": "Galello",
+        "nombre_carta": "Galello",
+        "imagen": "/cartas/retratos-alternativos/generico-33.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-33b.webp"
+      }
     },
     {
       "id": 17,
@@ -538,7 +650,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/manuel-neuer.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/17.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/17.webp",
+      "identidad_alternativa": {
+        "nombre": "Bastian",
+        "apellidos": "Zeimann",
+        "nombre_carta": "Zeimann",
+        "imagen": "/cartas/retratos-alternativos/generico-39.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-39b.webp"
+      }
     },
     {
       "id": 18,
@@ -571,7 +690,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/jan-oblak.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/18.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/18.webp",
+      "identidad_alternativa": {
+        "nombre": "Filip",
+        "apellidos": "Radski",
+        "nombre_carta": "Radski",
+        "imagen": "/cartas/retratos-alternativos/generico-19.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-19.webp"
+      }
     },
     {
       "id": 19,
@@ -602,7 +728,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/honest-ahanor.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/19.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/19.webp",
+      "identidad_alternativa": {
+        "nombre": "Tommaso",
+        "apellidos": "Sanone",
+        "nombre_carta": "Sanone",
+        "imagen": "/cartas/retratos-alternativos/generico-10.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-10.webp"
+      }
     },
     {
       "id": 20,
@@ -633,7 +766,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/julian-araujo.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/20.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/20.webp",
+      "identidad_alternativa": {
+        "nombre": "Adrián",
+        "apellidos": "Sanegui",
+        "nombre_carta": "Sanegui",
+        "imagen": "/cartas/retratos-alternativos/generico-6.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-6.webp"
+      }
     },
     {
       "id": 21,
@@ -663,7 +803,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/berkay-yilmaz.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/21.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/21.webp",
+      "identidad_alternativa": {
+        "nombre": "Giorgos",
+        "apellidos": "Karoto",
+        "nombre_carta": "Karoto",
+        "imagen": "/cartas/retratos-alternativos/generico-1.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-1.webp"
+      }
     },
     {
       "id": 22,
@@ -693,7 +840,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/jarrad-branthwaite.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/22.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/22.webp",
+      "identidad_alternativa": {
+        "nombre": "Ethan",
+        "apellidos": "Radton",
+        "nombre_carta": "Radton",
+        "imagen": "/cartas/retratos-alternativos/generico-29.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-29.webp"
+      }
     },
     {
       "id": 23,
@@ -724,7 +878,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/levi-colwill.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/23.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/23.webp",
+      "identidad_alternativa": {
+        "nombre": "Owen",
+        "apellidos": "Dalford",
+        "nombre_carta": "Dalford",
+        "imagen": "/cartas/retratos-alternativos/generico-1.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-1b.webp"
+      }
     },
     {
       "id": 24,
@@ -755,7 +916,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/maxim-de-cuyper.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/24.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/24.webp",
+      "identidad_alternativa": {
+        "nombre": "Lars",
+        "apellidos": "Verens",
+        "nombre_carta": "Verens",
+        "imagen": "/cartas/retratos-alternativos/generico-53.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-53.webp"
+      }
     },
     {
       "id": 25,
@@ -789,7 +957,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/eric-garcia.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/25.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/25.webp",
+      "identidad_alternativa": {
+        "nombre": "Vicente",
+        "apellidos": "Monido",
+        "nombre_carta": "Monido",
+        "imagen": "/cartas/retratos-alternativos/generico-18.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-18.webp"
+      }
     },
     {
       "id": 26,
@@ -820,7 +995,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/gerard-martin.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/26.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/26.webp",
+      "identidad_alternativa": {
+        "nombre": "Ciro",
+        "apellidos": "Monegui",
+        "nombre_carta": "Monegui",
+        "imagen": "/cartas/retratos-alternativos/generico-37.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-37.webp"
+      }
     },
     {
       "id": 27,
@@ -851,7 +1033,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/jorrel-hato.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/27.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/27.webp",
+      "identidad_alternativa": {
+        "nombre": "Thijs",
+        "apellidos": "Vandbeek",
+        "nombre_carta": "Vandbeek",
+        "imagen": "/cartas/retratos-alternativos/generico-5.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-5.webp"
+      }
     },
     {
       "id": 28,
@@ -881,7 +1070,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/jacobo-ramon.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/28.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/28.webp",
+      "identidad_alternativa": {
+        "nombre": "Tomás",
+        "apellidos": "Zuido",
+        "nombre_carta": "Zuido",
+        "imagen": "/cartas/retratos-alternativos/generico-38.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-38.webp"
+      }
     },
     {
       "id": 29,
@@ -911,7 +1107,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/jeremy-jacquet.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/29.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/29.webp",
+      "identidad_alternativa": {
+        "nombre": "Killian",
+        "apellidos": "Morard",
+        "nombre_carta": "Morard",
+        "imagen": "/cartas/retratos-alternativos/generico-14.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-14.webp"
+      }
     },
     {
       "id": 30,
@@ -941,7 +1144,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/jon-martin.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/30.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/30.webp",
+      "identidad_alternativa": {
+        "nombre": "Gonzalo",
+        "apellidos": "Ibaurrieta",
+        "nombre_carta": "Ibaurrieta",
+        "imagen": "/cartas/retratos-alternativos/generico-41.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-41.webp"
+      }
     },
     {
       "id": 31,
@@ -972,7 +1182,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/junior-firpo.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/31.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/31.webp",
+      "identidad_alternativa": {
+        "nombre": "Tomás",
+        "apellidos": "Quinondo",
+        "nombre_carta": "Quinondo",
+        "imagen": "/cartas/retratos-alternativos/generico-42.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-42.webp"
+      }
     },
     {
       "id": 32,
@@ -1002,7 +1219,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/abdukodir-khusanov.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/32.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/32.webp",
+      "identidad_alternativa": {
+        "nombre": "Levan",
+        "apellidos": "Lomoglu",
+        "nombre_carta": "Lomoglu",
+        "imagen": "/cartas/retratos-alternativos/generico-3.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-3.webp"
+      }
     },
     {
       "id": 33,
@@ -1033,7 +1257,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/ezri-konsa.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/33.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/33.webp",
+      "identidad_alternativa": {
+        "nombre": "Dylan",
+        "apellidos": "Morwick",
+        "nombre_carta": "Morwick",
+        "imagen": "/cartas/retratos-alternativos/generico-29.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-29.webp"
+      }
     },
     {
       "id": 34,
@@ -1063,7 +1294,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/maxence-lacroix.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/34.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/34.webp",
+      "identidad_alternativa": {
+        "nombre": "Romain",
+        "apellidos": "Garard",
+        "nombre_carta": "Garard",
+        "imagen": "/cartas/retratos-alternativos/generico-31.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-31.webp"
+      }
     },
     {
       "id": 35,
@@ -1094,7 +1332,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/lewis-hall.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/35.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/35.webp",
+      "identidad_alternativa": {
+        "nombre": "Finley",
+        "apellidos": "Thornfield",
+        "nombre_carta": "Thornfield",
+        "imagen": "/cartas/retratos-alternativos/generico-1.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-1d.webp"
+      }
     },
     {
       "id": 36,
@@ -1125,7 +1370,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/myles-lewis-skelly.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/36.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/36.webp",
+      "identidad_alternativa": {
+        "nombre": "Tyler",
+        "apellidos": "Presmore",
+        "nombre_carta": "Presmore",
+        "imagen": "/cartas/retratos-alternativos/generico-29.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-29.webp"
+      }
     },
     {
       "id": 37,
@@ -1156,7 +1408,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/tino-livramento.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/37.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/37.webp",
+      "identidad_alternativa": {
+        "nombre": "Owen",
+        "apellidos": "Cartade",
+        "nombre_carta": "Cartade",
+        "imagen": "/cartas/retratos-alternativos/generico-1.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-1e.webp"
+      }
     },
     {
       "id": 38,
@@ -1187,7 +1446,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/castello-lukeba.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/38.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/38.webp",
+      "identidad_alternativa": {
+        "nombre": "Romain",
+        "apellidos": "Duroux",
+        "nombre_carta": "Duroux",
+        "imagen": "/cartas/retratos-alternativos/generico-43.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-43b.webp"
+      }
     },
     {
       "id": 39,
@@ -1218,7 +1484,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/ian-maatsen.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/39.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/39.webp",
+      "identidad_alternativa": {
+        "nombre": "Lieven",
+        "apellidos": "Stedijk",
+        "nombre_carta": "Stedijk",
+        "imagen": "/cartas/retratos-alternativos/generico-8.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-8.webp"
+      }
     },
     {
       "id": 40,
@@ -1249,7 +1522,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/nathaniel-brown.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/40.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/40.webp",
+      "identidad_alternativa": {
+        "nombre": "Valentin",
+        "apellidos": "Griesdorf",
+        "nombre_carta": "Griesdorf",
+        "imagen": "/cartas/retratos-alternativos/generico-9.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-9.webp"
+      }
     },
     {
       "id": 41,
@@ -1280,7 +1560,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/nico-o-reilly.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/41.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/41.webp",
+      "identidad_alternativa": {
+        "nombre": "Harvey",
+        "apellidos": "Waloye",
+        "nombre_carta": "Waloye",
+        "imagen": "/cartas/retratos-alternativos/generico-29.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-29.webp"
+      }
     },
     {
       "id": 42,
@@ -1311,7 +1598,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/marco-palestra.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/42.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/42.webp",
+      "identidad_alternativa": {
+        "nombre": "Tommaso",
+        "apellidos": "Careri",
+        "nombre_carta": "Careri",
+        "imagen": "/cartas/retratos-alternativos/generico-25.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-25.webp"
+      }
     },
     {
       "id": 43,
@@ -1342,7 +1636,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/marc-pubill.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/43.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/43.webp",
+      "identidad_alternativa": {
+        "nombre": "Rafael",
+        "apellidos": "Navines",
+        "nombre_carta": "Navines",
+        "imagen": "/cartas/retratos-alternativos/generico-18.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-18.webp"
+      }
     },
     {
       "id": 44,
@@ -1372,7 +1673,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/jarell-quansah.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/44.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/44.webp",
+      "identidad_alternativa": {
+        "nombre": "Connor",
+        "apellidos": "Ashfield",
+        "nombre_carta": "Ashfield",
+        "imagen": "/cartas/retratos-alternativos/generico-1.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-1.webp"
+      }
     },
     {
       "id": 45,
@@ -1403,7 +1711,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/geovany-quenda.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/45.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/45.webp",
+      "identidad_alternativa": {
+        "nombre": "Murilo",
+        "apellidos": "Faranda",
+        "nombre_carta": "Faranda",
+        "imagen": "/cartas/retratos-alternativos/generico-12.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-12.webp"
+      }
     },
     {
       "id": 46,
@@ -1434,7 +1749,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/rico-lewis.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/46.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/46.webp",
+      "identidad_alternativa": {
+        "nombre": "Owen",
+        "apellidos": "Langade",
+        "nombre_carta": "Langade",
+        "imagen": "/cartas/retratos-alternativos/generico-29.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-29.webp"
+      }
     },
     {
       "id": 47,
@@ -1464,7 +1786,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/malick-thiaw.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/47.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/47.webp",
+      "identidad_alternativa": {
+        "nombre": "Bastian",
+        "apellidos": "Echke",
+        "nombre_carta": "Echke",
+        "imagen": "/cartas/retratos-alternativos/generico-20.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-20.webp"
+      }
     },
     {
       "id": 48,
@@ -1494,7 +1823,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/joel-van-den-berg.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/48.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/48.webp",
+      "identidad_alternativa": {
+        "nombre": "Joris",
+        "apellidos": "Vanddijk",
+        "nombre_carta": "Vanddijk",
+        "imagen": "/cartas/retratos-alternativos/generico-27.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-27.webp"
+      }
     },
     {
       "id": 49,
@@ -1525,7 +1861,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/jan-paul-van-hecke.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/49.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/49.webp",
+      "identidad_alternativa": {
+        "nombre": "Lars",
+        "apellidos": "Dekmans",
+        "nombre_carta": "Dekmans",
+        "imagen": "/cartas/retratos-alternativos/generico-50.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-50.webp"
+      }
     },
     {
       "id": 50,
@@ -1555,7 +1898,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/luka-vuskovic.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/50.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/50.webp",
+      "identidad_alternativa": {
+        "nombre": "Nikola",
+        "apellidos": "Borenko",
+        "nombre_carta": "Borenko",
+        "imagen": "/cartas/retratos-alternativos/generico-2.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-2.webp"
+      }
     },
     {
       "id": 51,
@@ -1585,7 +1935,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/aaron-wan-bissaka.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/51.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/51.webp",
+      "identidad_alternativa": {
+        "nombre": "Djibril",
+        "apellidos": "Lamané",
+        "nombre_carta": "Lamané",
+        "imagen": "/cartas/retratos-alternativos/generico-4.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-4.webp"
+      }
     },
     {
       "id": 52,
@@ -1615,7 +1972,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/leny-yoro.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/52.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/52.webp",
+      "identidad_alternativa": {
+        "nombre": "Gaël",
+        "apellidos": "Durard",
+        "nombre_carta": "Durard",
+        "imagen": "/cartas/retratos-alternativos/generico-43.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-43c.webp"
+      }
     },
     {
       "id": 53,
@@ -1647,7 +2011,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/rayan-ait-nouri.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/53.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/53.webp",
+      "identidad_alternativa": {
+        "nombre": "Yanis",
+        "apellidos": "Cheond",
+        "nombre_carta": "Cheond",
+        "imagen": "/cartas/retratos-alternativos/generico-21.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-21.webp"
+      }
     },
     {
       "id": 54,
@@ -1679,7 +2050,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/alvaro-carreras.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/54.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/54.webp",
+      "identidad_alternativa": {
+        "nombre": "Teo",
+        "apellidos": "Zuceda",
+        "nombre_carta": "Zuceda",
+        "imagen": "/cartas/retratos-alternativos/generico-37.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-37.webp"
+      }
     },
     {
       "id": 55,
@@ -1709,7 +2087,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/yann-bisseck.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/55.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/55.webp",
+      "identidad_alternativa": {
+        "nombre": "Bastian",
+        "apellidos": "Brunbach",
+        "nombre_carta": "Brunbach",
+        "imagen": "/cartas/retratos-alternativos/generico-46.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-46.webp"
+      }
     },
     {
       "id": 56,
@@ -1743,7 +2128,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/riccardo-calafiori.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/56.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/56.webp",
+      "identidad_alternativa": {
+        "nombre": "Fabrizio",
+        "apellidos": "Carazzi",
+        "nombre_carta": "Carazzi",
+        "imagen": "/cartas/retratos-alternativos/generico-40.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-40.webp"
+      }
     },
     {
       "id": 57,
@@ -1776,7 +2168,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/pau-cubarsi.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/57.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/57.webp",
+      "identidad_alternativa": {
+        "nombre": "Jacinto",
+        "apellidos": "Barurrieta",
+        "nombre_carta": "Barurrieta",
+        "imagen": "/cartas/retratos-alternativos/generico-38.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-38.webp"
+      }
     },
     {
       "id": 58,
@@ -1811,7 +2210,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/marc-cucurella.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/58.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/58.webp",
+      "identidad_alternativa": {
+        "nombre": "Saúl",
+        "apellidos": "Palorena",
+        "nombre_carta": "Palorena",
+        "imagen": "/cartas/retratos-alternativos/generico-41.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-41.webp"
+      }
     },
     {
       "id": 59,
@@ -1843,7 +2249,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/federico-dimarco.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/59.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/59.webp",
+      "identidad_alternativa": {
+        "nombre": "Tommaso",
+        "apellidos": "Belini",
+        "nombre_carta": "Belini",
+        "imagen": "/cartas/retratos-alternativos/generico-48.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-48.webp"
+      }
     },
     {
       "id": 60,
@@ -1875,7 +2288,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/marc-guehi.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/60.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/60.webp",
+      "identidad_alternativa": {
+        "nombre": "Connor",
+        "apellidos": "Morade",
+        "nombre_carta": "Morade",
+        "imagen": "/cartas/retratos-alternativos/generico-1.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-1b.webp"
+      }
     },
     {
       "id": 61,
@@ -1907,7 +2327,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/piero-hincapie.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/61.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/61.webp",
+      "identidad_alternativa": {
+        "nombre": "Jacinto",
+        "apellidos": "Bardóniz",
+        "nombre_carta": "Bardóniz",
+        "imagen": "/cartas/retratos-alternativos/generico-13.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-13.webp"
+      }
     },
     {
       "id": 62,
@@ -1939,7 +2366,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/dean-huijsen.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/62.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/62.webp",
+      "identidad_alternativa": {
+        "nombre": "Lucio",
+        "apellidos": "Ibaández",
+        "nombre_carta": "Ibaández",
+        "imagen": "/cartas/retratos-alternativos/generico-42.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-42.webp"
+      }
     },
     {
       "id": 63,
@@ -1971,7 +2405,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/milos-kerkez.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/63.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/63.webp",
+      "identidad_alternativa": {
+        "nombre": "Taro",
+        "apellidos": "Sarada",
+        "nombre_carta": "Sarada",
+        "imagen": "/cartas/retratos-alternativos/generico-11.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-11.webp"
+      }
     },
     {
       "id": 64,
@@ -2005,7 +2446,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/lisandro-martinez.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/64.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/64.webp",
+      "identidad_alternativa": {
+        "nombre": "Valentín",
+        "apellidos": "Ferondo",
+        "nombre_carta": "Ferondo",
+        "imagen": "/cartas/retratos-alternativos/generico-17.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-17.webp"
+      }
     },
     {
       "id": 65,
@@ -2036,7 +2484,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/murillo.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/65.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/65.webp",
+      "identidad_alternativa": {
+        "nombre": "Tiago",
+        "apellidos": "Alanda",
+        "nombre_carta": "Alanda",
+        "imagen": "/cartas/retratos-alternativos/generico-16.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-16.webp"
+      }
     },
     {
       "id": 66,
@@ -2068,7 +2523,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/ousmane-diomande.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/66.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/66.webp",
+      "identidad_alternativa": {
+        "nombre": "Yohan",
+        "apellidos": "Bouané",
+        "nombre_carta": "Bouané",
+        "imagen": "/cartas/retratos-alternativos/generico-36.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-36.webp"
+      }
     },
     {
       "id": 67,
@@ -2100,7 +2562,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/willian-pacho.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/67.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/67.webp",
+      "identidad_alternativa": {
+        "nombre": "Ciro",
+        "apellidos": "Sanondo",
+        "nombre_carta": "Sanondo",
+        "imagen": "/cartas/retratos-alternativos/generico-22.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-22.webp"
+      }
     },
     {
       "id": 68,
@@ -2132,7 +2601,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/pedro-porro.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/68.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/68.webp",
+      "identidad_alternativa": {
+        "nombre": "Gonzalo",
+        "apellidos": "Valorena",
+        "nombre_carta": "Valorena",
+        "imagen": "/cartas/retratos-alternativos/generico-18.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-18.webp"
+      }
     },
     {
       "id": 69,
@@ -2165,7 +2641,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/nico-schlotterbeck.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/69.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/69.webp",
+      "identidad_alternativa": {
+        "nombre": "Niklas",
+        "apellidos": "Zeiberg",
+        "nombre_carta": "Zeiberg",
+        "imagen": "/cartas/retratos-alternativos/generico-9.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-9.webp"
+      }
     },
     {
       "id": 70,
@@ -2198,7 +2681,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/jurrien-timber.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/70.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/70.webp",
+      "identidad_alternativa": {
+        "nombre": "Bram",
+        "apellidos": "Dekker",
+        "nombre_carta": "Dekker",
+        "imagen": "/cartas/retratos-alternativos/generico-5.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-5.webp"
+      }
     },
     {
       "id": 71,
@@ -2233,7 +2723,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/trent-alexander-arnold.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/71.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/71.webp",
+      "identidad_alternativa": {
+        "nombre": "Finley",
+        "apellidos": "Cartoye",
+        "nombre_carta": "Cartoye",
+        "imagen": "/cartas/retratos-alternativos/generico-29.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-29.webp"
+      }
     },
     {
       "id": 72,
@@ -2268,7 +2765,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/alphonso-davies.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/72.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/72.webp",
+      "identidad_alternativa": {
+        "nombre": "Samuel",
+        "apellidos": "Cartford",
+        "nombre_carta": "Cartford",
+        "imagen": "/cartas/retratos-alternativos/generico-34.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-34.webp"
+      }
     },
     {
       "id": 73,
@@ -2301,7 +2805,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/alessandro-bastoni.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/73.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/73.webp",
+      "identidad_alternativa": {
+        "nombre": "Simone",
+        "apellidos": "Ferucci",
+        "nombre_carta": "Ferucci",
+        "imagen": "/cartas/retratos-alternativos/generico-10.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-10.webp"
+      }
     },
     {
       "id": 74,
@@ -2337,7 +2848,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/joao-cancelo.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/74.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/74.webp",
+      "identidad_alternativa": {
+        "nombre": "Vasco",
+        "apellidos": "Noronho",
+        "nombre_carta": "Noronho",
+        "imagen": "/cartas/retratos-alternativos/generico-35.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-35.webp"
+      }
     },
     {
       "id": 75,
@@ -2371,7 +2889,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/daniel-carvajal.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/75.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/75.webp",
+      "identidad_alternativa": {
+        "nombre": "Rafael",
+        "apellidos": "Palández",
+        "nombre_carta": "Palández",
+        "imagen": "/cartas/retratos-alternativos/generico-37.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-37.webp"
+      }
     },
     {
       "id": 76,
@@ -2405,7 +2930,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/gabriel.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/76.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/76.webp",
+      "identidad_alternativa": {
+        "nombre": "Adílson",
+        "apellidos": "Samanda",
+        "nombre_carta": "Samanda",
+        "imagen": "/cartas/retratos-alternativos/generico-44.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-44.webp"
+      }
     },
     {
       "id": 77,
@@ -2438,7 +2970,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/josko-gvardiol.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/77.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/77.webp",
+      "identidad_alternativa": {
+        "nombre": "Marko",
+        "apellidos": "Novović",
+        "nombre_carta": "Novović",
+        "imagen": "/cartas/retratos-alternativos/generico-30.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-30.webp"
+      }
     },
     {
       "id": 78,
@@ -2472,7 +3011,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/achraf-hakimi.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/78.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/78.webp",
+      "identidad_alternativa": {
+        "nombre": "Quentin",
+        "apellidos": "Chamac",
+        "nombre_carta": "Chamac",
+        "imagen": "/cartas/retratos-alternativos/generico-24.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-24.webp"
+      }
     },
     {
       "id": 79,
@@ -2503,7 +3049,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/ibrahima-konate.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/79.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/79.webp",
+      "identidad_alternativa": {
+        "nombre": "Moussa",
+        "apellidos": "Beloux",
+        "nombre_carta": "Beloux",
+        "imagen": "/cartas/retratos-alternativos/generico-14.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-14.webp"
+      }
     },
     {
       "id": 80,
@@ -2535,7 +3088,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/jules-kounde.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/80.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/80.webp",
+      "identidad_alternativa": {
+        "nombre": "Amadou",
+        "apellidos": "Kououlé",
+        "nombre_carta": "Kououlé",
+        "imagen": "/cartas/retratos-alternativos/generico-31.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-31.webp"
+      }
     },
     {
       "id": 81,
@@ -2571,7 +3131,14 @@
       ],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/nuno-mendes.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/81.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/81.webp",
+      "identidad_alternativa": {
+        "nombre": "Jairo",
+        "apellidos": "Samardo",
+        "nombre_carta": "Samardo",
+        "imagen": "/cartas/retratos-alternativos/generico-51.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-51.webp"
+      }
     },
     {
       "id": 82,
@@ -2605,7 +3172,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/reece-james.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/82.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/82.webp",
+      "identidad_alternativa": {
+        "nombre": "Ethan",
+        "apellidos": "Bradwick",
+        "nombre_carta": "Bradwick",
+        "imagen": "/cartas/retratos-alternativos/generico-1.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-1d.webp"
+      }
     },
     {
       "id": 83,
@@ -2637,7 +3211,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/ruben-dias.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/83.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/83.webp",
+      "identidad_alternativa": {
+        "nombre": "Heitor",
+        "apellidos": "Limalves",
+        "nombre_carta": "Limalves",
+        "imagen": "/cartas/retratos-alternativos/generico-12.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-12.webp"
+      }
     },
     {
       "id": 84,
@@ -2671,7 +3252,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/william-saliba.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/84.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/84.webp",
+      "identidad_alternativa": {
+        "nombre": "Mathis",
+        "apellidos": "Fonot",
+        "nombre_carta": "Fonot",
+        "imagen": "/cartas/retratos-alternativos/generico-43.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-43b.webp"
+      }
     },
     {
       "id": 85,
@@ -2706,7 +3294,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/dayot-upamecano.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/85.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/85.webp",
+      "identidad_alternativa": {
+        "nombre": "Damien",
+        "apellidos": "Valier",
+        "nombre_carta": "Valier",
+        "imagen": "/cartas/retratos-alternativos/generico-14.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-14.webp"
+      }
     },
     {
       "id": 86,
@@ -2743,7 +3338,14 @@
       ],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/sergio-ramos.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/86.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/86.webp",
+      "identidad_alternativa": {
+        "nombre": "Jacinto",
+        "apellidos": "Marceda",
+        "nombre_carta": "Marceda",
+        "imagen": "/cartas/retratos-alternativos/generico-38.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-38.webp"
+      }
     },
     {
       "id": 87,
@@ -2776,7 +3378,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/virgil-van-dijk.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/87.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/87.webp",
+      "identidad_alternativa": {
+        "nombre": "Niels",
+        "apellidos": "Mulker",
+        "nombre_carta": "Mulker",
+        "imagen": "/cartas/retratos-alternativos/generico-8.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-8.webp"
+      }
     },
     {
       "id": 88,
@@ -2808,7 +3417,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/aaron-ramsey.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/88.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/88.webp",
+      "identidad_alternativa": {
+        "nombre": "Zach",
+        "apellidos": "Thornoye",
+        "nombre_carta": "Thornoye",
+        "imagen": "/cartas/retratos-alternativos/generico-29.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-29.webp"
+      }
     },
     {
       "id": 89,
@@ -2838,7 +3454,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/alex-scott.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/89.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/89.webp",
+      "identidad_alternativa": {
+        "nombre": "Connor",
+        "apellidos": "Dalley",
+        "nombre_carta": "Dalley",
+        "imagen": "/cartas/retratos-alternativos/generico-1.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-1e.webp"
+      }
     },
     {
       "id": 90,
@@ -2869,7 +3492,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/andrey-santos.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/90.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/90.webp",
+      "identidad_alternativa": {
+        "nombre": "Adílson",
+        "apellidos": "Noranda",
+        "nombre_carta": "Noranda",
+        "imagen": "/cartas/retratos-alternativos/generico-4.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-4.webp"
+      }
     },
     {
       "id": 91,
@@ -2899,7 +3529,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/yasin-ayari.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/91.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/91.webp",
+      "identidad_alternativa": {
+        "nombre": "Sindre",
+        "apellidos": "Sandgren",
+        "nombre_carta": "Sandgren",
+        "imagen": "/cartas/retratos-alternativos/generico-49.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-49.webp"
+      }
     },
     {
       "id": 92,
@@ -2930,7 +3567,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/carlos-baleba.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/92.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/92.webp",
+      "identidad_alternativa": {
+        "nombre": "Loïc",
+        "apellidos": "Beloulé",
+        "nombre_carta": "Beloulé",
+        "imagen": "/cartas/retratos-alternativos/generico-53.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-53b.webp"
+      }
     },
     {
       "id": 93,
@@ -2961,7 +3605,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/martin-baturina.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/93.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/93.webp",
+      "identidad_alternativa": {
+        "nombre": "Goran",
+        "apellidos": "Janczyk",
+        "nombre_carta": "Janczyk",
+        "imagen": "/cartas/retratos-alternativos/generico-52.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-52.webp"
+      }
     },
     {
       "id": 94,
@@ -2992,7 +3643,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/tom-bischof.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/94.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/94.webp",
+      "identidad_alternativa": {
+        "nombre": "Tobias",
+        "apellidos": "Zeike",
+        "nombre_carta": "Zeike",
+        "imagen": "/cartas/retratos-alternativos/generico-20.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-20.webp"
+      }
     },
     {
       "id": 95,
@@ -3024,7 +3682,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/ayyoub-bouaddi.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/95.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/95.webp",
+      "identidad_alternativa": {
+        "nombre": "Moussa",
+        "apellidos": "Roond",
+        "nombre_carta": "Roond",
+        "imagen": "/cartas/retratos-alternativos/generico-31.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-31.webp"
+      }
     },
     {
       "id": 96,
@@ -3054,7 +3719,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/can-uzun.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/96.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/96.webp",
+      "identidad_alternativa": {
+        "nombre": "Bora",
+        "apellidos": "Akashvili",
+        "nombre_carta": "Akashvili",
+        "imagen": "/cartas/retratos-alternativos/generico-54.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-54.webp"
+      }
     },
     {
       "id": 97,
@@ -3084,7 +3756,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/curtis-jones.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/97.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/97.webp",
+      "identidad_alternativa": {
+        "nombre": "Ethan",
+        "apellidos": "Presson",
+        "nombre_carta": "Presson",
+        "imagen": "/cartas/retratos-alternativos/generico-29.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-29.webp"
+      }
     },
     {
       "id": 98,
@@ -3114,7 +3793,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/victor-froholdt.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/98.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/98.webp",
+      "identidad_alternativa": {
+        "nombre": "Jesper",
+        "apellidos": "Sandvik",
+        "nombre_carta": "Sandvik",
+        "imagen": "/cartas/retratos-alternativos/generico-30.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-30.webp"
+      }
     },
     {
       "id": 99,
@@ -3145,7 +3831,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/james-garner.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/99.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/99.webp",
+      "identidad_alternativa": {
+        "nombre": "Owen",
+        "apellidos": "Halson",
+        "nombre_carta": "Halson",
+        "imagen": "/cartas/retratos-alternativos/generico-1.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-1.webp"
+      }
     },
     {
       "id": 100,
@@ -3175,7 +3868,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/guido-rodriguez.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/100.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/100.webp",
+      "identidad_alternativa": {
+        "nombre": "Ignacio",
+        "apellidos": "Ferdóniz",
+        "nombre_carta": "Ferdóniz",
+        "imagen": "/cartas/retratos-alternativos/generico-32.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-32.webp"
+      }
     },
     {
       "id": 101,
@@ -3206,7 +3906,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/lamine-camara.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/101.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/101.webp",
+      "identidad_alternativa": {
+        "nombre": "Yanis",
+        "apellidos": "Bououlé",
+        "nombre_carta": "Bououlé",
+        "imagen": "/cartas/retratos-alternativos/generico-13.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-13.webp"
+      }
     },
     {
       "id": 102,
@@ -3237,7 +3944,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/lennart-karl.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/102.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/102.webp",
+      "identidad_alternativa": {
+        "nombre": "Malte",
+        "apellidos": "Echler",
+        "nombre_carta": "Echler",
+        "imagen": "/cartas/retratos-alternativos/generico-46.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-46.webp"
+      }
     },
     {
       "id": 103,
@@ -3267,7 +3981,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/luis-milla.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/103.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/103.webp",
+      "identidad_alternativa": {
+        "nombre": "Darío",
+        "apellidos": "Ferancos",
+        "nombre_carta": "Ferancos",
+        "imagen": "/cartas/retratos-alternativos/generico-41.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-41.webp"
+      }
     },
     {
       "id": 104,
@@ -3298,7 +4019,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/kobbie-mainoo.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/104.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/104.webp",
+      "identidad_alternativa": {
+        "nombre": "Connor",
+        "apellidos": "Kelford",
+        "nombre_carta": "Kelford",
+        "imagen": "/cartas/retratos-alternativos/generico-29.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-29.webp"
+      }
     },
     {
       "id": 105,
@@ -3329,7 +4057,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/johan-manzambi.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/105.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/105.webp",
+      "identidad_alternativa": {
+        "nombre": "Clément",
+        "apellidos": "Garot",
+        "nombre_carta": "Garot",
+        "imagen": "/cartas/retratos-alternativos/generico-2.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-2.webp"
+      }
     },
     {
       "id": 106,
@@ -3359,7 +4094,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/marc-bernal.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/106.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/106.webp",
+      "identidad_alternativa": {
+        "nombre": "Valentín",
+        "apellidos": "Berorena",
+        "nombre_carta": "Berorena",
+        "imagen": "/cartas/retratos-alternativos/generico-42.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-42.webp"
+      }
     },
     {
       "id": 107,
@@ -3390,7 +4132,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/franco-mastantuono.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/107.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/107.webp",
+      "identidad_alternativa": {
+        "nombre": "Tomás",
+        "apellidos": "Paluera",
+        "nombre_carta": "Paluera",
+        "imagen": "/cartas/retratos-alternativos/generico-45.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-45.webp"
+      }
     },
     {
       "id": 108,
@@ -3421,7 +4170,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/mateus-fernandes.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/108.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/108.webp",
+      "identidad_alternativa": {
+        "nombre": "Adílson",
+        "apellidos": "Belucci",
+        "nombre_carta": "Belucci",
+        "imagen": "/cartas/retratos-alternativos/generico-21.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-21.webp"
+      }
     },
     {
       "id": 109,
@@ -3452,7 +4208,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/senny-mayulu.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/109.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/109.webp",
+      "identidad_alternativa": {
+        "nombre": "Sacha",
+        "apellidos": "Cheoux",
+        "nombre_carta": "Cheoux",
+        "imagen": "/cartas/retratos-alternativos/generico-43.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-43c.webp"
+      }
     },
     {
       "id": 110,
@@ -3483,7 +4246,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/ibrahim-maza.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/110.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/110.webp",
+      "identidad_alternativa": {
+        "nombre": "Bastien",
+        "apellidos": "Garac",
+        "nombre_carta": "Garac",
+        "imagen": "/cartas/retratos-alternativos/generico-3.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-3.webp"
+      }
     },
     {
       "id": 111,
@@ -3514,7 +4284,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/alberto-moleiro.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/111.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/111.webp",
+      "identidad_alternativa": {
+        "nombre": "Rafael",
+        "apellidos": "Quinegui",
+        "nombre_carta": "Quinegui",
+        "imagen": "/cartas/retratos-alternativos/generico-18.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-18.webp"
+      }
     },
     {
       "id": 112,
@@ -3545,7 +4322,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/felix-nmecha.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/112.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/112.webp",
+      "identidad_alternativa": {
+        "nombre": "Malte",
+        "apellidos": "Alner",
+        "nombre_carta": "Alner",
+        "imagen": "/cartas/retratos-alternativos/generico-9.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-9.webp"
+      }
     },
     {
       "id": 113,
@@ -3576,7 +4360,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/aleksandar-pavlovic.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/113.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/113.webp",
+      "identidad_alternativa": {
+        "nombre": "Malte",
+        "apellidos": "Holdorf",
+        "nombre_carta": "Holdorf",
+        "imagen": "/cartas/retratos-alternativos/generico-20.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-20.webp"
+      }
     },
     {
       "id": 114,
@@ -3607,7 +4398,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/ismael-saibari.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/114.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/114.webp",
+      "identidad_alternativa": {
+        "nombre": "Loïc",
+        "apellidos": "Chamané",
+        "nombre_carta": "Chamané",
+        "imagen": "/cartas/retratos-alternativos/generico-24.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-24.webp"
+      }
     },
     {
       "id": 115,
@@ -3638,7 +4436,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/mamadou-sangare.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/115.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/115.webp",
+      "identidad_alternativa": {
+        "nombre": "Yohan",
+        "apellidos": "Valeau",
+        "nombre_carta": "Valeau",
+        "imagen": "/cartas/retratos-alternativos/generico-27.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-27.webp"
+      }
     },
     {
       "id": 116,
@@ -3669,7 +4474,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/petar-sucic.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/116.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/116.webp",
+      "identidad_alternativa": {
+        "nombre": "Marko",
+        "apellidos": "Draczyk",
+        "nombre_carta": "Draczyk",
+        "imagen": "/cartas/retratos-alternativos/generico-11.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-11.webp"
+      }
     },
     {
       "id": 117,
@@ -3699,7 +4511,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/thiago-pitarch.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/117.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/117.webp",
+      "identidad_alternativa": {
+        "nombre": "Joaquín",
+        "apellidos": "Quinavia",
+        "nombre_carta": "Quinavia",
+        "imagen": "/cartas/retratos-alternativos/generico-37.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-37.webp"
+      }
     },
     {
       "id": 118,
@@ -3730,7 +4549,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/adam-wharton.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/118.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/118.webp",
+      "identidad_alternativa": {
+        "nombre": "Connor",
+        "apellidos": "Okfield",
+        "nombre_carta": "Okfield",
+        "imagen": "/cartas/retratos-alternativos/generico-1.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-1b.webp"
+      }
     },
     {
       "id": 119,
@@ -3762,7 +4588,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/maghnes-akliouche.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/119.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/119.webp",
+      "identidad_alternativa": {
+        "nombre": "Bastien",
+        "apellidos": "Morond",
+        "nombre_carta": "Morond",
+        "imagen": "/cartas/retratos-alternativos/generico-14.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-14.webp"
+      }
     },
     {
       "id": 120,
@@ -3797,7 +4630,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/alex-baena.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/120.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/120.webp",
+      "identidad_alternativa": {
+        "nombre": "Valentín",
+        "apellidos": "Navillas",
+        "nombre_carta": "Navillas",
+        "imagen": "/cartas/retratos-alternativos/generico-38.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-38.webp"
+      }
     },
     {
       "id": 121,
@@ -3829,7 +4669,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/arda-guler.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/121.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/121.webp",
+      "identidad_alternativa": {
+        "nombre": "Giorgos",
+        "apellidos": "Tanoglu",
+        "nombre_carta": "Tanoglu",
+        "imagen": "/cartas/retratos-alternativos/generico-25.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-25.webp"
+      }
     },
     {
       "id": 122,
@@ -3861,7 +4708,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/pablo-barrios.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/122.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/122.webp",
+      "identidad_alternativa": {
+        "nombre": "Saúl",
+        "apellidos": "Quinorena",
+        "nombre_carta": "Quinorena",
+        "imagen": "/cartas/retratos-alternativos/generico-41.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-41.webp"
+      }
     },
     {
       "id": 123,
@@ -3894,7 +4748,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/eduardo-camavinga.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/123.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/123.webp",
+      "identidad_alternativa": {
+        "nombre": "Amadou",
+        "apellidos": "Diaier",
+        "nombre_carta": "Diaier",
+        "imagen": "/cartas/retratos-alternativos/generico-31.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-31.webp"
+      }
     },
     {
       "id": 124,
@@ -3926,7 +4787,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/rayan-cherki.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/124.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/124.webp",
+      "identidad_alternativa": {
+        "nombre": "Damien",
+        "apellidos": "Pelaby",
+        "nombre_carta": "Pelaby",
+        "imagen": "/cartas/retratos-alternativos/generico-43.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-43b.webp"
+      }
     },
     {
       "id": 125,
@@ -3960,7 +4828,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/rodrigo-de-paul.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/125.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/125.webp",
+      "identidad_alternativa": {
+        "nombre": "Elías",
+        "apellidos": "Navceda",
+        "nombre_carta": "Navceda",
+        "imagen": "/cartas/retratos-alternativos/generico-17.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-17.webp"
+      }
     },
     {
       "id": 126,
@@ -3992,7 +4867,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/elliot-anderson.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/126.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/126.webp",
+      "identidad_alternativa": {
+        "nombre": "Jamie",
+        "apellidos": "Morson",
+        "nombre_carta": "Morson",
+        "imagen": "/cartas/retratos-alternativos/generico-29.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-29.webp"
+      }
     },
     {
       "id": 127,
@@ -4023,7 +4905,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/eberechi-eze.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/127.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/127.webp",
+      "identidad_alternativa": {
+        "nombre": "Harvey",
+        "apellidos": "Preswell",
+        "nombre_carta": "Preswell",
+        "imagen": "/cartas/retratos-alternativos/generico-1.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-1d.webp"
+      }
     },
     {
       "id": 128,
@@ -4057,7 +4946,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/fermin-lopez.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/128.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/128.webp",
+      "identidad_alternativa": {
+        "nombre": "Emilio",
+        "apellidos": "Corández",
+        "nombre_carta": "Corández",
+        "imagen": "/cartas/retratos-alternativos/generico-42.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-42.webp"
+      }
     },
     {
       "id": 129,
@@ -4090,7 +4986,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/morgan-gibbs-white.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/129.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/129.webp",
+      "identidad_alternativa": {
+        "nombre": "Connor",
+        "apellidos": "Adley",
+        "nombre_carta": "Adley",
+        "imagen": "/cartas/retratos-alternativos/generico-29.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-29.webp"
+      }
     },
     {
       "id": 130,
@@ -4121,7 +5024,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/morten-hjulmand.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/130.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/130.webp",
+      "identidad_alternativa": {
+        "nombre": "Sindre",
+        "apellidos": "Dahlvik",
+        "nombre_carta": "Dahlvik",
+        "imagen": "/cartas/retratos-alternativos/generico-49.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-49.webp"
+      }
     },
     {
       "id": 131,
@@ -4154,7 +5064,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/boubacar-kamara.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/131.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/131.webp",
+      "identidad_alternativa": {
+        "nombre": "Quentin",
+        "apellidos": "Cheelle",
+        "nombre_carta": "Cheelle",
+        "imagen": "/cartas/retratos-alternativos/generico-14.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-14.webp"
+      }
     },
     {
       "id": 132,
@@ -4186,7 +5103,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/manu-kone.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/132.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/132.webp",
+      "identidad_alternativa": {
+        "nombre": "Mathis",
+        "apellidos": "Kouier",
+        "nombre_carta": "Kouier",
+        "imagen": "/cartas/retratos-alternativos/generico-31.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-31.webp"
+      }
     },
     {
       "id": 133,
@@ -4220,7 +5144,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/marcos-llorente.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/133.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/133.webp",
+      "identidad_alternativa": {
+        "nombre": "Elías",
+        "apellidos": "Navorena",
+        "nombre_carta": "Navorena",
+        "imagen": "/cartas/retratos-alternativos/generico-18.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-18.webp"
+      }
     },
     {
       "id": 134,
@@ -4253,7 +5184,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/matheus-nunes.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/134.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/134.webp",
+      "identidad_alternativa": {
+        "nombre": "Gilberto",
+        "apellidos": "Dorães",
+        "nombre_carta": "Dorães",
+        "imagen": "/cartas/retratos-alternativos/generico-35.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-35.webp"
+      }
     },
     {
       "id": 135,
@@ -4285,7 +5223,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/morgan-rogers.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/135.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/135.webp",
+      "identidad_alternativa": {
+        "nombre": "Samuel",
+        "apellidos": "Morley",
+        "nombre_carta": "Morley",
+        "imagen": "/cartas/retratos-alternativos/generico-1.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-1e.webp"
+      }
     },
     {
       "id": 136,
@@ -4317,7 +5262,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/nico-paz.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/136.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/136.webp",
+      "identidad_alternativa": {
+        "nombre": "Saúl",
+        "apellidos": "Maruera",
+        "nombre_carta": "Maruera",
+        "imagen": "/cartas/retratos-alternativos/generico-32.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-32.webp"
+      }
     },
     {
       "id": 137,
@@ -4349,7 +5301,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/pedro-goncalves.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/137.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/137.webp",
+      "identidad_alternativa": {
+        "nombre": "Rogério",
+        "apellidos": "Valalves",
+        "nombre_carta": "Valalves",
+        "imagen": "/cartas/retratos-alternativos/generico-51.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-51.webp"
+      }
     },
     {
       "id": 138,
@@ -4381,7 +5340,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/tijjani-reijnders.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/138.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/138.webp",
+      "identidad_alternativa": {
+        "nombre": "Bram",
+        "apellidos": "Steens",
+        "nombre_carta": "Steens",
+        "imagen": "/cartas/retratos-alternativos/generico-50.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-50.webp"
+      }
     },
     {
       "id": 139,
@@ -4413,7 +5379,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/angelo-stiller.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/139.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/139.webp",
+      "identidad_alternativa": {
+        "nombre": "Bastian",
+        "apellidos": "Morbach",
+        "nombre_carta": "Morbach",
+        "imagen": "/cartas/retratos-alternativos/generico-46.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-46.webp"
+      }
     },
     {
       "id": 140,
@@ -4446,7 +5419,14 @@
       ],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/sandro-tonali.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/140.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/140.webp",
+      "identidad_alternativa": {
+        "nombre": "Alessio",
+        "apellidos": "Ferone",
+        "nombre_carta": "Ferone",
+        "imagen": "/cartas/retratos-alternativos/generico-40.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-40.webp"
+      }
     },
     {
       "id": 141,
@@ -4478,7 +5458,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/warren-zaire-emery.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/141.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/141.webp",
+      "identidad_alternativa": {
+        "nombre": "Gaël",
+        "apellidos": "Fonac",
+        "nombre_carta": "Fonac",
+        "imagen": "/cartas/retratos-alternativos/generico-43.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-43c.webp"
+      }
     },
     {
       "id": 142,
@@ -4513,7 +5500,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/nicolo-barella.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/142.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/142.webp",
+      "identidad_alternativa": {
+        "nombre": "Simone",
+        "apellidos": "Lomeri",
+        "nombre_carta": "Lomeri",
+        "imagen": "/cartas/retratos-alternativos/generico-48.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-48.webp"
+      }
     },
     {
       "id": 143,
@@ -4548,7 +5542,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/bruno-fernandes.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/143.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/143.webp",
+      "identidad_alternativa": {
+        "nombre": "Caetano",
+        "apellidos": "Braalves",
+        "nombre_carta": "Braalves",
+        "imagen": "/cartas/retratos-alternativos/generico-12.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-12.webp"
+      }
     },
     {
       "id": 144,
@@ -4580,7 +5581,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/bruno-guimaraes.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/144.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/144.webp",
+      "identidad_alternativa": {
+        "nombre": "Edmilson",
+        "apellidos": "Belinho",
+        "nombre_carta": "Belinho",
+        "imagen": "/cartas/retratos-alternativos/generico-16.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-16.webp"
+      }
     },
     {
       "id": 145,
@@ -4613,7 +5621,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/moises-caicedo.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/145.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/145.webp",
+      "identidad_alternativa": {
+        "nombre": "Gonzalo",
+        "apellidos": "Marancos",
+        "nombre_carta": "Marancos",
+        "imagen": "/cartas/retratos-alternativos/generico-28.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-28.webp"
+      }
     },
     {
       "id": 146,
@@ -4648,7 +5663,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/dani-olmo.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/146.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/146.webp",
+      "identidad_alternativa": {
+        "nombre": "Rafael",
+        "apellidos": "Ferines",
+        "nombre_carta": "Ferines",
+        "imagen": "/cartas/retratos-alternativos/generico-37.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-37.webp"
+      }
     },
     {
       "id": 147,
@@ -4680,7 +5702,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/enzo-fernandez.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/147.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/147.webp",
+      "identidad_alternativa": {
+        "nombre": "Nahuel",
+        "apellidos": "Calavia",
+        "nombre_carta": "Calavia",
+        "imagen": "/cartas/retratos-alternativos/generico-45.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-45.webp"
+      }
     },
     {
       "id": 148,
@@ -4714,7 +5743,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/phil-foden.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/148.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/148.webp",
+      "identidad_alternativa": {
+        "nombre": "Ethan",
+        "apellidos": "Okridge",
+        "nombre_carta": "Okridge",
+        "imagen": "/cartas/retratos-alternativos/generico-29.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-29.webp"
+      }
     },
     {
       "id": 149,
@@ -4746,7 +5782,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/ryan-gravenberch.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/149.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/149.webp",
+      "identidad_alternativa": {
+        "nombre": "Pieter",
+        "apellidos": "Wouker",
+        "nombre_carta": "Wouker",
+        "imagen": "/cartas/retratos-alternativos/generico-5.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-5.webp"
+      }
     },
     {
       "id": 150,
@@ -4779,7 +5822,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/joao-neves.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/150.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/150.webp",
+      "identidad_alternativa": {
+        "nombre": "Jairo",
+        "apellidos": "Braoso",
+        "nombre_carta": "Braoso",
+        "imagen": "/cartas/retratos-alternativos/generico-21.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-21.webp"
+      }
     },
     {
       "id": 151,
@@ -4813,7 +5863,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/alexis-mac-allister.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/151.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/151.webp",
+      "identidad_alternativa": {
+        "nombre": "Teo",
+        "apellidos": "Corceda",
+        "nombre_carta": "Corceda",
+        "imagen": "/cartas/retratos-alternativos/generico-2.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-2.webp"
+      }
     },
     {
       "id": 152,
@@ -4848,7 +5905,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/jamal-musiala.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/152.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/152.webp",
+      "identidad_alternativa": {
+        "nombre": "Jonas",
+        "apellidos": "Lintstein",
+        "nombre_carta": "Lintstein",
+        "imagen": "/cartas/retratos-alternativos/generico-9.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-9.webp"
+      }
     },
     {
       "id": 153,
@@ -4883,7 +5947,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/cole-palmer.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/153.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/153.webp",
+      "identidad_alternativa": {
+        "nombre": "Zach",
+        "apellidos": "Fairley",
+        "nombre_carta": "Fairley",
+        "imagen": "/cartas/retratos-alternativos/generico-1.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-1.webp"
+      }
     },
     {
       "id": 154,
@@ -4919,7 +5990,14 @@
       ],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/pedri.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/154.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/154.webp",
+      "identidad_alternativa": {
+        "nombre": "Valentín",
+        "apellidos": "Baruera",
+        "nombre_carta": "Baruera",
+        "imagen": "/cartas/retratos-alternativos/generico-38.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-38.webp"
+      }
     },
     {
       "id": 155,
@@ -4952,7 +6030,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/declan-rice.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/155.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/155.webp",
+      "identidad_alternativa": {
+        "nombre": "Jamie",
+        "apellidos": "Ashwell",
+        "nombre_carta": "Ashwell",
+        "imagen": "/cartas/retratos-alternativos/generico-29.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-29.webp"
+      }
     },
     {
       "id": 156,
@@ -4985,7 +6070,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/dominik-szoboszlai.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/156.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/156.webp",
+      "identidad_alternativa": {
+        "nombre": "Taro",
+        "apellidos": "Sarar",
+        "nombre_carta": "Sarar",
+        "imagen": "/cartas/retratos-alternativos/generico-52.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-52.webp"
+      }
     },
     {
       "id": 157,
@@ -5018,7 +6110,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/aurelien-tchouameni.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/157.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/157.webp",
+      "identidad_alternativa": {
+        "nombre": "Loïc",
+        "apellidos": "Durot",
+        "nombre_carta": "Durot",
+        "imagen": "/cartas/retratos-alternativos/generico-14.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-14.webp"
+      }
     },
     {
       "id": 158,
@@ -5055,7 +6154,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/federico-valverde.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/158.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/158.webp",
+      "identidad_alternativa": {
+        "nombre": "Tomás",
+        "apellidos": "Zuurrieta",
+        "nombre_carta": "Zuurrieta",
+        "imagen": "/cartas/retratos-alternativos/generico-28.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-28.webp"
+      }
     },
     {
       "id": 159,
@@ -5088,7 +6194,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/vitinha.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/159.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/159.webp",
+      "identidad_alternativa": {
+        "nombre": "Abel",
+        "apellidos": "Gouães",
+        "nombre_carta": "Gouães",
+        "imagen": "/cartas/retratos-alternativos/generico-35.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-35.webp"
+      }
     },
     {
       "id": 160,
@@ -5121,7 +6234,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/florian-wirtz.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/160.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/160.webp",
+      "identidad_alternativa": {
+        "nombre": "Bastian",
+        "apellidos": "Alhoff",
+        "nombre_carta": "Alhoff",
+        "imagen": "/cartas/retratos-alternativos/generico-20.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-20.webp"
+      }
     },
     {
       "id": 161,
@@ -5152,7 +6272,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/martin-zubimendi.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/161.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/161.webp",
+      "identidad_alternativa": {
+        "nombre": "Elías",
+        "apellidos": "Sanancos",
+        "nombre_carta": "Sanancos",
+        "imagen": "/cartas/retratos-alternativos/generico-41.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-41.webp"
+      }
     },
     {
       "id": 162,
@@ -5185,7 +6312,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/martin-odegaard.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/162.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/162.webp",
+      "identidad_alternativa": {
+        "nombre": "Magnus",
+        "apellidos": "Lundqvist",
+        "nombre_carta": "Lundqvist",
+        "imagen": "/cartas/retratos-alternativos/generico-54.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-54.webp"
+      }
     },
     {
       "id": 163,
@@ -5221,7 +6355,14 @@
       ],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/jude-bellingham.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/163.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/163.webp",
+      "identidad_alternativa": {
+        "nombre": "Kieran",
+        "apellidos": "Walmore",
+        "nombre_carta": "Walmore",
+        "imagen": "/cartas/retratos-alternativos/generico-1.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-1b.webp"
+      }
     },
     {
       "id": 164,
@@ -5255,7 +6396,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/rodri.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/164.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/164.webp",
+      "identidad_alternativa": {
+        "nombre": "Jacinto",
+        "apellidos": "Navondo",
+        "nombre_carta": "Navondo",
+        "imagen": "/cartas/retratos-alternativos/generico-42.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-42.webp"
+      }
     },
     {
       "id": 165,
@@ -5285,7 +6433,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/folarin-balogun.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/165.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/165.webp",
+      "identidad_alternativa": {
+        "nombre": "Jamie",
+        "apellidos": "Fairton",
+        "nombre_carta": "Fairton",
+        "imagen": "/cartas/retratos-alternativos/generico-6.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-6.webp"
+      }
     },
     {
       "id": 166,
@@ -5315,7 +6470,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/bazoumana-toure.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/166.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/166.webp",
+      "identidad_alternativa": {
+        "nombre": "Sacha",
+        "apellidos": "Koueau",
+        "nombre_carta": "Koueau",
+        "imagen": "/cartas/retratos-alternativos/generico-36.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-36.webp"
+      }
     },
     {
       "id": 167,
@@ -5345,7 +6507,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/brian-brobbey.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/167.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/167.webp",
+      "identidad_alternativa": {
+        "nombre": "Wout",
+        "apellidos": "Henbeek",
+        "nombre_carta": "Henbeek",
+        "imagen": "/cartas/retratos-alternativos/generico-8.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-8.webp"
+      }
     },
     {
       "id": 168,
@@ -5375,7 +6544,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/carlos-espi.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/168.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/168.webp",
+      "identidad_alternativa": {
+        "nombre": "Nahuel",
+        "apellidos": "Ibaines",
+        "nombre_carta": "Ibaines",
+        "imagen": "/cartas/retratos-alternativos/generico-18.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-18.webp"
+      }
     },
     {
       "id": 169,
@@ -5406,7 +6582,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/cucho-hernandez.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/169.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/169.webp",
+      "identidad_alternativa": {
+        "nombre": "Teo",
+        "apellidos": "Darancos",
+        "nombre_carta": "Darancos",
+        "imagen": "/cartas/retratos-alternativos/generico-22.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-22.webp"
+      }
     },
     {
       "id": 170,
@@ -5437,7 +6620,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/diego-moreira.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/170.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/170.webp",
+      "identidad_alternativa": {
+        "nombre": "Sander",
+        "apellidos": "Wouens",
+        "nombre_carta": "Wouens",
+        "imagen": "/cartas/retratos-alternativos/generico-53.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-53.webp"
+      }
     },
     {
       "id": 171,
@@ -5467,7 +6657,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/max-dowman.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/171.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/171.webp",
+      "identidad_alternativa": {
+        "nombre": "Tyler",
+        "apellidos": "Stanton",
+        "nombre_carta": "Stanton",
+        "imagen": "/cartas/retratos-alternativos/generico-29.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-29.webp"
+      }
     },
     {
       "id": 172,
@@ -5497,7 +6694,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/said-el-mala.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/172.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/172.webp",
+      "identidad_alternativa": {
+        "nombre": "Bastian",
+        "apellidos": "Brunhoff",
+        "nombre_carta": "Brunhoff",
+        "imagen": "/cartas/retratos-alternativos/generico-46.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-46.webp"
+      }
     },
     {
       "id": 173,
@@ -5527,7 +6731,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/endrick.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/173.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/173.webp",
+      "identidad_alternativa": {
+        "nombre": "Renan",
+        "apellidos": "Noralves",
+        "nombre_carta": "Noralves",
+        "imagen": "/cartas/retratos-alternativos/generico-44.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-44.webp"
+      }
     },
     {
       "id": 174,
@@ -5558,7 +6769,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/karl-etta-eyong.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/174.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/174.webp",
+      "identidad_alternativa": {
+        "nombre": "Romain",
+        "apellidos": "Cheané",
+        "nombre_carta": "Cheané",
+        "imagen": "/cartas/retratos-alternativos/generico-4.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-4.webp"
+      }
     },
     {
       "id": 175,
@@ -5589,7 +6807,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/matias-fernandez-pardo.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/175.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/175.webp",
+      "identidad_alternativa": {
+        "nombre": "Thijs",
+        "apellidos": "Bakdijk",
+        "nombre_carta": "Bakdijk",
+        "imagen": "/cartas/retratos-alternativos/generico-53.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-53b.webp"
+      }
     },
     {
       "id": 176,
@@ -5620,7 +6845,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/ibrahim-mbaye.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/176.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/176.webp",
+      "identidad_alternativa": {
+        "nombre": "Damien",
+        "apellidos": "Pelain",
+        "nombre_carta": "Pelain",
+        "imagen": "/cartas/retratos-alternativos/generico-13.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-13.webp"
+      }
     },
     {
       "id": 177,
@@ -5650,7 +6882,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/igor-thiago.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/177.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/177.webp",
+      "identidad_alternativa": {
+        "nombre": "Abel",
+        "apellidos": "Norucci",
+        "nombre_carta": "Norucci",
+        "imagen": "/cartas/retratos-alternativos/generico-16.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-16.webp"
+      }
     },
     {
       "id": 178,
@@ -5680,7 +6919,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/christian-kofane.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/178.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/178.webp",
+      "identidad_alternativa": {
+        "nombre": "Yohan",
+        "apellidos": "Roard",
+        "nombre_carta": "Roard",
+        "imagen": "/cartas/retratos-alternativos/generico-27.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-27.webp"
+      }
     },
     {
       "id": 179,
@@ -5710,7 +6956,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/charalampos-kostoulas.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/179.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/179.webp",
+      "identidad_alternativa": {
+        "nombre": "Jun",
+        "apellidos": "Makura",
+        "nombre_carta": "Makura",
+        "imagen": "/cartas/retratos-alternativos/generico-3.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-3.webp"
+      }
     },
     {
       "id": 180,
@@ -5741,7 +6994,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/junior-kroupi.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/180.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/180.webp",
+      "identidad_alternativa": {
+        "nombre": "Djibril",
+        "apellidos": "Durond",
+        "nombre_carta": "Durond",
+        "imagen": "/cartas/retratos-alternativos/generico-31.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-31.webp"
+      }
     },
     {
       "id": 181,
@@ -5771,7 +7031,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/yankuba-minteh.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/181.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/181.webp",
+      "identidad_alternativa": {
+        "nombre": "Zach",
+        "apellidos": "Radmore",
+        "nombre_carta": "Radmore",
+        "imagen": "/cartas/retratos-alternativos/generico-36.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-36.webp"
+      }
     },
     {
       "id": 182,
@@ -5801,7 +7068,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/rio-ngumoha.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/182.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/182.webp",
+      "identidad_alternativa": {
+        "nombre": "Liam",
+        "apellidos": "Halmore",
+        "nombre_carta": "Halmore",
+        "imagen": "/cartas/retratos-alternativos/generico-6.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-6.webp"
+      }
     },
     {
       "id": 183,
@@ -5831,7 +7105,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/antonio-nusa.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/183.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/183.webp",
+      "identidad_alternativa": {
+        "nombre": "Magnus",
+        "apellidos": "Bergstrand",
+        "nombre_carta": "Bergstrand",
+        "imagen": "/cartas/retratos-alternativos/generico-11.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-11.webp"
+      }
     },
     {
       "id": 184,
@@ -5861,7 +7142,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/pio-esposito.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/184.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/184.webp",
+      "identidad_alternativa": {
+        "nombre": "Davide",
+        "apellidos": "Rosani",
+        "nombre_carta": "Rosani",
+        "imagen": "/cartas/retratos-alternativos/generico-10.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-10.webp"
+      }
     },
     {
       "id": 185,
@@ -5892,7 +7180,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/julian-quinones.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/185.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/185.webp",
+      "identidad_alternativa": {
+        "nombre": "Vicente",
+        "apellidos": "Landóniz",
+        "nombre_carta": "Landóniz",
+        "imagen": "/cartas/retratos-alternativos/generico-6.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-6.webp"
+      }
     },
     {
       "id": 186,
@@ -5923,7 +7218,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/rayan.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/186.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/186.webp",
+      "identidad_alternativa": {
+        "nombre": "Zeca",
+        "apellidos": "Valonho",
+        "nombre_carta": "Valonho",
+        "imagen": "/cartas/retratos-alternativos/generico-44.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-44.webp"
+      }
     },
     {
       "id": 187,
@@ -5953,7 +7255,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/rayan-fofana.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/187.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/187.webp",
+      "identidad_alternativa": {
+        "nombre": "Djibril",
+        "apellidos": "Lamoulé",
+        "nombre_carta": "Lamoulé",
+        "imagen": "/cartas/retratos-alternativos/generico-43.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-43b.webp"
+      }
     },
     {
       "id": 188,
@@ -5984,7 +7293,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/kevin-schade.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/188.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/188.webp",
+      "identidad_alternativa": {
+        "nombre": "Pascal",
+        "apellidos": "Holhoff",
+        "nombre_carta": "Holhoff",
+        "imagen": "/cartas/retratos-alternativos/generico-9.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-9.webp"
+      }
     },
     {
       "id": 189,
@@ -6014,7 +7330,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/nicolo-tresoldi.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/189.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/189.webp",
+      "identidad_alternativa": {
+        "nombre": "Valentin",
+        "apellidos": "Kramhoff",
+        "nombre_carta": "Kramhoff",
+        "imagen": "/cartas/retratos-alternativos/generico-20.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-20.webp"
+      }
     },
     {
       "id": 190,
@@ -6046,7 +7369,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/yan-diomande.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/190.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/190.webp",
+      "identidad_alternativa": {
+        "nombre": "Djibril",
+        "apellidos": "Arot",
+        "nombre_carta": "Arot",
+        "imagen": "/cartas/retratos-alternativos/generico-50.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-50.webp"
+      }
     },
     {
       "id": 191,
@@ -6077,7 +7407,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/amad-diallo.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/191.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/191.webp",
+      "identidad_alternativa": {
+        "nombre": "Gaël",
+        "apellidos": "Valoux",
+        "nombre_carta": "Valoux",
+        "imagen": "/cartas/retratos-alternativos/generico-4.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-4.webp"
+      }
     },
     {
       "id": 192,
@@ -6109,7 +7446,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/bradley-barcola.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/192.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/192.webp",
+      "identidad_alternativa": {
+        "nombre": "Yanis",
+        "apellidos": "Bououx",
+        "nombre_carta": "Bououx",
+        "imagen": "/cartas/retratos-alternativos/generico-14.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-14.webp"
+      }
     },
     {
       "id": 193,
@@ -6140,7 +7484,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/jeremy-doku.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/193.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/193.webp",
+      "identidad_alternativa": {
+        "nombre": "Koen",
+        "apellidos": "Stehuis",
+        "nombre_carta": "Stehuis",
+        "imagen": "/cartas/retratos-alternativos/generico-53.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-53.webp"
+      }
     },
     {
       "id": 194,
@@ -6173,7 +7524,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/desire-doue.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/194.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/194.webp",
+      "identidad_alternativa": {
+        "nombre": "Mathis",
+        "apellidos": "Moroux",
+        "nombre_carta": "Moroux",
+        "imagen": "/cartas/retratos-alternativos/generico-31.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-31.webp"
+      }
     },
     {
       "id": 195,
@@ -6205,7 +7563,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/hugo-ekitike.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/195.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/195.webp",
+      "identidad_alternativa": {
+        "nombre": "Amadou",
+        "apellidos": "Gareau",
+        "nombre_carta": "Gareau",
+        "imagen": "/cartas/retratos-alternativos/generico-43.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-43c.webp"
+      }
     },
     {
       "id": 196,
@@ -6235,7 +7600,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/estevao.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/196.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/196.webp",
+      "identidad_alternativa": {
+        "nombre": "Edmilson",
+        "apellidos": "Beleiro",
+        "nombre_carta": "Beleiro",
+        "imagen": "/cartas/retratos-alternativos/generico-16.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-16.webp"
+      }
     },
     {
       "id": 197,
@@ -6267,7 +7639,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/ferran-torres.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/197.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/197.webp",
+      "identidad_alternativa": {
+        "nombre": "Gael",
+        "apellidos": "Lanillas",
+        "nombre_carta": "Lanillas",
+        "imagen": "/cartas/retratos-alternativos/generico-37.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-37.webp"
+      }
     },
     {
       "id": 198,
@@ -6301,7 +7680,14 @@
       ],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/gabriel-jesus.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/198.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/198.webp",
+      "identidad_alternativa": {
+        "nombre": "Davi",
+        "apellidos": "Faronho",
+        "nombre_carta": "Faronho",
+        "imagen": "/cartas/retratos-alternativos/generico-36.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-36.webp"
+      }
     },
     {
       "id": 199,
@@ -6333,7 +7719,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/cody-gakpo.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/199.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/199.webp",
+      "identidad_alternativa": {
+        "nombre": "Lars",
+        "apellidos": "Henker",
+        "nombre_carta": "Henker",
+        "imagen": "/cartas/retratos-alternativos/generico-5.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-5.webp"
+      }
     },
     {
       "id": 200,
@@ -6363,7 +7756,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/goncalo-ramos.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/200.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/200.webp",
+      "identidad_alternativa": {
+        "nombre": "Tiago",
+        "apellidos": "Macães",
+        "nombre_carta": "Macães",
+        "imagen": "/cartas/retratos-alternativos/generico-51.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-51.webp"
+      }
     },
     {
       "id": 201,
@@ -6395,7 +7795,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/anthony-gordon.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/201.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/201.webp",
+      "identidad_alternativa": {
+        "nombre": "Jamie",
+        "apellidos": "Bradby",
+        "nombre_carta": "Bradby",
+        "imagen": "/cartas/retratos-alternativos/generico-17.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-17.webp"
+      }
     },
     {
       "id": 202,
@@ -6427,7 +7834,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/kai-havertz.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/202.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/202.webp",
+      "identidad_alternativa": {
+        "nombre": "Valentin",
+        "apellidos": "Brunberg",
+        "nombre_carta": "Brunberg",
+        "imagen": "/cartas/retratos-alternativos/generico-46.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-46.webp"
+      }
     },
     {
       "id": 203,
@@ -6457,7 +7871,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/rasmus-hojlund.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/203.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/203.webp",
+      "identidad_alternativa": {
+        "nombre": "Sindre",
+        "apellidos": "Nordsen",
+        "nombre_carta": "Nordsen",
+        "imagen": "/cartas/retratos-alternativos/generico-30.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-30.webp"
+      }
     },
     {
       "id": 204,
@@ -6489,7 +7910,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/iliman-ndiaye.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/204.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/204.webp",
+      "identidad_alternativa": {
+        "nombre": "Bastien",
+        "apellidos": "Pelier",
+        "nombre_carta": "Pelier",
+        "imagen": "/cartas/retratos-alternativos/generico-8.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-8.webp"
+      }
     },
     {
       "id": 205,
@@ -6521,7 +7949,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/joao-pedro.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/205.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/205.webp",
+      "identidad_alternativa": {
+        "nombre": "Gilberto",
+        "apellidos": "Xaães",
+        "nombre_carta": "Xaães",
+        "imagen": "/cartas/retratos-alternativos/generico-44.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-44.webp"
+      }
     },
     {
       "id": 206,
@@ -6555,7 +7990,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/mohammed-kudus.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/206.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/206.webp",
+      "identidad_alternativa": {
+        "nombre": "Jamie",
+        "apellidos": "Okade",
+        "nombre_carta": "Okade",
+        "imagen": "/cartas/retratos-alternativos/generico-13.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-13.webp"
+      }
     },
     {
       "id": 207,
@@ -6585,7 +8027,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/noni-madueke.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/207.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/207.webp",
+      "identidad_alternativa": {
+        "nombre": "Dylan",
+        "apellidos": "Halfield",
+        "nombre_carta": "Halfield",
+        "imagen": "/cartas/retratos-alternativos/generico-22.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-22.webp"
+      }
     },
     {
       "id": 208,
@@ -6616,7 +8065,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/donyell-malen.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/208.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/208.webp",
+      "identidad_alternativa": {
+        "nombre": "Bram",
+        "apellidos": "Stemans",
+        "nombre_carta": "Stemans",
+        "imagen": "/cartas/retratos-alternativos/generico-27.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-27.webp"
+      }
     },
     {
       "id": 209,
@@ -6649,7 +8105,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/omar-marmoush.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/209.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/209.webp",
+      "identidad_alternativa": {
+        "nombre": "Kaan",
+        "apellidos": "Saridis",
+        "nombre_carta": "Saridis",
+        "imagen": "/cartas/retratos-alternativos/generico-24.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-24.webp"
+      }
     },
     {
       "id": 210,
@@ -6680,7 +8143,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/gabriel-martinelli.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/210.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/210.webp",
+      "identidad_alternativa": {
+        "nombre": "Davi",
+        "apellidos": "Alardo",
+        "nombre_carta": "Alardo",
+        "imagen": "/cartas/retratos-alternativos/generico-4.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-4.webp"
+      }
     },
     {
       "id": 211,
@@ -6715,7 +8185,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/matheus-cunha.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/211.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/211.webp",
+      "identidad_alternativa": {
+        "nombre": "Otávio",
+        "apellidos": "Doronho",
+        "nombre_carta": "Doronho",
+        "imagen": "/cartas/retratos-alternativos/generico-16.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-16.webp"
+      }
     },
     {
       "id": 212,
@@ -6747,7 +8224,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/bryan-mbeumo.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/212.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/212.webp",
+      "identidad_alternativa": {
+        "nombre": "Cédric",
+        "apellidos": "Pelelle",
+        "nombre_carta": "Pelelle",
+        "imagen": "/cartas/retratos-alternativos/generico-50.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-50.webp"
+      }
     },
     {
       "id": 213,
@@ -6781,7 +8265,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/nico-gonzalez.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/213.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/213.webp",
+      "identidad_alternativa": {
+        "nombre": "Tomás",
+        "apellidos": "Torarro",
+        "nombre_carta": "Torarro",
+        "imagen": "/cartas/retratos-alternativos/generico-32.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-32.webp"
+      }
     },
     {
       "id": 214,
@@ -6814,7 +8305,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/nicolas-jackson.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/214.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/214.webp",
+      "identidad_alternativa": {
+        "nombre": "Bastien",
+        "apellidos": "Diaoulé",
+        "nombre_carta": "Diaoulé",
+        "imagen": "/cartas/retratos-alternativos/generico-39.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-39c.webp"
+      }
     },
     {
       "id": 215,
@@ -6848,7 +8346,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/pedro-neto.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/215.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/215.webp",
+      "identidad_alternativa": {
+        "nombre": "Davi",
+        "apellidos": "Samães",
+        "nombre_carta": "Samães",
+        "imagen": "/cartas/retratos-alternativos/generico-12.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-12.webp"
+      }
     },
     {
       "id": 216,
@@ -6878,7 +8383,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/nicolas-pepe.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/216.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/216.webp",
+      "identidad_alternativa": {
+        "nombre": "Moussa",
+        "apellidos": "Tesond",
+        "nombre_carta": "Tesond",
+        "imagen": "/cartas/retratos-alternativos/generico-8.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-8.webp"
+      }
     },
     {
       "id": 217,
@@ -6911,7 +8423,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/rodrygo.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/217.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/217.webp",
+      "identidad_alternativa": {
+        "nombre": "Adílson",
+        "apellidos": "Paseiro",
+        "nombre_carta": "Paseiro",
+        "imagen": "/cartas/retratos-alternativos/generico-36.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-36.webp"
+      }
     },
     {
       "id": 218,
@@ -6941,7 +8460,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/savio.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/218.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/218.webp",
+      "identidad_alternativa": {
+        "nombre": "Edmilson",
+        "apellidos": "Braanda",
+        "nombre_carta": "Braanda",
+        "imagen": "/cartas/retratos-alternativos/generico-44.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-44.webp"
+      }
     },
     {
       "id": 219,
@@ -6974,7 +8500,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/antoine-semenyo.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/219.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/219.webp",
+      "identidad_alternativa": {
+        "nombre": "Connor",
+        "apellidos": "Haloye",
+        "nombre_carta": "Haloye",
+        "imagen": "/cartas/retratos-alternativos/generico-13.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-13.webp"
+      }
     },
     {
       "id": 220,
@@ -7005,7 +8538,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/benjamin-sesko.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/220.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/220.webp",
+      "identidad_alternativa": {
+        "nombre": "Marko",
+        "apellidos": "Novak",
+        "nombre_carta": "Novak",
+        "imagen": "/cartas/retratos-alternativos/generico-48.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-48.webp"
+      }
     },
     {
       "id": 221,
@@ -7035,7 +8575,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/alexander-sorloth.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/221.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/221.webp",
+      "identidad_alternativa": {
+        "nombre": "Erik",
+        "apellidos": "Lundby",
+        "nombre_carta": "Lundby",
+        "imagen": "/cartas/retratos-alternativos/generico-49.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-49.webp"
+      }
     },
     {
       "id": 222,
@@ -7067,7 +8614,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/marcus-thuram.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/222.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/222.webp",
+      "identidad_alternativa": {
+        "nombre": "Amadou",
+        "apellidos": "Tesoulé",
+        "nombre_carta": "Tesoulé",
+        "imagen": "/cartas/retratos-alternativos/generico-14.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-14.webp"
+      }
     },
     {
       "id": 223,
@@ -7098,7 +8652,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/nick-woltemade.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/223.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/223.webp",
+      "identidad_alternativa": {
+        "nombre": "Niklas",
+        "apellidos": "Echner",
+        "nombre_carta": "Echner",
+        "imagen": "/cartas/retratos-alternativos/generico-9.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-9.webp"
+      }
     },
     {
       "id": 224,
@@ -7130,7 +8691,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/kenan-yildiz.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/224.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/224.webp",
+      "identidad_alternativa": {
+        "nombre": "Zoltan",
+        "apellidos": "Lomidis",
+        "nombre_carta": "Lomidis",
+        "imagen": "/cartas/retratos-alternativos/generico-25.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-25.webp"
+      }
     },
     {
       "id": 225,
@@ -7162,7 +8730,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/edinson-cavani.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/225.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/225.webp",
+      "identidad_alternativa": {
+        "nombre": "Emilio",
+        "apellidos": "Alido",
+        "nombre_carta": "Alido",
+        "imagen": "/cartas/retratos-alternativos/generico-28.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-28.webp"
+      }
     },
     {
       "id": 226,
@@ -7193,7 +8768,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/viktor-gyokeres.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/226.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/226.webp",
+      "identidad_alternativa": {
+        "nombre": "Anders",
+        "apellidos": "Vikqvist",
+        "nombre_carta": "Vikqvist",
+        "imagen": "/cartas/retratos-alternativos/generico-52.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-52.webp"
+      }
     },
     {
       "id": 227,
@@ -7228,7 +8810,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/alexander-isak.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/227.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/227.webp",
+      "identidad_alternativa": {
+        "nombre": "Sindre",
+        "apellidos": "Stromgren",
+        "nombre_carta": "Stromgren",
+        "imagen": "/cartas/retratos-alternativos/generico-54.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-54.webp"
+      }
     },
     {
       "id": 228,
@@ -7261,7 +8850,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/julian-alvarez.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/228.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/228.webp",
+      "identidad_alternativa": {
+        "nombre": "Nahuel",
+        "apellidos": "Galondo",
+        "nombre_carta": "Galondo",
+        "imagen": "/cartas/retratos-alternativos/generico-45.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-45.webp"
+      }
     },
     {
       "id": 229,
@@ -7293,7 +8889,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/khvicha-kvaratskhelia.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/229.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/229.webp",
+      "identidad_alternativa": {
+        "nombre": "Zoltan",
+        "apellidos": "Lomashvili",
+        "nombre_carta": "Lomashvili",
+        "imagen": "/cartas/retratos-alternativos/generico-40.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-40.webp"
+      }
     },
     {
       "id": 230,
@@ -7326,7 +8929,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/lautaro-martinez.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/230.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/230.webp",
+      "identidad_alternativa": {
+        "nombre": "Nahuel",
+        "apellidos": "Quinuelo",
+        "nombre_carta": "Quinuelo",
+        "imagen": "/cartas/retratos-alternativos/generico-2.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-2.webp"
+      }
     },
     {
       "id": 231,
@@ -7359,7 +8969,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/luis-diaz.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/231.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/231.webp",
+      "identidad_alternativa": {
+        "nombre": "Joaquín",
+        "apellidos": "Esarro",
+        "nombre_carta": "Esarro",
+        "imagen": "/cartas/retratos-alternativos/generico-22.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-22.webp"
+      }
     },
     {
       "id": 232,
@@ -7391,7 +9008,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/nico-williams.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/232.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/232.webp",
+      "identidad_alternativa": {
+        "nombre": "Elías",
+        "apellidos": "Oruera",
+        "nombre_carta": "Oruera",
+        "imagen": "/cartas/retratos-alternativos/generico-38.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-38.webp"
+      }
     },
     {
       "id": 233,
@@ -7424,7 +9048,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/michael-olise.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/233.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/233.webp",
+      "identidad_alternativa": {
+        "nombre": "Quentin",
+        "apellidos": "Kouond",
+        "nombre_carta": "Kouond",
+        "imagen": "/cartas/retratos-alternativos/generico-31.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-31.webp"
+      }
     },
     {
       "id": 234,
@@ -7458,7 +9089,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/victor-osimhen.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/234.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/234.webp",
+      "identidad_alternativa": {
+        "nombre": "Zach",
+        "apellidos": "Halby",
+        "nombre_carta": "Halby",
+        "imagen": "/cartas/retratos-alternativos/generico-27.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-27.webp"
+      }
     },
     {
       "id": 235,
@@ -7491,7 +9129,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/raphinha.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/235.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/235.webp",
+      "identidad_alternativa": {
+        "nombre": "Heitor",
+        "apellidos": "Limeira",
+        "nombre_carta": "Limeira",
+        "imagen": "/cartas/retratos-alternativos/generico-4.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-4.webp"
+      }
     },
     {
       "id": 236,
@@ -7524,7 +9169,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/bukayo-saka.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/236.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/236.webp",
+      "identidad_alternativa": {
+        "nombre": "Jamie",
+        "apellidos": "Stanby",
+        "nombre_carta": "Stanby",
+        "imagen": "/cartas/retratos-alternativos/generico-11.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-11.webp"
+      }
     },
     {
       "id": 237,
@@ -7560,7 +9212,14 @@
       ],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/karim-benzema.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/237.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/237.webp",
+      "identidad_alternativa": {
+        "nombre": "Mathis",
+        "apellidos": "Peloux",
+        "nombre_carta": "Peloux",
+        "imagen": "/cartas/retratos-alternativos/generico-43.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-43b.webp"
+      }
     },
     {
       "id": 238,
@@ -7597,7 +9256,14 @@
       ],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/cristiano-ronaldo.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/238.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/238.webp",
+      "identidad_alternativa": {
+        "nombre": "Tiago",
+        "apellidos": "Tavota",
+        "nombre_carta": "Tavota",
+        "imagen": "/cartas/retratos-alternativos/generico-21.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-21.webp"
+      }
     },
     {
       "id": 239,
@@ -7634,7 +9300,14 @@
       ],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/ousmane-dembele.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/239.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/239.webp",
+      "identidad_alternativa": {
+        "nombre": "Djibril",
+        "apellidos": "Cheac",
+        "nombre_carta": "Cheac",
+        "imagen": "/cartas/retratos-alternativos/generico-14.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-14.webp"
+      }
     },
     {
       "id": 240,
@@ -7668,7 +9341,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/angel-di-maria.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/240.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/240.webp",
+      "identidad_alternativa": {
+        "nombre": "Elías",
+        "apellidos": "Calarro",
+        "nombre_carta": "Calarro",
+        "imagen": "/cartas/retratos-alternativos/generico-17.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-17.webp"
+      }
     },
     {
       "id": 241,
@@ -7701,7 +9381,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/erling-haaland.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/241.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/241.webp",
+      "identidad_alternativa": {
+        "nombre": "Jesper",
+        "apellidos": "Lundvik",
+        "nombre_carta": "Lundvik",
+        "imagen": "/cartas/retratos-alternativos/generico-30.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-30.webp"
+      }
     },
     {
       "id": 242,
@@ -7735,7 +9422,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/harry-kane.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/242.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/242.webp",
+      "identidad_alternativa": {
+        "nombre": "Oliver",
+        "apellidos": "Ashwick",
+        "nombre_carta": "Ashwick",
+        "imagen": "/cartas/retratos-alternativos/generico-28.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-28.webp"
+      }
     },
     {
       "id": 243,
@@ -7768,7 +9462,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/lamine-yamal.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/243.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/243.webp",
+      "identidad_alternativa": {
+        "nombre": "Gael",
+        "apellidos": "Reorena",
+        "nombre_carta": "Reorena",
+        "imagen": "/cartas/retratos-alternativos/generico-41.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-41.webp"
+      }
     },
     {
       "id": 244,
@@ -7804,7 +9505,14 @@
       ],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/luis-suarez.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/244.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/244.webp",
+      "identidad_alternativa": {
+        "nombre": "Lucio",
+        "apellidos": "Beregui",
+        "nombre_carta": "Beregui",
+        "imagen": "/cartas/retratos-alternativos/generico-54.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-54.webp"
+      }
     },
     {
       "id": 245,
@@ -7838,7 +9546,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/sadio-mane.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/245.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/245.webp",
+      "identidad_alternativa": {
+        "nombre": "Cédric",
+        "apellidos": "Diaaby",
+        "nombre_carta": "Diaaby",
+        "imagen": "/cartas/retratos-alternativos/generico-50.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-50.webp"
+      }
     },
     {
       "id": 246,
@@ -7874,7 +9589,14 @@
       ],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/kylian-mbappe.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/246.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/246.webp",
+      "identidad_alternativa": {
+        "nombre": "Yohan",
+        "apellidos": "Cheot",
+        "nombre_carta": "Cheot",
+        "imagen": "/cartas/retratos-alternativos/generico-31.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-31.webp"
+      }
     },
     {
       "id": 247,
@@ -7911,7 +9633,14 @@
       ],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/lionel-messi.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/247.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/247.webp",
+      "identidad_alternativa": {
+        "nombre": "Ignacio",
+        "apellidos": "Torández",
+        "nombre_carta": "Torández",
+        "imagen": "/cartas/retratos-alternativos/generico-32.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-32.webp"
+      }
     },
     {
       "id": 248,
@@ -7949,7 +9678,14 @@
       ],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/neymar.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/248.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/248.webp",
+      "identidad_alternativa": {
+        "nombre": "Otávio",
+        "apellidos": "Samota",
+        "nombre_carta": "Samota",
+        "imagen": "/cartas/retratos-alternativos/generico-16.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-16.webp"
+      }
     },
     {
       "id": 249,
@@ -7983,7 +9719,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/mohamed-salah.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/249.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/249.webp",
+      "identidad_alternativa": {
+        "nombre": "Jun",
+        "apellidos": "Akar",
+        "nombre_carta": "Akar",
+        "imagen": "/cartas/retratos-alternativos/generico-33.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-33.webp"
+      }
     },
     {
       "id": 250,
@@ -8019,7 +9762,14 @@
       ],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/vinicius-junior.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/250.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/250.webp",
+      "identidad_alternativa": {
+        "nombre": "Zeca",
+        "apellidos": "Aleira",
+        "nombre_carta": "Aleira",
+        "imagen": "/cartas/retratos-alternativos/generico-36.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-36.webp"
+      }
     },
     {
       "id": 251,
@@ -8047,7 +9797,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/dominik-greif.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/251.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/251.webp",
+      "identidad_alternativa": {
+        "nombre": "Marko",
+        "apellidos": "Draenko",
+        "nombre_carta": "Draenko",
+        "imagen": "/cartas/retratos-alternativos/generico-26.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-26.webp"
+      }
     },
     {
       "id": 252,
@@ -8077,7 +9834,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/mike-maignan.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/252.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/252.webp",
+      "identidad_alternativa": {
+        "nombre": "Killian",
+        "apellidos": "Pelard",
+        "nombre_carta": "Pelard",
+        "imagen": "/cartas/retratos-alternativos/generico-15.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-15.webp"
+      }
     },
     {
       "id": 253,
@@ -8107,7 +9871,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/vanja-milinkovic-savic.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/253.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/253.webp",
+      "identidad_alternativa": {
+        "nombre": "Goran",
+        "apellidos": "Janski",
+        "nombre_carta": "Janski",
+        "imagen": "/cartas/retratos-alternativos/generico-19.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-19.webp"
+      }
     },
     {
       "id": 254,
@@ -8135,7 +9906,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/mike-penders.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/254.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/254.webp",
+      "identidad_alternativa": {
+        "nombre": "Daan",
+        "apellidos": "Stestra",
+        "nombre_carta": "Stestra",
+        "imagen": "/cartas/retratos-alternativos/generico-26.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-26.webp"
+      }
     },
     {
       "id": 255,
@@ -8165,7 +9943,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/alex-remiro.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/255.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/255.webp",
+      "identidad_alternativa": {
+        "nombre": "Joaquín",
+        "apellidos": "Quinández",
+        "nombre_carta": "Quinández",
+        "imagen": "/cartas/retratos-alternativos/generico-33.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-33b.webp"
+      }
     },
     {
       "id": 256,
@@ -8193,7 +9978,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/robert-sanchez.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/256.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/256.webp",
+      "identidad_alternativa": {
+        "nombre": "Valentín",
+        "apellidos": "Palancos",
+        "nombre_carta": "Palancos",
+        "imagen": "/cartas/retratos-alternativos/generico-15.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-15.webp"
+      }
     },
     {
       "id": 257,
@@ -8223,7 +10015,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/matvey-safonov.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/257.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/257.webp",
+      "identidad_alternativa": {
+        "nombre": "Mateusz",
+        "apellidos": "Milović",
+        "nombre_carta": "Milović",
+        "imagen": "/cartas/retratos-alternativos/generico-19.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-19.webp"
+      }
     },
     {
       "id": 258,
@@ -8251,7 +10050,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/anatoliy-trubin.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/258.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/258.webp",
+      "identidad_alternativa": {
+        "nombre": "Marko",
+        "apellidos": "Zelović",
+        "nombre_carta": "Zelović",
+        "imagen": "/cartas/retratos-alternativos/generico-26.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-26.webp"
+      }
     },
     {
       "id": 259,
@@ -8281,7 +10087,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/konstantinos-tzolakis.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/259.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/259.webp",
+      "identidad_alternativa": {
+        "nombre": "Davit",
+        "apellidos": "Yilashvili",
+        "nombre_carta": "Yilashvili",
+        "imagen": "/cartas/retratos-alternativos/generico-33.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-33b.webp"
+      }
     },
     {
       "id": 260,
@@ -8313,7 +10126,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/alisson.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/260.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/260.webp",
+      "identidad_alternativa": {
+        "nombre": "Gilberto",
+        "apellidos": "Samoso",
+        "nombre_carta": "Samoso",
+        "imagen": "/cartas/retratos-alternativos/generico-39.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-39.webp"
+      }
     },
     {
       "id": 261,
@@ -8343,7 +10163,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/ederson.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/261.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/261.webp",
+      "identidad_alternativa": {
+        "nombre": "Rogério",
+        "apellidos": "Tavardo",
+        "nombre_carta": "Tavardo",
+        "imagen": "/cartas/retratos-alternativos/generico-39.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-39b.webp"
+      }
     },
     {
       "id": 262,
@@ -8374,7 +10201,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/giorgi-mamardashvili.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/262.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/262.webp",
+      "identidad_alternativa": {
+        "nombre": "Bora",
+        "apellidos": "Yilada",
+        "nombre_carta": "Yilada",
+        "imagen": "/cartas/retratos-alternativos/generico-15.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-15.webp"
+      }
     },
     {
       "id": 263,
@@ -8406,7 +10240,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/archie-gray.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/263.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/263.webp",
+      "identidad_alternativa": {
+        "nombre": "Harvey",
+        "apellidos": "Presade",
+        "nombre_carta": "Presade",
+        "imagen": "/cartas/retratos-alternativos/generico-35.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-35.webp"
+      }
     },
     {
       "id": 264,
@@ -8437,7 +10278,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/calvin-bassey.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/264.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/264.webp",
+      "identidad_alternativa": {
+        "nombre": "Oliver",
+        "apellidos": "Adwell",
+        "nombre_carta": "Adwell",
+        "imagen": "/cartas/retratos-alternativos/generico-53.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-53b.webp"
+      }
     },
     {
       "id": 265,
@@ -8467,7 +10315,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/nathan-collins.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/265.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/265.webp",
+      "identidad_alternativa": {
+        "nombre": "Harvey",
+        "apellidos": "Radley",
+        "nombre_carta": "Radley",
+        "imagen": "/cartas/retratos-alternativos/generico-52.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-52.webp"
+      }
     },
     {
       "id": 266,
@@ -8498,7 +10353,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/malo-gusto.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/266.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/266.webp",
+      "identidad_alternativa": {
+        "nombre": "Damien",
+        "apellidos": "Lamac",
+        "nombre_carta": "Lamac",
+        "imagen": "/cartas/retratos-alternativos/generico-43.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-43c.webp"
+      }
     },
     {
       "id": 267,
@@ -8529,7 +10391,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/david-hancko.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/267.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/267.webp",
+      "identidad_alternativa": {
+        "nombre": "Marko",
+        "apellidos": "Milczyk",
+        "nombre_carta": "Milczyk",
+        "imagen": "/cartas/retratos-alternativos/generico-48.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-48.webp"
+      }
     },
     {
       "id": 268,
@@ -8557,7 +10426,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/ibrahima-ba.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/268.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/268.webp",
+      "identidad_alternativa": {
+        "nombre": "Cédric",
+        "apellidos": "Duraby",
+        "nombre_carta": "Duraby",
+        "imagen": "/cartas/retratos-alternativos/generico-8.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-8.webp"
+      }
     },
     {
       "id": 269,
@@ -8588,7 +10464,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/el-hadji-malick-diouf.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/269.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/269.webp",
+      "identidad_alternativa": {
+        "nombre": "Quentin",
+        "apellidos": "Belané",
+        "nombre_carta": "Belané",
+        "imagen": "/cartas/retratos-alternativos/generico-13.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-13.webp"
+      }
     },
     {
       "id": 270,
@@ -8621,7 +10504,14 @@
       ],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/giorgio-scalvini.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/270.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/270.webp",
+      "identidad_alternativa": {
+        "nombre": "Corrado",
+        "apellidos": "Torani",
+        "nombre_carta": "Torani",
+        "imagen": "/cartas/retratos-alternativos/generico-10.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-10.webp"
+      }
     },
     {
       "id": 271,
@@ -8651,7 +10541,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/jonathan-tah.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/271.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/271.webp",
+      "identidad_alternativa": {
+        "nombre": "Jonas",
+        "apellidos": "Stebach",
+        "nombre_carta": "Stebach",
+        "imagen": "/cartas/retratos-alternativos/generico-20.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-20.webp"
+      }
     },
     {
       "id": 272,
@@ -8682,7 +10579,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/adrien-truffert.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/272.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/272.webp",
+      "identidad_alternativa": {
+        "nombre": "Mathis",
+        "apellidos": "Belaby",
+        "nombre_carta": "Belaby",
+        "imagen": "/cartas/retratos-alternativos/generico-14.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-14.webp"
+      }
     },
     {
       "id": 273,
@@ -8714,7 +10618,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/jeremie-frimpong.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/273.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/273.webp",
+      "identidad_alternativa": {
+        "nombre": "Niels",
+        "apellidos": "Groens",
+        "nombre_carta": "Groens",
+        "imagen": "/cartas/retratos-alternativos/generico-5.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-5.webp"
+      }
     },
     {
       "id": 274,
@@ -8746,7 +10657,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/josip-stanisic.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/274.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/274.webp",
+      "identidad_alternativa": {
+        "nombre": "Bojan",
+        "apellidos": "Zelski",
+        "nombre_carta": "Zelski",
+        "imagen": "/cartas/retratos-alternativos/generico-49.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-49.webp"
+      }
     },
     {
       "id": 275,
@@ -8781,7 +10699,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/ronald-araujo.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/275.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/275.webp",
+      "identidad_alternativa": {
+        "nombre": "Elías",
+        "apellidos": "Torurrieta",
+        "nombre_carta": "Torurrieta",
+        "imagen": "/cartas/retratos-alternativos/generico-28.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-28.webp"
+      }
     },
     {
       "id": 276,
@@ -8813,7 +10738,14 @@
       "defectos": [],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/matthijs-de-ligt.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/276.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/276.webp",
+      "identidad_alternativa": {
+        "nombre": "Daan",
+        "apellidos": "Koldijk",
+        "nombre_carta": "Koldijk",
+        "imagen": "/cartas/retratos-alternativos/generico-5.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-5.webp"
+      }
     },
     {
       "id": 277,
@@ -8847,7 +10779,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/marquinhos.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/277.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/277.webp",
+      "identidad_alternativa": {
+        "nombre": "Zeca",
+        "apellidos": "Tavucci",
+        "nombre_carta": "Tavucci",
+        "imagen": "/cartas/retratos-alternativos/generico-44.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-44.webp"
+      }
     },
     {
       "id": 278,
@@ -8881,7 +10820,14 @@
       ],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/eder-militao.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/278.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/278.webp",
+      "identidad_alternativa": {
+        "nombre": "Jairo",
+        "apellidos": "Taveiro",
+        "nombre_carta": "Taveiro",
+        "imagen": "/cartas/retratos-alternativos/generico-4.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-4.webp"
+      }
     },
     {
       "id": 279,
@@ -8916,7 +10862,14 @@
       ],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/antonio-rudiger.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/279.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/279.webp",
+      "identidad_alternativa": {
+        "nombre": "Valentin",
+        "apellidos": "Falner",
+        "nombre_carta": "Falner",
+        "imagen": "/cartas/retratos-alternativos/generico-46.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-46.webp"
+      }
     },
     {
       "id": 280,
@@ -8952,7 +10905,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/john-stones.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/280.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/280.webp",
+      "identidad_alternativa": {
+        "nombre": "Callum",
+        "apellidos": "Radson",
+        "nombre_carta": "Radson",
+        "imagen": "/cartas/retratos-alternativos/generico-45.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-45.webp"
+      }
     },
     {
       "id": 281,
@@ -8983,7 +10943,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/marcelo-brozovic.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/281.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/281.webp",
+      "identidad_alternativa": {
+        "nombre": "Mateusz",
+        "apellidos": "Petić",
+        "nombre_carta": "Petić",
+        "imagen": "/cartas/retratos-alternativos/generico-2.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-2.webp"
+      }
     },
     {
       "id": 282,
@@ -9014,7 +10981,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/giorgian-de-arrascaeta.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/282.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/282.webp",
+      "identidad_alternativa": {
+        "nombre": "Joaquín",
+        "apellidos": "Ibaido",
+        "nombre_carta": "Ibaido",
+        "imagen": "/cartas/retratos-alternativos/generico-54.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-54.webp"
+      }
     },
     {
       "id": 283,
@@ -9045,7 +11019,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/fabinho.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/283.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/283.webp",
+      "identidad_alternativa": {
+        "nombre": "Murilo",
+        "apellidos": "Pasoso",
+        "nombre_carta": "Pasoso",
+        "imagen": "/cartas/retratos-alternativos/generico-16.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-16.webp"
+      }
     },
     {
       "id": 284,
@@ -9078,7 +11059,14 @@
       "defectos": [],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/frenkie-de-jong.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/284.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/284.webp",
+      "identidad_alternativa": {
+        "nombre": "Stijn",
+        "apellidos": "Kolhout",
+        "nombre_carta": "Kolhout",
+        "imagen": "/cartas/retratos-alternativos/generico-27.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-27.webp"
+      }
     },
     {
       "id": 285,
@@ -9113,7 +11101,14 @@
       ],
       "nivel": "Crack",
       "imagen": "/cartas/retratos-propios/gavi.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/285.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/285.webp",
+      "identidad_alternativa": {
+        "nombre": "Adrián",
+        "apellidos": "Darillas",
+        "nombre_carta": "Darillas",
+        "imagen": "/cartas/retratos-alternativos/generico-42.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-42.webp"
+      }
     },
     {
       "id": 286,
@@ -9144,7 +11139,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/mateo-kovacic.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/286.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/286.webp",
+      "identidad_alternativa": {
+        "nombre": "Andrej",
+        "apellidos": "Novski",
+        "nombre_carta": "Novski",
+        "imagen": "/cartas/retratos-alternativos/generico-11.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-11.webp"
+      }
     },
     {
       "id": 287,
@@ -9175,7 +11177,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/jefferson-lerma.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/287.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/287.webp",
+      "identidad_alternativa": {
+        "nombre": "Teo",
+        "apellidos": "Ferorena",
+        "nombre_carta": "Ferorena",
+        "imagen": "/cartas/retratos-alternativos/generico-22.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-22.webp"
+      }
     },
     {
       "id": 288,
@@ -9208,7 +11217,14 @@
       ],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/leandro-paredes.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/288.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/288.webp",
+      "identidad_alternativa": {
+        "nombre": "Octavio",
+        "apellidos": "Darurrieta",
+        "nombre_carta": "Darurrieta",
+        "imagen": "/cartas/retratos-alternativos/generico-17.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-17.webp"
+      }
     },
     {
       "id": 289,
@@ -9240,7 +11256,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/ricardo-horta.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/289.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/289.webp",
+      "identidad_alternativa": {
+        "nombre": "Rogério",
+        "apellidos": "Ribeira",
+        "nombre_carta": "Ribeira",
+        "imagen": "/cartas/retratos-alternativos/generico-51.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-51.webp"
+      }
     },
     {
       "id": 290,
@@ -9271,7 +11294,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/corentin-tolisso.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/290.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/290.webp",
+      "identidad_alternativa": {
+        "nombre": "Gaël",
+        "apellidos": "Belelle",
+        "nombre_carta": "Belelle",
+        "imagen": "/cartas/retratos-alternativos/generico-31.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-31.webp"
+      }
     },
     {
       "id": 291,
@@ -9302,7 +11332,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/granit-xhaka.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/291.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/291.webp",
+      "identidad_alternativa": {
+        "nombre": "Damien",
+        "apellidos": "Rooulé",
+        "nombre_carta": "Rooulé",
+        "imagen": "/cartas/retratos-alternativos/generico-30.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-30.webp"
+      }
     },
     {
       "id": 292,
@@ -9334,7 +11371,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/piotr-zielinski.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/292.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/292.webp",
+      "identidad_alternativa": {
+        "nombre": "Stefan",
+        "apellidos": "Petski",
+        "nombre_carta": "Petski",
+        "imagen": "/cartas/retratos-alternativos/generico-48.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-48.webp"
+      }
     },
     {
       "id": 293,
@@ -9366,7 +11410,14 @@
       "defectos": [],
       "nivel": "Superclase",
       "imagen": "/cartas/retratos-propios/hakan-calhanoglu.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/293.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/293.webp",
+      "identidad_alternativa": {
+        "nombre": "Levan",
+        "apellidos": "Sarura",
+        "nombre_carta": "Sarura",
+        "imagen": "/cartas/retratos-alternativos/generico-3.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-3.webp"
+      }
     },
     {
       "id": 294,
@@ -9401,7 +11452,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/bernardo-silva.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/294.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/294.webp",
+      "identidad_alternativa": {
+        "nombre": "Heitor",
+        "apellidos": "Gouota",
+        "nombre_carta": "Gouota",
+        "imagen": "/cartas/retratos-alternativos/generico-12.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-12.webp"
+      }
     },
     {
       "id": 295,
@@ -9435,7 +11493,14 @@
       ],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/casemiro.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/295.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/295.webp",
+      "identidad_alternativa": {
+        "nombre": "Gilberto",
+        "apellidos": "Casanda",
+        "nombre_carta": "Casanda",
+        "imagen": "/cartas/retratos-alternativos/generico-36.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-36.webp"
+      }
     },
     {
       "id": 296,
@@ -9470,7 +11535,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/kevin-de-bruyne.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/296.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/296.webp",
+      "identidad_alternativa": {
+        "nombre": "Joris",
+        "apellidos": "Wouhuis",
+        "nombre_carta": "Wouhuis",
+        "imagen": "/cartas/retratos-alternativos/generico-53.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-53.webp"
+      }
     },
     {
       "id": 297,
@@ -9506,7 +11578,14 @@
       ],
       "nivel": "Legendario",
       "imagen": "/cartas/retratos-propios/paulo-dybala.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/297.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/297.webp",
+      "identidad_alternativa": {
+        "nombre": "Gael",
+        "apellidos": "Lanuera",
+        "nombre_carta": "Lanuera",
+        "imagen": "/cartas/retratos-alternativos/generico-32.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-32.webp"
+      }
     },
     {
       "id": 298,
@@ -9541,7 +11620,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/luka-modric.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/298.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/298.webp",
+      "identidad_alternativa": {
+        "nombre": "Stefan",
+        "apellidos": "Vukak",
+        "nombre_carta": "Vukak",
+        "imagen": "/cartas/retratos-alternativos/generico-49.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-49.webp"
+      }
     },
     {
       "id": 300,
@@ -9574,7 +11660,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/robert-lewandowski.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/300.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/300.webp",
+      "identidad_alternativa": {
+        "nombre": "Andrej",
+        "apellidos": "Radić",
+        "nombre_carta": "Radić",
+        "imagen": "/cartas/retratos-alternativos/generico-52.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-52.webp"
+      }
     },
     {
       "id": 376,
@@ -9609,7 +11702,14 @@
       "defectos": [],
       "nivel": "GOAT",
       "imagen": "/cartas/retratos-propios/joshua-kimmich.webp",
-      "imagen_bg": "/cartas/fondos/jugadores/376.webp"
+      "imagen_bg": "/cartas/fondos/jugadores/376.webp",
+      "identidad_alternativa": {
+        "nombre": "Jonas",
+        "apellidos": "Albach",
+        "nombre_carta": "Albach",
+        "imagen": "/cartas/retratos-alternativos/generico-20.webp",
+        "imagen_bg": "/cartas/fondos-alternativos/generico-20.webp"
+      }
     }
   ]
 }

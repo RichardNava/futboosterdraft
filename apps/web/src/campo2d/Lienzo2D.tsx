@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, type MutableRefObject } from 'react';
 import { firmaPatron } from '@fbd/domain';
-import { nombreCartaDe } from '../componentes/CartaJugador';
+import { nombreCartaDe, retratoChapa } from '../componentes/CartaJugador';
 import type { Inicio, Marcador } from '../pantallas/PartidoRapido';
 import { posicionesEn, type Fotograma } from './interpolacion';
-import { ANCHO, dibujar, LARGO, leerColoresInterfaz, type JugadorDibujo, type Lanzamiento } from './renderizador';
+import { ANCHO, dibujar, LARGO, leerColoresInterfaz, type CespedLienzo, type JugadorDibujo, type Lanzamiento } from './renderizador';
 import type { RelojReproduccion } from './relojReproduccion';
 import { TICKS_LANZAMIENTO } from './relojReproduccion';
 
@@ -71,8 +71,8 @@ export function jugadoresDe(inicio: Inicio): Map<number, JugadorDibujo> {
   for (const lado of ['local', 'visitante'] as const) {
     const a = inicio.alineaciones[lado];
     for (const j of [...a.titulares.map((t) => t.jugador), ...a.suplentes]) {
-      // Solo los retratos propios (los de las cartas antiguas no son caras): como las fichas de Formación.
-      const imagen = j.imagen?.startsWith('/cartas/retratos-propios/') ? j.imagen : null;
+      // Solo los retratos (los de las cartas antiguas no son caras): como las fichas de Formación.
+      const imagen = retratoChapa(j.imagen);
       mapa.set(j.id, { lado, dorsal: inicio.dorsales[j.id] ?? null, nombre: nombreCartaDe(j), imagen });
     }
   }
@@ -89,6 +89,8 @@ function ordenDe(inicio: Inicio): number[] {
 }
 
 interface Props {
+  /** Spec 019: césped del equipo local. */
+  cesped?: CespedLienzo;
   inicio: Inicio;
   reloj: RelojReproduccion;
   datos: MutableRefObject<DatosReproduccion>;
@@ -104,8 +106,10 @@ interface Props {
  * Campo 2D: dibuja a 60 fps la posición interpolada en el tick del reloj de reproducción, con el rótulo de
  * la acción en curso, los avisos y la tanda de penaltis en el propio campo.
  */
-export function Lienzo2D({ inicio, reloj, datos, superposicion, alAvanzar, etiqueta, sinRotulos = false }: Props) {
+export function Lienzo2D({ inicio, reloj, datos, superposicion, alAvanzar, etiqueta, sinRotulos = false, cesped }: Props) {
   const lienzo = useRef<HTMLCanvasElement>(null);
+  const cespedRef = useRef(cesped);
+  cespedRef.current = cesped;
   const jugadores = useMemo(() => jugadoresDe(inicio), [inicio]);
   const orden = useMemo(() => ordenDe(inicio), [inicio]);
   const porteros = useMemo(
@@ -144,6 +148,7 @@ export function Lienzo2D({ inicio, reloj, datos, superposicion, alAvanzar, etiqu
         const accion = tanda || sinRotulos ? null : accionEn(d.acciones, t);
         const s = superposicion.current;
         dibujar(ctx, ancho, {
+          ...(cespedRef.current ? { cesped: cespedRef.current } : {}),
           posiciones,
           jugadores,
           equipaciones: inicio.equipaciones,

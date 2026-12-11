@@ -18,6 +18,38 @@ interface Props {
   invitado?: boolean;
   desactivado?: boolean;
   etiqueta?: string;
+  /** Carrusel encendido (spec 019, ronda 3): se marcan varios en lugar de elegir uno. */
+  carrusel?: Marcado;
+}
+
+/** Marcados de un carrusel y cómo cambiarlos. */
+export interface Marcado {
+  marcados: readonly string[];
+  onMarcar: (marcados: string[]) => void;
+}
+
+/** Atributos de una opción: casilla si hay carrusel, botón pulsado si no. */
+export function propsOpcion(id: string, elegido: boolean, carrusel: Marcado | undefined, elegir: () => void) {
+  if (!carrusel) return { 'aria-pressed': elegido, onClick: elegir };
+  const marcado = carrusel.marcados.includes(id);
+  return {
+    role: 'checkbox',
+    'aria-checked': marcado,
+    onClick: () => carrusel.onMarcar(marcado ? carrusel.marcados.filter((x) => x !== id) : [...carrusel.marcados, id]),
+  } as const;
+}
+
+/** Interruptor «Carrusel» de un tipo de cosmético (el mismo que el de los sobres). */
+export function InterruptorCarrusel({ activo, onCambiar, desactivado = false, nombre }: { activo: boolean; onCambiar: (activo: boolean) => void; desactivado?: boolean; nombre: string }) {
+  return (
+    <>
+      <label className="interruptor">
+        <input type="checkbox" role="switch" checked={activo} disabled={desactivado} onChange={(e) => onCambiar(e.target.checked)} aria-label={`Carrusel de ${nombre}`} />
+        Carrusel
+      </label>
+      {activo && <p className="nota">Cada partida nueva usa uno de los marcados, sin repetirse hasta pasar por todos. Marca al menos dos.</p>}
+    </>
+  );
 }
 
 /** Disponibles (con el elegido primero) y bloqueados, en el orden del catálogo. */
@@ -44,13 +76,13 @@ export function moverFoco(e: KeyboardEvent<HTMLElement>): void {
 }
 
 /** Selector de escudo entre los que tiene la cuenta. */
-export function SelectorEscudo({ elegido, onElegir, invitado = false, desactivado = false, etiqueta = 'Escudo' }: Props) {
+export function SelectorEscudo({ elegido, onElegir, invitado = false, desactivado = false, etiqueta = 'Escudo', carrusel }: Props) {
   const { catalogo, error } = useCatalogoCosmeticos();
   if (error && !catalogo) return <p className="nota">No se han podido cargar los escudos.</p>;
   if (!catalogo) return <p className="nota">Cargando escudos…</p>;
   const { disponibles, bloqueados } = ordenarCosmeticos(
     catalogo.cosmeticos.filter((c) => c.tipo === 'escudo'),
-    elegido,
+    carrusel ? null : elegido,
     invitado,
   );
   return (
@@ -62,11 +94,11 @@ export function SelectorEscudo({ elegido, onElegir, invitado = false, desactivad
               type="button"
               className="opcion-cosmetico"
               data-cosmetico={c.id}
-              aria-pressed={c.id === elegido}
+              {...propsOpcion(c.id, c.id === elegido, carrusel, () => onElegir(c.id))}
               aria-label={c.nombre}
               title={c.nombre}
+              data-ayuda={c.nombre}
               disabled={desactivado}
-              onClick={() => onElegir(c.id)}
             >
               <img src={urlEscudo(c.id, 256)} alt="" width={64} height={64} loading="lazy" />
             </button>
@@ -74,7 +106,7 @@ export function SelectorEscudo({ elegido, onElegir, invitado = false, desactivad
         ))}
         {bloqueados.map((c) => (
           <li key={c.id} className="cosmetico-bloqueado">
-            <span className="opcion-cosmetico" title={`${c.nombre}: bloqueado`}>
+            <span className="opcion-cosmetico" data-cosmetico={c.id} data-ayuda={`${c.nombre}: bloqueado`} title={`${c.nombre}: bloqueado`}>
               <img src={urlEscudo(c.id, 256)} alt={`${c.nombre} (bloqueado)`} width={64} height={64} loading="lazy" />
               <Icono nombre="candado" etiqueta="Bloqueado" className="candado" />
             </span>

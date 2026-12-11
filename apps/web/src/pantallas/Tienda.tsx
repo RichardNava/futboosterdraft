@@ -9,11 +9,11 @@
  * Tras un sobre, la apertura del draft y la revelación de las 8 cartas; tras una colección, su confirmación.
  */
 import { cargarApi, enCache, poner } from '../api/cache';
-import type { ProductoColeccion, RespuestaCompraPase, RespuestaTienda, ResumenCompra } from '@fbd/protocol';
+import type { ProductoColeccion, ProductoModo, RespuestaCompraModo, RespuestaCompraPase, RespuestaTienda, ResumenCompra } from '@fbd/protocol';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
 import { Icono, type NombreIcono } from '../componentes/Icono';
-import { comprarColeccion, comprarPase, comprarSobre, ErrorApi } from '../api/cliente';
+import { comprarColeccion, comprarModo, comprarPase, comprarSobre, ErrorApi } from '../api/cliente';
 import { reproducir } from '../sonido/sonido';
 import { AperturaSobre } from '../componentes/AperturaSobre';
 import { CartaJugador } from '../componentes/CartaJugador';
@@ -24,8 +24,9 @@ import { Fragmentos } from '../componentes/Fragmentos';
 import { TarjetaExpansion } from '../componentes/TarjetaExpansion';
 import { PantallaCargando } from '../componentes/Esqueleto';
 import { EstadoVacio } from '../componentes/EstadoVacio';
-import { SobreArte } from '../componentes/arte/SobreArte';
 import { SobreDecorativo } from '../componentes/SobreDecorativo';
+import { DorsoCarta } from '../componentes/DorsoCarta';
+import { useMisCosmeticos } from '../componentes/aspectoCosmetico';
 import { TiendaCosmeticos } from '../componentes/TiendaCosmeticos';
 import { prepararSobre } from '../estado/aspecto';
 import { useSesion } from '../estado/sesion';
@@ -33,7 +34,10 @@ import { useEscalaRejilla } from '../componentes/useEscalaRejilla';
 import { mostrarAviso } from '../estado/avisos';
 import { useSaldo } from '../estado/saldo';
 
-type Pago = { tipo: 'coleccion'; producto: ProductoColeccion } | { tipo: 'pase'; moneda: 'fragmentos' | 'eur' };
+type Pago =
+  | { tipo: 'coleccion'; producto: ProductoColeccion }
+  | { tipo: 'pase'; moneda: 'fragmentos' | 'eur' }
+  | { tipo: 'modo'; modo: ProductoModo; moneda: 'fragmentos' | 'eur' };
 
 type Resultado =
   | { tipo: 'sobre'; resumen: ResumenCompra; abierto: boolean; diseno: string }
@@ -59,6 +63,9 @@ const SECCIONES: DefinicionSeccion[] = [
       { id: 'escudos', texto: 'Escudos' },
       { id: 'sobres', texto: 'Sobres' },
       { id: 'celebraciones', texto: 'Celebraciones' },
+      { id: 'dorsos', texto: 'Dorsos' },
+      { id: 'marcos', texto: 'Marcos' },
+      { id: 'cesped', texto: 'Césped' },
     ],
   },
   {
@@ -84,6 +91,9 @@ const POR_ANCLA: Record<string, [SeccionTienda, string]> = {
   escudos: ['cosmeticos', 'escudos'],
   sobres: ['cosmeticos', 'sobres'],
   celebraciones: ['cosmeticos', 'celebraciones'],
+  dorsos: ['cosmeticos', 'dorsos'],
+  marcos: ['cosmeticos', 'marcos'],
+  cesped: ['cosmeticos', 'cesped'],
 };
 
 interface Navegacion {
@@ -196,8 +206,8 @@ function CabeceraSeccion({ id, titulo, descripcion, enTodo, ruta }: PropsCabecer
   );
 }
 
-/** Funcionalidades y modos de juego: aún sin productos (se ven como «Próximamente»). */
-function SeccionesFuturas({ seccion, ruta, premium }: Navegacion & { premium?: ReactNode }) {
+/** Funcionalidades y modos de juego (spec 019, ronda 4: la Ruleta); sin productos, «Próximamente». */
+function SeccionesFuturas({ seccion, ruta, premium, modos }: Navegacion & { premium?: ReactNode; modos?: ReactNode }) {
   const enTodo = seccion === 'todo';
   return (
     <>
@@ -228,11 +238,13 @@ function SeccionesFuturas({ seccion, ruta, premium }: Navegacion & { premium?: R
             enTodo={enTodo}
             ruta={ruta}
           />
-          <Proximamente
-            titulo="Nuevos modos"
-            icono="duelo"
-            texto="Modos de juego que podrás desbloquear para tus partidas. Muy pronto, aquí."
-          />
+          {modos ?? (
+            <Proximamente
+              titulo="Nuevos modos"
+              icono="duelo"
+              texto="Modos de juego que podrás desbloquear para tus partidas. Muy pronto, aquí."
+            />
+          )}
         </section>
       )}
     </>
@@ -242,14 +254,14 @@ function SeccionesFuturas({ seccion, ruta, premium }: Navegacion & { premium?: R
 /** Cosméticos de la sección elegida: en «Todo» o sin subsección, escudos, sobres y celebraciones; si no, solo la subsección. */
 function SeccionCosmeticos({ seccion, sub, ruta, invitado }: Navegacion & { invitado: boolean }) {
   if (seccion !== 'todo' && seccion !== 'cosmeticos') return null;
-  const tipos: ('escudo' | 'sobre' | 'celebracion')[] =
-    sub === 'escudos' ? ['escudo'] : sub === 'sobres' ? ['sobre'] : sub === 'celebraciones' ? ['celebracion'] : ['escudo', 'sobre', 'celebracion'];
+  const porSub = { escudos: 'escudo', sobres: 'sobre', celebraciones: 'celebracion', dorsos: 'dorso', marcos: 'marco', cesped: 'cesped' } as const;
+  const tipos = sub && sub in porSub ? [porSub[sub as keyof typeof porSub]] : (['escudo', 'sobre', 'celebracion', 'dorso', 'marco', 'cesped'] as const);
   return (
     <section className="tienda-seccion-bloque" aria-labelledby="titulo-cosmeticos">
       <CabeceraSeccion
         id="cosmeticos"
         titulo="Cosméticos"
-        descripcion="Escudos para tu equipo, diseños para tus sobres y celebraciones de gol. Se eligen en «Mi perfil»."
+        descripcion="Escudos, sobres, celebraciones de gol, dorsos y marcos de carta y césped. Se eligen en «Mi perfil»."
         enTodo={seccion === 'todo'}
         ruta={ruta}
       />
@@ -455,6 +467,13 @@ function TiendaRegistrado({ navegacion }: { navegacion: Navegacion }) {
       <SeccionesFuturas
         {...navegacion}
         premium={seccion === 'todo' ? false : tarjetaPase}
+        modos={
+          <div className="tienda-modos">
+            {(tienda.modos ?? []).map((m) => (
+              <TarjetaModo key={m.id} modo={m} saldo={tienda.saldo} pagoEuros={tienda.pagoEuros} onComprar={(moneda) => setPago({ tipo: 'modo', modo: m, moneda })} />
+            ))}
+          </div>
+        }
       />
 
       {detalleAbierto && (
@@ -505,6 +524,21 @@ function TiendaRegistrado({ navegacion }: { navegacion: Navegacion }) {
           onCancelar={() => setPago(null)}
         />
       )}
+      {pago?.tipo === 'modo' && (
+        <DialogoPagoPrueba
+          titulo={`Modo ${TEXTO_MODO[pago.modo.id].nombre}`}
+          resumen={<p>{TEXTO_MODO[pago.modo.id].descripcion} Es para siempre: podrás crear partidas de este modo cuando quieras.</p>}
+          {...(pago.moneda === 'eur' ? { precioCentimos: pago.modo.precioCentimos } : { precioFragmentos: pago.modo.precioFragmentos })}
+          comprar={(id) => comprarModo(pago.modo.id, pago.moneda, id)}
+          onHecho={(r: RespuestaCompraModo) => {
+            setPago(null);
+            reproducir('cajaRegistradora');
+            setTienda((t) => (t ? { ...t, saldo: r.saldo, modos: t.modos.map((x) => ({ ...x, poseido: r.modos.includes(x.id) })) } : t));
+            mostrarAviso('exito', `Modo ${TEXTO_MODO[pago.modo.id].nombre} desbloqueado: ya puedes elegirlo en «Nueva partida»`);
+          }}
+          onCancelar={() => setPago(null)}
+        />
+      )}
       {resultado?.tipo === 'sobre' && !resultado.abierto && (
         <AperturaSobre
           cartas={resultado.resumen.cartas}
@@ -529,6 +563,7 @@ function TiendaRegistrado({ navegacion }: { navegacion: Navegacion }) {
 
 /** Las 8 cartas del sobre, reveladas todas o una a una (FR-030). */
 function CartasDelSobre({ resumen, onSeguir }: { resumen: ResumenCompra; onSeguir: () => void }) {
+  const { dorso } = useMisCosmeticos();
   const [unaAUna, setUnaAUna] = useState(false);
   const [reveladas, setReveladas] = useState(resumen.cartas.length);
   const mesa = useRef<HTMLDivElement>(null);
@@ -585,7 +620,8 @@ function CartasDelSobre({ resumen, onSeguir }: { resumen: ResumenCompra; onSegui
                   onClick={() => setReveladas(i + 1)}
                   aria-label={`Revelar la carta ${i + 1}`}
                 >
-                  <SobreArte />
+                  {/* Ronda 5: boca abajo con el dorso elegido y el escudo, como en la apertura del draft. */}
+                  <DorsoCarta imagen={dorso} />
                 </button>
               )}
             </li>
@@ -599,6 +635,69 @@ function CartasDelSobre({ resumen, onSeguir }: { resumen: ResumenCompra; onSegui
 const fechaCorta = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '');
 
 /** Pase premium (spec 013, FR-034): precio en fragmentos y en euros, y su estado si está activo. */
+/** Nombre y descripción de cada modo de pago (spec 019, ronda 4). */
+const TEXTO_MODO: Record<ProductoModo['id'], { nombre: string; descripcion: string }> = {
+  ruleta: {
+    nombre: 'Ruleta',
+    descripcion: 'Arma tu once girando una ruleta de condiciones («Jugador inglés», «Regate 85 o más»…) y elige entre 4 cartas en cada tirada; después, duelos.',
+  },
+};
+
+/** Un modo de juego que se compra aparte, con fragmentos o euros; comprado, «Desbloqueado» y el acceso a crear partida. */
+function TarjetaModo({
+  modo,
+  saldo,
+  pagoEuros,
+  onComprar,
+}: {
+  modo: ProductoModo;
+  saldo: number;
+  pagoEuros: boolean;
+  onComprar: (moneda: 'fragmentos' | 'eur') => void;
+}) {
+  const faltan = modo.precioFragmentos - saldo;
+  const texto = TEXTO_MODO[modo.id];
+  return (
+    <article className="panel tienda-producto tienda-modo" aria-labelledby={`titulo-modo-${modo.id}`} data-modo={modo.id}>
+      <span className="tienda-modo-icono" aria-hidden="true">
+        <Icono nombre="ruleta" tamano={56} />
+      </span>
+      <div className="tienda-modo-texto">
+        <h3 id={`titulo-modo-${modo.id}`}>Modo {texto.nombre}</h3>
+        <p>{texto.descripcion}</p>
+        {modo.poseido ? (
+          <div className="acciones">
+            <span className="sello-adquirida pequeno">Desbloqueado</span>
+            <Link className="boton secundario" to="/partidas/nueva">
+              Crear partida
+            </Link>
+          </div>
+        ) : (
+          <div className="acciones">
+            <button
+              type="button"
+              className="boton-principal"
+              aria-disabled={faltan > 0 || undefined}
+              aria-describedby={faltan > 0 ? `faltan-modo-${modo.id}` : undefined}
+              onClick={() => (faltan > 0 ? undefined : onComprar('fragmentos'))}
+            >
+              Comprar por <Fragmentos cantidad={modo.precioFragmentos} />
+            </button>
+            <BotonEuros pagoEuros={pagoEuros} onClick={() => onComprar('eur')}>
+              {formatoEuros.format(modo.precioCentimos / 100)}
+            </BotonEuros>
+            {faltan > 0 && (
+              <span id={`faltan-modo-${modo.id}`} className="motivo">
+                Te faltan <Fragmentos cantidad={faltan} />
+              </span>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
 function TarjetaPase({
   pase,
   saldo,

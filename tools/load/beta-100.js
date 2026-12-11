@@ -19,6 +19,7 @@
  *   entre humanos de una vez).
  * - `jornada_npc_ms` p95 < 10 s: desde que empiezan los partidos de una jornada hasta que se cierra.
  * - Ningún bloqueo: las 100 partidas terminan (`partidas_terminadas`, la cuenta el anfitrión) y no hay errores.
+ *   Un «Siguiente jornada» que no responde 200 cuenta en `errores_ws` (`siguiente_<código>`) y se reintenta.
  *
  * Uso (ver README.md): con el servidor en marcha,
  *   k6 run tools/load/beta-100.js
@@ -46,6 +47,9 @@ const LIMITE_PARTIDA_MS = Number(__ENV.LIMITE_PARTIDA_S || 1200) * 1000;
 const APERTURA_MAX_MS = Number(__ENV.APERTURA_MAX_S || 0) * 1000;
 /** `/metrics` del servidor: si se indica, `teardown()` imprime el desglose por fases (spec 010). */
 const METRICAS_URL = __ENV.METRICAS_URL;
+// Spec 019 (R13, FR-046): `independiente` da a cada humano su copia del torneo (90 × 8 = 720 copias); por defecto, la
+// compartida, para no mover la línea base de INI-07.
+const MODALIDAD = __ENV.MODALIDAD === 'independiente' ? 'independiente' : 'compartida';
 /** Peticiones simultáneas en `setup()` (registro y creación). */
 const LOTE = 50;
 /** Descansos cortos para que el torneo dure minutos, no horas (ya no hay tiempo de preparación, spec 002). */
@@ -67,7 +71,8 @@ export const options = {
       executor: 'per-vu-iterations',
       vus: TOTAL_HUMANOS,
       iterations: 1,
-      maxDuration: '40m',
+      // El límite de cada partida más 20 min de margen (40 min con el límite por defecto).
+      maxDuration: `${LIMITE_PARTIDA_MS / 60_000 + 20}m`,
       gracefulStop: '1m',
     },
   },
@@ -77,6 +82,9 @@ export const options = {
     final_ms: ['p(95)<3000'],
     apertura_ms: ['p(95)<3000'],
     jornada_npc_ms: ['p(95)<10000'],
+    // Solo para que el informe muestre la primera jornada y el resto por separado.
+    'jornada_npc_ms{jornada:primera}': ['max>=0'],
+    'jornada_npc_ms{jornada:resto}': ['max>=0'],
     partidas_terminadas: [`count>=${PARTIDAS}`],
     partidas_bloqueadas: ['count==0'],
     errores_ws: ['count==0'],
@@ -131,7 +139,7 @@ export function setup() {
     altas.map((a) =>
       a.conNPC
         ? peticion('/api/auth/invitado')
-        : peticion('/api/auth/registro', { email: `${uuid()}@carga.test`, password: 'contraseña-de-carga', apodo: `C${hex(8)}` }),
+        : peticion('/api/auth/registro', { email: `${uuid()}@carga.test`, aceptaTerminos: true, password: 'contraseña-de-carga', apodo: `C${hex(8)}` }),
     ),
   );
   usuarios.forEach((r, i) => {
@@ -142,7 +150,7 @@ export function setup() {
   const anfitriones = altas.filter((a) => a.anfitrion);
   const creadas = enLotes(
     anfitriones.map((a) =>
-      peticion('/api/partidas', { modo: 'liga', numParticipantes: 8, ...(a.conNPC ? {} : { plazasHumanas: HUMANOS }), tiempos: TIEMPOS }, a.cookie),
+      peticion('/api/partidas', { modo: 'liga', numParticipantes: 8, modalidad: MODALIDAD, ...(a.conNPC ? {} : { plazasHumanas: HUMANOS }), tiempos: TIEMPOS }, a.cookie),
     ),
   );
   const ids = creadas.map((r, p) => {
@@ -159,7 +167,9 @@ export function setup() {
 }
 
 /** Conecta al humano de este VU y juega por él; resuelve cuando el torneo tiene campeón. */
-function jugar({ partidaId, cookie, anfitrion, conNPC }) {
+function jugar({ partidaId: madre, cookie, anfitrion, conNPC }) {
+  // Con la modalidad independiente, tras el draft cada humano pasa a su copia (`partida.copia`).
+  let partidaId = madre;
   return new Promise((resolve) => {
     let ws;
     let iniciada = false;
@@ -185,6 +195,15 @@ function jugar({ partidaId, cookie, anfitrion, conNPC }) {
       cerrar(false);
     }, LIMITE_PARTIDA_MS);
 
+    // «Siguiente jornada»: si no responde 200, se anota y se reintenta (3 intentos); 409 JORNADA_ABIERTA es que ya se abrió.
+    const pedirSiguiente = (intento) => {
+      if (terminado) return;
+      const r = post(cookie, `/api/partidas/${partidaId}/siguiente-jornada`);
+      if (r.status === 200 || (r.status === 409 && String(r.body).includes('JORNADA_ABIERTA'))) return;
+      erroresWs.add(1, { codigo: `siguiente_${r.status}` });
+      console.warn(`siguiente-jornada en ${partidaId} (intento ${intento}): ${r.status} ${r.body}`);
+      if (intento < 3) setTimeout(() => pedirSiguiente(intento + 1), 5000);
+    };
     const alError = (e) => {
       erroresWs.add(1);
       console.warn(`error de WebSocket en ${partidaId}: ${e.error}`);
@@ -211,6 +230,14 @@ function jugar({ partidaId, cookie, anfitrion, conNPC }) {
           break;
         case 'draft.terminado':
           eligioEn = null;
+          break;
+        case 'partida.copia':
+          // Spec 019 (R10): se sigue en la copia propia, sin plazos.
+          partidaId = m.partidaId;
+          ws.onerror = null;
+          ws.onmessage = null;
+          ws.close();
+          conectar();
           break;
         case 'preparacion.inicio':
           // «Comenzar partido» (rival NPC) o «Ver partido» (rival humano): ya no hay temporizador de preparación.
@@ -258,7 +285,8 @@ function jugar({ partidaId, cookie, anfitrion, conNPC }) {
           const cerradas = (m.jornadas || []).filter((j) => j.estado === 'cerrada').length;
           if (cerradas > jornadasCerradas) {
             jornadasCerradas = cerradas;
-            if (conNPC && jornadaAbierta !== null) jornadaNPC.add(ahora - jornadaAbierta);
+            // Etiquetada: la primera jornada se abre a la vez en todas las copias (los drafts terminan juntos).
+            if (conNPC && jornadaAbierta !== null) jornadaNPC.add(ahora - jornadaAbierta, { jornada: cerradas === 1 ? 'primera' : 'resto' });
             jornadaAbierta = null;
           }
           if (m.campeon) {
@@ -268,9 +296,11 @@ function jugar({ partidaId, cookie, anfitrion, conNPC }) {
           // Con un solo humano la siguiente jornada se abre a mano (spec 002, research R9). `jornadaActual` es la
           // primera sin cerrar: se pide cuando sigue pendiente tras cerrarse otra.
           const actual = (m.jornadas || []).find((j) => j.numero === m.jornadaActual);
-          if (m.siguienteJornada === 'manual' && actual?.estado === 'pendiente' && pedidaSiguiente < cerradas) {
-            pedidaSiguiente = cerradas;
-            post(cookie, `/api/partidas/${partidaId}/siguiente-jornada`);
+          if (m.siguienteJornada === 'manual' && pedidaSiguiente < cerradas) {
+            if (actual?.estado === 'pendiente') {
+              pedidaSiguiente = cerradas;
+              pedirSiguiente(1);
+            } else console.warn(`${partidaId}: ${cerradas} jornadas cerradas y la actual (${m.jornadaActual}) ${actual?.estado ?? 'no existe'}`);
           }
           break;
         }
@@ -288,11 +318,12 @@ function jugar({ partidaId, cookie, anfitrion, conNPC }) {
       }
     };
     // Un turno fijo por VU (1 conexión cada 4 ms, las 730 en ~3 s): todas a la vez desbordan la cola de listen de Windows.
-    setTimeout(() => {
+    const conectar = () => {
       ws = new WebSocket(`${WS}/ws?partidaId=${partidaId}`, null, { headers: { cookie, origin: ORIGEN } });
       ws.onerror = alError;
       ws.onmessage = alMensaje;
-    }, (__VU - 1) * 4);
+    };
+    setTimeout(conectar, (__VU - 1) * 4);
   });
 }
 

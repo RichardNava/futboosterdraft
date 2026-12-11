@@ -35,12 +35,21 @@ export type NombreIcono =
   | 'penalti'
   | 'tienda'
   | 'lupa'
-  | 'candado';
+  | 'candado'
+  | 'ruleta';
 
 /** Contorno del perfil de una cara mirando a la derecha (frente, nariz, boca, barbilla y cuello), para el icono `duelo`. */
 const PERFIL_DUELO = 'M5.5 2.5C8 3 9.2 4.6 9.2 6.6c0 .6-.1 1.1-.3 1.5l1.8 2.6-1.5.6.6 1-.7.6.6.8c0 1.6-1 2.3-2.2 2.3 0 2.3 1.1 4.2 2.6 5.5';
 
 const TRAZOS: Record<NombreIcono, ReactNode> = {
+  // Spec 019: Modo Ruleta, una rueda con sus radios y el indicador arriba.
+  ruleta: (
+    <>
+      <circle cx="12" cy="13" r="8" />
+      <path d="M12 5v16M4 13h16M6.3 7.3l11.4 11.4M17.7 7.3L6.3 18.7" />
+      <path d="M10 2h4l-2 3z" fill="currentColor" stroke="none" />
+    </>
+  ),
   gol: (
     <>
       <circle cx="12" cy="12" r="9" />

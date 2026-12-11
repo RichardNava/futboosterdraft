@@ -1,3 +1,4 @@
+import { useMarcoCarta } from './aspectoCosmetico';
 import { CLAVES_STATS, type Demarcacion, type Nivel } from '@fbd/domain';
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { useTextosRasgos } from '../estado/catalogo';
@@ -33,6 +34,15 @@ export interface CartaResumen {
 /** Nombre destacado de la carta: `nombreCarta` o, en cartas antiguas, el nombre y el primer apellido. */
 export function nombreCartaDe(j: Pick<CartaResumen, 'nombre' | 'apellidos' | 'nombreCarta'>): string {
   return j.nombreCarta ?? `${j.nombre} ${j.apellidos.split(' ')[0]}`;
+}
+
+/**
+ * Retrato para las chapas de Formación, la Ruleta y el 2D: el propio o el de la identidad alternativa (spec 019, ronda 6:
+ * solo se aceptaban los propios y, con la alternativa, la chapa caía al dorsal). Las imágenes de las cartas antiguas no
+ * son caras: null.
+ */
+export function retratoChapa(imagen: string | null | undefined): string | null {
+  return imagen && /^\/cartas\/retratos-(propios|alternativos)\//.test(imagen) ? imagen : null;
 }
 
 const generica = (carpeta: 'siluetas' | 'fondos', j: CartaResumen) => `/cartas/${carpeta}/${j.demarcacion.toLowerCase()}.svg`;
@@ -73,6 +83,11 @@ interface Props {
  * justo debajo del nombre; los seis stats, las virtudes y los defectos en el pie. El acabado depende del nivel.
  */
 export function CartaJugador({ jugador, compacta, seleccionada, dorsal, onClick, onDobleClick, onVerFicha }: Props) {
+  // Spec 019 (FR-084, FR-086): el marco de la tienda sustituye al marco ilustrado del nivel, con su mismo color de rareza;
+  // en todas las cartas que ve la cuenta (lo da `ContextoMarco` desde el marco de la aplicación; ronda 5) y nunca en las
+  // compactas.
+  const marco = useMarcoCarta()?.[jugador.nivel];
+  const estiloMarco = marco && !compacta ? ({ '--carta-marco-img': `url(${marco})` } as CSSProperties) : undefined;
   const clases = ['carta', compacta ? 'compacta' : 'completa', `nivel-${jugador.nivel.toLowerCase()}`, seleccionada ? 'seleccionada' : '']
     .filter(Boolean)
     .join(' ');
@@ -99,6 +114,9 @@ export function CartaJugador({ jugador, compacta, seleccionada, dorsal, onClick,
       data-nivel={jugador.nivel}
       data-virtudes={jugador.virtudes.length}
       data-defectos={jugador.defectos.length}
+      data-marco={estiloMarco ? 'propio' : undefined}
+      data-marco-estilo={estiloMarco ? marco?.match(/marco-(.+)-[^-]+\.webp$/)?.[1] : undefined}
+      style={estiloMarco}
       title={compacta ? ETIQUETA_NIVEL[jugador.nivel] : undefined}
     >
       {!compacta && <ImagenCarta key={fondoDe(jugador)} tipo="fondo" ruta={fondoDe(jugador)} generica={generica('fondos', jugador)} />}

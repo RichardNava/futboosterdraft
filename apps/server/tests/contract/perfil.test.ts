@@ -19,11 +19,11 @@ describe('contrato HTTP del perfil (T110)', () => {
 
   it('sin perfil, GET devuelve nulos; PUT válido guarda y GET lo devuelve', async () => {
     const u = await crearRegistrado(srv.url);
-    expect((await peticion(srv.url, '/api/perfil', { cookie: u.cookie })).cuerpo).toEqual({ nombreEquipo: null, equipaciones: null });
+    expect((await peticion(srv.url, '/api/perfil', { cookie: u.cookie })).cuerpo).toEqual({ nombreEquipo: null, equipaciones: null, apuestasExplicadasEn: null });
     const equipaciones = { primera: { diseno: 'rayas', colores: ['#ffffff', '#d01010'] }, segunda: { diseno: 'lisa', colores: ['#1030d0'] } };
     const r = await peticion(srv.url, '/api/perfil', { metodo: 'PUT', cookie: u.cookie, cuerpo: { nombreEquipo: ' Los  Halcones ', equipaciones } });
     expect(r.estado, JSON.stringify(r.cuerpo)).toBe(200);
-    expect((await peticion(srv.url, '/api/perfil', { cookie: u.cookie })).cuerpo).toEqual({ nombreEquipo: 'Los Halcones', equipaciones });
+    expect((await peticion(srv.url, '/api/perfil', { cookie: u.cookie })).cuerpo).toEqual({ nombreEquipo: 'Los Halcones', equipaciones, apuestasExplicadasEn: null });
   });
 
   it('un invitado recibe 403 SOLO_REGISTRADOS', async () => {

@@ -176,6 +176,8 @@ export interface IdentidadAlternativa {
   nombre_carta: string;
   /** Sin ella, la silueta de su demarcación. */
   imagen?: string;
+  /** Fondo alternativo (spec 019, R20); sin él, el genérico de su demarcación, nunca el real. */
+  imagen_bg?: string;
 }
 
 /** Versiones de una carta (R2). La premium llegará con su propia tabla de presentación. */

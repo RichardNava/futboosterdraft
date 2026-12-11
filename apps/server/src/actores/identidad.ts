@@ -9,13 +9,19 @@
  * - Escudo (spec 011, data-model §5): al unirse se copia el del perfil si sigue disponible; se cambia por partida
  *   con las mismas reglas que el nombre. Sin elección, `escudoDe` lo resuelve al leerlo, sin tocar la fila.
  */
+import { randomUUID } from 'node:crypto';
 import {
   desdeV1,
   escudoAsignado,
   escudoNpc,
   MODO_INCIDENCIAS_POR_DEFECTO,
+  limpiarCarrusel,
   nombrePorDefecto,
   normalizarNombre,
+  Rng,
+  semillaDesdeTexto,
+  siguienteDelCarrusel,
+  TIPOS_CARRUSEL,
   validarNombre,
   type Equipaciones,
   type ModoIncidencias,
@@ -33,27 +39,67 @@ interface IdentidadInicial {
   /** Celebración de gol del perfil, si sigue disponible (null = la del juego) y modo de incidencias (spec 012). */
   celebracion: string | null;
   modoIncidencias: ModoIncidencias;
+  /** Dorso, marco y césped del perfil, si siguen disponibles (spec 019, R17); null = los de por defecto. */
+  dorso: string | null;
+  marco: string | null;
+  cesped: string | null;
   /** El nombre del perfil estaba ocupado y se le ha dado otro. */
   ajustado: boolean;
 }
 
-/** Nombre y equipaciones con los que entra un humano en una partida. */
+/**
+ * Aspecto del perfil con lo que toca de cada carrusel en uso (spec 019, ronda 3): saca el siguiente de la baraja y la
+ * guarda, con la fila bloqueada para que dos partidas a la vez no saquen el mismo de la misma vuelta. Sin `avanzar`,
+ * el aspecto tal cual.
+ */
+async function aspectoConCarruseles(servicios: Pick<Servicios, 'db' | 'repoPerfiles' | 'cosmeticos' | 'reloj'>, usuarioId: string, avanzar: boolean) {
+  if (!avanzar) return servicios.repoPerfiles.obtenerAspecto(usuarioId);
+  return servicios.db.transaction(async (tx) => {
+    const aspecto = await servicios.repoPerfiles.obtenerAspecto(usuarioId, tx, true);
+    if (!TIPOS_CARRUSEL.some((t) => aspecto.carruseles[t]?.activo)) return aspecto;
+    const disponibles = await servicios.cosmeticos.disponibles({ id: usuarioId, tipo: 'registrado' }, undefined, tx);
+    // Cosmético personal: no influye en el juego, así que basta un azar no reproducible (como el carrusel del sobre).
+    const rng = new Rng(semillaDesdeTexto(randomUUID()));
+    const carruseles = { ...aspecto.carruseles };
+    const elegidos: Partial<Record<(typeof TIPOS_CARRUSEL)[number], string>> = {};
+    for (const t of TIPOS_CARRUSEL) {
+      const c = carruseles[t];
+      const s = c && siguienteDelCarrusel(limpiarCarrusel(c, disponibles), rng);
+      if (!s) continue;
+      carruseles[t] = s.carrusel;
+      elegidos[t] = s.id;
+    }
+    if (Object.keys(elegidos).length) await servicios.repoPerfiles.guardarAspecto(usuarioId, { carruseles }, servicios.reloj.ahora(), tx);
+    return { ...aspecto, ...elegidos, carruseles };
+  });
+}
+
+/** Nombre y equipaciones con los que entra un humano en una partida; `avanzarCarrusel: false` no saca del carrusel. */
 export async function identidadInicial(
-  servicios: Pick<Servicios, 'repoPerfiles' | 'cosmeticos'>,
+  servicios: Pick<Servicios, 'db' | 'repoPerfiles' | 'cosmeticos' | 'reloj'>,
   usuario: { id: string; apodo: string; tipo?: 'registrado' | 'invitado' },
   usados: readonly string[],
+  { avanzarCarrusel = true }: { avanzarCarrusel?: boolean } = {},
 ): Promise<IdentidadInicial> {
   const registrado = usuario.tipo !== 'invitado';
   const perfil = registrado ? await servicios.repoPerfiles.obtener(usuario.id) : null;
   const equipaciones = desdeV1(perfil?.equipaciones ?? null);
-  const aspecto = registrado ? await servicios.repoPerfiles.obtenerAspecto(usuario.id) : null;
+  const aspecto = registrado ? await aspectoConCarruseles(servicios, usuario.id, avanzarCarrusel) : null;
   const quien = { id: usuario.id, tipo: 'registrado' as const };
-  const disponible = async (id: string | null | undefined, tipo: 'escudo' | 'celebracion') =>
+  const disponible = async (id: string | null | undefined, tipo: 'escudo' | 'celebracion' | 'dorso' | 'marco' | 'cesped') =>
     id && (await servicios.cosmeticos.estaDisponible(quien, id, tipo)) ? id : null;
   const escudo = await disponible(aspecto?.escudo, 'escudo');
   const celebracion = await disponible(aspecto?.celebracion, 'celebracion');
   const modoIncidencias = aspecto?.modoIncidencias ?? MODO_INCIDENCIAS_POR_DEFECTO;
-  const comun = { equipaciones, escudo, celebracion, modoIncidencias };
+  const comun = {
+    equipaciones,
+    escudo,
+    celebracion,
+    modoIncidencias,
+    dorso: await disponible(aspecto?.dorso, 'dorso'),
+    marco: await disponible(aspecto?.marco, 'marco'),
+    cesped: await disponible(aspecto?.cesped, 'cesped'),
+  };
   const propio = perfil?.nombreEquipo ? normalizarNombre(perfil.nombreEquipo) : null;
   if (propio && validarNombre(propio, usados).length === 0) return { nombre: propio, ...comun, ajustado: false };
   return { nombre: nombrePorDefecto(usuario.apodo, usados), ...comun, ajustado: propio !== null };
@@ -85,7 +131,7 @@ export async function cambiarEscudo(c: ControladorPartida, ctx: ContextoComando,
     throw errores.regla('COSMETICO_NO_DISPONIBLE', 'Ese escudo no está disponible para tu cuenta');
   }
   // null vuelve al del perfil (si sigue disponible) o al asignado.
-  const elegido = escudo ?? (quien.tipo === 'registrado' ? (await identidadInicial(c.servicios, { id: p.usuarioId, apodo: '' }, [])).escudo : null);
+  const elegido = escudo ?? (quien.tipo === 'registrado' ? (await identidadInicial(c.servicios, { id: p.usuarioId, apodo: '' }, [], { avanzarCarrusel: false })).escudo : null);
   await c.servicios.repoPartidas.cambiarEscudo(participanteId, elegido);
   p.escudo = elegido;
   if (c.partida.estado === 'buscando') {

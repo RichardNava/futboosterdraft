@@ -308,7 +308,7 @@ describe('límites de uso', () => {
     const creadas: string[] = [];
     for (let i = 0; i < 10; i++) creadas.push((await peticion(aux.url, '/api/partidas', { cookie: u.cookie, cuerpo: PARTIDA })).cuerpo.id);
     const otro = await crearRegistrado(aux.url);
-    const ajena = await peticion(aux.url, '/api/partidas', { cookie: otro.cookie, cuerpo: { ...PARTIDA, plazasHumanas: 2 } });
+    const ajena = await peticion(aux.url, '/api/partidas', { cookie: otro.cookie, cuerpo: { ...PARTIDA, modalidad: 'compartida', plazasHumanas: 2 } });
     const unirse = await peticion(aux.url, `/api/partidas/${ajena.cuerpo.id}/unirse`, { metodo: 'POST', cookie: u.cookie });
     expect(unirse.estado).toBe(409);
     expect(unirse.cuerpo.error.codigo).toBe('LIMITE_PARTIDAS');

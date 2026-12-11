@@ -36,6 +36,7 @@ import {
   type Nivel,
   type Posicion,
   type RecuentoCatalogo,
+  revisarIdentidadesAlternativas,
 } from '@fbd/domain';
 
 const RAIZ = fileURLToPath(new URL('../../../', import.meta.url));
@@ -341,6 +342,9 @@ function principal(): void {
     : [{ id: undefined, regla: 'campos', mensaje: '"jugadores" debe ser una lista' }];
 
   const jugadores = [...real.jugadores].sort((a, b) => a.id - b.id);
+  // Spec 019 (FR-102, FR-103): nombres alternativos de las 396 cartas, sin repetidos ni nombres reales.
+  const identidades = revisarIdentidadesAlternativas([...real.jugadores, ...expansiones.jugadores]);
+  for (const e of identidades.errores) errores.push({ id: e.id, regla: 'identidad_alternativa', mensaje: e.mensaje });
 
   if (errores.length) {
     for (const e of errores) console.error(`[${String(e.id ?? '-')}] ${e.regla}: ${e.mensaje}`);
@@ -350,7 +354,15 @@ function principal(): void {
 
   const sumario = sumarioCore(real.jugadores, DISTRIBUCION_CORE);
   const generador = { fallos: mesasFallidas(jugadores), mesas: 200 };
-  writeFileSync(rutaSumario, sumarioMarkdown(sumario, real.jugadores.length, generador) + seccionIdentidad(real.jugadores), 'utf-8');
+  writeFileSync(
+    rutaSumario,
+    sumarioMarkdown(sumario, real.jugadores.length, generador) +
+      seccionIdentidad(real.jugadores) +
+      `
+${identidades.conNombre} de ${identidades.total} con identidad alternativa (${identidades.completas} con retrato y fondo alternativos; spec 019, FR-103).
+`,
+    'utf-8',
+  );
   console.log(`core-real: ${real.jugadores.length} cartas válidas en ${rutaReal}.`);
   console.log(`core-real: sumario en ${rutaSumario} (huecos ${sumario.huecos}, excesos ${sumario.excesos}).`);
   if (generador.fallos) console.warn(`core-real: AVISO: ${generador.fallos} de ${generador.mesas} mesas de 8 no se pueden generar.`);

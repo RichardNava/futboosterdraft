@@ -10,7 +10,7 @@ import { partidos } from '../../src/persistencia/esquema/index';
 import { iniciarServidorPruebas, type ServidorPruebas } from '../helpers/app';
 import { iniciarBdPruebas, type BdPruebas } from '../helpers/bd';
 import { partidaTrasDraft } from '../helpers/partidas';
-import { avanzarHasta, torneo } from '../helpers/torneo';
+import { avanzarHasta, torneo, mantenerActivos } from '../helpers/torneo';
 import { crearRegistrado, peticion, type UsuarioPrueba } from '../helpers/usuarios';
 
 const HORA = 3600_000;
@@ -26,12 +26,13 @@ describe('reproducción de un partido entre humanos (US11)', () => {
     bd = await iniciarBdPruebas();
     srv = await iniciarServidorPruebas(bd);
     b = await crearRegistrado(srv.url);
-    const r = await partidaTrasDraft(srv, { cuerpo: { plazasHumanas: 2, plazoJornadaHoras: 24 }, otros: [b] });
+    const r = await partidaTrasDraft(srv, { cuerpo: { modalidad: 'compartida', plazasHumanas: 2, plazoJornadaMin: 1440 }, otros: [b] });
     a = r.anfitrion;
     const partidaId = r.partida.id;
     const c = await srv.gestor.obtenerOError(partidaId);
     const ids = [c.participanteDeUsuario(a.id)!.id, c.participanteDeUsuario(b.id)!.id].sort().join();
     await avanzarHasta(srv, 24 * HORA + 1, async () => {
+      mantenerActivos(c);
       const j = (await torneo(srv, partidaId, a)).jornadas.find((x: any) => x.estado === 'abierta');
       partidoId = j?.partidos.find((p: any) => [p.local.id, p.visitante.id].sort().join() === ids)?.partidoId;
       return partidoId !== undefined;

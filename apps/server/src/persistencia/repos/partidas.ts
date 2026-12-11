@@ -1,11 +1,11 @@
 /**
  * Repositorio de partidas y participantes.
  */
-import { plazasHumanasEfectivas, VERSION_CATALOGO_ACTUAL, type ConfigDuelos, type ConfigPartida, type Equipaciones, type Identidad, type EstadoPartida, type ModoSimulacion, type ModoIncidencias, type NivelNPC } from '@fbd/domain';
+import { esModoDuelos, modalidadEfectiva, plazasHumanasEfectivas, VERSION_CATALOGO_ACTUAL, type ConfigDuelos, type ConfigPartida, type Equipaciones, type Identidad, type EstadoPartida, type ModoSimulacion, type ModoIncidencias, type NivelNPC } from '@fbd/domain';
 import { errores } from '../../http/errores';
 import { and, asc, desc, eq, inArray, isNull, sql } from 'drizzle-orm';
 import type { BaseDatos } from '../db';
-import { participantes, partidas, usuarios } from '../esquema/index';
+import { expulsiones, participantes, partidas, usuarios } from '../esquema/index';
 
 export type FilaPartida = typeof partidas.$inferSelect;
 export type FilaParticipante = typeof participantes.$inferSelect;
@@ -42,7 +42,14 @@ export class RepoPartidas {
         modo: config.modo,
         numParticipantes: config.numParticipantes,
         plazasHumanas: plazasHumanasEfectivas(config),
-        plazoJornadaHoras: config.plazoJornadaHoras,
+        plazoJornadaMin: config.plazoJornadaMin,
+        // La columna en horas queda sin uso (spec 019, R12); se guarda redondeada hacia arriba por si se lee.
+        plazoJornadaHoras: Math.max(1, Math.ceil(config.plazoJornadaMin / 60)),
+        publica: config.publica ?? false,
+        publicadaEn: config.publica ? new Date(datos.ahora) : null,
+        modalidad: modalidadEfectiva(config),
+        apuesta: config.apuesta ?? 0,
+        tipoRuleta: config.modo === 'ruleta' ? (config.tipoRuleta ?? null) : null,
         npcConfig: config.npc,
         dificultad: config.dificultad,
         tiempos: config.tiempos,
@@ -51,7 +58,7 @@ export class RepoPartidas {
         semilla: datos.semilla,
         // Las partidas nuevas juegan con el catálogo actual (spec 005, FR-036).
         versionCatalogo: VERSION_CATALOGO_ACTUAL,
-        configDuelos: config.modo === 'duelos' ? (config.duelos ?? null) : null,
+        configDuelos: esModoDuelos(config.modo) ? (config.duelos ?? null) : null,
         // Copia del ajuste vigente: no cambia nunca, aunque cambie el ajuste (spec 011, FR-018).
         identidad: datos.identidad ?? 'real',
         nivelRareza: config.nivelRareza,
@@ -66,6 +73,18 @@ export class RepoPartidas {
   }
 
   /** Formación común y Estado de forma del modo duelos (spec 005, FR-061). */
+  /** Spec 019, ronda 4: pública, modalidad y plazo que el anfitrión cambia en la sala. */
+  async guardarSala(
+    partidaId: string,
+    sala: { publica: boolean; publicadaEn: Date | null; modalidad: 'compartida' | 'independiente'; plazoJornadaMin: number },
+    ejecutor: Ejecutor = this.db,
+  ): Promise<void> {
+    await ejecutor
+      .update(partidas)
+      .set({ publica: sala.publica, publicadaEn: sala.publicadaEn, modalidad: sala.modalidad, plazoJornadaMin: sala.plazoJornadaMin })
+      .where(eq(partidas.id, partidaId));
+  }
+
   async guardarConfigDuelos(partidaId: string, duelos: ConfigDuelos, ejecutor: Ejecutor = this.db): Promise<void> {
     await ejecutor.update(partidas).set({ configDuelos: duelos }).where(eq(partidas.id, partidaId));
   }
@@ -136,14 +155,57 @@ export class RepoPartidas {
     nombreEquipo: string,
     ejecutor: Ejecutor = this.db,
     equipaciones: Equipaciones | null = null,
-    aspecto: { escudo?: string | null; celebracion?: string | null; modoIncidencias?: ModoIncidencias } = {},
+    aspecto: {
+      escudo?: string | null;
+      celebracion?: string | null;
+      modoIncidencias?: ModoIncidencias;
+      dorso?: string | null;
+      marco?: string | null;
+      cesped?: string | null;
+    } = {},
   ): Promise<FilaParticipante> {
-    const { escudo = null, celebracion = null, modoIncidencias = 'automatico' } = aspecto;
+    const { escudo = null, celebracion = null, modoIncidencias = 'automatico', dorso = null, marco = null, cesped = null } = aspecto;
     const [fila] = await ejecutor
       .insert(participantes)
-      .values({ partidaId, tipo: 'humano', usuarioId, nombreEquipo, equipaciones, escudo, celebracion, modoIncidencias })
+      .values({ partidaId, tipo: 'humano', usuarioId, nombreEquipo, equipaciones, escudo, celebracion, modoIncidencias, dorso, marco, cesped })
       .returning();
     return fila!;
+  }
+
+  /** Quita a un participante de la sala (spec 019, R3: salir o expulsar). */
+  async quitarParticipante(participanteId: string, ejecutor: Ejecutor = this.db): Promise<void> {
+    await ejecutor.delete(participantes).where(eq(participantes.id, participanteId));
+  }
+
+  /** Estado de la apuesta de varios participantes (spec 019, R8). */
+  async fijarApuestaEstado(participanteIds: readonly string[], estado: FilaParticipante['apuestaEstado'], ejecutor: Ejecutor = this.db): Promise<void> {
+    if (participanteIds.length === 0) return;
+    await ejecutor.update(participantes).set({ apuestaEstado: estado }).where(inArray(participantes.id, [...participanteIds]));
+  }
+
+  /** Plazos seguidos sin jugar de un participante (spec 019, R12). */
+  async fijarPlazosSinJugar(participanteId: string, n: number, ejecutor: Ejecutor = this.db): Promise<void> {
+    await ejecutor.update(participantes).set({ plazosSinJugar: n }).where(eq(participantes.id, participanteId));
+  }
+
+  /** Anota una expulsión (spec 019, R3); repetirla no hace nada. */
+  async expulsar(partidaId: string, usuarioId: string, porUsuarioId: string, ahora: number, ejecutor: Ejecutor = this.db): Promise<void> {
+    await ejecutor.insert(expulsiones).values({ partidaId, usuarioId, porUsuarioId, creadaEn: new Date(ahora) }).onConflictDoNothing();
+  }
+
+  /** El usuario fue expulsado de la partida (spec 019, FR-004). */
+  async estaExpulsado(partidaId: string, usuarioId: string): Promise<boolean> {
+    const [fila] = await this.db
+      .select({ u: expulsiones.usuarioId })
+      .from(expulsiones)
+      .where(and(eq(expulsiones.partidaId, partidaId), eq(expulsiones.usuarioId, usuarioId)));
+    return fila !== undefined;
+  }
+
+  /** Partidas de las que el usuario fue expulsado (para la lista pública). */
+  async expulsionesDe(usuarioId: string): Promise<Set<string>> {
+    const filas = await this.db.select({ id: expulsiones.partidaId }).from(expulsiones).where(eq(expulsiones.usuarioId, usuarioId));
+    return new Set(filas.map((f) => f.id));
   }
 
   /** Modo de incidencias del participante (spec 012, FR-020). */
@@ -257,7 +319,10 @@ export class RepoPartidas {
     usuarioId: string,
     limite: number,
     antes?: { actualizadaEn: string; id: string },
-  ): Promise<{ filas: { id: string; modo: string; estado: string; abandonada: boolean; nombreEquipo: string; clave: string }[]; hayMas: boolean }> {
+  ): Promise<{
+    filas: { id: string; modo: string; estado: string; abandonada: boolean; nombreEquipo: string; clave: string; modalidad: 'compartida' | 'independiente'; partidaOrigenId: string | null }[];
+    hayMas: boolean;
+  }> {
     // La clave con microsegundos: un Date de JS los perdería y el cursor saltaría filas.
     const clave = sql<string>`to_char(${partidas.actualizadaEn} at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`;
     const filas = await this.db
@@ -268,6 +333,8 @@ export class RepoPartidas {
         abandonada: participantes.controladoPorNPC,
         nombreEquipo: participantes.nombreEquipo,
         clave,
+        modalidad: partidas.modalidad,
+        partidaOrigenId: partidas.partidaOrigenId,
       })
       .from(participantes)
       .innerJoin(partidas, eq(participantes.partidaId, partidas.id))
@@ -275,6 +342,9 @@ export class RepoPartidas {
         and(
           eq(participantes.usuarioId, usuarioId),
           sql`(${partidas.estado} not in ('buscando','en_draft','en_torneo') or ${participantes.controladoPorNPC})`,
+          // Spec 019 (R10): de una partida con copias solo se ve la copia propia, nunca la madre.
+          sql`${partidas.estado} <> 'en_copias'`,
+          sql`not exists (select 1 from ${partidas} h where h.partida_origen_id = ${partidas.id})`,
           antes ? sql`(${partidas.actualizadaEn}, ${partidas.id}) < (${antes.actualizadaEn}::timestamptz, ${antes.id}::uuid)` : undefined,
         ),
       )

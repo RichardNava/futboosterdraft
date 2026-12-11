@@ -5,13 +5,14 @@ import { reproducir } from '../sonido/sonido';
 import { useSesion } from '../estado/sesion';
 import { BarraPrincipal } from '../componentes/BarraPrincipal';
 import { Trofeo } from '../componentes/arte/Trofeo';
-import { Fragmentos } from '../componentes/Fragmentos';
+import { DesgloseRecompensa } from '../componentes/DesgloseRecompensa';
+import { TablaCopias } from '../componentes/TablaCopias';
 import { NombreEntero } from '../componentes/NombreEntero';
 
 interface Props {
   partidaId: string;
   campeon: string;
-  /** Fragmentos ganados por quien mira, si es el campeón registrado (spec 006, R14); si no, null. */
+  /** Obsoleto (spec 019): el desglose se lee de `/api/partidas/:id/recompensa`. */
   recompensaFragmentos?: number | null;
   onVolverAlMenu: () => void;
 }
@@ -21,7 +22,7 @@ interface Props {
  * «Campeones» es el protagonista, con «¡{campeón}, campeón del torneo!» en la parte superior, donde la barra
  * del botón no lo tapa (ronda 4, FR-055), y un trofeo pequeño en segundo plano. La ven todos los participantes, también cuando gana un NPC. Al mostrarse, se marca como vista.
  */
-export function PantallaCampeon({ partidaId, campeon, recompensaFragmentos, onVolverAlMenu }: Props) {
+export function PantallaCampeon({ partidaId, campeon, onVolverAlMenu }: Props) {
   const invitado = useSesion((s) => s.usuario?.tipo === 'invitado');
   useEffect(() => {
     void marcarPantallaVista(partidaId, 'campeon').catch(() => undefined);
@@ -47,20 +48,15 @@ export function PantallaCampeon({ partidaId, campeon, recompensaFragmentos, onVo
       <h2 className="final-campeon">
         ¡<NombreEntero texto={campeon} />, campeón del torneo!
       </h2>
-      {/* Spec 006 (FR-019, SC-008): la recompensa del campeón registrado o la invitación a registrarse. */}
-      {recompensaFragmentos ? (
+      {/* Spec 019 (FR-023): lo que cobra quien mira, con su desglose; al invitado, la invitación a registrarse. */}
+      {invitado ? (
         <p className="final-recompensa">
-          <strong>
-            <Fragmentos cantidad={recompensaFragmentos} signo />
-          </strong> · <Link to="/coleccion">Ver mi colección</Link>
+          <Link to="/?acceso=registro">Regístrate</Link> para ganar fragmentos con tus victorias
         </p>
       ) : (
-        invitado && (
-          <p className="final-recompensa">
-            <Link to="/?acceso=registro">Regístrate</Link> para ganar fragmentos con tus victorias
-          </p>
-        )
+        <DesgloseRecompensa partidaId={partidaId} />
       )}
+      <TablaCopias partidaId={partidaId} />
       <BarraPrincipal principal={{ etiqueta: 'Volver al menú', onClick: onVolverAlMenu }} />
     </main>
   );

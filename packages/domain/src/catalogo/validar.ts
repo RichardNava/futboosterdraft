@@ -1,3 +1,4 @@
+import { FONDOS_REALES } from './identidad';
 /**
  * Validación del catálogo de jugadores (FR-016 a FR-024; spec 005, FR-011, FR-013, FR-040). El seed rechaza el
  * fichero entero si cualquier jugador incumple una regla. Los avisos de colección (`avisosColeccion`) y el reparto de
@@ -136,8 +137,15 @@ export function validarJugador(entrada: unknown): ErrorCatalogo[] {
     const vacio = (v: unknown) => typeof v !== 'string' || v.trim() === '';
     if (typeof alt !== 'object' || alt === null || vacio(alt.nombre) || vacio(alt.apellidos) || vacio(alt.nombre_carta)) {
       error('identidad_alternativa', '"identidad_alternativa" necesita nombre, apellidos y nombre_carta no vacíos');
-    } else if ((alt.nombre_carta as string).length > MAX_NOMBRE_CARTA || (alt.imagen !== undefined && (typeof alt.imagen !== 'string' || !RUTA_IMAGEN.test(alt.imagen)))) {
-      error('identidad_alternativa', `"identidad_alternativa": nombre_carta de ${MAX_NOMBRE_CARTA} caracteres como máximo e imagen bajo /cartas/`);
+    } else if (
+      (alt.nombre_carta as string).length > MAX_NOMBRE_CARTA ||
+      (alt.imagen !== undefined && (typeof alt.imagen !== 'string' || !RUTA_IMAGEN.test(alt.imagen))) ||
+      (alt.imagen_bg !== undefined && (typeof alt.imagen_bg !== 'string' || !RUTA_IMAGEN.test(alt.imagen_bg)))
+    ) {
+      error('identidad_alternativa', `"identidad_alternativa": nombre_carta de ${MAX_NOMBRE_CARTA} caracteres como máximo e imágenes bajo /cartas/`);
+    } else if (typeof alt.imagen_bg === 'string' && alt.imagen_bg.startsWith(FONDOS_REALES)) {
+      // Spec 019 (R20): el fondo alternativo nunca puede ser uno real, que muestra al futbolista.
+      error('identidad_alternativa', '"identidad_alternativa.imagen_bg" no puede ser un fondo real (/cartas/fondos/jugadores/)');
     }
   }
   if (typeof j.fecha_nacimiento !== 'string' || !esFechaIsoValida(j.fecha_nacimiento)) {
@@ -394,4 +402,49 @@ export function validarCatalogo(cartas: readonly Pick<Jugador, 'id' | 'demarcaci
     if (!usadas.has(c.id)) errores.push({ id: c.id, regla: 'coleccion', mensaje: `La carta ${c.id} no pertenece a ninguna colección` });
   }
   return { colecciones: normalizadas, errores };
+}
+
+/** Texto sin tildes ni mayúsculas, para comparar nombres. */
+const normalizarNombreCarta = (t: string) => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+
+/**
+ * Identidades alternativas de todo el catálogo (spec 019, FR-102, FR-103; R20): cuántas cartas tienen nombre alternativo
+ * y cuántas además retrato y fondo, y los errores: nombres alternativos repetidos y coincidencias con cualquier nombre
+ * real del catálogo (nombre, apellidos, nombre de carta o nombre completo), sin tildes ni mayúsculas.
+ */
+export function revisarIdentidadesAlternativas(jugadores: readonly Jugador[]): {
+  total: number;
+  conNombre: number;
+  completas: number;
+  errores: { id: number; mensaje: string }[];
+} {
+  const reales = new Set<string>();
+  for (const j of jugadores) {
+    for (const t of [j.nombre, j.apellidos, j.nombre_carta, `${j.nombre} ${j.apellidos}`]) if (t.trim()) reales.add(normalizarNombreCarta(t));
+  }
+  const errores: { id: number; mensaje: string }[] = [];
+  const completos = new Map<string, number>();
+  const deCarta = new Map<string, number>();
+  let conNombre = 0;
+  let completas = 0;
+  for (const j of jugadores) {
+    const alt = j.identidad_alternativa;
+    if (!alt) continue;
+    conNombre++;
+    if (alt.imagen && alt.imagen_bg) completas++;
+    const completo = normalizarNombreCarta(`${alt.nombre} ${alt.apellidos}`);
+    const carta = normalizarNombreCarta(alt.nombre_carta);
+    for (const [t, que] of [
+      [completo, 'nombre completo'],
+      [normalizarNombreCarta(alt.apellidos), 'apellidos'],
+      [carta, 'nombre de carta'],
+    ] as const) {
+      if (reales.has(t)) errores.push({ id: j.id, mensaje: `El ${que} alternativo «${t}» coincide con un nombre real del catálogo` });
+    }
+    const repetido = completos.get(completo) ?? deCarta.get(carta);
+    if (repetido !== undefined) errores.push({ id: j.id, mensaje: `Nombre alternativo repetido con la carta ${repetido}` });
+    completos.set(completo, j.id);
+    deCarta.set(carta, j.id);
+  }
+  return { total: jugadores.length, conNombre, completas, errores };
 }

@@ -18,14 +18,14 @@ import { peticion, type UsuarioPrueba } from '../helpers/usuarios';
 describe('tienda (spec 006)', () => {
   let bd: BdPruebas;
   let srv: ServidorPruebas;
-  /** 24 cartas (6 por nivel), 2400 fragmentos, regala `sobre-28`. */
+  /** 24 cartas (6 por nivel), 2400 fragmentos, regala `sobre-golden-light`. */
   let expA: ColeccionPrueba;
   /** 18 cartas propias y las 6 Superclase de A; 3000 fragmentos; sin regalo. */
   let expB: ColeccionPrueba;
 
   beforeAll(async () => {
     bd = await iniciarBdPruebas();
-    expA = await montarColeccionPago(bd.db, { id: 'exp-a', primerId: 9001, sobreRegalo: 'sobre-28' });
+    expA = await montarColeccionPago(bd.db, { id: 'exp-a', primerId: 9001, sobreRegalo: 'sobre-golden-light' });
     expB = await montarColeccionPago(bd.db, { id: 'exp-b', primerId: 9101, nuevas: 18, compartidas: expA.ids.slice(18), precio: 3000 });
   });
   beforeEach(async () => {
@@ -156,11 +156,11 @@ describe('tienda (spec 006)', () => {
       expect(r.cuerpo.saldo).toBe(saldoInicial - 2400 + compensacion);
       expect(r.cuerpo.cartas).toHaveLength(24 - n);
       expect(r.cuerpo.duplicados).toHaveLength(n);
-      expect(r.cuerpo.cosmeticos).toEqual(['sobre-28']);
+      expect(r.cuerpo.cosmeticos).toEqual(['sobre-golden-light']);
       const nuevas = (await cartasDe(u)).filter((c) => c.via === 'coleccion');
       expect(nuevas).toHaveLength(24 - n);
       expect(nuevas.every((c) => c.activa)).toBe(true);
-      const sobres = await bd.db.execute(sql`select 1 from cosmeticos_usuario where usuario_id = ${u.id} and cosmetico_id = 'sobre-28'`);
+      const sobres = await bd.db.execute(sql`select 1 from cosmeticos_usuario where usuario_id = ${u.id} and cosmetico_id = 'sobre-golden-light'`);
       expect(sobres.rows).toHaveLength(1);
       expect(await saldoYSuma(bd.db, u.id)).toEqual({ saldo: saldoInicial - 2400 + compensacion, suma: saldoInicial - 2400 + compensacion });
       const mov = await bd.db.execute<{ importe: number }>(sql`select importe from movimientos_fragmentos where usuario_id = ${u.id} and motivo = 'compra_coleccion'`);
@@ -188,13 +188,13 @@ describe('tienda (spec 006)', () => {
       // Comprado antes de la spec, cuando aún se vendía suelto.
       const previa = randomUUID();
       await bd.db.execute(sql`insert into compras (id, usuario_id, producto_tipo, producto_id, moneda, importe, estado, resultado)
-        values (${previa}, ${u.id}, 'cosmetico', 'sobre-28', 'fragmentos', 250, 'completada', '{"cartas":[],"fragmentos":0,"duplicados":[]}'::jsonb)`);
-      await bd.db.execute(sql`insert into cosmeticos_usuario (usuario_id, cosmetico_id, compra_id) values (${u.id}, 'sobre-28', ${previa})`);
-      expect((await tienda(u)).cuerpo.colecciones.find((c: any) => c.id === 'exp-a').sobreRegalo).toEqual({ id: 'sobre-28', nombre: 'Sobre 28', poseido: true });
+        values (${previa}, ${u.id}, 'cosmetico', 'sobre-golden-light', 'fragmentos', 250, 'completada', '{"cartas":[],"fragmentos":0,"duplicados":[]}'::jsonb)`);
+      await bd.db.execute(sql`insert into cosmeticos_usuario (usuario_id, cosmetico_id, compra_id) values (${u.id}, 'sobre-golden-light', ${previa})`);
+      expect((await tienda(u)).cuerpo.colecciones.find((c: any) => c.id === 'exp-a').sobreRegalo).toEqual({ id: 'sobre-golden-light', nombre: 'Golden light', poseido: true });
       const r = await comprarColeccion(u, 'exp-a');
       expect(r.estado, JSON.stringify(r.cuerpo)).toBe(200);
-      expect(r.cuerpo.cosmeticos).toEqual(['sobre-28']);
-      const sobres = await bd.db.execute(sql`select 1 from cosmeticos_usuario where usuario_id = ${u.id} and cosmetico_id = 'sobre-28'`);
+      expect(r.cuerpo.cosmeticos).toEqual(['sobre-golden-light']);
+      const sobres = await bd.db.execute(sql`select 1 from cosmeticos_usuario where usuario_id = ${u.id} and cosmetico_id = 'sobre-golden-light'`);
       expect(sobres.rows).toHaveLength(1);
     });
 
@@ -228,7 +228,7 @@ describe('tienda (spec 006)', () => {
         poseidas: 2,
         adquirida: false,
         compensacion: 200,
-        sobreRegalo: { id: 'sobre-28', nombre: 'Sobre 28', poseido: false },
+        sobreRegalo: { id: 'sobre-golden-light', nombre: 'Golden light', poseido: false },
         icono: '/expansiones/exp-a/icono-256.webp',
         iconoGrande: '/expansiones/exp-a/icono-512.webp',
         cartel: '/expansiones/exp-a/cartel.webp',

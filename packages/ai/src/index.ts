@@ -6,6 +6,6 @@ export * from './alineacion';
 export * from './partido';
 export * from './resolverResto';
 export * from './errores';
-export { equipoDesdeAlineacion, simularCandidata, type Rendimiento } from './pro/simulacionPrueba';
+export { equipoDesdeAlineacion } from './pro/simulacionPrueba';
 export * from './rasgos';
 export * from './duelos';

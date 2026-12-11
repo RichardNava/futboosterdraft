@@ -4,7 +4,7 @@
  * La alineación del rival no se expone por ninguna ruta (FR-054a): todas operan sobre el
  * participante del usuario de la sesión.
  */
-import { desdeV1, parametrosActuales, previsualizar, validarAlineacion } from '@fbd/domain';
+import { desdeV1, esModoDuelos, parametrosActuales, previsualizar, validarAlineacion } from '@fbd/domain';
 import { AlineacionEntrada, DorsalesEntrada, EquipacionesEntrada } from '@fbd/protocol';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
@@ -82,7 +82,7 @@ export function registrarRutasAlineacion(app: FastifyInstance, auth: Auth, gesto
     return c.ejecutar(async (ctx) => {
       await confirmarAlineacion(c, participanteId, a);
       // Duelos (spec 005): con el once ya bloqueado, sus cruces de la ronda abierta se pueden resolver.
-      if (c.partida.modo === 'duelos') await c.resolverDuelos?.(ctx);
+      if (esModoDuelos(c.partida.modo)) await c.resolverDuelos?.(ctx);
       return vista(c, participanteId);
     });
   });

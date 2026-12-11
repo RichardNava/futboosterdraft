@@ -1,5 +1,6 @@
 /** Sesión retirada por el servidor (spec 017, contracts/ui.md): vuelve a la portada con el aviso, desde cualquier pantalla. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { enCache, poner } from '../../src/api/cache';
 import { api } from '../../src/api/cliente';
 import { useAvisos } from '../../src/estado/avisos';
 import { usePartidaActiva } from '../../src/estado/partidaActiva';
@@ -23,6 +24,20 @@ describe('sesión perdida', () => {
     expect(useSesion.getState().usuario).toBeNull();
     expect(usePartidaActiva.getState().partidaId).toBeNull();
     expect(useAvisos.getState().avisos.map((a) => a.texto)).toEqual(['Tu sesión ha terminado']);
+  });
+
+  it('cerrar sesión vacía la caché y olvida la partida: la siguiente cuenta no ve nada de la anterior', async () => {
+    poner('/api/coleccion', { saldo: 999 });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(new Response('{}', { status: 200 })));
+    await useSesion.getState().cerrarSesion();
+    expect(enCache('/api/coleccion')).toBeUndefined();
+    expect(usePartidaActiva.getState().partidaId).toBeNull();
+  });
+
+  it('volver a cargar la misma cuenta no vacía la caché', () => {
+    poner('/api/coleccion', { saldo: 5 });
+    useSesion.setState({ usuario: { ...usuario } });
+    expect(enCache('/api/coleccion')).toEqual({ saldo: 5 });
   });
 
   it('una contraseña incorrecta o un 403 no cierran la sesión', async () => {

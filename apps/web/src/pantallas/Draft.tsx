@@ -91,6 +91,11 @@ export function Draft() {
       navegar(`/partidas/${partidaId}/sala`, { replace: true });
       return;
     }
+    // Spec 019: la Ruleta tiene su propia pantalla.
+    if (estado.fase === 'ruleta') {
+      navegar(`/partidas/${partidaId}/ruleta`, { replace: true });
+      return;
+    }
     if (estado.fase !== 'draft') {
       // Si se estaba jugando el draft, se muestra su cierre con «Preparar equipo»; si no, a las plantillas.
       if (turnoActual.current !== null) setTerminado(true);

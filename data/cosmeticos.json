@@ -315,13 +315,13 @@
       "orden": 38
     },
     {
-      "id": "sobre-cubismo",
+      "id": "sobre-cubism",
       "tipo": "sobre",
-      "nombre": "Cubismo",
+      "nombre": "Cubism",
       "gratuito": false,
       "precio_centimos": 50,
       "precio_fragmentos": 250,
-      "orden": 1
+      "orden": 30
     },
     {
       "id": "sobre-synthwave",
@@ -330,344 +330,344 @@
       "gratuito": false,
       "precio_centimos": 50,
       "precio_fragmentos": 250,
-      "orden": 2
-    },
-    {
-      "id": "sobre-motivos-marinos",
-      "tipo": "sobre",
-      "nombre": "Motivos marinos",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 3
-    },
-    {
-      "id": "sobre-ciberpunk",
-      "tipo": "sobre",
-      "nombre": "Ciberpunk",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 4
-    },
-    {
-      "id": "sobre-futbol-chibi",
-      "tipo": "sobre",
-      "nombre": "Fútbol chibi",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 5
-    },
-    {
-      "id": "sobre-tinta-y-trama",
-      "tipo": "sobre",
-      "nombre": "Tinta y trama",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 6
-    },
-    {
-      "id": "sobre-1",
-      "tipo": "sobre",
-      "nombre": "Sobre 1",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "vendible": false,
-      "orden": 7
-    },
-    {
-      "id": "sobre-2",
-      "tipo": "sobre",
-      "nombre": "Sobre 2",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 8
-    },
-    {
-      "id": "sobre-3",
-      "tipo": "sobre",
-      "nombre": "Sobre 3",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 9
-    },
-    {
-      "id": "sobre-4",
-      "tipo": "sobre",
-      "nombre": "Sobre 4",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "vendible": false,
-      "orden": 10
-    },
-    {
-      "id": "sobre-5",
-      "tipo": "sobre",
-      "nombre": "Sobre 5",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 11
-    },
-    {
-      "id": "sobre-6",
-      "tipo": "sobre",
-      "nombre": "Sobre 6",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 12
-    },
-    {
-      "id": "sobre-7",
-      "tipo": "sobre",
-      "nombre": "Sobre 7",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "vendible": false,
-      "orden": 13
-    },
-    {
-      "id": "sobre-8",
-      "tipo": "sobre",
-      "nombre": "Sobre 8",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 14
-    },
-    {
-      "id": "sobre-9",
-      "tipo": "sobre",
-      "nombre": "Sobre 9",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 15
-    },
-    {
-      "id": "sobre-10",
-      "tipo": "sobre",
-      "nombre": "Sobre 10",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 16
-    },
-    {
-      "id": "sobre-11",
-      "tipo": "sobre",
-      "nombre": "Sobre 11",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 17
-    },
-    {
-      "id": "sobre-12",
-      "tipo": "sobre",
-      "nombre": "Sobre 12",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 18
-    },
-    {
-      "id": "sobre-13",
-      "tipo": "sobre",
-      "nombre": "Sobre 13",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 19
-    },
-    {
-      "id": "sobre-14",
-      "tipo": "sobre",
-      "nombre": "Sobre 14",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
       "orden": 20
     },
     {
-      "id": "sobre-15",
+      "id": "sobre-sea-life",
       "tipo": "sobre",
-      "nombre": "Sobre 15",
+      "nombre": "Sea life",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 50
+    },
+    {
+      "id": "sobre-cyberpunk",
+      "tipo": "sobre",
+      "nombre": "Cyberpunk",
       "gratuito": false,
       "precio_centimos": 50,
       "precio_fragmentos": 250,
       "orden": 21
     },
     {
-      "id": "sobre-16",
+      "id": "sobre-chibi",
       "tipo": "sobre",
-      "nombre": "Sobre 16",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 22
-    },
-    {
-      "id": "sobre-17",
-      "tipo": "sobre",
-      "nombre": "Sobre 17",
+      "nombre": "Chibi",
       "gratuito": false,
       "precio_centimos": 50,
       "precio_fragmentos": 250,
       "orden": 23
     },
     {
-      "id": "sobre-18",
+      "id": "sobre-ink-n-weft",
       "tipo": "sobre",
-      "nombre": "Sobre 18",
+      "nombre": "Ink n weft",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 64
+    },
+    {
+      "id": "sobre-black-gold",
+      "tipo": "sobre",
+      "nombre": "Black gold",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "vendible": false,
+      "orden": 100
+    },
+    {
+      "id": "sobre-blue-foil",
+      "tipo": "sobre",
+      "nombre": "Blue foil",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 10
+    },
+    {
+      "id": "sobre-purple-nebula",
+      "tipo": "sobre",
+      "nombre": "Purple nebula",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 11
+    },
+    {
+      "id": "sobre-red-blaze",
+      "tipo": "sobre",
+      "nombre": "Red blaze",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "vendible": false,
+      "orden": 101
+    },
+    {
+      "id": "sobre-holographic",
+      "tipo": "sobre",
+      "nombre": "Holographic",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 12
+    },
+    {
+      "id": "sobre-steampunk",
+      "tipo": "sobre",
+      "nombre": "Steampunk",
       "gratuito": false,
       "precio_centimos": 50,
       "precio_fragmentos": 250,
       "orden": 24
     },
     {
-      "id": "sobre-19",
+      "id": "sobre-impressionist",
       "tipo": "sobre",
-      "nombre": "Sobre 19",
+      "nombre": "Impressionist",
       "gratuito": false,
       "precio_centimos": 50,
       "precio_fragmentos": 250,
-      "orden": 25
+      "vendible": false,
+      "orden": 102
     },
     {
-      "id": "sobre-20",
+      "id": "sobre-bauhaus",
       "tipo": "sobre",
-      "nombre": "Sobre 20",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 26
-    },
-    {
-      "id": "sobre-21",
-      "tipo": "sobre",
-      "nombre": "Sobre 21",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 27
-    },
-    {
-      "id": "sobre-22",
-      "tipo": "sobre",
-      "nombre": "Sobre 22",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 28
-    },
-    {
-      "id": "sobre-23",
-      "tipo": "sobre",
-      "nombre": "Sobre 23",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 29
-    },
-    {
-      "id": "sobre-24",
-      "tipo": "sobre",
-      "nombre": "Sobre 24",
-      "gratuito": false,
-      "precio_centimos": 50,
-      "precio_fragmentos": 250,
-      "orden": 30
-    },
-    {
-      "id": "sobre-25",
-      "tipo": "sobre",
-      "nombre": "Sobre 25",
+      "nombre": "Bauhaus",
       "gratuito": false,
       "precio_centimos": 50,
       "precio_fragmentos": 250,
       "orden": 31
     },
     {
-      "id": "sobre-26",
+      "id": "sobre-pop-art",
       "tipo": "sobre",
-      "nombre": "Sobre 26",
+      "nombre": "Pop art",
       "gratuito": false,
       "precio_centimos": 50,
       "precio_fragmentos": 250,
-      "orden": 32
+      "orden": 40
     },
     {
-      "id": "sobre-27",
+      "id": "sobre-candy",
       "tipo": "sobre",
-      "nombre": "Sobre 27",
+      "nombre": "Candy",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 44
+    },
+    {
+      "id": "sobre-pixel-art",
+      "tipo": "sobre",
+      "nombre": "Pixel art",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 22
+    },
+    {
+      "id": "sobre-flowers",
+      "tipo": "sobre",
+      "nombre": "Flowers",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 51
+    },
+    {
+      "id": "sobre-birds",
+      "tipo": "sobre",
+      "nombre": "Birds",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 52
+    },
+    {
+      "id": "sobre-dinosaurs",
+      "tipo": "sobre",
+      "nombre": "Dinosaurs",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 53
+    },
+    {
+      "id": "sobre-american-comic",
+      "tipo": "sobre",
+      "nombre": "American comic",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 41
+    },
+    {
+      "id": "sobre-watercolor",
+      "tipo": "sobre",
+      "nombre": "Watercolor",
       "gratuito": false,
       "precio_centimos": 50,
       "precio_fragmentos": 250,
       "orden": 33
     },
     {
-      "id": "sobre-28",
+      "id": "sobre-goalkeeper",
       "tipo": "sobre",
-      "nombre": "Sobre 28",
+      "nombre": "Goalkeeper",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 60
+    },
+    {
+      "id": "sobre-anime",
+      "tipo": "sobre",
+      "nombre": "Anime",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 42
+    },
+    {
+      "id": "sobre-blueprint",
+      "tipo": "sobre",
+      "nombre": "Blueprint",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 63
+    },
+    {
+      "id": "sobre-child-book",
+      "tipo": "sobre",
+      "nombre": "Child book",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 43
+    },
+    {
+      "id": "sobre-sketch",
+      "tipo": "sobre",
+      "nombre": "Sketch",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 34
+    },
+    {
+      "id": "sobre-locker-room",
+      "tipo": "sobre",
+      "nombre": "Locker room",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 61
+    },
+    {
+      "id": "sobre-trophy",
+      "tipo": "sobre",
+      "nombre": "Trophy",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 62
+    },
+    {
+      "id": "sobre-surrealism",
+      "tipo": "sobre",
+      "nombre": "Surrealism",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 32
+    },
+    {
+      "id": "sobre-stardust",
+      "tipo": "sobre",
+      "nombre": "Stardust",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 14
+    },
+    {
+      "id": "sobre-enchanted-forest",
+      "tipo": "sobre",
+      "nombre": "Enchanted forest",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 54
+    },
+    {
+      "id": "sobre-galaxy",
+      "tipo": "sobre",
+      "nombre": "Galaxy",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 13
+    },
+    {
+      "id": "sobre-golden-light",
+      "tipo": "sobre",
+      "nombre": "Golden light",
       "gratuito": false,
       "precio_centimos": 50,
       "precio_fragmentos": 250,
       "vendible": false,
-      "orden": 34
+      "orden": 103
     },
     {
-      "id": "sobre-29",
+      "id": "sobre-ice",
       "tipo": "sobre",
-      "nombre": "Sobre 29",
+      "nombre": "Ice",
       "gratuito": false,
       "precio_centimos": 50,
       "precio_fragmentos": 250,
-      "orden": 35
+      "orden": 70
     },
     {
-      "id": "sobre-30",
+      "id": "sobre-earth",
       "tipo": "sobre",
-      "nombre": "Sobre 30",
+      "nombre": "Earth",
       "gratuito": false,
       "precio_centimos": 50,
       "precio_fragmentos": 250,
-      "orden": 36
+      "orden": 71
     },
     {
-      "id": "sobre-31",
+      "id": "sobre-fire",
       "tipo": "sobre",
-      "nombre": "Sobre 31",
+      "nombre": "Fire",
       "gratuito": false,
       "precio_centimos": 50,
       "precio_fragmentos": 250,
-      "orden": 37
+      "orden": 72
     },
     {
-      "id": "sobre-32",
+      "id": "sobre-water",
       "tipo": "sobre",
-      "nombre": "Sobre 32",
+      "nombre": "Water",
       "gratuito": false,
       "precio_centimos": 50,
       "precio_fragmentos": 250,
-      "orden": 38
+      "orden": 73
     },
     {
-      "id": "sobre-33",
+      "id": "sobre-wind",
       "tipo": "sobre",
-      "nombre": "Sobre 33",
+      "nombre": "Wind",
       "gratuito": false,
       "precio_centimos": 50,
       "precio_fragmentos": 250,
-      "orden": 39
+      "orden": 74
     },
     {
       "id": "celebracion-clasica",
@@ -750,6 +750,1127 @@
         "clase": "juego",
         "duracionMs": 3000
       }
+    },
+    {
+      "id": "dorso-original",
+      "tipo": "dorso",
+      "nombre": "Original",
+      "gratuito": true,
+      "orden": 0,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-original.webp"
+      }
+    },
+    {
+      "id": "marco-original",
+      "tipo": "marco",
+      "nombre": "Original",
+      "gratuito": true,
+      "orden": 0,
+      "datos": {
+        "estilo": "original"
+      }
+    },
+    {
+      "id": "cesped-original",
+      "tipo": "cesped",
+      "nombre": "Original",
+      "gratuito": true,
+      "orden": 0,
+      "datos": {
+        "colores": [
+          "#153d05",
+          "#0a2d01"
+        ],
+        "contraste": {
+          "texto": 18.35,
+          "graficos": 5.72
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-original.webp"
+      }
+    },
+    {
+      "id": "cesped-bauhaus",
+      "tipo": "cesped",
+      "nombre": "Bauhaus",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 1,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#322b27",
+          "#000000"
+        ],
+        "contraste": {
+          "texto": 18.65,
+          "graficos": 6.31
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-bauhaus.webp"
+      }
+    },
+    {
+      "id": "cesped-plano-azul",
+      "tipo": "cesped",
+      "nombre": "Plano azul",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 2,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#0b4278",
+          "#002763"
+        ],
+        "contraste": {
+          "texto": 17.97,
+          "graficos": 4.93
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-plano-azul.webp"
+      }
+    },
+    {
+      "id": "cesped-cuadros-azules",
+      "tipo": "cesped",
+      "nombre": "Cuadros azules",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 3,
+      "datos": {
+        "colores": [
+          "#001337",
+          "#000f30"
+        ],
+        "contraste": {
+          "texto": 19.42,
+          "graficos": 7.39
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-cuadros-azules.webp"
+      }
+    },
+    {
+      "id": "cesped-pizarra-del-mister",
+      "tipo": "cesped",
+      "nombre": "Pizarra del míster",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 4,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#323b34",
+          "#111c15"
+        ],
+        "contraste": {
+          "texto": 18.13,
+          "graficos": 5.59
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-pizarra-del-mister.webp"
+      }
+    },
+    {
+      "id": "cesped-tierra-verde",
+      "tipo": "cesped",
+      "nombre": "Tierra verde",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 5,
+      "datos": {
+        "colores": [
+          "#344608",
+          "#1d2f00"
+        ],
+        "contraste": {
+          "texto": 17.92,
+          "graficos": 5.11
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-tierra-verde.webp"
+      }
+    },
+    {
+      "id": "cesped-neon",
+      "tipo": "cesped",
+      "nombre": "Neón",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 6,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#122c34",
+          "#0a040c"
+        ],
+        "contraste": {
+          "texto": 18.67,
+          "graficos": 6.53
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-neon.webp"
+      }
+    },
+    {
+      "id": "cesped-neon-multicolor",
+      "tipo": "cesped",
+      "nombre": "Neón multicolor",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 7,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#261c25",
+          "#000000"
+        ],
+        "contraste": {
+          "texto": 19.07,
+          "graficos": 7.09
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-neon-multicolor.webp"
+      }
+    },
+    {
+      "id": "cesped-hierba-vieja",
+      "tipo": "cesped",
+      "nombre": "Hierba vieja",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 8,
+      "datos": {
+        "colores": [
+          "#5a5f19",
+          "#34400a"
+        ],
+        "contraste": {
+          "texto": 16.82,
+          "graficos": 3.73
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-hierba-vieja.webp"
+      }
+    },
+    {
+      "id": "cesped-oleo",
+      "tipo": "cesped",
+      "nombre": "Óleo",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 9,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#457a29",
+          "#004800"
+        ],
+        "contraste": {
+          "texto": 16.03,
+          "graficos": 3.02
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-oleo.webp"
+      }
+    },
+    {
+      "id": "cesped-psicodelico",
+      "tipo": "cesped",
+      "nombre": "Psicodélico",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 10,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#ce7c5b",
+          "#ac5437"
+        ],
+        "contraste": {
+          "texto": 14.8,
+          "graficos": 2.11
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-psicodelico.webp"
+      }
+    },
+    {
+      "id": "cesped-corte-circular",
+      "tipo": "cesped",
+      "nombre": "Corte circular",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 12,
+      "datos": {
+        "colores": [
+          "#044612",
+          "#00380e"
+        ],
+        "contraste": {
+          "texto": 18.14,
+          "graficos": 5.28
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-corte-circular.webp"
+      }
+    },
+    {
+      "id": "cesped-cuadros-rojos",
+      "tipo": "cesped",
+      "nombre": "Cuadros rojos",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 13,
+      "datos": {
+        "colores": [
+          "#50020a",
+          "#410005"
+        ],
+        "contraste": {
+          "texto": 19.38,
+          "graficos": 6.38
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-cuadros-rojos.webp"
+      }
+    },
+    {
+      "id": "cesped-patio-del-colegio",
+      "tipo": "cesped",
+      "nombre": "Patio del colegio",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 14,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#746a60",
+          "#554b42"
+        ],
+        "contraste": {
+          "texto": 16.18,
+          "graficos": 3.12
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-patio-del-colegio.webp"
+      }
+    },
+    {
+      "id": "cesped-patio-sepia",
+      "tipo": "cesped",
+      "nombre": "Patio sepia",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 15,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#856443",
+          "#6a4a2c"
+        ],
+        "contraste": {
+          "texto": 16.27,
+          "graficos": 3.15
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-patio-sepia.webp"
+      }
+    },
+    {
+      "id": "cesped-escarcha",
+      "tipo": "cesped",
+      "nombre": "Escarcha",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 16,
+      "datos": {
+        "colores": [
+          "#123d22",
+          "#002208"
+        ],
+        "contraste": {
+          "texto": 18.32,
+          "graficos": 5.71
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-escarcha.webp"
+      }
+    },
+    {
+      "id": "cesped-nieve-ukiyo-e",
+      "tipo": "cesped",
+      "nombre": "Nieve ukiyo-e",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 17,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#d1d1cd",
+          "#9ba7a3"
+        ],
+        "contraste": {
+          "texto": 11.9,
+          "graficos": 1.32
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-nieve-ukiyo-e.webp"
+      }
+    },
+    {
+      "id": "cesped-steampunk",
+      "tipo": "cesped",
+      "nombre": "Steampunk",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 18,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#473a2b",
+          "#27221d"
+        ],
+        "contraste": {
+          "texto": 18.01,
+          "graficos": 5.35
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-steampunk.webp"
+      }
+    },
+    {
+      "id": "cesped-arte-de-hilos",
+      "tipo": "cesped",
+      "nombre": "Arte de hilos",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 19,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#583623",
+          "#290a00"
+        ],
+        "contraste": {
+          "texto": 18.05,
+          "graficos": 5.23
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-arte-de-hilos.webp"
+      }
+    },
+    {
+      "id": "cesped-parque",
+      "tipo": "cesped",
+      "nombre": "Parqué",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 20,
+      "datos": {
+        "lineas": true,
+        "colores": [
+          "#b67231",
+          "#a35910"
+        ],
+        "contraste": {
+          "texto": 15.4,
+          "graficos": 2.44
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-parque.webp"
+      }
+    },
+    {
+      "id": "marco-bauhaus",
+      "tipo": "marco",
+      "nombre": "Bauhaus",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 1,
+      "datos": {
+        "estilo": "bauhaus",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-bauhaus-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-bauhaus-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-bauhaus-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-bauhaus-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-bauhaus-goat.webp"
+      }
+    },
+    {
+      "id": "marco-comic",
+      "tipo": "marco",
+      "nombre": "Cómic",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 2,
+      "datos": {
+        "estilo": "comic",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-comic-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-comic-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-comic-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-comic-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-comic-goat.webp"
+      }
+    },
+    {
+      "id": "marco-gouache",
+      "tipo": "marco",
+      "nombre": "Gouache",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 3,
+      "datos": {
+        "estilo": "gouache",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-gouache-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-gouache-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-gouache-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-gouache-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-gouache-goat.webp"
+      }
+    },
+    {
+      "id": "marco-hilos",
+      "tipo": "marco",
+      "nombre": "Arte de hilos",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 4,
+      "datos": {
+        "estilo": "hilos",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-hilos-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-hilos-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-hilos-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-hilos-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-hilos-goat.webp"
+      }
+    },
+    {
+      "id": "marco-low-poly",
+      "tipo": "marco",
+      "nombre": "Low poly",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 5,
+      "datos": {
+        "estilo": "low-poly",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-low-poly-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-low-poly-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-low-poly-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-low-poly-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-low-poly-goat.webp"
+      }
+    },
+    {
+      "id": "marco-papiroflexia",
+      "tipo": "marco",
+      "nombre": "Papiroflexia",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 6,
+      "datos": {
+        "estilo": "papiroflexia",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-papiroflexia-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-papiroflexia-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-papiroflexia-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-papiroflexia-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-papiroflexia-goat.webp"
+      }
+    },
+    {
+      "id": "marco-pixel",
+      "tipo": "marco",
+      "nombre": "Píxel",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 7,
+      "datos": {
+        "estilo": "pixel",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-pixel-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-pixel-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-pixel-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-pixel-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-pixel-goat.webp"
+      }
+    },
+    {
+      "id": "marco-plastilina",
+      "tipo": "marco",
+      "nombre": "Plastilina",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 8,
+      "datos": {
+        "estilo": "plastilina",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-plastilina-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-plastilina-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-plastilina-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-plastilina-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-plastilina-goat.webp"
+      }
+    },
+    {
+      "id": "marco-surrealismo",
+      "tipo": "marco",
+      "nombre": "Surrealismo",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 9,
+      "datos": {
+        "estilo": "surrealismo",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-surrealismo-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-surrealismo-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-surrealismo-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-surrealismo-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-surrealismo-goat.webp"
+      }
+    },
+    {
+      "id": "marco-ukiyo-e",
+      "tipo": "marco",
+      "nombre": "Ukiyo-e",
+      "gratuito": false,
+      "precio_centimos": 40,
+      "precio_fragmentos": 400,
+      "orden": 10,
+      "datos": {
+        "estilo": "ukiyo-e",
+        "niveles": {
+          "Crack": "/cosmeticos/marcos/marco-ukiyo-e-crack.webp",
+          "GOAT": "/cosmeticos/marcos/marco-ukiyo-e-goat.webp",
+          "Legendario": "/cosmeticos/marcos/marco-ukiyo-e-legendario.webp",
+          "Superclase": "/cosmeticos/marcos/marco-ukiyo-e-superclase.webp"
+        },
+        "imagen": "/cosmeticos/marcos/marco-ukiyo-e-goat.webp"
+      }
+    },
+    {
+      "id": "cesped-clasico",
+      "tipo": "cesped",
+      "nombre": "Césped clásico",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 500,
+      "orden": 11,
+      "datos": {
+        "colores": [
+          "#154e03",
+          "#063600"
+        ],
+        "contraste": {
+          "texto": 17.8,
+          "graficos": 4.86
+        },
+        "imagen": "/cosmeticos/cespedes/cesped-clasico.webp"
+      }
+    },
+    {
+      "id": "dorso-3d-render",
+      "tipo": "dorso",
+      "nombre": "3D render",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 10,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-3d-render.webp"
+      }
+    },
+    {
+      "id": "dorso-golden",
+      "tipo": "dorso",
+      "nombre": "Golden",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 11,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-golden.webp"
+      }
+    },
+    {
+      "id": "dorso-green-foil",
+      "tipo": "dorso",
+      "nombre": "Green foil",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 12,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-green-foil.webp"
+      }
+    },
+    {
+      "id": "dorso-holographic",
+      "tipo": "dorso",
+      "nombre": "Holographic",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 13,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-holographic.webp"
+      }
+    },
+    {
+      "id": "dorso-minimal-flat-vector",
+      "tipo": "dorso",
+      "nombre": "Minimal flat vector",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 14,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-minimal-flat-vector.webp"
+      }
+    },
+    {
+      "id": "dorso-art-nouveau",
+      "tipo": "dorso",
+      "nombre": "Art nouveau",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 20,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-art-nouveau.webp"
+      }
+    },
+    {
+      "id": "dorso-gouache",
+      "tipo": "dorso",
+      "nombre": "Gouache",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 21,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-gouache.webp"
+      }
+    },
+    {
+      "id": "dorso-ink-n-weft",
+      "tipo": "dorso",
+      "nombre": "Ink n weft",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 22,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-ink-n-weft.webp"
+      }
+    },
+    {
+      "id": "dorso-retro-poster",
+      "tipo": "dorso",
+      "nombre": "Retro poster",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 23,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-retro-poster.webp"
+      }
+    },
+    {
+      "id": "dorso-ukiyo-e",
+      "tipo": "dorso",
+      "nombre": "Ukiyo e",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 24,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-ukiyo-e.webp"
+      }
+    },
+    {
+      "id": "dorso-cell-shading",
+      "tipo": "dorso",
+      "nombre": "Cell shading",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 30,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-cell-shading.webp"
+      }
+    },
+    {
+      "id": "dorso-low-poly",
+      "tipo": "dorso",
+      "nombre": "Low poly",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 31,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-low-poly.webp"
+      }
+    },
+    {
+      "id": "dorso-pixel-art",
+      "tipo": "dorso",
+      "nombre": "Pixel art",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 32,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-pixel-art.webp"
+      }
+    },
+    {
+      "id": "dorso-pixel-art-16bits",
+      "tipo": "dorso",
+      "nombre": "Pixel art 16bits",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 33,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-pixel-art-16bits.webp"
+      }
+    },
+    {
+      "id": "dorso-voxel-art",
+      "tipo": "dorso",
+      "nombre": "Voxel art",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 34,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-voxel-art.webp"
+      }
+    },
+    {
+      "id": "dorso-clay-art",
+      "tipo": "dorso",
+      "nombre": "Clay art",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 40,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-clay-art.webp"
+      }
+    },
+    {
+      "id": "dorso-papercraft",
+      "tipo": "dorso",
+      "nombre": "Papercraft",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 41,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-papercraft.webp"
+      }
+    },
+    {
+      "id": "dorso-sketch",
+      "tipo": "dorso",
+      "nombre": "Sketch",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 42,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-sketch.webp"
+      }
+    },
+    {
+      "id": "dorso-soft-color",
+      "tipo": "dorso",
+      "nombre": "Soft color",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 43,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-soft-color.webp"
+      }
+    },
+    {
+      "id": "dorso-string-art",
+      "tipo": "dorso",
+      "nombre": "String art",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 44,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-string-art.webp"
+      }
+    },
+    {
+      "id": "dorso-abstract-expresionist",
+      "tipo": "dorso",
+      "nombre": "Abstract expresionist",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 50,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-abstract-expresionist.webp"
+      }
+    },
+    {
+      "id": "dorso-baroque",
+      "tipo": "dorso",
+      "nombre": "Baroque",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 51,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-baroque.webp"
+      }
+    },
+    {
+      "id": "dorso-bauhaus",
+      "tipo": "dorso",
+      "nombre": "Bauhaus",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 52,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-bauhaus.webp"
+      }
+    },
+    {
+      "id": "dorso-impressionist",
+      "tipo": "dorso",
+      "nombre": "Impressionist",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 53,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-impressionist.webp"
+      }
+    },
+    {
+      "id": "dorso-surrealism",
+      "tipo": "dorso",
+      "nombre": "Surrealism",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 54,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-surrealism.webp"
+      }
+    },
+    {
+      "id": "dorso-concept-art",
+      "tipo": "dorso",
+      "nombre": "Concept art",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 60,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-concept-art.webp"
+      }
+    },
+    {
+      "id": "dorso-cubism",
+      "tipo": "dorso",
+      "nombre": "Cubism",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 61,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-cubism.webp"
+      }
+    },
+    {
+      "id": "dorso-matte-painting",
+      "tipo": "dorso",
+      "nombre": "Matte painting",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 62,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-matte-painting.webp"
+      }
+    },
+    {
+      "id": "dorso-oleo",
+      "tipo": "dorso",
+      "nombre": "Oleo",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 63,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-oleo.webp"
+      }
+    },
+    {
+      "id": "dorso-watercolor",
+      "tipo": "dorso",
+      "nombre": "Watercolor",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 64,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-watercolor.webp"
+      }
+    },
+    {
+      "id": "dorso-american-comic",
+      "tipo": "dorso",
+      "nombre": "American comic",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 70,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-american-comic.webp"
+      }
+    },
+    {
+      "id": "dorso-anime",
+      "tipo": "dorso",
+      "nombre": "Anime",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 71,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-anime.webp"
+      }
+    },
+    {
+      "id": "dorso-child-book",
+      "tipo": "dorso",
+      "nombre": "Child book",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 72,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-child-book.webp"
+      }
+    },
+    {
+      "id": "dorso-pop-art",
+      "tipo": "dorso",
+      "nombre": "Pop art",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 73,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-pop-art.webp"
+      }
+    },
+    {
+      "id": "dorso-western-cartoon",
+      "tipo": "dorso",
+      "nombre": "Western cartoon",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 74,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-western-cartoon.webp"
+      }
+    },
+    {
+      "id": "dorso-cross-stitch",
+      "tipo": "dorso",
+      "nombre": "Cross stitch",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 80,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-cross-stitch.webp"
+      }
+    },
+    {
+      "id": "dorso-papier-mache",
+      "tipo": "dorso",
+      "nombre": "Papier mache",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 81,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-papier-mache.webp"
+      }
+    },
+    {
+      "id": "dorso-patchwork",
+      "tipo": "dorso",
+      "nombre": "Patchwork",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 82,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-patchwork.webp"
+      }
+    },
+    {
+      "id": "dorso-stained-glass",
+      "tipo": "dorso",
+      "nombre": "Stained glass",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 83,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-stained-glass.webp"
+      }
+    },
+    {
+      "id": "dorso-wood-craft",
+      "tipo": "dorso",
+      "nombre": "Wood craft",
+      "gratuito": false,
+      "precio_centimos": 50,
+      "precio_fragmentos": 250,
+      "orden": 84,
+      "datos": {
+        "imagen": "/cosmeticos/dorsos/dorso-wood-craft.webp"
+      }
     }
   ],
   "packs": [
@@ -758,6 +1879,7 @@
       "tipo": "escudo",
       "nombre": "Pack de escudos 1",
       "precio_centimos": 99,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "escudo-premium-1",
         "escudo-premium-2",
@@ -771,6 +1893,7 @@
       "tipo": "escudo",
       "nombre": "Pack de escudos 2",
       "precio_centimos": 99,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "escudo-premium-6",
         "escudo-premium-7",
@@ -784,6 +1907,7 @@
       "tipo": "escudo",
       "nombre": "Pack de escudos 3",
       "precio_centimos": 99,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "escudo-premium-11",
         "escudo-premium-12",
@@ -797,6 +1921,7 @@
       "tipo": "escudo",
       "nombre": "Pack de escudos 4",
       "precio_centimos": 99,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
         "escudo-premium-16",
         "escudo-premium-17",
@@ -808,92 +1933,211 @@
     {
       "id": "pack-sobres-1",
       "tipo": "sobre",
-      "nombre": "Pack de sobres 1",
+      "nombre": "Collectors",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
-        "sobre-cubismo",
-        "sobre-synthwave",
-        "sobre-motivos-marinos",
-        "sobre-ciberpunk",
-        "sobre-futbol-chibi"
+        "sobre-blue-foil",
+        "sobre-purple-nebula",
+        "sobre-holographic",
+        "sobre-galaxy",
+        "sobre-stardust"
       ]
     },
     {
       "id": "pack-sobres-2",
       "tipo": "sobre",
-      "nombre": "Pack de sobres 2",
+      "nombre": "Videogames",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
-        "sobre-tinta-y-trama",
-        "sobre-2",
-        "sobre-3",
-        "sobre-25",
-        "sobre-26"
+        "sobre-synthwave",
+        "sobre-cyberpunk",
+        "sobre-pixel-art",
+        "sobre-chibi",
+        "sobre-steampunk"
       ]
     },
     {
       "id": "pack-sobres-3",
       "tipo": "sobre",
-      "nombre": "Pack de sobres 3",
+      "nombre": "Museum art",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
-        "sobre-5",
-        "sobre-6",
-        "sobre-8",
-        "sobre-9",
-        "sobre-27"
+        "sobre-cubism",
+        "sobre-bauhaus",
+        "sobre-surrealism",
+        "sobre-watercolor",
+        "sobre-sketch"
       ]
     },
     {
       "id": "pack-sobres-4",
       "tipo": "sobre",
-      "nombre": "Pack de sobres 4",
+      "nombre": "Graphic art",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
-        "sobre-10",
-        "sobre-11",
-        "sobre-12",
-        "sobre-13",
-        "sobre-14"
+        "sobre-pop-art",
+        "sobre-american-comic",
+        "sobre-anime",
+        "sobre-child-book",
+        "sobre-candy"
       ]
     },
     {
       "id": "pack-sobres-5",
       "tipo": "sobre",
-      "nombre": "Pack de sobres 5",
+      "nombre": "Nature",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
-        "sobre-15",
-        "sobre-16",
-        "sobre-17",
-        "sobre-18",
-        "sobre-19"
+        "sobre-sea-life",
+        "sobre-flowers",
+        "sobre-birds",
+        "sobre-dinosaurs",
+        "sobre-enchanted-forest"
       ]
     },
     {
       "id": "pack-sobres-6",
       "tipo": "sobre",
-      "nombre": "Pack de sobres 6",
+      "nombre": "Matchday",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
-        "sobre-20",
-        "sobre-21",
-        "sobre-22",
-        "sobre-23",
-        "sobre-24"
+        "sobre-goalkeeper",
+        "sobre-locker-room",
+        "sobre-trophy",
+        "sobre-blueprint",
+        "sobre-ink-n-weft"
       ]
     },
     {
       "id": "pack-sobres-7",
       "tipo": "sobre",
-      "nombre": "Pack de sobres 7",
+      "nombre": "Elements",
       "precio_centimos": 199,
+      "precio_fragmentos": 1000,
       "cosmeticos": [
-        "sobre-29",
-        "sobre-30",
-        "sobre-31",
-        "sobre-32",
-        "sobre-33"
+        "sobre-ice",
+        "sobre-earth",
+        "sobre-fire",
+        "sobre-water",
+        "sobre-wind"
+      ]
+    },
+    {
+      "id": "pack-dorsos-1",
+      "tipo": "dorso",
+      "nombre": "Collectors",
+      "precio_centimos": 199,
+      "precio_fragmentos": 1000,
+      "cosmeticos": [
+        "dorso-3d-render",
+        "dorso-golden",
+        "dorso-green-foil",
+        "dorso-holographic",
+        "dorso-minimal-flat-vector"
+      ]
+    },
+    {
+      "id": "pack-dorsos-2",
+      "tipo": "dorso",
+      "nombre": "Old art",
+      "precio_centimos": 199,
+      "precio_fragmentos": 1000,
+      "cosmeticos": [
+        "dorso-art-nouveau",
+        "dorso-gouache",
+        "dorso-ink-n-weft",
+        "dorso-retro-poster",
+        "dorso-ukiyo-e"
+      ]
+    },
+    {
+      "id": "pack-dorsos-3",
+      "tipo": "dorso",
+      "nombre": "Videogames",
+      "precio_centimos": 199,
+      "precio_fragmentos": 1000,
+      "cosmeticos": [
+        "dorso-cell-shading",
+        "dorso-low-poly",
+        "dorso-pixel-art",
+        "dorso-pixel-art-16bits",
+        "dorso-voxel-art"
+      ]
+    },
+    {
+      "id": "pack-dorsos-4",
+      "tipo": "dorso",
+      "nombre": "Manual crafting",
+      "precio_centimos": 199,
+      "precio_fragmentos": 1000,
+      "cosmeticos": [
+        "dorso-clay-art",
+        "dorso-papercraft",
+        "dorso-sketch",
+        "dorso-soft-color",
+        "dorso-string-art"
+      ]
+    },
+    {
+      "id": "pack-dorsos-5",
+      "tipo": "dorso",
+      "nombre": "Museum art",
+      "precio_centimos": 199,
+      "precio_fragmentos": 1000,
+      "cosmeticos": [
+        "dorso-abstract-expresionist",
+        "dorso-baroque",
+        "dorso-bauhaus",
+        "dorso-impressionist",
+        "dorso-surrealism"
+      ]
+    },
+    {
+      "id": "pack-dorsos-6",
+      "tipo": "dorso",
+      "nombre": "Museum art 2",
+      "precio_centimos": 199,
+      "precio_fragmentos": 1000,
+      "cosmeticos": [
+        "dorso-concept-art",
+        "dorso-cubism",
+        "dorso-matte-painting",
+        "dorso-oleo",
+        "dorso-watercolor"
+      ]
+    },
+    {
+      "id": "pack-dorsos-7",
+      "tipo": "dorso",
+      "nombre": "Graphic art",
+      "precio_centimos": 199,
+      "precio_fragmentos": 1000,
+      "cosmeticos": [
+        "dorso-american-comic",
+        "dorso-anime",
+        "dorso-child-book",
+        "dorso-pop-art",
+        "dorso-western-cartoon"
+      ]
+    },
+    {
+      "id": "pack-dorsos-8",
+      "tipo": "dorso",
+      "nombre": "Manual crafting 2",
+      "precio_centimos": 199,
+      "precio_fragmentos": 1000,
+      "cosmeticos": [
+        "dorso-cross-stitch",
+        "dorso-papier-mache",
+        "dorso-patchwork",
+        "dorso-stained-glass",
+        "dorso-wood-craft"
       ]
     }
   ]

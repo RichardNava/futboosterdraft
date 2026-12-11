@@ -74,8 +74,8 @@ test('expansión: detalle, compra desde el modal, confirmación con el sobre de 
   await expect(fila).toBeFocused();
   // El sobre de regalo, en pequeño, se amplía al pulsarlo.
   await detalle.getByRole('button', { name: /el sobre de regalo/ }).click();
-  const sobre = page.getByRole('dialog', { name: 'Sobre 7' });
-  await expect(sobre.locator('img[src="/cosmeticos/sobres/sobre-7.webp"]').first()).toBeVisible();
+  const sobre = page.getByRole('dialog', { name: 'Impressionist' });
+  await expect(sobre.locator('img[src="/cosmeticos/sobres/sobre-impressionist.webp"]').first()).toBeVisible();
   await sobre.getByRole('button', { name: 'Cerrar' }).click();
   await expect(sobre).toHaveCount(0);
   await detalle.getByRole('heading', { name: 'Remontada Histórica' }).focus();

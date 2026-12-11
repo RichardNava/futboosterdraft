@@ -1,3 +1,4 @@
+import { esModoDuelos } from '@fbd/domain';
 import { enCache } from '../api/cache';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -88,6 +89,9 @@ interface VistaTorneo {
   puedeSimularResto?: boolean;
   pantallas?: { derrotaVista: boolean; campeonVisto: boolean };
   recompensaFragmentos?: number | null;
+  /** Spec 019 (R12): plazos seguidos sin jugar de quien mira y equipos humanos que ya dirige la IA. */
+  plazosSinJugar?: number;
+  dirigidosPorIA?: string[];
 }
 
 interface FilaGoleador {
@@ -175,7 +179,7 @@ export function Torneo() {
     ...(vista.modo !== 'playoff' ? [{ id: 'clasificacion' as const, texto: 'Clasificación' }] : []),
     ...(vista.cuadro ? [{ id: 'cuadro' as const, texto: 'Cuadro' }] : []),
     // En duelos no hay goles ni asistencias (spec 007, FR-016).
-    ...(vista.modo !== 'duelos'
+    ...(!esModoDuelos(vista.modo)
       ? [
           { id: 'goleadores' as const, texto: 'Máximos goleadores' },
           { id: 'asistentes' as const, texto: 'Máximos asistentes' },
@@ -244,7 +248,7 @@ export function Torneo() {
   };
   const deBaja = new Set(equipo?.bajasPendientes.map((b) => b.jugadorId) ?? []);
   const bloqueo =
-    equipo && vista.modo !== 'duelos'
+    equipo && !esModoDuelos(vista.modo)
       ? textoBloqueoBajas(equipo.bajasPendientes, nombreJugador, {
           sinSuplentes: equipo.sinSuplentes,
           jugaras: equipo.alineacion.titulares.filter((t) => !deBaja.has(t.jugadorId)).length,
@@ -284,14 +288,14 @@ export function Torneo() {
           </Link>
           <BandejaAvisos
             actualizar={avisosNuevos}
-            {...(equipo && vista.modo !== 'duelos' ? { equipo: { partidaId: partidaId!, avisos: equipo.avisosEquipo, nombre: nombreJugador } } : {})}
+            {...(equipo && !esModoDuelos(vista.modo) ? { equipo: { partidaId: partidaId!, avisos: equipo.avisosEquipo, nombre: nombreJugador } } : {})}
           />
         </nav>
       </header>
       {/* En pantallas anchas, la jornada a la izquierda y las tablas a la derecha: todo a la vista sin desplazarse. */}
       <div className="torneo-cuerpo">
         <div className="torneo-resumen">
-          {preparacion && vista.modo !== 'duelos' && <TarjetaPreparacion preparacion={preparacion} />}
+          {preparacion && !esModoDuelos(vista.modo) && <TarjetaPreparacion preparacion={preparacion} />}
 
           {vista.campeon && (
             <div className="campeon" role="status">
@@ -368,6 +372,10 @@ export function Torneo() {
                 </div>
               )}
               {!miPartido && actual.descansa?.id === yo && <p className="nota">Descansas en esta jornada.</p>}
+              {/* Spec 019 (FR-041): a dos plazos sin jugar, la IA dirige el equipo hasta el final. */}
+              {(vista.plazosSinJugar ?? 0) === 1 && (
+                <p className="nota aviso-inactividad">Llevas un plazo sin jugar: si dejas pasar otro, la IA dirigirá tu equipo hasta el final del torneo.</p>
+              )}
               {vista.siguienteJornada === 'automatica' && miPartido && miPartido.estado !== 'programado' && actual.partidos.some((p) => p.estado === 'programado') && (
                 <p className="nota">
                   Esperando a que se jueguen los demás partidos
@@ -387,7 +395,7 @@ export function Torneo() {
             ))}
           </div>
 
-          {activa === 'clasificacion' && <Clasificacion filas={vista.clasificacion} yo={yo} />}
+          {activa === 'clasificacion' && <Clasificacion filas={vista.clasificacion} yo={yo} dirigidos={vista.dirigidosPorIA ?? []} />}
           {activa === 'clasificacion' && vista.pendientesDeVer.length > 0 && (
             <p className="nota">
               No incluye {vista.pendientesDeVer.length === 1 ? '1 partido pendiente de ver' : `${vista.pendientesDeVer.length} partidos pendientes de ver`}.
@@ -416,9 +424,9 @@ export function Torneo() {
       {/* La barra, hija directa de la pantalla para que `position: sticky` la mantenga a la vista (FR-006). */}
       {vista.campeon ? (
         <BotonAvanzar situacion="fin_torneo" onAvanzar={() => navegar('/')} />
-      ) : vista.modo === 'duelos' && accionDuelos ? (
+      ) : esModoDuelos(vista.modo) && accionDuelos ? (
         <BarraPrincipal principal={accionDuelos} />
-      ) : preparacion && vista.modo !== 'duelos' ? (
+      ) : preparacion && !esModoDuelos(vista.modo) ? (
         <BarraPrincipal
           principal={{ ...preparacion.accion, onClick: recargarSiBaja(preparacion.accion.onClick), motivoDesactivado: bloqueo.motivoDesactivado, motivoGrave: true }}
           estado={bloqueo.nota}
@@ -497,7 +505,7 @@ function TablaGoleadores({ cual, filas, partidaId, yo, pendientes }: { cual: 'go
   );
 }
 
-function Clasificacion({ filas, yo }: { filas: FilaClasificacion[]; yo: string | null }) {
+function Clasificacion({ filas, yo, dirigidos }: { filas: FilaClasificacion[]; yo: string | null; dirigidos: string[] }) {
   return (
     <div className="tabla-desplazable" tabIndex={0} aria-label="Clasificación de la liga (se desplaza en horizontal)">
     <table className="tabla clasificacion">
@@ -523,7 +531,11 @@ function Clasificacion({ filas, yo }: { filas: FilaClasificacion[]; yo: string |
             <th scope="row">
               <span className="celda-equipo">
                 <NombreRecortado texto={f.nombre} />
-                {f.nivelNPC && <span className="etiqueta nivel-npc">{etiquetaNPC(f.nivelNPC)}</span>}
+                {dirigidos.includes(f.participanteId) ? (
+                  <span className="etiqueta nivel-npc">Dirigido por la IA</span>
+                ) : (
+                  f.nivelNPC && <span className="etiqueta nivel-npc">{etiquetaNPC(f.nivelNPC)}</span>
+                )}
               </span>
             </th>
             <td>{f.pj}</td>

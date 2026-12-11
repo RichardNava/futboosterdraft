@@ -1,17 +1,17 @@
 <!--
 Sync Impact Report
-- Version change: 1.6.0 → 1.7.0 (MINOR: nueva excepción material en el Principio VII; decisión de la persona
-  responsable del 2026-11-21 en la spec 017)
-- Principios modificados: VII (una cuenta betatester PUEDE recibir fragmentos de un administrador, con condiciones)
+- Version change: 1.7.0 → 1.8.0 (MINOR: el Principio VII amplía lo que compra el dinero; decisión de la persona
+  responsable del 2026-12-11 en la spec 019)
+- Principios modificados: VII (el dinero compra cosméticos, modos de juego y mejoras de la experiencia del jugador,
+  nunca cartas ni nada con derechos de imagen; deja de depender de que haya licencia de imagen)
 - Principios añadidos: ninguno
-- Secciones modificadas: Criterios de aceptación de alto nivel (criterio 7); Decisiones resueltas (entrada «Fragmentos
-  de betatester»)
+- Secciones modificadas: Decisiones resueltas (entrada «Qué compra el dinero»)
 - Secciones añadidas: ninguna
 - Secciones eliminadas: ninguna
 - Plantillas dependientes: no se modifican (leen la constitución en tiempo de ejecución)
+- Documentos que la citan: `specs/019-pre-despliegue-fase-1/plan.md` (Constitution Check, fila VII), actualizado
 - TODOs pendientes: ninguno.
-- Enmienda anterior, también sin confirmar en git: 1.5.0 → 1.6.0 (Principio II y Modo Ruleta, cuya spec, ROADMAP
-  INI-13, está por escribir).
+- Enmienda anterior: 1.6.0 → 1.7.0 (Principio VII, fragmentos de betatester; spec 017).
 -->
 # Fútboosterdraft Constitution
 
@@ -155,12 +155,16 @@ dos modalidades DEBEN reflejar el mismo desarrollo subyacente del partido.
   definirse de forma transparente y coherente con el equilibrio del juego.
 - Toda decisión futura de monetización DEBE preservar la integridad competitiva y NO DEBE introducir
   ventajas que eludan las reglas comunes de draft.
-- Mientras no haya licencia de imagen de los futbolistas, el dinero real NO DEBE comprar cartas, sobres,
-  colecciones ni fragmentos. Solo PUEDE comprar:
-  - cosméticos propios (escudos, diseños de sobre…) que no cambian el juego;
+- El dinero real solo PUEDE comprar cosméticos, modos de juego y mejoras de la experiencia del jugador. NO DEBE
+  comprar cartas de juego ni nada que tenga derechos de imagen (sobres, colecciones), ni fragmentos, que se canjean
+  por cartas. Lo que sí PUEDE comprar:
+  - cosméticos propios (escudos, diseños de sobre, dorsos, marcos, césped…) que no cambian el juego;
+  - **modos de juego** (p. ej. el Modo Ruleta): los compra quien crea la partida; quien se une juega sin pagar y con
+    las mismas reglas que los demás;
   - acceso a **opciones de partida** (p. ej. el nivel de rareza del draft, mediante el pase premium) que quedan
-    fijadas al crear la partida, se aplican por igual a todos sus participantes, humanos y NPC, se muestran a todos y
-    no entregan cartas, sobres, colecciones ni fragmentos a ninguna cuenta.
+    fijadas al crear la partida, se aplican por igual a todos sus participantes, humanos y NPC, y se muestran a todos;
+  - otras mejoras de la experiencia del jugador que no cambian el resultado de las partidas.
+  Ninguna de estas compras entrega cartas, sobres, colecciones ni fragmentos a ninguna cuenta.
 - Una cuenta con rol betatester PUEDE recibir fragmentos de un administrador para probar la tienda durante la beta. Es
   la única forma de obtener fragmentos sin jugar, y DEBE cumplir todas estas reglas:
   - cada entrega es manual, con motivo y dentro del tope que fija su spec, y queda registrada;
@@ -328,6 +332,13 @@ Resuelta por la persona responsable el 2026-11-21:
   para probar la tienda durante la beta; al perder el rol o acabar la beta, la cuenta conserva lo comprado y
   el saldo que le quede → `specs/017-auditoria-seguridad-roles/spec.md` (FR-050, FR-050a, D-1).
 
+Resuelta por la persona responsable el 2026-12-11 (spec 019):
+
+- **Qué compra el dinero**: ya no solo cosméticos. El dinero compra cosméticos, modos de juego (el Modo Ruleta,
+  1,99 €) y mejoras de la experiencia del jugador, pero nunca cartas de juego ni nada que tenga derechos de imagen
+  (Principio VII). Sustituye a «el dinero real solo compra cosméticos propios» de la decisión de la 011 →
+  `specs/019-pre-despliegue-fase-1/spec.md` (FR-060a).
+
 ### Decisiones aún pendientes
 
 Ninguna por ahora. Lo que se añada aquí NO está aprobado como requisito y DEBE concretarse en una
@@ -373,4 +384,4 @@ persona, que revisa los cambios antes de confirmarlos.
   añadir principios o secciones, o ampliar materialmente su contenido; PATCH para aclaraciones y
   correcciones de redacción.
 
-**Version**: 1.7.0 | **Ratified**: 2026-10-15 | **Last Amended**: 2026-11-21
+**Version**: 1.8.0 | **Ratified**: 2026-10-15 | **Last Amended**: 2026-12-11

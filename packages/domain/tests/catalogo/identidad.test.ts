@@ -12,7 +12,8 @@ const jugadoresCore = (): Jugador[] => CORE;
 const INMUTABLES = ['id', 'stats', 'media', 'virtudes', 'defectos', 'nivel', 'demarcacion', 'posicion', 'nacionalidad', 'altura', 'fecha_nacimiento'] as const;
 
 describe('conIdentidad', () => {
-  const base = jugadoresCore()[0]!;
+  // Sin la identidad alternativa que ya trae el catálogo (spec 019): cada prueba pone la suya.
+  const { identidad_alternativa: _alt, ...base } = jugadoresCore()[0]!;
   const conAlt: Jugador = { ...base, identidad_alternativa: { nombre: 'Íker', apellidos: 'Lunar', nombre_carta: 'Íker Lunar', imagen: '/cartas/retratos-propios/iker-lunar.webp' } };
 
   it('real: el jugador tal cual', () => {
@@ -42,6 +43,19 @@ describe('conIdentidad', () => {
   });
 
   // Spec 013, FR-006: la ilustración de Core identifica al futbolista; vuelve al fondo genérico de su demarcación.
+  it('alternativa con fondo propio: usa el alternativo; sin él, el genérico; con «real», nada cambia (spec 019, T119)', () => {
+    const conFondo: Jugador = {
+      ...base,
+      demarcacion: 'DEL',
+      imagen_bg: '/cartas/fondos/jugadores/9.webp',
+      identidad_alternativa: { nombre: 'A', apellidos: 'B', nombre_carta: 'B', imagen_bg: '/cartas/fondos-alternativos/9.webp' },
+    };
+    expect(conIdentidad(conFondo, 'alternativa').imagen_bg).toBe('/cartas/fondos-alternativos/9.webp');
+    const { identidad_alternativa: _a, ...sinAlt } = conFondo;
+    expect(conIdentidad({ ...sinAlt, identidad_alternativa: { nombre: 'A', apellidos: 'B', nombre_carta: 'B' } }, 'alternativa').imagen_bg).toBe('/cartas/fondos/del.svg');
+    expect(conIdentidad(conFondo, 'real').imagen_bg).toBe('/cartas/fondos/jugadores/9.webp');
+  });
+
   it('alternativa: la ilustración de Core pasa al fondo genérico; otros fondos se conservan', () => {
     const ilustrada: Jugador = { ...base, demarcacion: 'MED', imagen_bg: '/cartas/fondos/jugadores/7.webp' };
     expect(conIdentidad(ilustrada, 'alternativa').imagen_bg).toBe('/cartas/fondos/med.svg');

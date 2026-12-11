@@ -60,7 +60,7 @@ describe('recursos ajenos', () => {
 
   it('SEG-007: la sala de una partida abierta sigue visible para poder unirse', async () => {
     const anfitrion = await crearRegistrado(s.url);
-    const abierta = await peticion(s.url, '/api/partidas', { cookie: anfitrion.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, plazasHumanas: 2 } });
+    const abierta = await peticion(s.url, '/api/partidas', { cookie: anfitrion.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, modalidad: 'compartida', plazasHumanas: 2 } });
     const r = await peticion(s.url, `/api/partidas/${abierta.cuerpo.id}`, { cookie: extrana.cookie });
     expect(r.estado).toBe(200);
     expect(r.cuerpo.miParticipanteId).toBeNull();

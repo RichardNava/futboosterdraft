@@ -45,14 +45,13 @@ export const FUNCIONES = {
     resolverResto(estado, niveles, semilla, (t) => tramos.push(t));
     return tramos;
   },
-  // Sin `opciones.ahora`: una función no se copia al hilo; el PRO usa el reloj del hilo (research R8).
   decidirAlineacion: (
     nivel: NivelIA,
     plantilla: readonly Jugador[],
     bajas: ReadonlySet<number>,
     rivalPlantilla: readonly Jugador[] | null,
     semilla: Semilla,
-    opciones: { parametros?: ParametrosEquilibrado; limiteMs?: number } = {},
+    opciones: { parametros?: ParametrosEquilibrado } = {},
   ): Alineacion => decidirAlineacion(nivel, plantilla, bajas, rivalPlantilla, semilla, opciones),
   rehacer,
 };

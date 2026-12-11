@@ -1,8 +1,8 @@
 import { poner, useApi } from '../api/cache';
 import { Link, useNavigate } from 'react-router';
 import { EstadoVacio } from '../componentes/EstadoVacio';
-import { useEffect, useState } from 'react';
-import { equipacionesAleatorias, NOMBRE_MAX, normalizarNombre, parametrosActuales, semillaDesdeTexto, type Equipaciones } from '@fbd/domain';
+import { useEffect, useState, type ReactNode } from 'react';
+import { equipacionesAleatorias, NOMBRE_MAX, normalizarNombre, parametrosActuales, semillaDesdeTexto, type Equipaciones, type TipoCarrusel } from '@fbd/domain';
 import { api, ErrorApi } from '../api/cliente';
 import { BarraPrincipal } from '../componentes/BarraPrincipal';
 import { errorNombre as mensajeNombre } from '../componentes/CampoNombreEquipo';
@@ -11,9 +11,11 @@ import { mostrarAviso } from '../estado/avisos';
 import { useSesion } from '../estado/sesion';
 import { PantallaCargando } from '../componentes/Esqueleto';
 import { Aviso } from '../componentes/Aviso';
+import { AmpliacionCosmetico } from '../componentes/AmpliacionCosmetico';
 import { Dialogo } from '../componentes/Dialogo';
-import { SelectorEscudo } from '../componentes/SelectorEscudo';
+import { InterruptorCarrusel, SelectorEscudo } from '../componentes/SelectorEscudo';
 import { SelectorCelebracion } from '../componentes/SelectorCelebracion';
+import { SelectorCesped, SelectorDorso, SelectorMarco } from '../componentes/SelectorCartaCampo';
 import { SelectorSobre } from '../componentes/SelectorSobre';
 import { useAspecto } from '../estado/aspecto';
 import type { CuerpoAspecto, EstadoPremium } from '@fbd/protocol';
@@ -84,27 +86,29 @@ export function Perfil() {
         <EstadoPase />
       </header>
       <p className="nota">Se usan como valores por defecto al crear o unirte a una partida.</p>
-      {/* Spec 013 (FR-031): [equipaciones] | [escudo + sobre] y la celebración debajo; una columna en estrecho. */}
+      {/* Spec 013 (FR-031) y 019: [equipaciones + celebración] | [el resto de cosméticos]; una columna en estrecho. */}
       <div className="perfil-rejilla">
-        <section className="perfil-equipaciones" aria-label="Nombre y equipaciones">
-          <div className="perfil-nombre">
-            <label htmlFor="perfil-nombre">Nombre del equipo</label>
-            <input
-              id="perfil-nombre"
-              value={nombre}
-              maxLength={40}
-              onChange={(e) => setNombre(e.target.value)}
-              aria-invalid={errorNombre ? true : undefined}
-              aria-describedby="perfil-nombre-ayuda"
-            />
-            <p id="perfil-nombre-ayuda" className={errorNombre ? 'error ayuda-campo' : 'nota ayuda-campo'}>
-              {errorNombre ?? `${normalizarNombre(nombre).length}/${NOMBRE_MAX} caracteres`}
-            </p>
-          </div>
-          <EditorEquipacion equipaciones={equipaciones} onChange={setEquipaciones} />
-        </section>
-        <AspectoPerfil />
+        <AspectoPerfil>
+          <section className="perfil-equipaciones" aria-label="Nombre y equipaciones">
+            <div className="perfil-nombre">
+              <label htmlFor="perfil-nombre">Nombre del equipo</label>
+              <input
+                id="perfil-nombre"
+                value={nombre}
+                maxLength={40}
+                onChange={(e) => setNombre(e.target.value)}
+                aria-invalid={errorNombre ? true : undefined}
+                aria-describedby="perfil-nombre-ayuda"
+              />
+              <p id="perfil-nombre-ayuda" className={errorNombre ? 'error ayuda-campo' : 'nota ayuda-campo'}>
+                {errorNombre ?? `${normalizarNombre(nombre).length}/${NOMBRE_MAX} caracteres`}
+              </p>
+            </div>
+            <EditorEquipacion equipaciones={equipaciones} onChange={setEquipaciones} />
+          </section>
+        </AspectoPerfil>
       </div>
+      <AmpliacionCosmetico ambito=".perfil-rejilla" />
       <TusDatos />
       <EliminarCuenta />
       <BarraPrincipal
@@ -123,13 +127,24 @@ export function Perfil() {
 }
 
 /** Escudo, sobre y celebración de gol de la cuenta (specs 011 y 012): cada elección se guarda al momento. */
-function AspectoPerfil() {
+function AspectoPerfil({ children }: { children: ReactNode }) {
   const { aspecto, cargar, actualizar } = useAspecto();
   const [guardando, setGuardando] = useState(false);
   useEffect(() => {
     void cargar();
   }, [cargar]);
-  if (!aspecto) return null;
+  if (!aspecto) return <div className="perfil-columna">{children}</div>;
+  // Spec 019, ronda 3: carrusel de cada tipo, como el del sobre.
+  const interruptor = (tipo: TipoCarrusel, nombre: string) => (
+    <InterruptorCarrusel
+      nombre={nombre}
+      activo={aspecto.carruseles[tipo].activo}
+      desactivado={guardando}
+      onCambiar={(activo) => void guardar({ carruseles: { [tipo]: { activo } } })}
+    />
+  );
+  const carrusel = (tipo: TipoCarrusel) =>
+    aspecto.carruseles[tipo].activo ? { marcados: aspecto.carruseles[tipo].marcados, onMarcar: (marcados: string[]) => void guardar({ carruseles: { [tipo]: { marcados } } }) } : undefined;
   const guardar = async (cambios: CuerpoAspecto) => {
     setGuardando(true);
     try {
@@ -140,27 +155,53 @@ function AspectoPerfil() {
       setGuardando(false);
     }
   };
+  // Dos columnas independientes: la celebración queda justo debajo de las equipaciones, sea cual sea el alto de la
+  // derecha. En estrecho las columnas no cuentan (`display: contents`) y manda el orden de `grid-template-areas`.
   return (
     <>
-      <section className="perfil-escudo" aria-labelledby="titulo-escudo">
-        <h2 id="titulo-escudo">Escudo</h2>
-        {aspecto.escudoAsignado && <p className="nota">Te hemos asignado este escudo: elige otro cuando quieras.</p>}
-        <SelectorEscudo elegido={aspecto.escudo} onElegir={(escudo) => void guardar({ escudo })} desactivado={guardando} />
-      </section>
-      <section className="perfil-sobre" aria-labelledby="titulo-sobre">
-        <h2 id="titulo-sobre">Sobre</h2>
-        <SelectorSobre aspecto={aspecto} onCambiar={(cambios) => void guardar(cambios)} desactivado={guardando} />
-      </section>
-      <section className="perfil-celebracion" aria-labelledby="titulo-celebracion">
-        <h2 id="titulo-celebracion">Celebración de gol</h2>
-        <p className="nota">Se ve en el campo cada vez que marcas en la simulación 2D. Vale para las partidas nuevas.</p>
-        <SelectorCelebracion
-          elegida={aspecto.celebracion}
-          escudo={aspecto.escudo}
-          onElegir={(celebracion) => void guardar({ celebracion })}
-          desactivado={guardando}
-        />
-      </section>
+      <div className="perfil-columna">
+        {children}
+        <section className="perfil-celebracion" aria-labelledby="titulo-celebracion">
+          <h2 id="titulo-celebracion">Celebración de gol</h2>
+          <p className="nota">Se ve en el campo cada vez que marcas en la simulación 2D. Vale para las partidas nuevas.</p>
+          {interruptor('celebracion', 'celebraciones')}
+          <SelectorCelebracion
+            carrusel={carrusel('celebracion')}
+            elegida={aspecto.celebracion}
+            escudo={aspecto.escudo}
+            onElegir={(celebracion) => void guardar({ celebracion })}
+            desactivado={guardando}
+          />
+        </section>
+      </div>
+      <div className="perfil-columna">
+        <section className="perfil-escudo" aria-labelledby="titulo-escudo">
+          <h2 id="titulo-escudo">Escudo</h2>
+          {aspecto.escudoAsignado && <p className="nota">Te hemos asignado este escudo: elige otro cuando quieras.</p>}
+          {interruptor('escudo', 'escudos')}
+          <SelectorEscudo elegido={aspecto.escudo} onElegir={(escudo) => void guardar({ escudo })} desactivado={guardando} carrusel={carrusel('escudo')} />
+        </section>
+        <section className="perfil-sobre" aria-labelledby="titulo-sobre">
+          <h2 id="titulo-sobre">Sobre</h2>
+          <SelectorSobre aspecto={aspecto} onCambiar={(cambios) => void guardar(cambios)} desactivado={guardando} />
+        </section>
+        {/* Spec 019 (FR-082): dorso, marco y césped; valen para las partidas nuevas. */}
+        <section className="perfil-dorso" aria-labelledby="titulo-dorso">
+          <h2 id="titulo-dorso">Dorso de las cartas</h2>
+          {interruptor('dorso', 'dorsos')}
+          <SelectorDorso elegido={aspecto.dorso} onElegir={(dorso) => void guardar({ dorso })} desactivado={guardando} carrusel={carrusel('dorso')} />
+        </section>
+        <section className="perfil-marco" aria-labelledby="titulo-marco">
+          <h2 id="titulo-marco">Marco de las cartas</h2>
+          {interruptor('marco', 'marcos')}
+          <SelectorMarco elegido={aspecto.marco} onElegir={(marco) => void guardar({ marco })} desactivado={guardando} carrusel={carrusel('marco')} />
+        </section>
+        <section className="perfil-cesped" aria-labelledby="titulo-cesped">
+          <h2 id="titulo-cesped">Césped</h2>
+          {interruptor('cesped', 'céspedes')}
+          <SelectorCesped elegido={aspecto.cesped} onElegir={(cesped) => void guardar({ cesped })} desactivado={guardando} carrusel={carrusel('cesped')} />
+        </section>
+      </div>
     </>
   );
 }

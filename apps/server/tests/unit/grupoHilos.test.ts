@@ -13,8 +13,8 @@ function grupo(hilos: number, opciones: OpcionesCalculo = {}) {
   const g = crearCalculo(hilos, { fichero: FICHERO, ...opciones });
   abiertos.push(g);
   // Las funciones del hilo de prueba no están en la tabla real.
-  const ejecutar = (nombre: string, args: unknown[], prioridad: Prioridad = 'npc') =>
-    (g.ejecutar as unknown as (n: string, a: unknown[], p: Prioridad) => Promise<unknown>)(nombre, args, prioridad);
+  const ejecutar = (nombre: string, args: unknown[], prioridad: Prioridad = 'npc', partidaId?: string) =>
+    (g.ejecutar as unknown as (n: string, a: unknown[], p: Prioridad, id?: string) => Promise<unknown>)(nombre, args, prioridad, partidaId);
   return { g, ejecutar };
 }
 
@@ -37,6 +37,25 @@ describe('grupo de hilos', () => {
       anotar(ejecutar('eco', ['h2'], 'humano')),
     ]);
     expect(orden).toEqual(['ocupado', 'h1', 'h2', 'n1', 'n2']);
+  });
+
+  it('los NPC de una partida priorizada pasan delante de los demás NPC, no de los humanos (T141)', async () => {
+    const { g, ejecutar } = grupo(1);
+    const orden: unknown[] = [];
+    const anotar = (p: Promise<unknown>) => p.then((v) => orden.push(v));
+    const todas = [
+      anotar(ejecutar('esperar', [300, 'ocupado'])),
+      anotar(ejecutar('eco', ['a1'], 'npc', 'a')),
+      anotar(ejecutar('eco', ['b1'], 'npc', 'b')),
+      anotar(ejecutar('eco', ['a2'], 'npc', 'a')),
+      anotar(ejecutar('eco', ['b2'], 'npc', 'b')),
+    ];
+    g.priorizar('b');
+    todas.push(anotar(ejecutar('eco', ['b3'], 'npc', 'b')), anotar(ejecutar('eco', ['h1'], 'humano', 'a')));
+    g.olvidar('b');
+    todas.push(anotar(ejecutar('eco', ['b4'], 'npc', 'b')));
+    await Promise.all(todas);
+    expect(orden).toEqual(['ocupado', 'h1', 'b1', 'b2', 'b3', 'a1', 'a2', 'b4']);
   });
 
   it('reparte una tarea por hilo', async () => {

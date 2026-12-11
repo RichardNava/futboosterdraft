@@ -32,7 +32,8 @@ function enLinea(texto: string): ReactNode[] {
 /** Markdown mínimo de los borradores: títulos, párrafos y listas. Sin HTML: todo se pinta como texto. */
 export function marcadoATexto(md: string): ReactNode[] {
   const bloques: ReactNode[] = [];
-  for (const [i, bloque] of md.trim().split(/\n\s*\n/).entries()) {
+  // Los borradores pueden llegar con CRLF (copia de trabajo en Windows).
+  for (const [i, bloque] of md.replace(/\r\n?/g, '\n').trim().split(/\n\s*\n/).entries()) {
     const lineas = bloque.split('\n');
     const titulo = /^(#{1,3}) (.*)$/.exec(lineas[0]!);
     if (titulo) {

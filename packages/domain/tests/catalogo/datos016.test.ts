@@ -36,7 +36,7 @@ describe('datos de la spec 016', () => {
   it('2400 fragmentos, sin precio en euros, y cada una regala un sobre distinto (FR-020, FR-025)', () => {
     const pago = colecciones.filter((c) => c.tipo === 'pago');
     expect(pago.map((c) => [c.precioFragmentos, c.precioCentimos])).toEqual(IDS.map(() => [2400, undefined]));
-    expect(pago.map((c) => c.sobreRegalo)).toEqual(['sobre-7', 'sobre-1', 'sobre-4', 'sobre-28']);
+    expect(pago.map((c) => c.sobreRegalo)).toEqual(['sobre-impressionist', 'sobre-black-gold', 'sobre-red-blaze', 'sobre-golden-light']);
   });
 
   it('el Core tiene 300 cartas, con Kimmich (376) y media ≥ 88, y sin Verratti (299) (FR-007)', () => {

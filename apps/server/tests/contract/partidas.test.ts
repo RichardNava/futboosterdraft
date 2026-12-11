@@ -100,7 +100,7 @@ describe('contrato HTTP de partidas', () => {
 
   it('un invitado no puede crear una partida con plazas humanas (403 INVITADO_NO_PERMITIDO)', async () => {
     const g = await crearInvitado(srv.url);
-    const conHumanos = await peticion(srv.url, '/api/partidas', { cookie: g.cookie, cuerpo: { ...base, plazasHumanas: 2 } });
+    const conHumanos = await peticion(srv.url, '/api/partidas', { cookie: g.cookie, cuerpo: { ...base, modalidad: 'compartida', plazasHumanas: 2 } });
     expect(conHumanos.estado).toBe(403);
   });
 
@@ -113,7 +113,7 @@ describe('contrato HTTP de partidas', () => {
 
   it('unirse: 409 PARTIDA_COMPLETA y 409 PARTIDA_INICIADA; los invitados no pueden unirse', async () => {
     const anfitrion = await crearRegistrado(srv.url);
-    const p = (await peticion(srv.url, '/api/partidas', { cookie: anfitrion.cookie, cuerpo: { ...base, plazasHumanas: 2 } })).cuerpo;
+    const p = (await peticion(srv.url, '/api/partidas', { cookie: anfitrion.cookie, cuerpo: { ...base, modalidad: 'compartida', plazasHumanas: 2 } })).cuerpo;
     const otro = await crearRegistrado(srv.url);
     expect((await peticion(srv.url, `/api/partidas/${p.id}/unirse`, { metodo: 'POST', cookie: otro.cookie })).estado).toBe(200);
     const tercero = await crearRegistrado(srv.url);
@@ -150,7 +150,7 @@ describe('contrato HTTP de partidas', () => {
 
   it('al iniciar, el relleno de las plazas libres sigue la dificultad de la partida (spec 003, FR-038a)', async () => {
     const anfitrion = await crearRegistrado(srv.url);
-    const cuerpo = { modo: 'liga', numParticipantes: 8, plazasHumanas: 2, dificultad: 'facil' };
+    const cuerpo = { modo: 'liga', numParticipantes: 8, modalidad: 'compartida', plazasHumanas: 2, dificultad: 'facil' };
     const p = (await peticion(srv.url, '/api/partidas', { cookie: anfitrion.cookie, cuerpo })).cuerpo;
     const iniciada = await peticion(srv.url, `/api/partidas/${p.id}/iniciar`, { metodo: 'POST', cookie: anfitrion.cookie });
     const relleno = iniciada.cuerpo.participantes.map((x: any) => x.nivelNPC).filter((n: string | null) => n !== null);

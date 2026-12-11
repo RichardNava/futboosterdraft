@@ -4,6 +4,8 @@ import { reproducir } from '../sonido/sonido';
 import { BarraPrincipal, type AccionBarra } from '../componentes/BarraPrincipal';
 import { Estadio } from '../componentes/arte/Estadio';
 import { NombreEntero } from '../componentes/NombreEntero';
+import { DesgloseRecompensa } from '../componentes/DesgloseRecompensa';
+import { TablaCopias } from '../componentes/TablaCopias';
 
 interface Props {
   partidaId: string;
@@ -55,6 +57,9 @@ export function PantallaDerrota({ partidaId, equipo, fase, puedeSimularResto, to
       <h2>
         <NombreEntero texto={equipo} /> ha sido derrotado en {fase}
       </h2>
+      {/* Spec 019 (FR-023): con el torneo terminado, lo cobrado y su desglose. */}
+      {torneoTerminado && <DesgloseRecompensa partidaId={partidaId} />}
+      {torneoTerminado && <TablaCopias partidaId={partidaId} />}
       <BarraPrincipal principal={principal} secundarios={torneoTerminado ? [] : [volver]} />
     </main>
   );

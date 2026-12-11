@@ -28,6 +28,7 @@ import {
   type Coleccion,
   type Jugador,
   type Nivel,
+  revisarIdentidadesAlternativas,
 } from '@fbd/domain';
 import sharp from 'sharp';
 import { planificarFondos } from './fondosCore';
@@ -556,6 +557,9 @@ export function validar(datos: Datos, letras: readonly Letra[]): { comprobacione
     expansiones: media(deExpansion.map((id) => porId.get(id)).filter((j): j is Jugador => j !== undefined && !idsCore.has(j.id))),
   };
   const c5 = pesos.expansiones <= 1.1 * pesos.core ? [] : [`Retrato + fondo medio ${kb(pesos.expansiones)} > 1,10 × ${kb(pesos.core)} del Core`];
+  // Spec 019 (FR-102, FR-103): identidades alternativas de las 396 cartas.
+  const identidades = revisarIdentidadesAlternativas([...datos.core, ...datos.expansiones]);
+  const c6 = identidades.errores.map((e) => `[${e.id}] ${e.mensaje}`);
 
   return {
     comprobaciones: [
@@ -564,6 +568,10 @@ export function validar(datos: Datos, letras: readonly Letra[]): { comprobacione
       { titulo: '3. Core: 300 cartas, Kimmich dentro con media ≥ 88 y Verratti fuera (FR-007)', errores: c3 },
       { titulo: '4. Retrato y fondo en disco para cada carta y ningún retrato sin ficha (FR-015)', errores: c4 },
       { titulo: '5. Peso medio de retrato + fondo ≤ 1,10 × el del Core (SC-009)', errores: c5 },
+      {
+        titulo: `6. Identidad alternativa: ${identidades.conNombre} de ${identidades.total} con identidad alternativa (${identidades.completas} con retrato y fondo), sin nombres repetidos ni reales (spec 019, FR-103)`,
+        errores: c6,
+      },
     ],
     pesos,
   };

@@ -60,6 +60,17 @@ export class ControladorPartida {
   resolverDuelos?: (ctx: ContextoComando, opciones?: { forzar?: boolean; soloPartido?: string }) => Promise<void>;
   /** Crea el torneo y abre la primera jornada (las pruebas pueden sustituirlo para fijar los cruces). */
   programarPrimeraJornada?: (ctx: ContextoComando) => Promise<void>;
+  /** Spec 019 (R10): copia de cada humano de una madre en `en_copias` (participante de la madre → partida hija). */
+  copias = new Map<string, string>();
+  /**
+   * Spec 019 (R12): quien abrió un partido o fijó un once en la jornada abierta no suma plazo sin jugar.
+   * shortcut: en memoria; tras un reinicio a mitad de plazo se pierde y ese plazo cuenta como no jugado (persistirlo si molesta).
+   */
+  readonly activosEnJornada = new Set<string>();
+  /** Lo engancha el gestor: carga y arranca las hijas recién creadas. */
+  alRepartirCopias?: (hijas: readonly string[]) => void;
+  /** Lo engancha el gestor: una hija ha terminado o se ha abandonado; revisa si la madre termina. */
+  alCerrarCopia?: () => Promise<void>;
 
   constructor(
     readonly servicios: ServiciosPartida,

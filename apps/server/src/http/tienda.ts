@@ -1,7 +1,7 @@
 /**
  * Tienda (spec 006, contracts/http-api.md «Tienda»). Solo usuarios registrados; los pagos en euros son simulados.
  */
-import { CuerpoCompra, CuerpoCompraPase, CuerpoCompraSobre } from '@fbd/protocol';
+import { CuerpoCompra, CuerpoCompraModo, CuerpoCompraPase, CuerpoCompraSobre } from '@fbd/protocol';
 import type { FastifyInstance } from 'fastify';
 import type { z } from 'zod';
 import type { Auth } from '../auth/auth';
@@ -26,6 +26,13 @@ export function registrarRutasTienda(app: FastifyInstance, auth: Auth, economia:
   app.post('/api/tienda/pase-premium', { preHandler: soloRegistrados }, async (req) => {
     const { idCompra, moneda } = cuerpo(CuerpoCompraPase, req.body);
     return economia.comprarPase(req.usuario!.id, moneda, idCompra);
+  });
+
+  // Spec 019, ronda 4: modos de juego que no vienen de serie (la Ruleta), con fragmentos o euros.
+  app.get('/api/modos', { preHandler: soloRegistrados }, async (req) => ({ modos: [...(await economia.modosDe(req.usuario!.id))] }));
+  app.post<{ Params: { id: string } }>('/api/tienda/modos/:id/comprar', { preHandler: soloRegistrados }, async (req) => {
+    const { idCompra, moneda } = cuerpo(CuerpoCompraModo, req.body);
+    return economia.comprarModo(req.usuario!.id, req.params.id, moneda, idCompra);
   });
 
   app.post('/api/tienda/sobre/comprar', { preHandler: soloRegistrados }, async (req) => {

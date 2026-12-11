@@ -32,7 +32,7 @@ describe('identidad del equipo (T111)', () => {
     (await bd.db.execute<{ equipaciones: unknown }>(sql`select equipaciones from participantes where partida_id = ${id} and usuario_id = ${usuarioId}`)).rows[0]?.equipaciones;
 
   async function crear(u: UsuarioPrueba, cuerpo: Record<string, unknown> = {}) {
-    const r = await peticion(srv.url, '/api/partidas', { cookie: u.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, plazasHumanas: 3, ...cuerpo } });
+    const r = await peticion(srv.url, '/api/partidas', { cookie: u.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, modalidad: 'compartida', plazasHumanas: 3, ...cuerpo } });
     expect(r.estado, JSON.stringify(r.cuerpo)).toBe(201);
     return r.cuerpo.id as string;
   }

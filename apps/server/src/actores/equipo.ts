@@ -24,6 +24,7 @@ import {
   type Dorsales,
   type Equipaciones,
   type Jugador,
+  esModoDuelos,
 } from '@fbd/domain';
 import type { AvisoEquipo } from '@fbd/protocol';
 import { errores } from '../http/errores';
@@ -39,10 +40,10 @@ export interface Precarga {
 
 /** Plantillas y alineaciones de varios participantes en una sola lectura. */
 export async function precargar(c: ControladorPartida, participanteIds: readonly string[]): Promise<Precarga> {
-  const { repoEquipo, repoDraft } = c.servicios;
+  const { repoEquipo } = c.servicios;
   const [alineaciones, plantillas, dorsales] = await Promise.all([
     repoEquipo.ultimasAlineaciones(participanteIds),
-    repoDraft.plantillas([...participanteIds]),
+    plantillasDe(c, participanteIds),
     repoEquipo.dorsalesDeVarios(participanteIds),
   ]);
   return { alineaciones, plantillas, dorsales };
@@ -57,7 +58,7 @@ export function exigirEquipoEditable(c: ControladorPartida): void {
 }
 
 /** Partida del modo Duelo de jugadores (spec 005). */
-const esDuelos = (c: ControladorPartida): boolean => c.partida.modo === 'duelos';
+const esDuelos = (c: ControladorPartida): boolean => esModoDuelos(c.partida.modo);
 
 /** Formación común y Estado de forma de una partida de duelos. */
 export function configDuelos(c: ControladorPartida): ConfigDuelos {
@@ -69,9 +70,27 @@ function exigirNoDuelos(c: ControladorPartida): void {
   if (esDuelos(c)) throw errores.conflicto('NO_DISPONIBLE_EN_MODO', 'No disponible en el modo Duelo de jugadores');
 }
 
+/**
+ * Plantillas de la partida en memoria tras el draft (T140): la lista de jugadores ya no cambia y se leía en cada partido.
+ * Los dorsales sí cambian y no van aquí.
+ */
+const plantillasEnMemoria = new WeakMap<ControladorPartida, Map<string, number[]>>();
+
+/** Jugadores de la plantilla de cada participante (el mapa puede traer también los de los demás). */
+export async function plantillasDe(c: ControladorPartida, participanteIds: readonly string[]): Promise<Map<string, number[]>> {
+  const guardadas = plantillasEnMemoria.get(c);
+  if (guardadas) return guardadas;
+  const { repoDraft } = c.servicios;
+  if (c.partida.estado === 'buscando' || c.partida.estado === 'en_draft') return repoDraft.plantillas([...participanteIds]);
+  const todas = await repoDraft.plantillas(c.participantes.map((p) => p.id));
+  // Solo con todas: mientras se cierra el draft, su transacción aún no las deja ver (`finalizarDraft`).
+  if (c.participantes.every((p) => todas.has(p.id))) plantillasEnMemoria.set(c, todas);
+  return todas;
+}
+
 /** Cartas de la plantilla de un participante (de la precarga si se da). */
 export async function plantillaDe(c: ControladorPartida, participanteId: string, precarga?: Precarga): Promise<Jugador[]> {
-  const ids = (precarga?.plantillas ?? (await c.servicios.repoDraft.plantillas([participanteId]))).get(participanteId) ?? [];
+  const ids = (precarga?.plantillas ?? (await plantillasDe(c, [participanteId]))).get(participanteId) ?? [];
   return ids.map((id) => c.catalogo.jugador(id));
 }
 
@@ -243,6 +262,13 @@ export async function bloquearOnceDuelos(c: ControladorPartida, participanteId: 
 /** Valida y guarda la alineación de un participante. */
 export async function confirmarAlineacion(c: ControladorPartida, participanteId: string, a: Alineacion) {
   exigirEquipoEditable(c);
+  // Spec 019 (R12): fijar un once cuenta como actividad para la regla de inactividad.
+  const p = c.participante(participanteId);
+  c.activosEnJornada.add(participanteId);
+  if (p && p.plazosSinJugar > 0) {
+    p.plazosSinJugar = 0;
+    await c.servicios.repoPartidas.fijarPlazosSinJugar(p.id, 0);
+  }
   if (esDuelos(c)) return confirmarOnceDuelos(c, participanteId, a);
   const { repoEquipo, reloj, db } = c.servicios;
   const plantilla = await plantillaDe(c, participanteId);

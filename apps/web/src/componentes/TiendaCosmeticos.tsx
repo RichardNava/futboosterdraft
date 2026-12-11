@@ -12,9 +12,13 @@ import { useAspecto } from '../estado/aspecto';
 import { mostrarAviso } from '../estado/avisos';
 import { reproducir } from '../sonido/sonido';
 import { useCatalogoCosmeticos, useCosmeticos } from '../estado/cosmeticos';
+import { NIVELES, type Nivel } from '@fbd/domain';
+import { ETIQUETA_NIVEL } from '../textos/niveles';
+import { estiloDatosCesped } from './aspectoCosmetico';
 import { useSaldo } from '../estado/saldo';
 import { SobreArte } from './arte/SobreArte';
 import { urlEscudo } from './chapa';
+import { DorsoCarta } from './DorsoCarta';
 import { Dialogo } from './Dialogo';
 import { Icono } from './Icono';
 import { BotonEuros, DialogoPagoPrueba, formatoEuros, formatoFragmentos } from './DialogoPagoPrueba';
@@ -22,22 +26,42 @@ import { Fragmentos } from './Fragmentos';
 import { CapaCelebracion } from './celebraciones/CapaCelebracion';
 import type { CelebracionElegida } from './celebraciones/tipos';
 
-type TipoTienda = 'escudo' | 'sobre' | 'celebracion';
+type TipoTienda = 'escudo' | 'sobre' | 'celebracion' | 'dorso' | 'marco' | 'cesped';
 
 /** Qué es cada cosmético, para los subtítulos y el resumen de la compra. */
-const NOMBRE_TIPO: Record<TipoTienda, string> = { escudo: 'Escudo', sobre: 'Diseño de sobre', celebracion: 'Celebración de gol' };
+const NOMBRE_TIPO: Record<TipoTienda, string> = {
+  escudo: 'Escudo',
+  sobre: 'Diseño de sobre',
+  celebracion: 'Celebración de gol',
+  dorso: 'Dorso de carta',
+  marco: 'Marco de carta',
+  cesped: 'Césped',
+};
 
 type Compra =
   | { tipo: 'cosmetico'; cosmetico: Cosmetico; moneda: 'eur' | 'fragmentos' }
-  | { tipo: 'pack'; pack: PackCosmeticos };
+  | { tipo: 'pack'; pack: PackCosmeticos; moneda: 'eur' | 'fragmentos' };
 
 const BLOQUES = [
   { tipo: 'escudo', id: 'escudos', titulo: 'Escudos' },
   { tipo: 'sobre', id: 'sobres', titulo: 'Sobres' },
   { tipo: 'celebracion', id: 'celebraciones', titulo: 'Celebraciones' },
+  { tipo: 'dorso', id: 'dorsos', titulo: 'Dorsos' },
+  { tipo: 'marco', id: 'marcos', titulo: 'Marcos' },
+  { tipo: 'cesped', id: 'cesped', titulo: 'Césped' },
 ] as const;
 
-function Miniatura({ id, tipo }: { id: string; tipo: TipoTienda }) {
+const NUEVOS = new Set<TipoTienda>(['dorso', 'marco', 'cesped']);
+
+/** Spec 019: dorso, marco o césped en pequeño; los de por defecto, con su aspecto del juego. */
+function MiniaturaNueva({ tipo, datos }: { tipo: TipoTienda; datos?: Cosmetico['datos'] }) {
+  const d = (datos ?? {}) as { imagen?: string; colores?: string[] };
+  if (tipo === 'cesped') return <span className="miniatura-cesped campo" style={estiloDatosCesped(datos)} />;
+  return d.imagen ? <img src={d.imagen} alt="" width={48} height={72} loading="lazy" className={`miniatura-${tipo}`} /> : <span className={`miniatura-${tipo} por-defecto`} />;
+}
+
+function Miniatura({ id, tipo, datos }: { id: string; tipo: TipoTienda; datos?: Cosmetico['datos'] }) {
+  if (NUEVOS.has(tipo)) return <MiniaturaNueva tipo={tipo} {...(datos ? { datos } : {})} />;
   if (tipo === 'celebracion')
     return (
       <span className="miniatura-celebracion">
@@ -101,6 +125,37 @@ function PreviaCelebracion({ celebracion }: { celebracion: CelebracionElegida })
 
 /** El cosmético a tamaño grande: el escudo como se ve en el juego, el sobre cerrado y abierto, la celebración en marcha. */
 export function ArteGrande({ id, tipo, datos }: { id: string; tipo: TipoTienda; datos?: Cosmetico['datos'] }) {
+  // Spec 019 (contracts/ui.md): dorso sobre una carta boca abajo, marco alrededor de una carta, césped con su campo.
+  if (NUEVOS.has(tipo)) {
+    const d = (datos ?? {}) as { imagen?: string; niveles?: Record<Nivel, string> };
+    if (tipo === 'cesped') {
+      return (
+        <figure className="previsualizacion-cesped">
+          <div className="campo" style={estiloDatosCesped(datos)} />
+          <figcaption className="nota">Así se ve tu campo en la Formación y en el 2D cuando juegas en casa.</figcaption>
+        </figure>
+      );
+    }
+    return (
+      <figure className={`previsualizacion-${tipo}`}>
+        {tipo === 'dorso' ? (
+          <DorsoCarta imagen={d.imagen} />
+        ) : (
+          d.niveles && (
+            <ul className="marco-niveles">
+              {NIVELES.map((n) => (
+                <li key={n}>
+                  <img src={d.niveles![n]} alt="" width={120} height={180} loading="lazy" />
+                  <span className={`texto-nivel nivel-${n.toLowerCase()}`}>{ETIQUETA_NIVEL[n]}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        )}
+        <figcaption className="nota">{tipo === 'dorso' ? 'Tus cartas boca abajo.' : 'Los cuatro niveles van juntos; cada uno conserva el color de su rareza.'}</figcaption>
+      </figure>
+    );
+  }
   if (tipo === 'celebracion') return datos ? <PreviaCelebracion key={id} celebracion={{ id, datos } as CelebracionElegida} /> : null;
   if (tipo === 'escudo')
     return (
@@ -204,7 +259,7 @@ interface Props {
 }
 
 /** Escaparate de cosméticos (escudos, sobres y celebraciones) con su compra. */
-export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre', 'celebracion'], compacta = false }: Props) {
+export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre', 'celebracion', 'dorso', 'marco', 'cesped'], compacta = false }: Props) {
   const { catalogo, error } = useCatalogoCosmeticos();
   const [compra, setCompra] = useState<Compra | null>(null);
   const [pedirCuenta, setPedirCuenta] = useState(false);
@@ -220,28 +275,32 @@ export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre',
   };
 
   // Precio en fragmentos o en euros, o «Comprado»; en la ficha de la rejilla y en la previsualización.
+  // Botón de pago con fragmentos: sin saldo suficiente no abre el pago, dice cuánto falta (los invitados ven la invitación).
+  const botonFragmentos = (precio: number, nombre: string, compra: Compra, children: ReactNode) => {
+    const falta = invitado ? 0 : precio - saldo;
+    return (
+      <button
+        type="button"
+        className="secundario precio-fragmentos"
+        aria-disabled={falta > 0 || undefined}
+        title={falta > 0 ? `Te faltan ${formatoFragmentos.format(falta)} fragmentos` : undefined}
+        onClick={() =>
+          falta > 0
+            ? mostrarAviso('advertencia', `Te faltan ${formatoFragmentos.format(falta)} fragmentos para ${nombre}`)
+            : abrir(compra)
+        }
+      >
+        {children}
+      </button>
+    );
+  };
+
+  // Spec 019, rondas 7 y 8: todo cosmético de pago, suelto o en pack, se paga con fragmentos o con euros.
   const comprarCosmetico = (c: Cosmetico) => {
     if (c.poseido) return <span className="sello-adquirida pequeno">Comprado</span>;
-    const falta = invitado ? 0 : c.precioFragmentos! - saldo;
     return (
       <span className="acciones">
-        <button
-          type="button"
-          className="secundario precio-fragmentos"
-          // Sin saldo suficiente no se abre el pago: se dice cuánto falta (los invitados ven la invitación).
-          aria-disabled={falta > 0 || undefined}
-          title={falta > 0 ? `Te faltan ${formatoFragmentos.format(falta)} fragmentos` : undefined}
-          onClick={() =>
-            falta > 0
-              ? mostrarAviso(
-                  'advertencia',
-                  `Te faltan ${formatoFragmentos.format(falta)} fragmentos para ${c.nombre}`,
-                )
-              : abrir({ tipo: 'cosmetico', cosmetico: c, moneda: 'fragmentos' })
-          }
-        >
-          <Fragmentos cantidad={c.precioFragmentos!} />
-        </button>
+        {botonFragmentos(c.precioFragmentos!, c.nombre, { tipo: 'cosmetico', cosmetico: c, moneda: 'fragmentos' }, <Fragmentos cantidad={c.precioFragmentos!} />)}
         <BotonEuros pagoEuros={catalogo.pagoEuros} onClick={() => abrir({ tipo: 'cosmetico', cosmetico: c, moneda: 'eur' })}>
           {formatoEuros.format(c.precioCentimos! / 100)}
         </BotonEuros>
@@ -252,13 +311,27 @@ export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre',
   const comprarPack = (p: PackCosmeticos) => {
     if (p.disponible === false) return <p className="nota">Ya tienes alguno: cómpralos sueltos</p>;
     const suelto = p.cosmeticos.reduce((t, id) => t + (porId.get(id)?.precioCentimos ?? 0), 0);
+    const sueltoFragmentos = p.cosmeticos.reduce((t, id) => t + (porId.get(id)?.precioFragmentos ?? 0), 0);
     return (
-      <BotonEuros pagoEuros={catalogo.pagoEuros} onClick={() => abrir({ tipo: 'pack', pack: p })}>
-        5 por {formatoEuros.format(p.precioCentimos / 100)}
-        {suelto > p.precioCentimos && (
-          <span className="ahorro"> (ahorras {formatoEuros.format((suelto - p.precioCentimos) / 100)})</span>
+      <span className="acciones">
+        {botonFragmentos(
+          p.precioFragmentos,
+          p.nombre,
+          { tipo: 'pack', pack: p, moneda: 'fragmentos' },
+          <>
+            5 por <Fragmentos cantidad={p.precioFragmentos} />
+            {sueltoFragmentos > p.precioFragmentos && (
+              <span className="ahorro"> (ahorras {formatoFragmentos.format(sueltoFragmentos - p.precioFragmentos)})</span>
+            )}
+          </>,
         )}
-      </BotonEuros>
+        <BotonEuros pagoEuros={catalogo.pagoEuros} onClick={() => abrir({ tipo: 'pack', pack: p, moneda: 'eur' })}>
+          5 por {formatoEuros.format(p.precioCentimos / 100)}
+          {suelto > p.precioCentimos && (
+            <span className="ahorro"> (ahorras {formatoEuros.format((suelto - p.precioCentimos) / 100)})</span>
+          )}
+        </BotonEuros>
+      </span>
     );
   };
 
@@ -307,9 +380,10 @@ export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre',
                     aria-label={`Ver el ${p.nombre} en grande`}
                     onClick={() => setVista({ tipo: 'pack', pack: p })}
                   >
-                    {p.cosmeticos.map((id) => (
-                      <Miniatura key={id} id={id} tipo={b.tipo} />
-                    ))}
+                    {p.cosmeticos.map((id) => {
+                      const datos = porId.get(id)?.datos;
+                      return <Miniatura key={id} id={id} tipo={b.tipo} {...(datos ? { datos } : {})} />;
+                    })}
                   </button>
                   {comprarPack(p)}
                 </li>
@@ -330,7 +404,7 @@ export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre',
                     aria-label={`Ver ${c.nombre} en grande`}
                     onClick={() => setVista({ tipo: 'cosmetico', lista, indice: i })}
                   >
-                    <Miniatura id={c.id} tipo={b.tipo} />
+                    <Miniatura id={c.id} tipo={b.tipo} {...(c.datos ? { datos: c.datos } : {})} />
                   </button>
                   <span className="nombre-cosmetico">{c.nombre}</span>
                   {comprarCosmetico(c)}
@@ -369,7 +443,7 @@ export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre',
       {vista?.tipo === 'pack' && (
         <Previsualizacion
           titulo={vista.pack.nombre}
-          subtitulo={`Pack de ${vista.pack.tipo === 'escudo' ? 'escudos' : 'sobres'}`}
+          subtitulo={`Pack de ${BLOQUES.find((b) => b.tipo === vista.pack.tipo)?.titulo.toLowerCase() ?? 'cosméticos'}`}
           onCerrar={() => setVista(null)}
         >
           <ul className={`previsualizacion-pack ${vista.pack.tipo}`}>
@@ -390,8 +464,10 @@ export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre',
                 >
                   {vista.pack.tipo === 'escudo' ? (
                     <img src={urlEscudo(id, 256)} alt="" width={160} height={160} />
-                  ) : (
+                  ) : vista.pack.tipo === 'sobre' ? (
                     <SobreArte diseno={id} />
+                  ) : (
+                    <img src={(porId.get(id)?.datos as { imagen?: string } | undefined)?.imagen} alt="" width={120} height={180} className={`miniatura-${vista.pack.tipo}`} />
                   )}
                   <span>{porId.get(id)?.nombre ?? id}</span>
                 </button>
@@ -430,9 +506,21 @@ export function TiendaCosmeticos({ invitado = false, tipos = ['escudo', 'sobre',
       {compra?.tipo === 'pack' && (
         <DialogoPagoPrueba<RespuestaCompraCosmetico>
           titulo={compra.pack.nombre}
-          resumen={<p>{compra.pack.cosmeticos.map((id) => porId.get(id)?.nombre ?? id).join(', ')}.</p>}
-          precioCentimos={compra.pack.precioCentimos}
-          comprar={(idCompra) => api(`/api/tienda/packs/${compra.pack.id}/comprar`, { cuerpo: { idCompra } })}
+          resumen={
+            <p>
+              {compra.pack.cosmeticos.map((id) => porId.get(id)?.nombre ?? id).join(', ')}.
+              {compra.moneda === 'fragmentos' && (
+                <>
+                  {' '}
+                  Tienes <Fragmentos cantidad={saldo} />.
+                </>
+              )}
+            </p>
+          }
+          {...(compra.moneda === 'eur' ? { precioCentimos: compra.pack.precioCentimos } : { precioFragmentos: compra.pack.precioFragmentos })}
+          comprar={(idCompra) =>
+            api(`/api/tienda/packs/${compra.pack.id}/comprar`, { cuerpo: { idCompra, moneda: compra.moneda } })
+          }
           onHecho={trasComprar}
           onCancelar={() => setCompra(null)}
         />

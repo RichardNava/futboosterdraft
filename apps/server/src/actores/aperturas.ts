@@ -23,7 +23,7 @@ import {
 } from './partidoEntreHumanos';
 import { precargar } from './equipo';
 import { registrarCalculoFallido } from './partidoRapido';
-import { abrirPartido, errorAlAbrir, fijarModalidades, recordarModalidad, type ResultadoAbrir } from './torneo';
+import { abrirPartido, errorAlAbrir, fijarModalidades, marcarActividad, recordarModalidad, type ResultadoAbrir } from './torneo';
 
 interface Apertura {
   participanteId: string;
@@ -106,9 +106,13 @@ async function resolverAperturas(c: ControladorPartida, ctx: ContextoComando, ap
       const fila = filas.get(a.partidoId);
       const error = errorAlAbrir(c, fila, a.participanteId);
       if (error) salidas.set(a, { valor: { error } });
-      else if (entradas.has(a.partidoId)) entradas.get(a.partidoId)!.esperas.push(a);
-      else if (fila!.tipo === 'futbol' && fila!.estado === 'programado' && entreHumanos(c, fila!)) entradas.set(a.partidoId, { fila: fila!, esperas: [a] });
-      else {
+      else if (fila!.tipo === 'futbol' && fila!.estado === 'programado' && entreHumanos(c, fila!)) {
+        // Abrir cuenta como actividad (spec 019, R12), igual que en `abrirPartido`.
+        await marcarActividad(c, a.participanteId);
+        const entrada = entradas.get(a.partidoId);
+        if (entrada) entrada.esperas.push(a);
+        else entradas.set(a.partidoId, { fila: fila!, esperas: [a] });
+      } else {
         salidas.set(a, { valor: await abrirPartido(c, ctx, a.participanteId, a.partidoId, a.modalidad) });
         ctx.publicar();
       }

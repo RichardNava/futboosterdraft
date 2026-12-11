@@ -26,6 +26,9 @@ añade filas en «Pendientes» con las acciones que deberían sonar, y pide que 
 | Draft | Se elige una carta (clic) | `seleccionCarta` | seleccionCarta.wav | 0,22 | Sintetizado; no suena si ya estaba elegida |
 | Draft | Se confirma la elección | `confirmarEleccion` | confirmarEleccion.wav | 0,25 | Sintetizado, distinto de `seleccionCarta` (spec 012) |
 | Draft | Últimos 5 s del turno sin elegir | `latido` | latido.wav | 0,35 | Sintetizado; acelera y crece; se corta al elegir o al cambiar de turno (spec 012) |
+| Ruleta | Giro: una casilla pasa por el indicador (spec 019, ronda 4) | `ticRuleta` | — | 0,18 | Sintetizado (onda triangular de 2200 a 700 Hz, 45 ms) en `apps/web/src/sonido/ruleta.ts`; se espacia solo al frenar |
+| Ruleta | La rueda se para en la condición | `revelacion` | revelacion.mp3 | 0,53 | Se reutiliza; una vez por tirada |
+| Ruleta | Se voltea cada una de las 4 cartas de la tirada | `volteo` | volteo.mp3 | 1,03 | Se reutiliza el del draft; cuatro veces por tirada, una por carta |
 | Duelos | Entran las cartas de un duelo | `entradaDuelo` | entradaDuelo.mp3 | 0,72 | 11 veces por cruce |
 | Duelos | Chocan las cartas | `choqueDuelo` | choqueDuelo.mp3 | 0,53 | 11 veces por cruce |
 | Duelos | Cálculo: recuento de puntos y ruleta del estado de forma | `calculoDuelo` | calculoDuelo.wav | 0,30 | Sintetizado; sin estado de forma se corta al acabar el recuento; a ×2 suena al doble de velocidad |

@@ -49,7 +49,7 @@ describe('modo Duelo de jugadores (spec 005, US3)', () => {
   it('PUT /duelos: solo el anfitrión, solo en duelos, idempotente, validado y fijo al empezar el draft', async () => {
     const anfitrion = await crearRegistrado(srv.url);
     const otro = await crearRegistrado(srv.url);
-    const p = await crearDuelos(anfitrion, { plazasHumanas: 2 });
+    const p = await crearDuelos(anfitrion, { modalidad: 'compartida', plazasHumanas: 2 });
     await peticion(srv.url, `/api/partidas/${p.id}/unirse`, { metodo: 'POST', cookie: otro.cookie });
     const ws = await ClienteWs.conectar(srv.urlWs, p.id, otro.cookie);
     const cuerpo = { formacion: '4-4-2', estadoForma: false };

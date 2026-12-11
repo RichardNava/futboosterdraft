@@ -36,12 +36,21 @@ docker run --rm -i --add-host=host.docker.internal:host-gateway \
 
 Para SC-017 el servidor, la base de datos y k6 deben ir en **máquinas separadas** (en una sola, k6 con 730
 WebSocket compite por la CPU con el servidor y falsea la medida). En ese caso `BASE_URL` apunta al servidor y
-`ORIGIN` a su `PUBLIC_URL`.
+`ORIGIN` a su `PUBLIC_URL`. Las tres, por cable en la misma red local:
+
+- **Servidor:** 4 a 8 núcleos (mejor 8, lo más parecido a producción) y 8 GB de RAM.
+- **Base de datos:** PostgreSQL 16, 4 núcleos, 8 a 16 GB de RAM, SSD y `shared_buffers` a la cuarta parte de la RAM
+  ([docs/despliegue.md](../../docs/despliegue.md)). Base nueva desde cero (migraciones y `pnpm seed`), no una copia
+  de la de desarrollo (decisión de la 019, 2026-12-11).
+- **k6:** 4 núcleos y 8 GB de RAM.
 
 Variables: `BASE_URL` (por defecto `http://localhost:3000`), `ORIGIN` (debe coincidir con `PUBLIC_URL`
 del servidor; por defecto `http://localhost:5173`), `PARTIDAS` (100), `PARTIDAS_NPC` (10 % de las
 partidas), `LIMITE_PARTIDA_S` (1200: si una partida tarda más, cuenta como bloqueada) y `APERTURA_MAX_S` (0: cada
-humano abre su partido tras un retraso al azar de hasta esos segundos; con 0 todos abren a la vez, el peor caso).
+humano abre su partido tras un retraso al azar de hasta esos segundos; con 0 todos abren a la vez, el peor caso) y
+`MODALIDAD` (`compartida` por defecto; `independiente` mide la spec 019, R13: cada humano juega su copia del torneo,
+720 copias con las 90 partidas de 8 humanos; `MODALIDAD=independiente k6 run tools/load/beta-100.js`, resultado en
+`specs/019-pre-despliegue-fase-1/carga-independiente.md`).
 
 Desglose por fases (spec 010): con `-e METRICAS_URL=http://localhost:3000/metrics`, al terminar el guion lee
 `/metrics` del servidor e imprime las líneas `operacion_fase_ms` y `operacion_consultas` (mediana y p95 por fase de

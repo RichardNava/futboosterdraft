@@ -84,7 +84,33 @@ function chapaConRetrato(url: string, radio: number, aro: string, contorno: stri
   return hecha;
 }
 
+/** Spec 019 (FR-084): césped de la tienda en el lienzo; `imagen` en horizontal y `lineas` si la imagen trae las suyas. */
+export interface CespedLienzo {
+  colores: readonly [string, string];
+  imagen?: string;
+  lineas?: boolean;
+}
+
+/** Sin césped elegido, la imagen del de por defecto (con las franjas de siempre mientras carga). */
+const CESPED_POR_DEFECTO: CespedLienzo = { colores: ['#2f7d3b', '#2b7336'], imagen: '/cosmeticos/cespedes/cesped-original-h.webp' };
+
+const imagenesCesped = new Map<string, HTMLImageElement>();
+
+/** La imagen del césped si ya ha cargado; si no, empieza a cargarla (el siguiente fotograma la recoge). */
+function imagenCesped(src: string | undefined): HTMLImageElement | null {
+  if (!src || typeof Image === 'undefined') return null;
+  let img = imagenesCesped.get(src);
+  if (!img) {
+    img = new Image();
+    img.src = src;
+    imagenesCesped.set(src, img);
+  }
+  return img.complete && img.naturalWidth > 0 ? img : null;
+}
+
 interface Escena {
+  /** Spec 019 (FR-084): césped del equipo local, o el del juego. */
+  cesped?: CespedLienzo;
   posiciones: Posiciones;
   jugadores: ReadonlyMap<number, JugadorDibujo>;
   /** Equipaciones v2 del partido (spec 003, FR-045, FR-046). */
@@ -198,14 +224,21 @@ function teselaCesped(): HTMLCanvasElement | null {
 
 let tesela: HTMLCanvasElement | null | undefined;
 
-function campo(ctx: CanvasRenderingContext2D, e: number, ratio: number): void {
+function campo(ctx: CanvasRenderingContext2D, e: number, ratio: number, cesped?: CespedLienzo, imagen?: HTMLImageElement | null): void {
   const ancho = LARGO * e;
   const alto = ANCHO * e;
+  if (imagen) {
+    ctx.drawImage(imagen, 0, 0, ancho, alto);
+    if (!cesped?.lineas) lineasCampo(ctx, e, ancho, alto);
+    return;
+  }
   // Franjas del corte, cada una con un brillo hacia un lado, como el césped segado en sentidos opuestos.
   for (let i = 0; i < 10; i++) {
     const x0 = (i * ancho) / 10;
     const brillo = ctx.createLinearGradient(x0, 0, x0 + ancho / 10, 0);
-    const [base, claro] = i % 2 === 0 ? [CESPED_FRANJA, '#2e7a39'] : [CESPED, '#32833f'];
+    // Un césped de la tienda (spec 019) usa sus dos colores, sin el brillo.
+    const c = cesped && cesped !== CESPED_POR_DEFECTO ? cesped.colores : null;
+    const [base, claro] = c ? (i % 2 === 0 ? [c[1], c[1]] : [c[0], c[0]]) : i % 2 === 0 ? [CESPED_FRANJA, '#2e7a39'] : [CESPED, '#32833f'];
     brillo.addColorStop(i % 2 === 0 ? 0 : 1, base);
     brillo.addColorStop(i % 2 === 0 ? 1 : 0, claro);
     ctx.fillStyle = brillo;
@@ -230,7 +263,11 @@ function campo(ctx: CanvasRenderingContext2D, e: number, ratio: number): void {
   vineta.addColorStop(1, 'rgb(0 0 0 / 30%)');
   ctx.fillStyle = vineta;
   ctx.fillRect(0, 0, ancho, alto);
+  lineasCampo(ctx, e, ancho, alto);
+}
 
+/** Líneas de cal del juego. */
+function lineasCampo(ctx: CanvasRenderingContext2D, e: number, ancho: number, alto: number): void {
   ctx.strokeStyle = LINEAS;
   ctx.lineWidth = Math.max(1, 2 * e);
   const m = 8 * e;
@@ -255,21 +292,24 @@ function campo(ctx: CanvasRenderingContext2D, e: number, ratio: number): void {
 }
 
 /** El campo se dibuja una vez por tamaño en un lienzo aparte y en cada fotograma solo se copia. */
-let fondo: { lienzo: HTMLCanvasElement; ancho: number; ratio: number } | null = null;
+let fondo: { lienzo: HTMLCanvasElement; ancho: number; ratio: number; cesped: string } | null = null;
 
-function fondoCampo(ctx: CanvasRenderingContext2D, ancho: number): void {
+function fondoCampo(ctx: CanvasRenderingContext2D, ancho: number, elegido?: CespedLienzo): void {
   const ratio = ctx.getTransform().a || 1;
   const e = ancho / LARGO;
-  if (typeof document === 'undefined') return campo(ctx, e, ratio);
-  if (!fondo || fondo.ancho !== ancho || fondo.ratio !== ratio) {
+  const cesped = elegido ?? CESPED_POR_DEFECTO;
+  if (typeof document === 'undefined') return campo(ctx, e, ratio, cesped);
+  const imagen = imagenCesped(cesped.imagen);
+  const clave = `${cesped.colores.join()}|${cesped.imagen ?? ''}|${imagen ? 1 : 0}`;
+  if (!fondo || fondo.ancho !== ancho || fondo.ratio !== ratio || fondo.cesped !== clave) {
     const lienzo = document.createElement('canvas');
     lienzo.width = Math.round(ancho * ratio);
     lienzo.height = Math.round(ANCHO * e * ratio);
     const octx = lienzo.getContext('2d');
-    if (!octx) return campo(ctx, e, ratio);
+    if (!octx) return campo(ctx, e, ratio, cesped, imagen);
     octx.scale(ratio, ratio);
-    campo(octx, e, ratio);
-    fondo = { lienzo, ancho, ratio };
+    campo(octx, e, ratio, cesped, imagen);
+    fondo = { lienzo, ancho, ratio, cesped: clave };
   }
   ctx.drawImage(fondo.lienzo, 0, 0, ancho, ANCHO * e);
 }
@@ -297,7 +337,7 @@ export function dibujar(ctx: CanvasRenderingContext2D, ancho: number, escena: Es
   ctx.save();
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  fondoCampo(ctx, ancho);
+  fondoCampo(ctx, ancho, escena.cesped);
 
   const radio = Math.max(7, 15 * e);
   const tamDorsal = Math.max(8, radio * 0.95);

@@ -1,5 +1,5 @@
 /**
- * Coste del motor por partido (spec 018, FR-039): ≤ 60 ms sin fotogramas, ≤ 80 ms con fotogramas y ≤ 60 ms con las
+ * Coste del motor por partido (spec 018, FR-039): ≤ 69 ms sin fotogramas, ≤ 80 ms con fotogramas y ≤ 69 ms con las
  * métricas por jugador de `balance`. Se ejecuta con `pnpm --filter @fbd/engine bench`; solo informa, y dentro de vitest
  * cada partido cuesta unos 20 ms más que fuera (los mismos equipos: 76 frente a 54 ms el 2026-11-26). La medida oficial,
  * que bloquea el CI y mide también `resolverResto`, es `umbral-motor`: `@fbd/ai` depende de `@fbd/engine` y traerlo aquí

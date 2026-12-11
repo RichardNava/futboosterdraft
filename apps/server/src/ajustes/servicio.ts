@@ -16,6 +16,8 @@ export const CADUCIDAD_MS = 30_000;
 export const AJUSTES_CONOCIDOS = {
   [CLAVE_IDENTIDAD]: IDENTIDADES as readonly Identidad[],
   [CLAVE_ACCESO_RAREZA]: ['libre', 'restringido'] as readonly AccesoNivel[],
+  /** Spec 019 (R9): apagadas por defecto hasta la revisión legal (FR-036). */
+  apuestas: ['apagadas', 'activadas'] as readonly ('apagadas' | 'activadas')[],
 } as const;
 export type ClaveAjuste = keyof typeof AJUSTES_CONOCIDOS;
 
@@ -47,6 +49,11 @@ export class ServicioAjustes {
   /** Acceso a los niveles de rareza distintos de Moderado (spec 013, FR-019); sin fila, `libre`. */
   async accesoNivelesRareza(): Promise<AccesoNivel> {
     return (await this.leer(CLAVE_ACCESO_RAREZA)) as AccesoNivel;
+  }
+
+  /** Apuestas entre jugadores (spec 019, R9); sin fila, `apagadas`. */
+  async apuestasActivadas(): Promise<boolean> {
+    return (await this.leer('apuestas')) === 'activadas';
   }
 
   /** Última identidad leída, sin esperar a la BD (las rutas la refrescan antes con `identidadCartas`). */

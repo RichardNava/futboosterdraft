@@ -21,7 +21,9 @@ export function registrarRutasPerfil(app: FastifyInstance, auth: Auth, servicios
   app.get('/api/perfil', { preHandler: requiereSesion }, async (req) => {
     soloRegistrados(req.usuario!.tipo);
     const perfil = await servicios.repoPerfiles.obtener(req.usuario!.id);
-    return { nombreEquipo: perfil?.nombreEquipo ?? null, equipaciones: desdeV1(perfil?.equipaciones ?? null) };
+    // Spec 019 (FR-037): si ya vio la explicación de las apuestas, después solo se le muestra el importe.
+    const explicadas = await servicios.repoPerfiles.apuestasExplicadasEn(req.usuario!.id);
+    return { nombreEquipo: perfil?.nombreEquipo ?? null, equipaciones: desdeV1(perfil?.equipaciones ?? null), apuestasExplicadasEn: explicadas?.toISOString() ?? null };
   });
 
   app.put('/api/perfil', { preHandler: requiereSesion }, async (req) => {

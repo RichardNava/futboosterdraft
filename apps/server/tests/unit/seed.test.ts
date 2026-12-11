@@ -79,14 +79,14 @@ describe('seed: cosméticos no vendibles y sobres de regalo (spec 016, data-mode
   const base = {
     version: '1.0.0',
     cosmeticos: [sobre('s1'), sobre('s2'), sobre('s3'), sobre('s4'), sobre('s5'), sobre('regalo', { vendible: false }), sobre('otro', { vendible: false })],
-    packs: [{ id: 'p', tipo: 'sobre' as const, nombre: 'P', precio_centimos: 199, cosmeticos: ['s1', 's2', 's3', 's4', 's5'] }],
+    packs: [{ id: 'p', tipo: 'sobre' as const, nombre: 'P', precio_centimos: 199, precio_fragmentos: 1000, cosmeticos: ['s1', 's2', 's3', 's4', 's5'] }],
   };
   const mensajes = (c: typeof base, cols: { id: string; sobreRegalo?: string }[] = []) => validarCosmeticos(c, cols).map((e) => e.mensaje).join(' | ');
 
   it('data/cosmeticos.json es válido y los sobres 1, 4, 7 y 28 no se venden', () => {
     expect(errores).toEqual([]);
     const noVendibles = catalogo.cosmeticos.filter((c) => c.vendible === false).map((c) => c.id);
-    expect(noVendibles.sort()).toEqual(['sobre-1', 'sobre-28', 'sobre-4', 'sobre-7']);
+    expect(noVendibles.sort()).toEqual(['sobre-black-gold', 'sobre-golden-light', 'sobre-impressionist', 'sobre-red-blaze']);
   });
 
   it('un catálogo correcto con su sobre de regalo pasa', () => {

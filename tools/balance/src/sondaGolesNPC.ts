@@ -6,7 +6,7 @@
  */
 import { decidirAlineacion, equipoDesdeAlineacion, jugarHastaElFinal } from '@fbd/ai';
 import { derivarSemilla, parametrosActuales, type NivelNPC } from '@fbd/domain';
-import { crearPartidoLiga, mesaReferencia, relojSimulado } from './checks/npc';
+import { crearPartidoLiga, mesaReferencia } from './checks/npc';
 
 const torneos = Number(process.argv[2] ?? 4);
 const niveles = (process.argv.slice(3).length ? process.argv.slice(3) : ['amateur', 'intermedio', 'avanzado', 'PRO']) as NivelNPC[];
@@ -19,7 +19,7 @@ for (const nivel of niveles) {
     const semilla = `sonda-goles:${nivel}:${t}`;
     const { npcs, equipos, porIdDe, referencia } = mesaReferencia(nivel, semilla, p);
     for (const npc of npcs) {
-      const a = decidirAlineacion(nivel, equipos[npc]!, new Set(), equipos.referencia!, derivarSemilla(semilla, `alineacion:${npc}`), { parametros: p, ahora: relojSimulado() });
+      const a = decidirAlineacion(nivel, equipos[npc]!, new Set(), equipos.referencia!, derivarSemilla(semilla, `alineacion:${npc}`), { parametros: p });
       const rival = equipoDesdeAlineacion(npc, a, porIdDe(npc));
       const semillaPartido = derivarSemilla(semilla, `partido:${npc}`);
       const motor = crearPartidoLiga(p, semillaPartido, referencia, rival);

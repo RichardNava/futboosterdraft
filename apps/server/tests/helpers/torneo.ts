@@ -64,3 +64,8 @@ export async function jugarSolo(srv: ServidorPruebas, partidaId: string, u: Usua
   }
   throw new Error('La condición no se cumplió');
 }
+
+/** Spec 019 (FR-041): los humanos cuentan como activos en la jornada abierta, para que la inactividad no los pase a la IA. */
+export function mantenerActivos(c: { participantes: readonly { id: string; tipo: string; controladoPorNPC: boolean }[]; activosEnJornada: Set<string> }): void {
+  for (const p of c.participantes) if (p.tipo === 'humano' && !p.controladoPorNPC) c.activosEnJornada.add(p.id);
+}

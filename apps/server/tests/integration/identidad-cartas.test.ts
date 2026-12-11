@@ -85,14 +85,40 @@ describe('identidad de las cartas (spec 011, US4)', () => {
       const texto = JSON.stringify(r.cuerpo);
       expect(conNombresReales(texto).map((j) => j.nombre_carta), nombre).toEqual([]);
       expect(texto, nombre).not.toContain('identidad_alternativa');
-      expect(texto, nombre).not.toContain('/cartas/retratos');
+      expect(texto, nombre).not.toContain('/cartas/retratos-propios');
+      // Spec 019 (SC-018): ningún fondo real, que muestra al futbolista, y ninguna carta con el nombre genérico de reserva.
+      expect(texto, nombre).not.toContain('/cartas/fondos/jugadores/');
+      expect(texto, nombre).not.toMatch(/"(Portero|Defensa|Centrocampista|Delantero) \d+"/);
     }
-    expect(respuestas.ficha.cuerpo).toMatchObject({ nombre_carta: expect.stringMatching(/^(Portero|Defensa|Centrocampista|Delantero) 1$/), historia: '' });
-    expect(respuestas.movimientos.cuerpo.movimientos[0].descripcion).toMatch(/^Carta repetida: (Portero|Defensa|Centrocampista|Delantero) 1$/);
+    const alt = REALES.find((j) => j.id === 1)!.identidad_alternativa!;
+    expect(respuestas.ficha.cuerpo).toMatchObject({ nombre_carta: alt.nombre_carta, historia: '' });
+    expect(respuestas.movimientos.cuerpo.movimientos[0].descripcion).toBe(`Carta repetida: ${alt.nombre_carta}`);
     // De vuelta a «real», los nombres vuelven.
     await fijarAjuste('real');
     srv.reloj.avanzar(CADUCIDAD_MS);
     expect((await peticion(srv.url, '/api/catalogo/jugadores/1')).cuerpo.nombre_carta).toBe(REALES.find((j) => j.id === 1)!.nombre_carta);
+  });
+
+  it('en «real» (por defecto) no aparece ningún nombre, retrato ni fondo alternativo (spec 019, FR-105)', async () => {
+    const u = await crearRegistradoConColeccion(srv);
+    const id = await crear(u);
+    await peticion(srv.url, `/api/partidas/${id}/iniciar`, { metodo: 'POST', cookie: u.cookie });
+    await esperarEstado(srv, id, u, 'en_torneo', 54_000);
+    const respuestas = {
+      catalogo: await peticion(srv.url, '/api/catalogo/jugadores'),
+      ficha: await peticion(srv.url, '/api/catalogo/jugadores/1'),
+      coleccion: await peticion(srv.url, '/api/coleccion', { cookie: u.cookie }),
+      alineacion: await peticion(srv.url, `/api/partidas/${id}/alineacion`, { cookie: u.cookie }),
+      plantillas: await peticion(srv.url, `/api/partidas/${id}/plantillas`, { cookie: u.cookie }),
+    };
+    const alternativos = new Set(REALES.map((j) => j.identidad_alternativa!.nombre_carta));
+    for (const [nombre, r] of Object.entries(respuestas)) {
+      expect(r.estado, nombre).toBe(200);
+      const texto = JSON.stringify(r.cuerpo);
+      expect(texto, nombre).not.toContain('identidad_alternativa');
+      expect(texto, nombre).not.toContain('-alternativos/');
+      expect([...alternativos].filter((n) => texto.includes(`"${n}"`)), nombre).toEqual([]);
+    }
   });
 
   it('una partida en «alternativa»: plantilla y partidos sin nombres reales; el mismo partido da lo mismo en los dos modos (FR-019)', async () => {

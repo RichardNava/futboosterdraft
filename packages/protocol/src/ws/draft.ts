@@ -33,6 +33,10 @@ export const ParticipanteSala = z.object({
   esAnfitrion: z.boolean(),
   /** Humano cuya plaza ocupa un NPC tras abandonar (spec 002, research R11). */
   controladoPorNPC: z.boolean().optional(),
+  /** Spec 019 (FR-004): el anfitrión puede expulsarlo (humano ajeno, sala sin empezar). */
+  expulsable: z.boolean().optional(),
+  /** Spec 019 (FR-085): dorso, marco y césped del participante; null = los de por defecto. */
+  cosmeticos: z.object({ dorso: z.string().nullable(), marco: z.string().nullable(), cesped: z.string().nullable() }).optional(),
 });
 export type ParticipanteSala = z.infer<typeof ParticipanteSala>;
 
@@ -44,12 +48,24 @@ export const MsgSalaActualizada = z.object({
   plazasLibres: z.number().int(),
   venceBusquedaEn: z.string().datetime().nullable(),
   /** Spec 005: modo de juego y, en el modo duelos, su formación común y el Estado de forma. */
-  modo: z.enum(['liga', 'playoff', 'mixto', 'duelos']).optional(),
+  modo: z.enum(['liga', 'playoff', 'mixto', 'duelos', 'ruleta']).optional(),
   duelos: z.object({ formacion: z.string(), estadoForma: z.boolean() }).nullable().optional(),
   /** Spec 013 (FR-016): nivel de rareza del draft, visible en la sala. */
   nivelRareza: z.enum(['pobre', 'escaso', 'moderado', 'abundante', 'rico']).optional(),
+  /** Spec 019: sala pública, modalidad, apuesta, bote (suma retenida), plazo y caducidad (60 min de FR-005). */
+  publica: z.boolean().optional(),
+  modalidad: z.enum(['compartida', 'independiente']).optional(),
+  apuesta: z.number().int().optional(),
+  bote: z.number().int().optional(),
+  plazoJornadaMin: z.number().int().optional(),
+  ruleta: z.object({ tipo: z.enum(['comun', 'individual']), formacion: z.string(), estadoForma: z.boolean(), turnos: z.boolean().optional() }).nullable().optional(),
+  caducaEn: z.string().datetime().nullable().optional(),
 });
 export type MsgSalaActualizada = z.infer<typeof MsgSalaActualizada>;
+
+/** Spec 019 (R3): el anfitrión te ha expulsado de la sala; el cliente vuelve a «Buscar torneos». */
+export const MsgSalaExpulsado = z.object({ t: z.literal('sala.expulsado'), partidaId: z.string() });
+export type MsgSalaExpulsado = z.infer<typeof MsgSalaExpulsado>;
 
 export const MsgDraftTurno = z.object({
   t: z.literal('draft.turno'),

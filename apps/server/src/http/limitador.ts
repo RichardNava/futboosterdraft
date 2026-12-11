@@ -110,6 +110,16 @@ export const LIMITES_CUENTA = {
   recuperacionCliente: { capacidad: 3, porSegundo: 3 / 3600 },
   recuperacionCorreo: { capacidad: 10, porSegundo: 10 / 3600 },
 } satisfies Record<string, OpcionesLimitador>;
+/**
+ * Salas públicas por usuario (spec 019, FR-011, R21): la lista se sondea cada 3 s (20/min con margen); unirse, salir y
+ * expulsar admiten pequeñas ráfagas pero no un bucle.
+ */
+export const LIMITES_PARTIDAS = {
+  publicas: { capacidad: 10, porSegundo: 1 },
+  unirse: { capacidad: 10, porSegundo: 10 / 60 },
+  salir: { capacidad: 10, porSegundo: 10 / 60 },
+  expulsar: { capacidad: 20, porSegundo: 20 / 60 },
+} satisfies Record<string, OpcionesLimitador>;
 /** Sin límites: pruebas y prueba de carga (`LIMITES_DESACTIVADOS=1`, rechazada en producción). */
 export const SIN_LIMITE: OpcionesLimitador = { capacidad: 1e9, porSegundo: 1e9 };
 /** Fallos seguidos de login que disparan el aviso por correo a la cuenta (SEG-032). */

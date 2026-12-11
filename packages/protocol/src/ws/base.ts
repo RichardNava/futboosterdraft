@@ -23,7 +23,7 @@ export type MsgAck = z.infer<typeof MsgAck>;
 export const MsgError = z.object({ t: z.literal('error') }).merge(ErrorProtocolo);
 export type MsgError = z.infer<typeof MsgError>;
 
-export const FaseVista = z.enum(['sala', 'draft', 'preparacion', 'partido', 'torneo']);
+export const FaseVista = z.enum(['sala', 'draft', 'ruleta', 'preparacion', 'partido', 'torneo']);
 export type FaseVista = z.infer<typeof FaseVista>;
 
 /**

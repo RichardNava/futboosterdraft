@@ -60,7 +60,7 @@ describe('autenticación (FR-000)', () => {
     const u = await crearRegistradoConColeccion(srv);
     const otro = await crearRegistrado(srv.url);
     const propia = await peticion(srv.url, '/api/partidas', { cookie: u.cookie, cuerpo: { modo: 'liga', numParticipantes: 4 } });
-    const ajena = await peticion(srv.url, '/api/partidas', { cookie: otro.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, plazasHumanas: 2 } });
+    const ajena = await peticion(srv.url, '/api/partidas', { cookie: otro.cookie, cuerpo: { modo: 'liga', numParticipantes: 4, modalidad: 'compartida', plazasHumanas: 2 } });
     await peticion(srv.url, `/api/partidas/${ajena.cuerpo.id}/unirse`, { metodo: 'POST', cookie: u.cookie });
 
     const inv = await crearInvitado(srv.url);

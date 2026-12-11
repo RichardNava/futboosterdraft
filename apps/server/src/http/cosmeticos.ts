@@ -40,6 +40,8 @@ export function registrarRutasCosmeticos(app: FastifyInstance, auth: Auth, econo
         regaloDe: c.vendible === false ? (regalos.get(c.id) ?? null) : null,
         // Celebraciones (spec 012): con sus datos, para la vista previa y el selector del perfil.
         ...(c.datos ? { datos: c.datos } : {}),
+        // Spec 019 (R19): imagen provisional hasta la definitiva.
+        ...((c.datos as { placeholder?: boolean } | null | undefined)?.placeholder ? { placeholder: true } : {}),
         ...(registrado ? { poseido: c.gratuito || poseidos.has(c.id) } : {}),
       })),
       packs: cosmeticos.packs
@@ -50,6 +52,7 @@ export function registrarRutasCosmeticos(app: FastifyInstance, auth: Auth, econo
           nombre: p.nombre,
           cosmeticos: p.cosmeticos,
           precioCentimos: p.precioCentimos,
+          precioFragmentos: p.precioFragmentos,
           ...(registrado ? { disponible: !p.cosmeticos.some((id) => poseidos.has(id)) } : {}),
         })),
       ...(registrado ? { saldo: (await economia.leerSaldo(registrado.id)).saldo } : {}),
@@ -62,7 +65,8 @@ export function registrarRutasCosmeticos(app: FastifyInstance, auth: Auth, econo
     return economia.comprarCosmetico(req.usuario!.id, req.params.id, moneda, idCompra);
   });
 
-  app.post<{ Params: { id: string } }>('/api/tienda/packs/:id/comprar', { preHandler: soloRegistrados }, async (req) =>
-    economia.comprarPack(req.usuario!.id, req.params.id, cuerpo(CuerpoCompraPack, req.body).idCompra),
-  );
+  app.post<{ Params: { id: string } }>('/api/tienda/packs/:id/comprar', { preHandler: soloRegistrados }, async (req) => {
+    const { idCompra, moneda } = cuerpo(CuerpoCompraPack, req.body);
+    return economia.comprarPack(req.usuario!.id, req.params.id, moneda, idCompra);
+  });
 }

@@ -83,6 +83,21 @@ export interface RespuestaTienda {
     dias: number;
     estado: { activo: boolean; cortesia: boolean; fin: string | null } | null;
   };
+  /** Spec 019, ronda 4: modos de juego que se compran aparte (la Ruleta). */
+  modos: ProductoModo[];
+}
+
+export interface ProductoModo {
+  id: 'ruleta';
+  precioFragmentos: number;
+  precioCentimos: number;
+  poseido: boolean;
+}
+
+export interface RespuestaCompraModo {
+  idCompra: string;
+  saldo: number;
+  modos: string[];
 }
 
 export interface RespuestaCompraPase {
@@ -101,3 +116,6 @@ export type CuerpoCompraSobre = z.infer<typeof CuerpoCompraSobre>;
 /** `POST /api/tienda/pase-premium` (spec 013). */
 export const CuerpoCompraPase = CuerpoCompra.extend({ moneda: z.enum(['eur', 'fragmentos']) });
 export type CuerpoCompraPase = z.infer<typeof CuerpoCompraPase>;
+
+/** `POST /api/tienda/modos/:id/comprar` (spec 019, ronda 4): mismo cuerpo que el pase. */
+export const CuerpoCompraModo = CuerpoCompraPase;

@@ -1537,5 +1537,144 @@
       "SEG-036",
       "SEG-039"
     ]
+  },
+  {
+    "tipo": "http",
+    "metodo": "GET",
+    "ruta": "/api/partidas/publicas",
+    "acceso": [
+      "invitado",
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "requiereSesion; límite propio por usuario (429); sin las partidas de las que fue expulsado; índice en memoria (spec 019)",
+    "hallazgos": []
+  },
+  {
+    "tipo": "http",
+    "metodo": "POST",
+    "ruta": "/api/partidas/:id/salir",
+    "acceso": [
+      "invitado",
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "requiereSesion; solo su propia plaza y en la sala; el anfitrión cancela; devuelve la apuesta en la transacción; límite propio (spec 019)",
+    "hallazgos": []
+  },
+  {
+    "tipo": "http",
+    "metodo": "POST",
+    "ruta": "/api/partidas/:id/expulsar",
+    "acceso": [
+      "invitado",
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "requiereSesion; solo el anfitrión, en la sala, a otro humano; esquema Zod; devuelve la apuesta; límite propio (spec 019)",
+    "hallazgos": []
+  },
+  {
+    "tipo": "http",
+    "metodo": "GET",
+    "ruta": "/api/partidas/:id/copias",
+    "acceso": [
+      "invitado",
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "requiereSesion; participante de la partida madre; id de partida solo de la copia propia (spec 019)",
+    "hallazgos": []
+  },
+  {
+    "tipo": "http",
+    "metodo": "GET",
+    "ruta": "/api/partidas/:id/recompensa",
+    "acceso": [
+      "invitado",
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "requiereSesion; participante de la partida; solo lo de su propia cuenta (spec 019)",
+    "hallazgos": []
+  },
+  {
+    "tipo": "ws",
+    "mensaje": "ruleta.elegir",
+    "acceso": [
+      "invitado",
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "sesion y participante al conectar; esquema Zod; ronda, carta ofrecida y hueco validados en el actor; requestId (spec 019)",
+    "hallazgos": []
+  },
+  {
+    "tipo": "ws",
+    "mensaje": "ruleta.girar",
+    "acceso": [
+      "invitado",
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "sesion y participante al conectar; esquema Zod; ronda y tirada propia en el actor; por turnos, solo quien tiene el turno (NO_ES_TU_TURNO); idempotente; requestId (spec 019, ronda 6)",
+    "hallazgos": []
+  },
+  {
+    "tipo": "http",
+    "metodo": "GET",
+    "ruta": "/api/modos",
+    "acceso": [
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "soloRegistrados; solo los modos propios",
+    "hallazgos": [
+      "SEG-013"
+    ]
+  },
+  {
+    "tipo": "http",
+    "metodo": "POST",
+    "ruta": "/api/tienda/modos/:id/comprar",
+    "acceso": [
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "soloRegistrados; idCompra por cuenta; precio y modo decididos en el servidor; 409 si ya lo tiene",
+    "hallazgos": [
+      "SEG-001",
+      "SEG-002",
+      "SEG-005",
+      "SEG-013",
+      "SEG-019",
+      "SEG-020"
+    ]
+  },
+  {
+    "tipo": "http",
+    "metodo": "PUT",
+    "ruta": "/api/partidas/:id/sala",
+    "acceso": [
+      "invitado",
+      "jugador",
+      "betatester",
+      "administrador"
+    ],
+    "comprobacion": "requiereSesion; cuerpo estricto; en el actor solo el anfitrion registrado, en la busqueda, sin apuesta en independiente y publicar sin vuelta atras",
+    "hallazgos": [
+      "SEG-001",
+      "SEG-005",
+      "SEG-013"
+    ]
   }
 ]
