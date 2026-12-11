@@ -3414,9 +3414,9 @@
     "semantic_hash": ""
   },
   "specs/005-virtudes-defectos/contracts/ui.md": {
-    "mtime": 1792757964.2409055,
-    "seen": 1796252620.8487964,
-    "ast_hash": "789a2bbfc566e289a254e484db8f40a3",
+    "mtime": 1797023220.0164864,
+    "seen": 1797024330.1084216,
+    "ast_hash": "3f9b3f28a5cd0fdb0725d3a2a471a318",
     "semantic_hash": ""
   },
   "specs/005-virtudes-defectos/data-model.md": {
@@ -3450,9 +3450,9 @@
     "semantic_hash": ""
   },
   "specs/005-virtudes-defectos/spec.md": {
-    "mtime": 1793585145.3316956,
-    "seen": 1796252620.8488054,
-    "ast_hash": "bc0737687f55d758fdc16a3c2396ea8a",
+    "mtime": 1797023220.0164864,
+    "seen": 1797024330.1090221,
+    "ast_hash": "66b979b4a0a077fe5b75052ebe2e38d4",
     "semantic_hash": ""
   },
   "specs/005-virtudes-defectos/tasks.md": {
@@ -8016,9 +8016,9 @@
     "semantic_hash": ""
   },
   "apps/server/tests/integration/incidencias.test.ts": {
-    "mtime": 1794235159.5628507,
-    "seen": 1796252620.84751,
-    "ast_hash": "1a6c6cdfa591b81521f5811b8247a544",
+    "mtime": 1797024233.4522264,
+    "seen": 1797024330.0024905,
+    "ast_hash": "595bf9329c9cb0baeb1b000000f1af18",
     "semantic_hash": ""
   },
   "apps/server/tests/integration/migracion-0015.test.ts": {
@@ -13097,12 +13097,6 @@
     "ast_hash": "59603fa44bfd03e40e256b9393b44d1e",
     "semantic_hash": ""
   },
-  "apps/server/tests/integration/apuestas.test.ts": {
-    "mtime": 1796838698.249528,
-    "seen": 1796840687.19537,
-    "ast_hash": "65a6227a156b88c4059f52a9bf1c2b78",
-    "semantic_hash": ""
-  },
   "apps/server/tests/integration/copias.test.ts": {
     "mtime": 1796404866.1899767,
     "seen": 1796407867.9125433,
@@ -13398,9 +13392,9 @@
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/tasks.md": {
-    "mtime": 1796951054.269782,
-    "seen": 1796998871.3958564,
-    "ast_hash": "7a613f740f154145d861a5efb2cc48ed",
+    "mtime": 1797024233.4516728,
+    "seen": 1797024330.1312253,
+    "ast_hash": "a58e2f214bc8d03f7b3c62400e7054af",
     "semantic_hash": ""
   },
   "specs/019-pre-despliegue-fase-1/viabilidad-apuestas-streaming.md": {
